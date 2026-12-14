@@ -1,0 +1,249 @@
+class_name MovementMap
+extends Node2D
+## Fase 0/1 test map: a 2D isometric tile grid with A* click-to-walk, monsters, auto attack,
+## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
+## attack it, an item to pick it up. Keys: 1 Power Strike, 2/3 potions, A status, E inventory.
+## Dark tiles are blocked.
+
+const TILE_SIZE := Vector2(64, 32)
+const MAP_SIZE := Vector2i(30, 30)
+const START_CELL := Vector2i(5, 5)
+const NO_CELL := Vector2i(-1, -1)
+## How close (pixels) a click must land to a monster's body to count as targeting it.
+const PICK_RADIUS := 24.0
+
+const GRASS_A := Color(0.36, 0.55, 0.3)
+const GRASS_B := Color(0.33, 0.51, 0.28)
+const ROCK := Color(0.3, 0.28, 0.26)
+const GRID_LINE := Color(0, 0, 0, 0.15)
+const HOVER := Color(1, 1, 1, 0.25)
+const PATH_DOT := Color(1, 1, 0.6, 0.8)
+const TARGET := Color(1, 0.9, 0.2)
+const ENEMY_RING := Color(1, 0.3, 0.3)
+
+@onready var units: Node2D = $Units
+@onready var player: Player = $Units/Player
+@onready var hud: Hud = $HUD
+
+var astar := AStarGrid2D.new()
+var hover_cell := NO_CELL
+var target_cell := NO_CELL
+var _dragging_ground := false
+## True after pressing the skill key with no target: the next monster click casts it.
+var skill_targeting := false
+var _pending_skill: Dictionary = {}
+
+
+func _ready() -> void:
+	astar.region = Rect2i(Vector2i.ZERO, MAP_SIZE)
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	astar.update()
+	_place_obstacles()
+	player.map = self
+	player.spawn_cell = START_CELL
+	player.teleport_to(START_CELL)
+	player.step_finished.connect(_on_player_step_finished)
+	hud.setup(self)
+
+
+func cell_to_world(c: Vector2i) -> Vector2:
+	return Vector2((c.x - c.y) * TILE_SIZE.x / 2.0, (c.x + c.y) * TILE_SIZE.y / 2.0)
+
+
+func world_to_cell(p: Vector2) -> Vector2i:
+	var fx := p.x / (TILE_SIZE.x / 2.0)
+	var fy := p.y / (TILE_SIZE.y / 2.0)
+	return Vector2i(roundi((fx + fy) / 2.0), roundi((fy - fx) / 2.0))
+
+
+func is_walkable(c: Vector2i) -> bool:
+	return astar.is_in_boundsv(c) and not astar.is_point_solid(c)
+
+
+func find_path(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
+	if not is_walkable(to):
+		return []
+	return astar.get_id_path(from, to)
+
+
+func add_unit(u: Unit, at: Vector2i) -> void:
+	u.map = self
+	units.add_child(u)
+	u.teleport_to(at)
+
+
+func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1.0) -> void:
+	var t := FloatingText.new()
+	t.text = text
+	t.color = color
+	t.size_scale = size_scale
+	t.position = at
+	add_child(t)
+
+
+## Monster under the cursor: closest body within PICK_RADIUS, or one standing on the clicked tile.
+## Drops an item on the given tile, or a free tile next to it if that one already has loot.
+func drop_item(id: String, near: Vector2i) -> void:
+	var at := near
+	var taken := {}
+	for u in units.get_children():
+		if u is GroundItem:
+			taken[(u as GroundItem).cell] = true
+	if taken.has(at):
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+			if is_walkable(near + d) and not taken.has(near + d):
+				at = near + d
+				break
+	var item := GroundItem.new()
+	item.map = self
+	item.item_id = id
+	item.cell = at
+	item.position = cell_to_world(at)
+	units.add_child(item)
+
+
+func item_at(world_pos: Vector2) -> GroundItem:
+	var clicked := world_to_cell(world_pos)
+	for u in units.get_children():
+		var it := u as GroundItem
+		if it != null and (it.cell == clicked or world_pos.distance_to(it.position + Vector2(0, -2)) < 12.0):
+			return it
+	return null
+
+
+## Skill key / hotbar: cast on the current target, or wait for a monster click.
+func request_skill(skill: Dictionary) -> void:
+	if player.sp < skill.sp:
+		hud.add_message("SP tidak cukup buat %s (butuh %d)" % [skill.name, skill.sp])
+		return
+	if player.use_skill(skill):
+		return
+	_pending_skill = skill
+	skill_targeting = true
+
+
+func monster_at(world_pos: Vector2) -> Monster:
+	var best: Monster = null
+	var best_d := PICK_RADIUS
+	var clicked := world_to_cell(world_pos)
+	for u in units.get_children():
+		var m := u as Monster
+		if m == null or m.dead:
+			continue
+		var d := world_pos.distance_to(m.position + Vector2(0, -14))
+		if m.cell == clicked:
+			d = minf(d, PICK_RADIUS - 0.01)
+		if d < best_d:
+			best_d = d
+			best = m
+	return best
+
+
+func _place_obstacles() -> void:
+	# A wall with a gap, an L-shape and a few rocks, to make A* visible.
+	for y in range(2, 20):
+		if y != 11:
+			astar.set_point_solid(Vector2i(12, y))
+	for x in range(16, 26):
+		astar.set_point_solid(Vector2i(x, 18))
+	for y in range(12, 18):
+		astar.set_point_solid(Vector2i(16, y))
+	for c: Vector2i in [Vector2i(8, 9), Vector2i(3, 14), Vector2i(20, 6), Vector2i(21, 6), Vector2i(7, 24)]:
+		astar.set_point_solid(c)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo:
+		match key.keycode:
+			KEY_1: hud.hotbar_use(0)
+			KEY_2: hud.hotbar_use(1)
+			KEY_3: hud.hotbar_use(2)
+			KEY_A: hud.toggle_status()
+			KEY_E, KEY_I: hud.toggle_inventory()
+			KEY_ESCAPE: skill_targeting = false
+		return
+	if not event is InputEventMouse:
+		return
+	# Map the event's own screen position into map space (not the OS cursor),
+	# so injected/test input lands where it says.
+	var mouse: Vector2 = (make_input_local(event) as InputEventMouse).position
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+		skill_targeting = false
+		return
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		_dragging_ground = false
+		if not mb.pressed:
+			return
+		var m := monster_at(mouse)
+		var it := item_at(mouse)
+		if m != null:
+			target_cell = NO_CELL
+			player.attack(m)
+			if skill_targeting:
+				player.use_skill(_pending_skill)
+		elif it != null and not skill_targeting:
+			target_cell = it.cell
+			player.pickup(it)
+		elif not skill_targeting:
+			_dragging_ground = true
+			_walk_to(world_to_cell(mouse))
+		skill_targeting = false
+	elif event is InputEventMouseMotion and _dragging_ground and (event as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_walk_to(world_to_cell(mouse))
+
+
+func _walk_to(goal: Vector2i) -> void:
+	if goal == target_cell and player.target == null:
+		return
+	# Path starts at player.cell, which is the tile the player is stepping into right now,
+	# so a new click mid-step finishes that step first, like RO.
+	if player.move_to(goal):
+		target_cell = goal
+
+
+func _on_player_step_finished(c: Vector2i) -> void:
+	if c == target_cell and player.path.is_empty():
+		target_cell = NO_CELL
+
+
+func _process(_delta: float) -> void:
+	hover_cell = world_to_cell(get_global_mouse_position())
+	queue_redraw()
+
+
+func _diamond(c: Vector2i, inset := 0.0) -> PackedVector2Array:
+	var center := cell_to_world(c)
+	var hw := TILE_SIZE.x / 2.0 - inset * 2.0
+	var hh := TILE_SIZE.y / 2.0 - inset
+	return PackedVector2Array([center + Vector2(0, -hh), center + Vector2(hw, 0), center + Vector2(0, hh), center + Vector2(-hw, 0)])
+
+
+func _outline(c: Vector2i, inset: float, color: Color, width: float) -> void:
+	var t := _diamond(c, inset)
+	t.append(t[0])
+	draw_polyline(t, color, width)
+
+
+func _draw() -> void:
+	for y in MAP_SIZE.y:
+		for x in MAP_SIZE.x:
+			var c := Vector2i(x, y)
+			var poly := _diamond(c)
+			if astar.is_point_solid(c):
+				draw_colored_polygon(poly, ROCK)
+			else:
+				draw_colored_polygon(poly, GRASS_A if (x + y) % 2 == 0 else GRASS_B)
+			poly.append(poly[0])
+			draw_polyline(poly, GRID_LINE, 1.0)
+	if is_walkable(hover_cell):
+		draw_colored_polygon(_diamond(hover_cell), HOVER)
+	for c in player.path:
+		draw_circle(cell_to_world(c), 3.0, PATH_DOT)
+	if target_cell != NO_CELL:
+		_outline(target_cell, 3.0, TARGET, 2.0)
+	if player.is_alive_target(player.target):
+		_outline(player.target.cell, 2.0, ENEMY_RING, 2.5)
