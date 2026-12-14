@@ -1,0 +1,96 @@
+class_name SaveGame
+## Local save file (JSON): level, job, stats, skills, inventory, position, HP/SP.
+## Writes go to a temp file first and then replace the save, so a crash mid-write
+## never leaves a half-written save. Loading trusts nothing in the file: unknown ids
+## are dropped, numbers are clamped, and a blocked position falls back to spawn.
+
+const VERSION := 1
+
+## Tests point this somewhere else so they never touch the real save.
+static var path := "user://save.json"
+
+
+static func exists() -> bool:
+	return FileAccess.file_exists(path)
+
+
+static func write(player: Player) -> bool:
+	var at := player.spawn_cell if player.dead else player.cell
+	var data := {
+		"version": VERSION,
+		"level": player.level,
+		"exp": player.exp_points,
+		"job_level": player.job_level,
+		"job_exp": player.job_exp,
+		"stats": player.stats,
+		"stat_points": player.stat_points,
+		"skill_points": player.skill_points,
+		"skills": player.skill_levels,
+		"inventory": player.inventory.items,
+		"cell": [at.x, at.y],
+		"hp": player.hp,
+		"sp": player.sp,
+	}
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_error("SaveGame: cannot write %s (%s)" % [tmp, error_string(FileAccess.get_open_error())])
+		return false
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+	var err := DirAccess.rename_absolute(tmp, path)
+	if err != OK:
+		push_error("SaveGame: cannot replace %s (%s)" % [path, error_string(err)])
+		return false
+	return true
+
+
+## Applies the save to a player that is already on the map. False = no usable save.
+static func load_into(player: Player) -> bool:
+	if not exists():
+		return false
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not d is Dictionary or _int(d.get("version"), 0) != VERSION:
+		push_warning("SaveGame: %s is unreadable or from another version, starting fresh" % path)
+		return false
+	player.level = clampi(_int(d.get("level"), 1), 1, 99)
+	player.exp_points = maxi(_int(d.get("exp"), 0), 0)
+	player.job_level = clampi(_int(d.get("job_level"), 1), 1, Player.JOB_MAX_LEVEL)
+	player.job_exp = maxi(_int(d.get("job_exp"), 0), 0)
+	var stats := _dict(d.get("stats"))
+	for s in Player.STAT_NAMES:
+		player.stats[s] = clampi(_int(stats.get(s), player.stats[s]), 1, Player.MAX_STAT)
+	player.stat_points = maxi(_int(d.get("stat_points"), 0), 0)
+	player.skill_points = maxi(_int(d.get("skill_points"), 0), 0)
+	player.skill_levels.clear()
+	var skills := _dict(d.get("skills"))
+	for id: String in skills:
+		if SkillDB.has_skill(id):
+			player.skill_levels[id] = clampi(_int(skills[id], 0), 0, SkillDB.get_skill(id).max_level)
+	player.inventory.clear()
+	var items := _dict(d.get("inventory"))
+	for id: String in items:
+		var amount := _int(items[id], 0)
+		if ItemDB.has_item(id) and amount > 0:
+			player.inventory.add(id, amount)
+	player.recalc()
+	player.hp = clampi(_int(d.get("hp"), player.max_hp), 1, player.max_hp)
+	player.sp = clampi(_int(d.get("sp"), player.max_sp), 0, player.max_sp)
+	var at := player.spawn_cell
+	var c: Variant = d.get("cell")
+	if c is Array and c.size() == 2:
+		at = Vector2i(_int(c[0], -1), _int(c[1], -1))
+	if not player.map.is_walkable(at):
+		at = player.spawn_cell
+	player.teleport_to(at)
+	player.stats_changed.emit()
+	player.hp_changed.emit(player)
+	return true
+
+
+static func _int(v: Variant, fallback: int) -> int:
+	return int(v) if v is float or v is int else fallback
+
+
+static func _dict(v: Variant) -> Dictionary:
+	return v if v is Dictionary else {}

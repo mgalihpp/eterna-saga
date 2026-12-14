@@ -27,5 +27,10 @@ func remove(id: String, amount := 1) -> bool:
 	return true
 
 
+func clear() -> void:
+	items.clear()
+	changed.emit()
+
+
 func count(id: String) -> int:
 	return items.get(id, 0)

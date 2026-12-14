@@ -5,6 +5,7 @@ extends SceneTree
 
 const SCENE := "res://scenes/test/movement_test.tscn"
 const PS := "vg_power_strike"
+const TEST_SAVE := "user://test_save.json"
 
 var _fails := 0
 var map: MovementMap
@@ -16,6 +17,25 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	SaveGame.path = TEST_SAVE
+	_delete_save()
+	await _new_map()
+	_test_data_files()
+	_test_job_and_skills()
+	await _test_death_penalty()
+	await _test_aggressive_chase()
+	await _test_leash()
+	await _test_save_roundtrip()
+	await _test_save_rejects_bad_data()
+	_delete_save()
+	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
+	quit(_fails)
+
+
+## Fresh map, the way the game boots it (including loading the save, if any).
+func _new_map() -> void:
+	if map != null:
+		map.free()
 	map = load(SCENE).instantiate()
 	# Random spawns would make the checks flaky; tests place their own monsters.
 	map.get_node("MonsterSpawner").free()
@@ -23,13 +43,12 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	player = map.player
-	_test_data_files()
-	_test_job_and_skills()
-	await _test_death_penalty()
-	await _test_aggressive_chase()
-	await _test_leash()
-	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
-	quit(_fails)
+
+
+func _delete_save() -> void:
+	for f in [TEST_SAVE, TEST_SAVE + ".tmp"]:
+		if FileAccess.file_exists(f):
+			DirAccess.remove_absolute(f)
 
 
 func check(ok: bool, what: String) -> void:
@@ -119,3 +138,48 @@ func _test_leash() -> void:
 	check(gave_up, "aggressive monster gives up past its leash and walks home")
 	check(closest >= 2, "leashed monster never reached the player (closest %d tiles)" % closest)
 	hog.free()
+
+
+func _test_save_roundtrip() -> void:
+	player.level = 7
+	player.exp_points = 33
+	player.job_level = 4
+	player.job_exp = 12
+	player.stats["str"] = 20
+	player.stat_points = 5
+	player.skill_points = 1
+	player.skill_levels[PS] = 2
+	player.inventory.clear()
+	player.inventory.add("jelloo_gel", 3)
+	player.inventory.add("red_potion", 9)
+	player.recalc()
+	player.teleport_to(Vector2i(7, 6))
+	check(SaveGame.write(player), "save writes")
+	player.stats["str"] = 21
+	check(SaveGame.write(player), "save overwrites an existing save")
+	await _new_map()
+	check(player.level == 7 and player.exp_points == 33, "load restores level and EXP")
+	check(player.job_level == 4 and player.job_exp == 12, "load restores job level and job EXP")
+	check(player.stat("str") == 21 and player.stat_points == 5, "load restores stats from the latest save")
+	check(player.atk_max > 21 + 17 - 1, "load recalcs combat numbers from stats (ATK %d)" % player.atk_max)
+	check(player.skill_level(PS) == 2 and player.skill_points == 1, "load restores skills")
+	check(player.inventory.items == {"jelloo_gel": 3, "red_potion": 9}, "load restores inventory exactly (%s)" % player.inventory.items)
+	check(player.cell == Vector2i(7, 6) and player.position == map.cell_to_world(Vector2i(7, 6)), "load restores position")
+
+
+func _test_save_rejects_bad_data() -> void:
+	var f := FileAccess.open(TEST_SAVE, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "level": 3, "stats": {"str": 500},
+		"skills": {"no_such_skill": 3, PS: 99}, "inventory": {"no_such_item": 2, "blue_potion": 4},
+		"cell": [12, 5]}))
+	f.close()
+	await _new_map()
+	check(player.level == 3 and player.stat("str") == Player.MAX_STAT, "load clamps stats to the cap")
+	check(player.skill_levels == {PS: 5}, "load drops unknown skills and clamps skill level")
+	check(player.inventory.items == {"blue_potion": 4}, "load drops unknown items")
+	check(player.cell == MovementMap.START_CELL, "blocked saved position falls back to spawn")
+	f = FileAccess.open(TEST_SAVE, FileAccess.WRITE)
+	f.store_string("{ not json")
+	f.close()
+	await _new_map()
+	check(player.level == 1 and player.inventory.count("red_potion") == 5, "corrupt save starts a fresh player")

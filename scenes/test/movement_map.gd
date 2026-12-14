@@ -3,7 +3,7 @@ extends Node2D
 ## Fase 0/1 test map: a 2D isometric tile grid with A* click-to-walk, monsters, auto attack,
 ## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
 ## attack it, an item to pick it up. Keys: 1 Power Strike, 2/3 potions, A status, E inventory,
-## S skills.
+## S skills, F5 save. Progress autosaves (see SaveGame) and loads on start.
 ## Dark tiles are blocked.
 
 const TILE_SIZE := Vector2(64, 32)
@@ -12,6 +12,8 @@ const START_CELL := Vector2i(5, 5)
 const NO_CELL := Vector2i(-1, -1)
 ## How close (pixels) a click must land to a monster's body to count as targeting it.
 const PICK_RADIUS := 24.0
+## Stopping the game from the editor kills it without a close request, so save on a timer too.
+const AUTOSAVE_SEC := 15.0
 
 const GRASS_A := Color(0.36, 0.55, 0.3)
 const GRASS_B := Color(0.33, 0.51, 0.28)
@@ -45,8 +47,26 @@ func _ready() -> void:
 	player.map = self
 	player.spawn_cell = START_CELL
 	player.teleport_to(START_CELL)
+	var loaded := SaveGame.load_into(player)
 	player.step_finished.connect(_on_player_step_finished)
 	hud.setup(self)
+	if loaded:
+		hud.add_message("Save dimuat: Lv %d / Job %d" % [player.level, player.job_level])
+	var autosave := Timer.new()
+	autosave.wait_time = AUTOSAVE_SEC
+	autosave.autostart = true
+	autosave.timeout.connect(save_game)
+	add_child(autosave)
+
+
+func save_game(announce := false) -> void:
+	if SaveGame.write(player) and announce:
+		hud.add_message("Game disimpan")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_game()
 
 
 func cell_to_world(c: Vector2i) -> Vector2:
@@ -169,6 +189,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_A: hud.toggle_status()
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
+			KEY_F5: save_game(true)
 			KEY_ESCAPE: skill_targeting = false
 		return
 	if not event is InputEventMouse:

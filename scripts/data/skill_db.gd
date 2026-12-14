@@ -12,6 +12,10 @@ static func get_skill(id: String) -> Dictionary:
 	return _all()[id]
 
 
+static func has_skill(id: String) -> bool:
+	return _all().has(id)
+
+
 static func all_ids() -> Array:
 	return _all().keys()
 
