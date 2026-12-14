@@ -1,27 +1,7 @@
 class_name MonsterSpawner
 extends Node
 ## Spawns the Fase 1 field monsters at random walkable tiles and respawns each one
-## respawn_sec after it dies. Monster data lives here until the JSON loader (Fase 2).
-
-const MONSTERS := {
-	"jelloo": {"id": "jelloo", "name": "Jelloo", "level": 1, "hp": 60, "atk": [7, 10], "def": 0,
-		"hit": 10, "flee": 5, "attack_delay_ms": 1500.0, "ms_per_tile": 400.0, "exp": 12, "job_exp": 8,
-		"color": Color(0.45, 0.75, 1.0), "shape": Monster.Shape.BLOB,
-		"drops": [["jelloo_gel", 70], ["red_potion", 30], ["blue_potion", 8]]},
-	"grubby": {"id": "grubby", "name": "Grubby", "level": 2, "hp": 75, "atk": [8, 11], "def": 3,
-		"hit": 12, "flee": 3, "attack_delay_ms": 1600.0, "ms_per_tile": 450.0, "exp": 16, "job_exp": 10,
-		"color": Color(0.45, 0.8, 0.3), "shape": Monster.Shape.WORM,
-		"drops": [["grubby_silk", 60], ["red_potion", 25], ["blue_potion", 10]]},
-	"hopkin": {"id": "hopkin", "name": "Hopkin", "level": 3, "hp": 85, "atk": [9, 13], "def": 2,
-		"hit": 16, "flee": 22, "attack_delay_ms": 1300.0, "ms_per_tile": 220.0, "exp": 22, "job_exp": 14,
-		"color": Color(0.92, 0.85, 0.7), "shape": Monster.Shape.RABBIT,
-		"drops": [["hopkin_horn", 55], ["red_potion", 35], ["blue_potion", 12]]},
-	"snarlhog": {"id": "snarlhog", "name": "Snarlhog", "level": 4, "hp": 110, "atk": [11, 15], "def": 4,
-		"hit": 20, "flee": 12, "attack_delay_ms": 1400.0, "ms_per_tile": 260.0, "exp": 30, "job_exp": 20,
-		"color": Color(0.7, 0.35, 0.25), "shape": Monster.Shape.BOAR,
-		"aggressive": true, "aggro_range": 5, "leash": 10,
-		"drops": [["snarlhog_tusk", 50], ["red_potion", 40], ["blue_potion", 10]]},
-}
+## respawn_sec after it dies. Monster stats come from MonsterDB (res://data/monsters.json).
 
 ## [monster id, how many alive at once]
 @export var spawns: Array = [["jelloo", 6], ["grubby", 4], ["hopkin", 4], ["snarlhog", 3]]
@@ -43,7 +23,7 @@ func _ready() -> void:
 
 func spawn(id: String) -> void:
 	var m := Monster.new()
-	m.setup(MONSTERS[id])
+	m.setup(MonsterDB.get_monster(id))
 	var at := _random_spawn_cell(maxi(safe_radius, m.aggro_range + 3))
 	m.home = at
 	map.add_unit(m, at)

@@ -1,0 +1,40 @@
+{
+	"red_potion": {
+		"name": "Red Potion",
+		"type": "usable",
+		"color": "#e63333",
+		"heal_hp": 45,
+		"desc": "Pulihkan 45 HP"
+	},
+	"blue_potion": {
+		"name": "Blue Potion",
+		"type": "usable",
+		"color": "#4073ff",
+		"heal_sp": 15,
+		"desc": "Pulihkan 15 SP"
+	},
+	"jelloo_gel": {
+		"name": "Lendir Jelloo",
+		"type": "etc",
+		"color": "#99d9ff",
+		"desc": "Bahan quest, bisa dijual"
+	},
+	"grubby_silk": {
+		"name": "Benang Grubby",
+		"type": "etc",
+		"color": "#bff299",
+		"desc": "Bahan quest, bisa dijual"
+	},
+	"hopkin_horn": {
+		"name": "Tanduk Hopkin",
+		"type": "etc",
+		"color": "#f2e6b2",
+		"desc": "Bahan quest, bisa dijual"
+	},
+	"snarlhog_tusk": {
+		"name": "Taring Snarlhog",
+		"type": "etc",
+		"color": "#f2f2e6",
+		"desc": "Bahan quest, bisa dijual"
+	}
+}

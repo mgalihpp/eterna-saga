@@ -50,9 +50,9 @@ func setup(data: Dictionary) -> void:
 	attack_delay_ms = data.attack_delay_ms
 	ms_per_tile = data.ms_per_tile
 	drops = data.drops
-	aggressive = data.get("aggressive", false)
-	aggro_range = data.get("aggro_range", 0)
-	leash = data.get("leash", 0)
+	aggressive = data.aggressive
+	aggro_range = data.aggro_range
+	leash = data.leash
 	hp = max_hp
 	_think = randf_range(0.5, 3.0)
 	_bob = randf() * TAU

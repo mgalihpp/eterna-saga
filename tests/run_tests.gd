@@ -23,6 +23,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	player = map.player
+	_test_data_files()
 	_test_job_and_skills()
 	await _test_death_penalty()
 	await _test_aggressive_chase()
@@ -35,6 +36,18 @@ func check(ok: bool, what: String) -> void:
 	if not ok:
 		_fails += 1
 	print("%s  %s" % ["PASS" if ok else "FAIL", what])
+
+
+func _test_data_files() -> void:
+	var potion := ItemDB.get_item("red_potion")
+	check(potion.heal_hp == 45 and typeof(potion.heal_hp) == TYPE_INT and ItemDB.is_usable("red_potion"), "items.json: red potion heals 45 (int), usable")
+	check(not ItemDB.is_usable("jelloo_gel") and potion.color is Color, "items.json: etc type and hex color parsed")
+	var hog := MonsterDB.get_monster("snarlhog")
+	check(hog.shape == Monster.Shape.BOAR and hog.aggressive and hog.leash == 10, "monsters.json: snarlhog shape, aggro, leash")
+	check(typeof(hog.hp) == TYPE_INT and hog.atk == [11, 15] and hog.drops[0] == ["snarlhog_tusk", 50.0], "monsters.json: ints and drops parsed")
+	var jelloo := MonsterDB.get_monster("jelloo")
+	check(not jelloo.aggressive and jelloo.leash == 0, "monsters.json: missing aggro fields default to passive")
+	check(SkillDB.get_skill(PS).max_level == 5 and SkillDB.at_level(PS, 3).sp == 11, "skills.json: power strike lv3 = 11 SP")
 
 
 func _test_job_and_skills() -> void:
@@ -71,7 +84,7 @@ func _test_death_penalty() -> void:
 
 func _spawn(id: String, at: Vector2i) -> Monster:
 	var m := Monster.new()
-	m.setup(MonsterSpawner.MONSTERS[id])
+	m.setup(MonsterDB.get_monster(id))
 	m.home = at
 	map.add_unit(m, at)
 	return m

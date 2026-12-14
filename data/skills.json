@@ -1,0 +1,23 @@
+{
+	"vg_power_strike": {
+		"name": "Power Strike",
+		"max_level": 5,
+		"sp": [
+			8,
+			9,
+			11,
+			12,
+			14
+		],
+		"atk_pct": [
+			130,
+			160,
+			190,
+			220,
+			250
+		],
+		"range": 1,
+		"hit_bonus": 20,
+		"after_delay_ms": 800
+	}
+}

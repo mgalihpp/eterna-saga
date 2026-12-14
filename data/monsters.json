@@ -1,0 +1,133 @@
+{
+	"jelloo": {
+		"name": "Jelloo",
+		"level": 1,
+		"hp": 60,
+		"atk": [
+			7,
+			10
+		],
+		"def": 0,
+		"hit": 10,
+		"flee": 5,
+		"attack_delay_ms": 1500,
+		"ms_per_tile": 400,
+		"exp": 12,
+		"job_exp": 8,
+		"color": "#73bfff",
+		"shape": "blob",
+		"drops": [
+			{
+				"item": "jelloo_gel",
+				"chance": 70
+			},
+			{
+				"item": "red_potion",
+				"chance": 30
+			},
+			{
+				"item": "blue_potion",
+				"chance": 8
+			}
+		]
+	},
+	"grubby": {
+		"name": "Grubby",
+		"level": 2,
+		"hp": 75,
+		"atk": [
+			8,
+			11
+		],
+		"def": 3,
+		"hit": 12,
+		"flee": 3,
+		"attack_delay_ms": 1600,
+		"ms_per_tile": 450,
+		"exp": 16,
+		"job_exp": 10,
+		"color": "#73cc4c",
+		"shape": "worm",
+		"drops": [
+			{
+				"item": "grubby_silk",
+				"chance": 60
+			},
+			{
+				"item": "red_potion",
+				"chance": 25
+			},
+			{
+				"item": "blue_potion",
+				"chance": 10
+			}
+		]
+	},
+	"hopkin": {
+		"name": "Hopkin",
+		"level": 3,
+		"hp": 85,
+		"atk": [
+			9,
+			13
+		],
+		"def": 2,
+		"hit": 16,
+		"flee": 22,
+		"attack_delay_ms": 1300,
+		"ms_per_tile": 220,
+		"exp": 22,
+		"job_exp": 14,
+		"color": "#ebd9b2",
+		"shape": "rabbit",
+		"drops": [
+			{
+				"item": "hopkin_horn",
+				"chance": 55
+			},
+			{
+				"item": "red_potion",
+				"chance": 35
+			},
+			{
+				"item": "blue_potion",
+				"chance": 12
+			}
+		]
+	},
+	"snarlhog": {
+		"name": "Snarlhog",
+		"level": 4,
+		"hp": 110,
+		"atk": [
+			11,
+			15
+		],
+		"def": 4,
+		"hit": 20,
+		"flee": 12,
+		"attack_delay_ms": 1400,
+		"ms_per_tile": 260,
+		"exp": 30,
+		"job_exp": 20,
+		"color": "#b25940",
+		"shape": "boar",
+		"aggressive": true,
+		"aggro_range": 5,
+		"leash": 10,
+		"drops": [
+			{
+				"item": "snarlhog_tusk",
+				"chance": 50
+			},
+			{
+				"item": "red_potion",
+				"chance": 40
+			},
+			{
+				"item": "blue_potion",
+				"chance": 10
+			}
+		]
+	}
+}
