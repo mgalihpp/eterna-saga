@@ -17,12 +17,16 @@ func _initialize() -> void:
 
 func _run() -> void:
 	map = load(SCENE).instantiate()
+	# Random spawns would make the checks flaky; tests place their own monsters.
+	map.get_node("MonsterSpawner").free()
 	root.add_child(map)
 	await process_frame
 	await process_frame
 	player = map.player
 	_test_job_and_skills()
 	await _test_death_penalty()
+	await _test_aggressive_chase()
+	await _test_leash()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
 
@@ -63,3 +67,42 @@ func _test_death_penalty() -> void:
 	player.take_hit(null, 999999, false, false)
 	check(player.exp_points == 0, "death penalty never goes below 0 EXP")
 	await create_timer(Player.RESPAWN_SEC + 0.3).timeout
+
+
+func _spawn(id: String, at: Vector2i) -> Monster:
+	var m := Monster.new()
+	m.setup(MonsterSpawner.MONSTERS[id])
+	m.home = at
+	map.add_unit(m, at)
+	return m
+
+
+func _tiles(a: Vector2i, b: Vector2i) -> int:
+	var d := (a - b).abs()
+	return maxi(d.x, d.y)
+
+
+func _test_aggressive_chase() -> void:
+	var passive := _spawn("jelloo", player.cell + Vector2i(0, 3))
+	var hog := _spawn("snarlhog", player.cell + Vector2i(4, 0))
+	await create_timer(2.0).timeout
+	check(passive.target == null, "passive monster ignores a nearby player")
+	check(hog.target == player, "aggressive monster targets the player inside aggro range")
+	check(_tiles(hog.cell, player.cell) <= 1, "aggressive monster walked next to the player (%d tiles)" % _tiles(hog.cell, player.cell))
+	passive.free()
+	hog.free()
+	player.hp = player.max_hp
+
+
+func _test_leash() -> void:
+	var hog := _spawn("snarlhog", player.cell + Vector2i(5, 0))
+	hog.leash = 2
+	var gave_up := false
+	var closest := 99
+	for i in 120:
+		await process_frame
+		closest = mini(closest, _tiles(hog.cell, player.cell))
+		gave_up = gave_up or (hog.target == null and hog._returning)
+	check(gave_up, "aggressive monster gives up past its leash and walks home")
+	check(closest >= 2, "leashed monster never reached the player (closest %d tiles)" % closest)
+	hog.free()

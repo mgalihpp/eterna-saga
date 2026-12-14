@@ -15,6 +15,8 @@ const ITEMS := {
 		"desc": "Bahan quest, bisa dijual"},
 	"hopkin_horn": {"name": "Tanduk Hopkin", "type": Type.ETC, "color": Color(0.95, 0.9, 0.7),
 		"desc": "Bahan quest, bisa dijual"},
+	"snarlhog_tusk": {"name": "Taring Snarlhog", "type": Type.ETC, "color": Color(0.95, 0.95, 0.9),
+		"desc": "Bahan quest, bisa dijual"},
 }
 
 

@@ -16,12 +16,18 @@ const MONSTERS := {
 		"hit": 16, "flee": 22, "attack_delay_ms": 1300.0, "ms_per_tile": 220.0, "exp": 22, "job_exp": 14,
 		"color": Color(0.92, 0.85, 0.7), "shape": Monster.Shape.RABBIT,
 		"drops": [["hopkin_horn", 55], ["red_potion", 35], ["blue_potion", 12]]},
+	"snarlhog": {"id": "snarlhog", "name": "Snarlhog", "level": 4, "hp": 110, "atk": [11, 15], "def": 4,
+		"hit": 20, "flee": 12, "attack_delay_ms": 1400.0, "ms_per_tile": 260.0, "exp": 30, "job_exp": 20,
+		"color": Color(0.7, 0.35, 0.25), "shape": Monster.Shape.BOAR,
+		"aggressive": true, "aggro_range": 5, "leash": 10,
+		"drops": [["snarlhog_tusk", 50], ["red_potion", 40], ["blue_potion", 10]]},
 }
 
 ## [monster id, how many alive at once]
-@export var spawns: Array = [["jelloo", 6], ["grubby", 4], ["hopkin", 4]]
+@export var spawns: Array = [["jelloo", 6], ["grubby", 4], ["hopkin", 4], ["snarlhog", 3]]
 @export var respawn_sec := 6.0
-## Monsters never spawn closer than this many tiles to the player.
+## Monsters never spawn closer than this many tiles to the player
+## (aggressive ones also stay a few tiles outside their aggro range).
 @export var safe_radius := 4
 
 @onready var map: MovementMap = get_parent()
@@ -38,7 +44,7 @@ func _ready() -> void:
 func spawn(id: String) -> void:
 	var m := Monster.new()
 	m.setup(MONSTERS[id])
-	var at := _random_spawn_cell()
+	var at := _random_spawn_cell(maxi(safe_radius, m.aggro_range + 3))
 	m.home = at
 	map.add_unit(m, at)
 	m.died.connect(_on_monster_died.bind(id))
@@ -54,10 +60,10 @@ func _on_monster_died(unit: Unit, id: String) -> void:
 	spawn(id)
 
 
-func _random_spawn_cell() -> Vector2i:
+func _random_spawn_cell(min_dist: int) -> Vector2i:
 	for attempt in 100:
 		var c := Vector2i(randi_range(0, MovementMap.MAP_SIZE.x - 1), randi_range(0, MovementMap.MAP_SIZE.y - 1))
 		var d := (c - map.player.cell).abs()
-		if map.is_walkable(c) and maxi(d.x, d.y) > safe_radius:
+		if map.is_walkable(c) and maxi(d.x, d.y) > min_dist:
 			return c
 	return Vector2i(MovementMap.MAP_SIZE.x - 2, MovementMap.MAP_SIZE.y - 2)

@@ -1,9 +1,11 @@
 class_name Monster
 extends Unit
-## Passive monster (GDD Fase 1): wanders around its spawn point and only fights back
-## after it gets hit. Fades out on death; the spawner respawns a new one later.
+## Field monster (GDD Fase 1): wanders around its spawn point. Passive ones only fight back
+## after they get hit; aggressive ones also chase the player on sight (aggro_range).
+## Any monster with a leash gives up once it is that far from home and walks back.
+## Fades out on death; the spawner respawns a new one later.
 
-enum Shape { BLOB, RABBIT, WORM }
+enum Shape { BLOB, RABBIT, WORM, BOAR }
 
 const WANDER_RADIUS := 5
 const FADE_SEC := 0.6
@@ -18,10 +20,17 @@ var shape := Shape.BLOB
 var home := Vector2i.ZERO
 ## [[item id, chance percent], ...]
 var drops: Array = []
+var aggressive := false
+## Tiles at which an aggressive monster notices the player.
+var aggro_range := 0
+## Max tiles from home while chasing. 0 = never gives up.
+var leash := 0
 
 var _think := 0.0
 var _fade := 0.0
 var _bob := 0.0
+## Walking home after losing the chase; ignores the player until it gets there.
+var _returning := false
 
 
 func setup(data: Dictionary) -> void:
@@ -41,6 +50,9 @@ func setup(data: Dictionary) -> void:
 	attack_delay_ms = data.attack_delay_ms
 	ms_per_tile = data.ms_per_tile
 	drops = data.drops
+	aggressive = data.get("aggressive", false)
+	aggro_range = data.get("aggro_range", 0)
+	leash = data.get("leash", 0)
 	hp = max_hp
 	_think = randf_range(0.5, 3.0)
 	_bob = randf() * TAU
@@ -49,7 +61,7 @@ func setup(data: Dictionary) -> void:
 func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
 	super(attacker, amount, is_crit, is_miss, miss_text)
 	# Passive AI: ignore the player until hit, then retaliate.
-	if not dead and target == null and attacker != null:
+	if not dead and target == null and attacker != null and not _returning:
 		target = attacker
 		_chase_cell = Vector2i(-999, -999)
 
@@ -65,8 +77,20 @@ func _tick(delta: float) -> void:
 	if target != null and not is_alive_target(target):
 		target = null
 		path.clear()
+	if target != null and leash > 0 and _tiles_from_home() > leash:
+		target = null
+		path.clear()
+		_returning = walk_to(home)
+	if _returning:
+		_returning = _moving or not path.is_empty()
+		return
 	if target != null:
 		update_attack(target)
+		return
+	if aggressive and is_alive_target(map.player) and in_range(map.player, aggro_range):
+		target = map.player
+		_chase_cell = Vector2i(-999, -999)
+		map.spawn_text(position + Vector2(0, -55), "!", Color(1, 0.3, 0.2), 1.4)
 		return
 	_think -= delta
 	if _think <= 0.0 and not _moving:
@@ -96,14 +120,26 @@ func _draw() -> void:
 		Shape.WORM:  # Grubby: long low box.
 			_box(Rect2(-15, -14, 30, 14), body, outline)
 			_draw_eyes(Vector2(dir.x * 8.0, -8), 3.5)
+		Shape.BOAR:  # Snarlhog: wide box with two spike boxes and white tusks.
+			_box(Rect2(-9, -26, 5, 6), outline, outline)
+			_box(Rect2(4, -26, 5, 6), outline, outline)
+			_box(Rect2(-16, -20, 32, 20), body, outline)
+			_box(Rect2(-9, -6, 4, 7), Color.WHITE, outline)
+			_box(Rect2(5, -6, 4, 7), Color.WHITE, outline)
+			_draw_eyes(Vector2(0, -12) + eye_off, 5.0)
 	draw_set_transform(Vector2.ZERO)
 	var font := ThemeDB.fallback_font
 	var label := "%s Lv%d" % [display_name, level]
 	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string_outline(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.8))
-	draw_string(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+	draw_string(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.55, 0.5) if aggressive else Color.WHITE)
 	if hp < max_hp and not dead:
 		draw_hp_bar(-46.0, 32.0)
+
+
+func _tiles_from_home() -> int:
+	var d := (cell - home).abs()
+	return maxi(d.x, d.y)
 
 
 func _box(r: Rect2, fill: Color, line: Color) -> void:
