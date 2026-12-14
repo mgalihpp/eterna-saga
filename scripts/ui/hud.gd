@@ -324,8 +324,8 @@ func _bar(parent: Node, color: Color) -> Array:
 	return [bar, text]
 
 
-func _set_bar(bar: Array, value: int, max_value: int, name: String) -> void:
+func _set_bar(bar: Array, value: int, max_value: int, label: String) -> void:
 	var pb: ProgressBar = bar[0]
 	pb.max_value = maxi(max_value, 1)
 	pb.value = value
-	(bar[1] as Label).text = "%s  %d / %d" % [name, value, max_value]
+	(bar[1] as Label).text = "%s  %d / %d" % [label, value, max_value]

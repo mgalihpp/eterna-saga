@@ -89,8 +89,13 @@ func is_alive_target(u: Unit) -> bool:
 
 
 func in_attack_range(other: Unit) -> bool:
+	return in_range(other, attack_range)
+
+
+## Tile distance check (counts diagonals), used for auto attacks and skills.
+func in_range(other: Unit, tiles: int) -> bool:
 	var d := (other.cell - cell).abs()
-	return maxi(d.x, d.y) <= attack_range
+	return maxi(d.x, d.y) <= tiles
 
 
 ## One frame of "go hit that unit": walk next to it, then swing every attack_delay_ms.

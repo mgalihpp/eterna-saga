@@ -83,7 +83,6 @@ func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1
 	add_child(t)
 
 
-## Monster under the cursor: closest body within PICK_RADIUS, or one standing on the clicked tile.
 ## Drops an item on the given tile, or a free tile next to it if that one already has loot.
 func drop_item(id: String, near: Vector2i) -> void:
 	var at := near
@@ -124,6 +123,7 @@ func request_skill(skill: Dictionary) -> void:
 	skill_targeting = true
 
 
+## Monster under the cursor: closest body within PICK_RADIUS, or one standing on the clicked tile.
 func monster_at(world_pos: Vector2) -> Monster:
 	var best: Monster = null
 	var best_d := PICK_RADIUS

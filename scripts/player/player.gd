@@ -50,21 +50,21 @@ func _ready() -> void:
 	inventory.add("blue_potion", 2)
 
 
-func stat(name: String) -> int:
-	return stats[name]
+func stat(stat_name: String) -> int:
+	return stats[stat_name]
 
 
 ## Cost to raise a stat by one point, RO classic: floor((value - 1) / 10) + 2.
-func stat_cost(name: String) -> int:
-	return floori((stat(name) - 1) / 10.0) + 2
+func stat_cost(stat_name: String) -> int:
+	return floori((stat(stat_name) - 1) / 10.0) + 2
 
 
-func raise_stat(name: String) -> bool:
-	var cost := stat_cost(name)
-	if stat_points < cost or stat(name) >= MAX_STAT:
+func raise_stat(stat_name: String) -> bool:
+	var cost := stat_cost(stat_name)
+	if stat_points < cost or stat(stat_name) >= MAX_STAT:
 		return false
 	stat_points -= cost
-	stats[name] += 1
+	stats[stat_name] += 1
 	recalc()
 	return true
 
@@ -188,7 +188,7 @@ func _tick(delta: float) -> void:
 		target = null
 		queued_skill = {}
 	if target != null:
-		if not queued_skill.is_empty() and in_attack_range(target) and not _moving:
+		if not queued_skill.is_empty() and in_range(target, queued_skill.range) and not _moving:
 			path.clear()
 			_cast(queued_skill, target)  # Skills skip the auto attack timer, like RO.
 		else:
