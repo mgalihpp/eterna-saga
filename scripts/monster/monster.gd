@@ -12,6 +12,7 @@ var id := ""
 var display_name := ""
 var level := 1
 var base_exp := 0
+var job_exp := 0
 var color := Color.WHITE
 var shape := Shape.BLOB
 var home := Vector2i.ZERO
@@ -28,6 +29,7 @@ func setup(data: Dictionary) -> void:
 	display_name = data.name
 	level = data.level
 	base_exp = data.exp
+	job_exp = data.job_exp
 	color = data.color
 	shape = data.shape
 	max_hp = data.hp

@@ -1,7 +1,7 @@
 class_name Hud
 extends CanvasLayer
 ## Placeholder "kotak-kotak" UI, built in code so there is no scene to keep in sync:
-## basic info (HP/SP/EXP bars), Status window (A), Inventory window (E),
+## basic info (HP/SP/EXP/Job bars), Status window (A), Inventory window (E), Skill window (S),
 ## hotbar (1 = Power Strike, 2 = Red Potion, 3 = Blue Potion) and a message log.
 
 const BG := Color(0.08, 0.09, 0.12, 0.88)
@@ -10,7 +10,7 @@ const MAX_LOG := 6
 const STAT_LABELS := {"str": "STR", "agi": "AGI", "vit": "VIT", "int": "INT", "dex": "DEX", "luk": "LUK"}
 ## What each hotbar slot does: a skill or an item id.
 const HOTBAR := [
-	{"key": "1", "skill": SkillDB.POWER_STRIKE},
+	{"key": "1", "skill": "vg_power_strike"},
 	{"key": "2", "item": "red_potion"},
 	{"key": "3", "item": "blue_potion"},
 ]
@@ -22,6 +22,7 @@ var _title: Label
 var _hp: Array  # [ProgressBar, Label]
 var _sp: Array
 var _exp: Array
+var _job: Array
 var _status_win: PanelContainer
 var _stat_values := {}
 var _stat_buttons := {}
@@ -30,6 +31,10 @@ var _derived_label: Label
 var _inv_win: PanelContainer
 var _inv_grid: GridContainer
 var _inv_footer: Label
+var _skill_win: PanelContainer
+var _skill_points_label: Label
+## Skill id -> [name Label, learn Button]
+var _skill_rows := {}
 var _hotbar_labels: Array[Label] = []
 var _log_label: Label
 var _hint_label: Label
@@ -62,13 +67,27 @@ func toggle_inventory() -> void:
 	_inv_win.visible = not _inv_win.visible
 
 
+func toggle_skills() -> void:
+	_skill_win.visible = not _skill_win.visible
+
+
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	_title.text = "Fledgling  Lv %d" % player.level
+	_title.text = "Fledgling  Lv %d  /  Job %d" % [player.level, player.job_level]
 	_set_bar(_hp, player.hp, player.max_hp, "HP")
 	_set_bar(_sp, player.sp, player.max_sp, "SP")
 	_set_bar(_exp, player.exp_points, player.exp_to_next(), "EXP")
+	if player.job_level >= Player.JOB_MAX_LEVEL:
+		_set_bar(_job, 1, 1, "Job MAX")
+	else:
+		_set_bar(_job, player.job_exp, player.job_exp_to_next(), "Job")
+	_skill_points_label.text = "Skill point: %d" % player.skill_points
+	for id in _skill_rows:
+		var skill_def := SkillDB.get_skill(id)
+		var lv := player.skill_level(id)
+		_skill_rows[id][0].text = "%s  Lv %d/%d" % [skill_def.name, lv, skill_def.max_level]
+		(_skill_rows[id][1] as Button).disabled = player.skill_points < 1 or lv >= skill_def.max_level
 	for s in Player.STAT_NAMES:
 		_stat_values[s].text = str(player.stat(s))
 		var b: Button = _stat_buttons[s]
@@ -82,7 +101,11 @@ func _process(_delta: float) -> void:
 	for i in HOTBAR.size():
 		var slot: Dictionary = HOTBAR[i]
 		if slot.has("skill"):
-			_hotbar_labels[i].text = "%s\n%s\n%d SP" % [slot.key, slot.skill.name, slot.skill.sp]
+			var cast := player.skill_cast(slot.skill)
+			if cast.is_empty():
+				_hotbar_labels[i].text = "%s\n%s\nbelum belajar" % [slot.key, SkillDB.get_skill(slot.skill).name]
+			else:
+				_hotbar_labels[i].text = "%s\n%s Lv%d\n%d SP" % [slot.key, cast.name, cast.level, cast.sp]
 		else:
 			_hotbar_labels[i].text = "%s\n%s\nx%d" % [slot.key, ItemDB.get_item(slot.item).name, player.inventory.count(slot.item)]
 	_hint_label.visible = map.skill_targeting
@@ -107,16 +130,31 @@ func _build() -> void:
 	# Basic info, top left.
 	var info := _window(root, "")
 	info.position = Vector2(10, 10)
-	info.custom_minimum_size = Vector2(240, 0)
+	info.custom_minimum_size = Vector2(270, 0)
 	var box := info.get_child(0) as VBoxContainer
 	_title = _label(box, "", 15)
 	_hp = _bar(box, Color(0.3, 0.85, 0.35))
 	_sp = _bar(box, Color(0.3, 0.55, 1.0))
 	_exp = _bar(box, Color(0.95, 0.8, 0.3))
+	_job = _bar(box, Color(0.55, 0.9, 0.55))
 	var buttons := HBoxContainer.new()
 	box.add_child(buttons)
 	_button(buttons, "Status (A)", toggle_status)
 	_button(buttons, "Inventory (E)", toggle_inventory)
+	_button(buttons, "Skill (S)", toggle_skills)
+
+	# Skill window, under the basic info.
+	_skill_win = _window(root, "Skill")
+	_skill_win.position = Vector2(10, 190)
+	_skill_win.custom_minimum_size = Vector2(270, 0)
+	var kbox := _skill_win.get_child(0) as VBoxContainer
+	_skill_points_label = _label(kbox, "", 13)
+	for id in SkillDB.all_ids():
+		var row := HBoxContainer.new()
+		kbox.add_child(row)
+		var name_label := _label(row, "", 13)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_skill_rows[id] = [name_label, _button(row, "+", player.learn_skill.bind(id))]
 
 	# Status window, top right.
 	_status_win = _window(root, "Status")

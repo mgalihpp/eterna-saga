@@ -2,7 +2,8 @@ class_name MovementMap
 extends Node2D
 ## Fase 0/1 test map: a 2D isometric tile grid with A* click-to-walk, monsters, auto attack,
 ## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
-## attack it, an item to pick it up. Keys: 1 Power Strike, 2/3 potions, A status, E inventory.
+## attack it, an item to pick it up. Keys: 1 Power Strike, 2/3 potions, A status, E inventory,
+## S skills.
 ## Dark tiles are blocked.
 
 const TILE_SIZE := Vector2(64, 32)
@@ -112,8 +113,12 @@ func item_at(world_pos: Vector2) -> GroundItem:
 	return null
 
 
-## Skill key / hotbar: cast on the current target, or wait for a monster click.
-func request_skill(skill: Dictionary) -> void:
+## Skill key / hotbar: cast the learned level on the current target, or wait for a monster click.
+func request_skill(id: String) -> void:
+	var skill := player.skill_cast(id)
+	if skill.is_empty():
+		hud.add_message("%s belum dipelajari (buka Skill, S)" % SkillDB.get_skill(id).name)
+		return
 	if player.sp < skill.sp:
 		hud.add_message("SP tidak cukup buat %s (butuh %d)" % [skill.name, skill.sp])
 		return
@@ -162,6 +167,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: hud.hotbar_use(1)
 			KEY_3: hud.hotbar_use(2)
 			KEY_A: hud.toggle_status()
+			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
 			KEY_ESCAPE: skill_targeting = false
 		return

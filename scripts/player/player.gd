@@ -15,6 +15,10 @@ const STAT_NAMES: Array[String] = ["str", "agi", "vit", "int", "dex", "luk"]
 const MAX_STAT := 99
 const HP_REGEN_SEC := 6.0
 const SP_REGEN_SEC := 8.0
+## Fledgling job level cap. Every job level gives one skill point.
+const JOB_MAX_LEVEL := 10
+## Share of the EXP needed for the next level lost on death (RO classic: 1%).
+const DEATH_EXP_PENALTY := 0.01
 
 ## Starting stats and free points to spend. Points per level: floor(lv/5) + 3.
 @export var start_stats := {"str": 5, "agi": 5, "vit": 5, "int": 5, "dex": 5, "luk": 5}
@@ -25,6 +29,11 @@ const SP_REGEN_SEC := 8.0
 
 var level := 1
 var exp_points := 0
+var job_level := 1
+var job_exp := 0
+var skill_points := 0
+## Skill id -> learned level. Missing = not learned.
+var skill_levels: Dictionary[String, int] = {}
 var spawn_cell := Vector2i.ZERO
 var stats: Dictionary = {}
 var stat_points := 0
@@ -104,6 +113,29 @@ func exp_to_next() -> int:
 	return 40 + level * 30
 
 
+func job_exp_to_next() -> int:
+	return 20 + job_level * 10
+
+
+func skill_level(id: String) -> int:
+	return skill_levels.get(id, 0)
+
+
+func learn_skill(id: String) -> bool:
+	if skill_points < 1 or skill_level(id) >= SkillDB.get_skill(id).max_level:
+		return false
+	skill_points -= 1
+	skill_levels[id] = skill_level(id) + 1
+	stats_changed.emit()
+	return true
+
+
+## Cast numbers for the learned level of a skill, or {} if it is not learned yet.
+func skill_cast(id: String) -> Dictionary:
+	var lv := skill_level(id)
+	return {} if lv == 0 else SkillDB.at_level(id, lv)
+
+
 func move_to(goal: Vector2i) -> bool:
 	if dead:
 		return false
@@ -158,9 +190,10 @@ func use_item(id: String) -> void:
 	hp_changed.emit(self)
 
 
-func gain_exp(amount: int) -> void:
+func gain_exp(amount: int, job_amount := 0) -> void:
 	exp_points += amount
-	map.spawn_text(position + Vector2(0, -70), "+%d EXP" % amount, Color(0.6, 0.9, 1.0), 0.9)
+	map.spawn_text(position + Vector2(0, -70), "+%d EXP  +%d Job" % [amount, job_amount], Color(0.6, 0.9, 1.0), 0.9)
+	_gain_job_exp(job_amount)
 	while exp_points >= exp_to_next():
 		exp_points -= exp_to_next()
 		level += 1
@@ -172,6 +205,20 @@ func gain_exp(amount: int) -> void:
 		map.spawn_text(position + Vector2(0, -90), "LEVEL UP! Lv %d" % level, Color(1, 0.9, 0.3), 1.6)
 		message.emit("Level up! Sekarang Lv %d, dapat %d stat point" % [level, gained])
 	stats_changed.emit()
+
+
+func _gain_job_exp(amount: int) -> void:
+	if job_level >= JOB_MAX_LEVEL:
+		return
+	job_exp += amount
+	while job_level < JOB_MAX_LEVEL and job_exp >= job_exp_to_next():
+		job_exp -= job_exp_to_next()
+		job_level += 1
+		skill_points += 1
+		map.spawn_text(position + Vector2(0, -105), "JOB LEVEL UP! Job %d" % job_level, Color(0.6, 1, 0.6), 1.3)
+		message.emit("Job level up! Job %d, dapat 1 skill point (buka Skill, S)" % job_level)
+	if job_level >= JOB_MAX_LEVEL:
+		job_exp = 0
 
 
 func _tick(delta: float) -> void:
@@ -233,7 +280,10 @@ func _die(killer: Unit) -> void:
 	super(killer)
 	queued_skill = {}
 	pickup_target = null
-	message.emit("Kamu pingsan... respawn di titik awal")
+	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)
+	exp_points -= loss
+	stats_changed.emit()
+	message.emit("Kamu pingsan... EXP -%d (1%%), respawn di titik awal" % loss)
 	map.spawn_text(position + Vector2(0, -70), "Kamu pingsan...", Color(1, 0.4, 0.4), 1.2)
 	await get_tree().create_timer(RESPAWN_SEC).timeout
 	dead = false

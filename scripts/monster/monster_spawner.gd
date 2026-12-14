@@ -5,15 +5,15 @@ extends Node
 
 const MONSTERS := {
 	"jelloo": {"id": "jelloo", "name": "Jelloo", "level": 1, "hp": 60, "atk": [7, 10], "def": 0,
-		"hit": 10, "flee": 5, "attack_delay_ms": 1500.0, "ms_per_tile": 400.0, "exp": 12,
+		"hit": 10, "flee": 5, "attack_delay_ms": 1500.0, "ms_per_tile": 400.0, "exp": 12, "job_exp": 8,
 		"color": Color(0.45, 0.75, 1.0), "shape": Monster.Shape.BLOB,
 		"drops": [["jelloo_gel", 70], ["red_potion", 30], ["blue_potion", 8]]},
 	"grubby": {"id": "grubby", "name": "Grubby", "level": 2, "hp": 75, "atk": [8, 11], "def": 3,
-		"hit": 12, "flee": 3, "attack_delay_ms": 1600.0, "ms_per_tile": 450.0, "exp": 16,
+		"hit": 12, "flee": 3, "attack_delay_ms": 1600.0, "ms_per_tile": 450.0, "exp": 16, "job_exp": 10,
 		"color": Color(0.45, 0.8, 0.3), "shape": Monster.Shape.WORM,
 		"drops": [["grubby_silk", 60], ["red_potion", 25], ["blue_potion", 10]]},
 	"hopkin": {"id": "hopkin", "name": "Hopkin", "level": 3, "hp": 85, "atk": [9, 13], "def": 2,
-		"hit": 16, "flee": 22, "attack_delay_ms": 1300.0, "ms_per_tile": 220.0, "exp": 22,
+		"hit": 16, "flee": 22, "attack_delay_ms": 1300.0, "ms_per_tile": 220.0, "exp": 22, "job_exp": 14,
 		"color": Color(0.92, 0.85, 0.7), "shape": Monster.Shape.RABBIT,
 		"drops": [["hopkin_horn", 55], ["red_potion", 35], ["blue_potion", 12]]},
 }
@@ -46,7 +46,7 @@ func spawn(id: String) -> void:
 
 func _on_monster_died(unit: Unit, id: String) -> void:
 	var m := unit as Monster
-	map.player.gain_exp(m.base_exp)
+	map.player.gain_exp(m.base_exp, m.job_exp)
 	for drop in m.drops:
 		if randf() * 100.0 < drop[1]:
 			map.drop_item(drop[0], m.cell)
