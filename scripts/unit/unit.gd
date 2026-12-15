@@ -32,6 +32,8 @@ const DIR_NAMES: Array[String] = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
 @export var attack_range := 1
 
 var map: MovementMap
+## Where damage numbers pop up, relative to the feet.
+var head_y := -50.0
 var cell := Vector2i.ZERO
 var facing := 0
 var path: Array[Vector2i] = []
@@ -115,7 +117,7 @@ func update_attack(other: Unit) -> void:
 func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
 	if dead:
 		return
-	var head := position + Vector2(0, -50)
+	var head := position + Vector2(0, head_y)
 	if is_miss:
 		map.spawn_text(head, miss_text, Color(0.8, 0.8, 1.0))
 		return

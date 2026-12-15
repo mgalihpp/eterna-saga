@@ -1,6 +1,6 @@
 class_name Player
 extends Unit
-## Placeholder player (Fledgling). Click ground to walk, click a monster to auto attack,
+## Player (Fledgling). Click ground to walk, click a monster to auto attack,
 ## click an item on the ground to pick it up.
 ## Six base stats (STR AGI VIT INT DEX LUK) drive every combat number through recalc(),
 ## using the RO classic style formulas from the GDD.
@@ -8,8 +8,16 @@ extends Unit
 signal stats_changed
 signal message(text: String)
 
-const BODY_COLOR := Color(0.95, 0.75, 0.35)
-const FACE_COLOR := Color(0.25, 0.15, 0.1)
+## Sprite sheets from the character design sheet: one per gender and animation,
+## rows = the 8 facings in Unit.DIR_NAMES order, columns = frames.
+## feet_y is the ground point (between the feet) as a fraction of the cell height.
+const SPRITE_PATH := "res://assets/sprites/player/fledgling/fledgling_%s_%s.png"
+const ANIMS := {
+	"idle": {"frames": 4, "ms": 300.0, "loop": true, "cell": Vector2(65, 96), "feet_y": 0.952},
+	"walk": {"frames": 8, "ms": 100.0, "loop": true, "cell": Vector2(65, 96), "feet_y": 0.952},
+	"atk": {"frames": 6, "ms": 120.0, "loop": false, "cell": Vector2(104, 110), "feet_y": 0.917},
+	"die": {"frames": 5, "ms": 150.0, "loop": false, "cell": Vector2(104, 96), "feet_y": 0.952},
+}
 const RESPAWN_SEC := 2.0
 const STAT_NAMES: Array[String] = ["str", "agi", "vit", "int", "dex", "luk"]
 const MAX_STAT := 99
@@ -26,6 +34,7 @@ const DEATH_EXP_PENALTY := 0.01
 ## Placeholder weapon (GDD sample "Belati Rimba": ATK 17). Delay sets the base ASPD.
 @export var weapon_atk := 17
 @export var weapon_delay := 50.0
+@export_enum("m", "f") var gender := "m"
 
 var level := 1
 var exp_points := 0
@@ -47,9 +56,15 @@ var pickup_target: GroundItem
 
 var _hp_regen_t := 0.0
 var _sp_regen_t := 0.0
+var _sheets: Dictionary[String, Texture2D] = {}
+var _anim := "idle"
+var _anim_ms := 0.0
 
 
 func _ready() -> void:
+	head_y = -95.0
+	for anim: String in ANIMS:
+		_sheets[anim] = load(SPRITE_PATH % [gender, anim])
 	stats = start_stats.duplicate()
 	stat_points = start_stat_points
 	recalc()
@@ -222,6 +237,7 @@ func _gain_job_exp(amount: int) -> void:
 
 
 func _tick(delta: float) -> void:
+	_update_anim(delta)
 	if dead:
 		return
 	_regen(delta)
@@ -258,7 +274,8 @@ func _cast(skill: Dictionary, other: Unit) -> void:
 	sp -= skill.sp
 	_face(other.cell - cell)
 	_lunge = (other.position - position).normalized() * 18.0
-	map.spawn_text(position + Vector2(0, -75), skill.name + "!", Color(1, 0.6, 0.2), 1.2)
+	_play("atk")
+	map.spawn_text(position + Vector2(0, head_y - 20.0), skill.name + "!", Color(1, 0.6, 0.2), 1.2)
 	Combat.resolve(self, other, skill.atk_pct / 100.0, skill.hit_bonus)
 	_attack_cd = maxf(_attack_cd, skill.after_delay_ms)
 	stats_changed.emit()
@@ -278,13 +295,14 @@ func _regen(delta: float) -> void:
 
 func _die(killer: Unit) -> void:
 	super(killer)
+	_play("die")
 	queued_skill = {}
 	pickup_target = null
 	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)
 	exp_points -= loss
 	stats_changed.emit()
 	message.emit("Kamu pingsan... EXP -%d (1%%), respawn di titik awal" % loss)
-	map.spawn_text(position + Vector2(0, -70), "Kamu pingsan...", Color(1, 0.4, 0.4), 1.2)
+	map.spawn_text(position + Vector2(0, head_y - 15.0), "Kamu pingsan...", Color(1, 0.4, 0.4), 1.2)
 	await get_tree().create_timer(RESPAWN_SEC).timeout
 	dead = false
 	hp = max_hp
@@ -293,19 +311,47 @@ func _die(killer: Unit) -> void:
 	hp_changed.emit(self)
 
 
+func _attack(other: Unit) -> void:
+	super(other)
+	_play("atk")
+
+
+func _play(anim: String) -> void:
+	_anim = anim
+	_anim_ms = 0.0
+
+
+func _anim_done() -> bool:
+	var a: Dictionary = ANIMS[_anim]
+	return not a.loop and _anim_ms >= a.frames * a.ms
+
+
+## Attack and death play through once; otherwise walk while stepping, idle when standing.
+func _update_anim(delta: float) -> void:
+	_anim_ms += delta * 1000.0
+	var want := _anim
+	if dead:
+		want = "die"
+	elif _anim == "atk" and not _anim_done():
+		want = "atk"
+	else:
+		want = "walk" if _moving else "idle"
+	if want != _anim:
+		_play(want)
+
+
 func _draw() -> void:
-	draw_shadow(14.0)
-	modulate.a = 0.4 if dead else 1.0
-	var body := BODY_COLOR.lerp(Color.WHITE, _flash / 0.15)
-	draw_set_transform(_lunge)
-	draw_rect(Rect2(-8, -30, 16, 24), body.darkened(0.2))
-	draw_rect(Rect2(-9, -48, 18, 18), body)
-	var dir := facing_vector()
-	draw_circle(Vector2(0, -39) + Vector2(dir.x, dir.y * 0.5) * 5.0, 2.5, FACE_COLOR)
-	draw_set_transform(Vector2.ZERO)
-	# Facing arrow on the ground, pointing to one of 8 screen directions.
-	var tip := dir * 22.0
-	var side := dir.orthogonal() * 6.0
-	draw_colored_polygon(PackedVector2Array([tip, dir * 12.0 + side, dir * 12.0 - side]), Color(1, 0.3, 0.3))
+	if not dead:
+		draw_shadow(14.0)
+	var a: Dictionary = ANIMS[_anim]
+	var frame := int(_anim_ms / a.ms)
+	frame = frame % a.frames if a.loop else mini(frame, a.frames - 1)
+	var cell_size: Vector2 = a.cell
+	var src := Rect2(Vector2(frame, facing) * cell_size, cell_size)
+	var dst := Rect2(Vector2(-cell_size.x * 0.5, -cell_size.y * a.feet_y) + _lunge, cell_size)
+	var glow := 1.0 + 2.0 * _flash / 0.15
+	draw_texture_rect_region(_sheets[_anim], dst, src, Color(glow, glow, glow))
 	if not queued_skill.is_empty():
-		draw_arc(Vector2(0, -24), 22.0, 0, TAU, 24, Color(1, 0.6, 0.2), 2.0)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 32, Color(1, 0.6, 0.2), 2.0)
+		draw_set_transform(Vector2.ZERO)

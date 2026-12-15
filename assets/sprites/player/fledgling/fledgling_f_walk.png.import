@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg6j3peiw3i43"
-path="res://.godot/imported/fledgling_m_body_stand.png-2a2190e08e98a74ddea507d062dba6ff.ctex"
+uid="uid://h65pkfmx4wj5"
+path="res://.godot/imported/fledgling_f_walk.png-95b400edb2324cff94a50722fc57597a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/art/concept/fledgling_m_body_stand.png"
-dest_files=["res://.godot/imported/fledgling_m_body_stand.png-2a2190e08e98a74ddea507d062dba6ff.ctex"]
+source_file="res://assets/sprites/player/fledgling/fledgling_f_walk.png"
+dest_files=["res://.godot/imported/fledgling_f_walk.png-95b400edb2324cff94a50722fc57597a.ctex"]
 
 [params]
 

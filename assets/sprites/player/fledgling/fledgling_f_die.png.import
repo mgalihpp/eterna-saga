@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqcd3ttbkhik2"
-path="res://.godot/imported/head_m_hair01.png-cc9952630c334b5348e3ae6f1f3f42ca.ctex"
+uid="uid://csqdvrtq7bqcv"
+path="res://.godot/imported/fledgling_f_die.png-4e4929265e3c93bafc28c7ff6cf3d03d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/art/concept/head_m_hair01.png"
-dest_files=["res://.godot/imported/head_m_hair01.png-cc9952630c334b5348e3ae6f1f3f42ca.ctex"]
+source_file="res://assets/sprites/player/fledgling/fledgling_f_die.png"
+dest_files=["res://.godot/imported/fledgling_f_die.png-4e4929265e3c93bafc28c7ff6cf3d03d.ctex"]
 
 [params]
 

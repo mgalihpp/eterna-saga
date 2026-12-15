@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfk8wof57f14g"
-path="res://.godot/imported/fledgling_m_preview.png-d044edc543d927bde85c8d1603c1ba51.ctex"
+uid="uid://4847wfs4xce6"
+path="res://.godot/imported/fledgling_m_idle.png-1fb3ae50dbb4e93b20488e2c478dba84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/art/concept/fledgling_m_preview.png"
-dest_files=["res://.godot/imported/fledgling_m_preview.png-d044edc543d927bde85c8d1603c1ba51.ctex"]
+source_file="res://assets/sprites/player/fledgling/fledgling_m_idle.png"
+dest_files=["res://.godot/imported/fledgling_m_idle.png-1fb3ae50dbb4e93b20488e2c478dba84.ctex"]
 
 [params]
 
