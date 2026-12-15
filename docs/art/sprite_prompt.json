@@ -1,0 +1,190 @@
+{
+  "$schema_note": "Spec sprite Eternal Saga. Brief buat gambar manual di Aseprite atau prompt AI image generator. Struktur & gaya diturunkan dari pengamatan sheet sprite MMORPG isometric klasik; desain karakter tetap orisinal.",
+  "version": 2,
+
+  "reference_observation": {
+    "source": "spriters-resource, sheet body job awal (male) 800x894 px dan sheet head male rambut coklat 752x607 px, diukur pixel per pixel di browser",
+    "body_sheet": {
+      "head_included": false,
+      "sprite_count": 110,
+      "frame_size_px": "lebar 27-66, tinggi 39-78 (berdiri tanpa kepala: ~28-38 x 63-72)",
+      "unique_colors": 107,
+      "outline_colors": ["#55251A", "#7A4132", "#4E2E1C", "#5C253B"],
+      "outline_note": "outline TIDAK hitam. Coklat kemerahan gelap, dan berubah per material (kulit, baju, sepatu). Sisi kena cahaya outline-nya lebih terang (sel-out).",
+      "shading_note": "halus kayak dilukis lalu dikecilkan: banyak tone per material (5-6), kontras rendah, hangat, hampir tanpa dithering",
+      "layout": "tiap baris = 1 state x beberapa arah; ripper menyusun 5 arah (S, SW, W, NW, N), 3 arah lain mirror"
+    },
+    "head_sheet": {
+      "unique_colors": 127,
+      "rows": 11,
+      "row_meaning": "1 baris = 1 gaya rambut",
+      "frames_per_row": 15,
+      "frames_meaning": "5 arah x 3 variasi (lurus, nengok kiri, nengok kanan) + kepala rebah untuk sit/dead",
+      "frame_size_px": "lebar 19-35, tinggi 25 (rambut pendek) sampai 43 (rambut panjang/kepang)",
+      "palette_note": "warna rambut = sheet terpisah dengan gambar sama, cuma palette beda (Black, Blue, Brown, Green, dst.)"
+    },
+    "states_observed_in_body_sheet": [
+      { "state": "stand",  "frames_per_dir": 1, "note": "pose diam; variasi nengok ditangani sprite kepala" },
+      { "state": "sit",    "frames_per_dir": 1, "note": "duduk selonjor, kaki ke depan" },
+      { "state": "walk",   "frames_per_dir": 8, "note": "5 baris x 8 frame, langkah penuh kiri-kanan" },
+      { "state": "pickup", "frames_per_dir": 2, "note": "badan membungkuk ke depan (dugaan dari pose)" },
+      { "state": "ready",  "frames_per_dir": 3, "note": "kuda-kuda kaki lebar, tangan siap pukul (dugaan)" },
+      { "state": "attack", "frames_per_dir": 6, "note": "3 frame tarik tangan ke atas + 3 frame pukul lurus ke depan; tangan kosong" },
+      { "state": "hurt",   "frames_per_dir": 1, "note": "badan terdorong ke belakang, kaki goyah" },
+      { "state": "dead",   "frames_per_dir": 1, "note": "rebahan di tanah; frame paling lebar (55-66 px)" }
+    ]
+  },
+
+  "style_guide": {
+    "genre_look": "chibi pixel sprite 2.5D, kamera isometric ~45 derajat dari atas, dipasang di atas map tile 64x32",
+    "proportion": {
+      "total_height_px": 88,
+      "head_px": "24-28 tinggi (rambut panjang boleh sampai 44)",
+      "body_px": "64-70 tinggi tanpa kepala",
+      "ratio": "~1 kepala : 2.6 badan; kaki dan sepatu besar, tangan jadi blob"
+    },
+    "pixel_scale": "1x native, tampil di game dengan scale 1x-2x nearest-neighbor",
+    "outline": {
+      "type": "colored selective outline",
+      "rule": "tiap material pakai deep-shade dari ramp-nya sendiri sebagai outline; tidak ada #000000",
+      "global_darkest": "#4A2419",
+      "light_side": "outline sisi kena cahaya pakai shade tengah (sel-out)"
+    },
+    "lighting": {
+      "light_dir": "kiri-atas",
+      "ramp_per_material": "5-6 tone, langkah value kecil (kontras rendah, kesan dilukis)",
+      "hue_shift": "shade geser ke merah/ungu, highlight geser ke kuning pucat (#FFF4BC-ish)",
+      "dithering": "hampir tidak ada",
+      "anti_alias": "AA manual di dalam bentuk, tidak di outline luar"
+    },
+    "color": {
+      "mode": "Indexed 256, target body <= 110 warna, head <= 130 warna",
+      "transparent_index": 0,
+      "palette_swap_slots": {
+        "hair": "index 16-23 (8 tone) -> ganti warna rambut lewat palette/shader",
+        "cloth_primary": "index 24-31",
+        "cloth_secondary": "index 32-39",
+        "skin": "index 40-45"
+      }
+    },
+    "shadow": "TIDAK digambar di sprite; bayangan elips dibuat terpisah di Godot"
+  },
+
+  "sheet_layout": {
+    "split": "body dan head = FILE TERPISAH (sesuai referensi). Body tanpa kepala, head berisi semua gaya rambut.",
+    "body": {
+      "canvas_per_frame": { "w": 72, "h": 80 },
+      "pivot_feet": { "x": 36, "y": 76 },
+      "slice_head_anchor": "1 titik per frame: posisi leher. Kepala ditempel di sini, ikut naik-turun waktu walk/attack."
+    },
+    "head": {
+      "canvas_per_frame": { "w": 40, "h": 48 },
+      "pivot_neck": { "x": 20, "y": 44 },
+      "frames_per_hairstyle": 15,
+      "frame_order": [
+        "S_straight", "SW_straight", "W_straight", "NW_straight", "N_straight",
+        "S_left", "SW_left", "W_left", "NW_left", "N_left",
+        "S_right", "SW_right", "W_right", "NW_right", "N_right"
+      ],
+      "extra": "kepala rebah (dead/sit) = rotate 90 derajat di Godot, tidak perlu digambar ulang"
+    },
+    "directions": {
+      "drawn": ["S", "SW", "W", "NW", "N"],
+      "mirrored": { "SE": "SW", "E": "W", "NE": "NW" }
+    }
+  },
+
+  "aseprite_setup": {
+    "files": ["fledgling_m_body.aseprite", "head_m.aseprite"],
+    "color_mode": "indexed",
+    "body_layers_bottom_to_top": ["weapon_back", "body", "weapon_front", "fx", "guide_head (hidden, kepala dummy buat ngecek posisi)"],
+    "head_layers_bottom_to_top": ["hair_back", "face", "hair_front"],
+    "tags_naming": "<state>_<dir>, contoh: walk_S, attack_NW; head: hair01_S_left",
+    "slices": ["head_anchor", "weapon_anchor"],
+    "export": {
+      "body": "aseprite -b fledgling_m_body.aseprite --ignore-layer guide_head --sheet fledgling_m_body.png --data fledgling_m_body.json --format json-array --list-tags --list-slices --sheet-type rows",
+      "head": "aseprite -b head_m.aseprite --sheet head_m.png --data head_m.json --format json-array --list-tags --sheet-type rows",
+      "godot_target": "Player = AnimatedSprite2D body + AnimatedSprite2D head (child), head.position = head_anchor frame aktif"
+    }
+  },
+
+  "animations": [
+    { "name": "stand",  "frames": 1, "ms": 0,   "loop": false },
+    { "name": "walk",   "frames": 8, "ms": 90,  "loop": true,  "note": "kontak-turun-lewat-naik x2; head_anchor naik-turun 1-2 px" },
+    { "name": "sit",    "frames": 1, "ms": 0,   "loop": false },
+    { "name": "pickup", "frames": 2, "ms": 150, "loop": false },
+    { "name": "ready",  "frames": 3, "ms": 160, "loop": true,  "note": "kuda-kuda tempur" },
+    { "name": "attack", "frames": 6, "ms": 70,  "loop": false, "hit_frame": 4, "note": "3 antisipasi (tangan naik) + 3 pukul/swing" },
+    { "name": "cast",   "frames": 2, "ms": 150, "loop": true,  "note": "tangan terangkat; tidak ada di sheet job awal, tambahan Eternal Saga" },
+    { "name": "hurt",   "frames": 1, "ms": 200, "loop": false, "note": "flash putih via shader" },
+    { "name": "dead",   "frames": 1, "ms": 0,   "loop": false }
+  ],
+
+  "characters": [
+    {
+      "id": "fledgling_m",
+      "job": "Fledgling (job awal)",
+      "gender": "male",
+      "silhouette_key": "tunik pendek + ransel kecil, siluet sederhana biar job lanjut terasa 'upgrade'",
+      "outfit": {
+        "top": "tunik linen krem, ikat pinggang kulit coklat",
+        "bottom": "celana pendek coklat tua",
+        "feet": "sepatu bot kain besar sampai betis",
+        "accessory": "ransel kanvas kecil di punggung (kelihatan di arah N/NW)"
+      },
+      "palette": {
+        "outline_global": "#4A2419",
+        "skin":            ["#FFEBD2", "#F6CFAE", "#E3AA86", "#C8866A", "#9E5E49", "#6E3A2C"],
+        "cloth_primary":   ["#FBF1D0", "#EAD3A8", "#D2B184", "#B08A63", "#85634A", "#5A3E2E"],
+        "cloth_secondary": ["#B07E5A", "#8E5E44", "#6E4433", "#523026", "#3B211B"],
+        "boots":           ["#C9A2A8", "#9C6E7E", "#74485A", "#52303F"],
+        "highlight": "#FFF6D6"
+      },
+      "weapon": "pisau kayu pendek; layer weapon_back untuk arah N/NW/W"
+    },
+    {
+      "id": "head_m",
+      "type": "head",
+      "hairstyles": [
+        { "id": "hair01", "desc": "pendek berantakan, poni jatuh" },
+        { "id": "hair02", "desc": "belah tengah sebahu" },
+        { "id": "hair03", "desc": "jabrik ke belakang" }
+      ],
+      "face": "mata besar 3 px tinggi, pupil gelap + highlight 1 px, mulut 1-2 px, tidak ada hidung",
+      "hair_palette_default": ["#E1B89D", "#C3907A", "#AE7662", "#8E5E4B", "#6E4634", "#4E2E1C"],
+      "hair_palette_swaps": {
+        "black":  ["#9C9AA8", "#6E6C7E", "#4E4C5E", "#36343F", "#24222B", "#16141B"],
+        "blonde": ["#FFF6C8", "#F5DE92", "#E0BC66", "#BE9346", "#8E6834", "#5E4224"],
+        "red":    ["#F7B49C", "#E4806A", "#C65448", "#9C3634", "#6E2228", "#46161C"]
+      }
+    },
+    {
+      "id": "jelloo",
+      "type": "monster",
+      "canvas_per_frame": { "w": 48, "h": 48 },
+      "pivot": { "x": 24, "y": 44 },
+      "directions": { "drawn": ["S", "W"], "mirrored": { "E": "W" } },
+      "description": "gumpalan jeli hijau-mint, 2 mata titik, 1 daun kecil di atas kepala",
+      "palette": {
+        "outline": "#1F3A2E",
+        "body": ["#E2FBEA", "#C9F7D9", "#8EE3AE", "#56B884", "#2F7A5A"],
+        "leaf": ["#B6E36A", "#7BAF3C", "#4E7A26"],
+        "eye": "#1A1A24"
+      },
+      "animations": [
+        { "name": "stand",  "frames": 4, "ms": 180, "loop": true,  "note": "squash & stretch 2 px" },
+        { "name": "walk",   "frames": 4, "ms": 120, "loop": true,  "note": "lompatan kecil" },
+        { "name": "attack", "frames": 4, "ms": 90,  "loop": false, "hit_frame": 2 },
+        { "name": "hurt",   "frames": 1, "ms": 200, "loop": false },
+        { "name": "dead",   "frames": 4, "ms": 120, "loop": false, "note": "meleleh jadi genangan" }
+      ]
+    }
+  ],
+
+  "ai_image_prompt": {
+    "body": "pixel art sprite sheet, HEADLESS chibi body only (no head, neck stump visible), isometric 3/4 top-down view, 72x80 per frame, colored dark reddish-brown outline (no black), soft painterly shading with 5-6 tone low-contrast warm ramps, top-left light, big boots, mitten hands, transparent background, original fantasy MMORPG design, {CHARACTER_DESCRIPTION}, rows: {STATE} in directions S, SW, W, NW, N",
+    "head": "pixel art sprite sheet, chibi head only with hair, big eyes, 40x48 per frame, 15 frames per row: 5 directions (S, SW, W, NW, N) x 3 (looking straight, left, right), colored brown outline, soft painterly shading, transparent background, {HAIRSTYLE}",
+    "negative": "blurry, 3D render, photorealistic, pure black outline, heavy dithering, jpeg artifacts, cast shadow, text, watermark, logo, copy of existing game character",
+    "note": "Output AI tidak pixel-perfect. Pakai sebagai konsep, lalu gambar ulang di Aseprite: Sprite > Color Mode > Indexed, snap ke palette, rapikan outline."
+  }
+}

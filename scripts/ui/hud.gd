@@ -48,7 +48,7 @@ func setup(m: MovementMap) -> void:
 	player.inventory.changed.connect(_rebuild_inventory)
 	player.message.connect(add_message)
 	_rebuild_inventory()
-	add_message("Selamat datang di Eternal Saga (preview)")
+	add_message("Selamat datang di Eterna Saga (preview)")
 	add_message("Klik monster: serang. Klik item: ambil. 1: Power Strike, 2/3: potion")
 
 

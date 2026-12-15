@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Eternal Saga"
+config/name="Eterna Saga"
 run/main_scene="res://scenes/test/movement_test.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
