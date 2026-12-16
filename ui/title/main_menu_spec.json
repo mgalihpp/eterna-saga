@@ -1,0 +1,522 @@
+{
+  "name": "Eterna Saga - main menu (title screen)",
+  "target_folder": "res://ui/title/",
+  "design_resolution": [
+    1920,
+    1080
+  ],
+  "note_720": "The game's ui_spec.json uses a 1280x720 base. Multiply every size/position here by 0.6667 if the project keeps that base.",
+  "stretch": {
+    "mode": "canvas_items",
+    "aspect": "expand",
+    "base": [
+      1920,
+      1080
+    ],
+    "virtual_size": "s = min(win_w/1920, win_h/1080); VW = win_w/s; VH = win_h/s"
+  },
+  "background": {
+    "size": [
+      2560,
+      1080
+    ],
+    "safe_frame_16_9_x": [
+      320,
+      2240
+    ],
+    "fit": "cover, centred: c = max(VW/2560, VH/1080) * 1.04 (overscan so parallax never shows an edge); pos = ((VW - 2560c)/2, (VH - 1080c)/2)",
+    "layers_back_to_front": [
+      "bg/bg_sky.png",
+      "clouds",
+      "bg/bg_far.png",
+      "bg/bg_mid.png",
+      "bg/bg_near.png"
+    ],
+    "clouds": [
+      {
+        "file": "bg/cloud_c.png",
+        "x": 520,
+        "y": 120,
+        "scale": 1.0,
+        "speed_px_s": 9
+      },
+      {
+        "file": "bg/cloud_a.png",
+        "x": 1760,
+        "y": 80,
+        "scale": 1.0,
+        "speed_px_s": 12
+      },
+      {
+        "file": "bg/cloud_b.png",
+        "x": 1180,
+        "y": 250,
+        "scale": 0.9,
+        "speed_px_s": 14
+      },
+      {
+        "file": "bg/cloud_b.png",
+        "x": 2240,
+        "y": 300,
+        "scale": 0.75,
+        "speed_px_s": 10
+      },
+      {
+        "file": "bg/cloud_a.png",
+        "x": 120,
+        "y": 330,
+        "scale": 0.7,
+        "speed_px_s": 8
+      }
+    ],
+    "cloud_wrap": "drift right; when x > 2560 set x = -width",
+    "mouse_parallax_px": {
+      "bg_sky": 4,
+      "clouds": 6,
+      "bg_far": 8,
+      "bg_mid": 16,
+      "bg_near": 28
+    },
+    "parallax_formula": "offset = -(mouse/viewport - 0.5) * 2 * px; follow with lerp factor 1 - exp(-6*delta). Gamepad/keyboard: offset eases back to 0."
+  },
+  "logo": {
+    "file": "logo/logo.png",
+    "hi_res": "logo/logo@2x.png",
+    "anchor": "top-centre",
+    "x": 530.0,
+    "y": 54.0,
+    "w": 860,
+    "h": 370,
+    "sun_centre_in_logo": [
+      430.0,
+      135.9
+    ],
+    "sunrays": {
+      "file": "logo/sunrays.png",
+      "size": 1240,
+      "centre": "logo sun centre",
+      "z": "behind logo, in front of bg",
+      "rotate_deg_per_s": 2.0,
+      "opacity_breathe": [
+        0.75,
+        1.0
+      ],
+      "breathe_period_s": 6.0
+    }
+  },
+  "card": {
+    "file": "frames/menu_card.png",
+    "anchor": "centre",
+    "x": 730.0,
+    "y": 430.0,
+    "w": 460,
+    "h": 436,
+    "nine_slice": {
+      "texture_margin": {
+        "left": 44,
+        "top": 44,
+        "right": 44,
+        "bottom": 52
+      },
+      "expand_margin": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 24
+      }
+    }
+  },
+  "buttons": {
+    "size": [
+      404,
+      68
+    ],
+    "gap": 10,
+    "first_at": {
+      "x": 758.0,
+      "y": 458.0,
+      "w": 404,
+      "h": 68
+    },
+    "rects": [
+      {
+        "id": "new_game",
+        "x": 758.0,
+        "y": 458.0,
+        "w": 404,
+        "h": 68
+      },
+      {
+        "id": "continue",
+        "x": 758.0,
+        "y": 536.0,
+        "w": 404,
+        "h": 68
+      },
+      {
+        "id": "settings",
+        "x": 758.0,
+        "y": 614.0,
+        "w": 404,
+        "h": 68
+      },
+      {
+        "id": "credits",
+        "x": 758.0,
+        "y": 692.0,
+        "w": 404,
+        "h": 68
+      },
+      {
+        "id": "quit",
+        "x": 758.0,
+        "y": 770.0,
+        "w": 404,
+        "h": 68
+      }
+    ],
+    "nine_slice": {
+      "texture_margin": {
+        "left": 24,
+        "top": 24,
+        "right": 24,
+        "bottom": 28
+      },
+      "expand_margin": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "note": "Texture = 96x86: control area 80x70 at (8,8) incl. a 5px lip at the bottom. Pressed/disabled drop the lip: add content_margin_top +5 on those styles so the label moves down with the face."
+    },
+    "styles": {
+      "normal": "frames/btn_{state}.png",
+      "primary": "frames/btn_primary_{state}.png",
+      "danger": "frames/btn_danger_{state}.png",
+      "states": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled"
+      ],
+      "focus": "use the hover texture (keyboard/gamepad focus looks like hover)"
+    },
+    "primary_rule": "Lanjutkan is primary (gold) when a save exists, otherwise Mulai Baru is primary.",
+    "content": {
+      "icon": {
+        "size": 34,
+        "centre_x": 42,
+        "files": "icons/icon_{name}{variant}.png",
+        "variants": [
+          "",
+          "_primary",
+          "_danger",
+          "_disabled"
+        ]
+      },
+      "label": {
+        "font": "Fredoka One",
+        "size": 26,
+        "x": 72
+      },
+      "sublabel": {
+        "font": "Inter",
+        "weight": 500,
+        "size": 14.5,
+        "x": 72,
+        "y_offset": 19,
+        "colour": "#8a6e58",
+        "disabled_colour": "#a8977f"
+      },
+      "text_colour": {
+        "normal": "#3e2a22",
+        "hover": "#5e3a48",
+        "pressed": "#5e3a48",
+        "disabled": "#a8977f",
+        "primary": "#4a2a1a",
+        "danger": "#fff4dc"
+      }
+    },
+    "items": [
+      {
+        "id": "new_game",
+        "label": "Mulai Baru",
+        "icon": "sprout"
+      },
+      {
+        "id": "continue",
+        "label": "Lanjutkan",
+        "icon": "book",
+        "sub_empty": "Belum ada simpanan",
+        "sub_example": "Seren · Arcanist Lv 42 · Padang Embun"
+      },
+      {
+        "id": "settings",
+        "label": "Pengaturan",
+        "icon": "gear"
+      },
+      {
+        "id": "credits",
+        "label": "Kredit",
+        "icon": "scroll"
+      },
+      {
+        "id": "quit",
+        "label": "Keluar",
+        "icon": "door"
+      }
+    ],
+    "cursor": {
+      "file": "icons/menu_cursor.png",
+      "size": 30,
+      "x_offset": -6,
+      "note": "sun spark on the left edge of the focused button; slides to the new button in 0.12s"
+    }
+  },
+  "actions": {
+    "new_game": "if a save exists open confirm 'newgame', else start character creation",
+    "continue": "disabled when no save file; else load the save and enter the world",
+    "settings": "open the existing Settings window (same one as Esc in game)",
+    "credits": "open the Kredit window",
+    "quit": "open confirm 'exit'"
+  },
+  "corner_text": {
+    "version": {
+      "text": "Eterna Saga v0.1.0 · Build 2026-12-16",
+      "anchor": "bottom-left",
+      "margin": 28,
+      "font": "Inter SemiBold",
+      "size": 15,
+      "colour": "#fff4dc",
+      "outline": {
+        "size": 4,
+        "colour": "#2e1a24"
+      },
+      "source": "ProjectSettings application/config/version + build date"
+    },
+    "hints": {
+      "anchor": "bottom-right",
+      "margin": 28,
+      "keycap": "frames/keycap.png",
+      "keycap_nine_slice": 8,
+      "items": [
+        {
+          "key": "↑",
+          "label": null
+        },
+        {
+          "key": "↓",
+          "label": "Pilih"
+        },
+        {
+          "key": "Enter",
+          "label": "Konfirmasi"
+        },
+        {
+          "key": "Esc",
+          "label": "Kembali"
+        }
+      ],
+      "note": "hide the hints while the mouse was used last; show again on any key/gamepad input"
+    }
+  },
+  "dialogs": {
+    "dim": {
+      "colour": "#2e1a24",
+      "alpha": 0.45
+    },
+    "window_frame": {
+      "file": "frames/window.png",
+      "texture_margin": {
+        "left": 60,
+        "top": 80,
+        "right": 36,
+        "bottom": 40
+      },
+      "expand_margin": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 24
+      },
+      "header_height": 52,
+      "title": {
+        "font": "Fredoka One",
+        "size": 24,
+        "colour": "#fff4dc",
+        "x": 46
+      },
+      "close_button": {
+        "files": "frames/btn_close_{state}.png",
+        "size": 36,
+        "from_top_right": [
+          46,
+          8
+        ]
+      }
+    },
+    "exit": {
+      "size": [
+        560,
+        262
+      ],
+      "title": "Keluar",
+      "text": "Keluar dari Eterna Saga?",
+      "sub": "Progres terakhir sudah tersimpan otomatis.",
+      "buttons": [
+        {
+          "id": "cancel",
+          "label": "Batal",
+          "style": "normal",
+          "focus": true
+        },
+        {
+          "id": "quit",
+          "label": "Keluar",
+          "style": "danger"
+        }
+      ],
+      "button_size": [
+        220,
+        60
+      ]
+    },
+    "newgame": {
+      "size": [
+        600,
+        280
+      ],
+      "title": "Mulai Baru",
+      "text": "Mulai petualangan baru?",
+      "sub": "Simpanan lama ({save_summary}) akan diganti. Ini tidak bisa dibatalkan.",
+      "buttons": [
+        {
+          "id": "cancel",
+          "label": "Batal",
+          "style": "normal",
+          "focus": true
+        },
+        {
+          "id": "confirm",
+          "label": "Mulai Baru",
+          "style": "danger"
+        }
+      ],
+      "button_size": [
+        230,
+        60
+      ]
+    },
+    "credits": {
+      "size": [
+        760,
+        720
+      ],
+      "title": "Kredit",
+      "data": "credits.json",
+      "inset": "frames/inset.png",
+      "inset_nine_slice": 14,
+      "scroll": {
+        "track": "frames/scroll_track.png",
+        "thumb": "frames/scroll_thumb.png",
+        "auto_scroll_px_s": 24,
+        "stop_on_input": true
+      },
+      "append": "Engine.get_license_text() under the Engine section (Godot MIT notice must ship with the game)",
+      "close": {
+        "label": "Tutup",
+        "style": "primary",
+        "size": [
+          220,
+          60
+        ]
+      }
+    }
+  },
+  "colours": {
+    "INK": "#2e1a24",
+    "LINE": "#5a3a2c",
+    "LINE2": "#a07c5a",
+    "PLUM": "#5e3a48",
+    "PLUM2": "#7a4e5e",
+    "GOLD": "#f2c14e",
+    "GOLD_DK": "#c8902a",
+    "CREAM": "#fff4dc",
+    "PANEL": "#f6ecd6",
+    "PANEL_HI": "#fffaf0",
+    "TEXT": "#3e2a22",
+    "MUTED": "#8a6e58",
+    "DIS_TEXT": "#a8977f"
+  },
+  "fonts": {
+    "title": "res://ui/fonts/FredokaOne-Regular.ttf",
+    "body": "res://ui/fonts/Inter-SemiBold.otf / Inter-Regular.otf"
+  },
+  "animation": {
+    "intro": [
+      {
+        "what": "background",
+        "fade_in_s": 0.8
+      },
+      {
+        "what": "logo",
+        "delay_s": 0.3,
+        "fade_in_s": 0.7,
+        "scale_from": 0.94,
+        "ease": "back_out (small)"
+      },
+      {
+        "what": "card",
+        "delay_s": 0.6,
+        "fade_in_s": 0.4,
+        "slide_up_px": 12
+      },
+      {
+        "what": "buttons",
+        "delay_s": 0.7,
+        "stagger_s": 0.06,
+        "fade_in_s": 0.25,
+        "slide_up_px": 12
+      },
+      {
+        "what": "corner text",
+        "delay_s": 1.1,
+        "fade_in_s": 0.4
+      }
+    ],
+    "idle": [
+      "clouds drift (speeds above)",
+      "sun rays rotate 2 deg/s and breathe opacity 0.75-1.0 over 6s",
+      "18 motes (particles/mote.png, 6-14px, rise 6-12 px/s, sway 8px, alpha fade in/out) + 6 seeds (particles/seed.png) drifting right 20-35 px/s",
+      "mouse parallax per layer"
+    ],
+    "no": "no bobbing or bouncing on logo, buttons or characters",
+    "button": {
+      "hover_scale": 1.02,
+      "hover_time_s": 0.08,
+      "press": "swap to pressed texture, no scale"
+    },
+    "dialog": {
+      "open": "dim fade 0.15s + window scale 0.96->1 and fade 0.15s",
+      "close": "reverse 0.12s"
+    },
+    "exit_to_game": "fade to black 0.5s while bgm fades out 0.6s"
+  },
+  "audio": {
+    "bgm": "res://audio/bgm/bgm_title.ogg (loop, fade in 1.0s)",
+    "focus_move": "none (keeps it calm)",
+    "press": "res://audio/sfx/ui/ui_click.wav",
+    "disabled_press": "res://audio/sfx/ui/ui_error.wav",
+    "dialog_open": "res://audio/sfx/ui/ui_window_open.wav",
+    "dialog_close": "res://audio/sfx/ui/ui_window_close.wav"
+  },
+  "input": {
+    "up_down": "move focus (wrap), skip disabled",
+    "enter/A": "press",
+    "esc/B": "close dialog, or open exit confirm on the menu",
+    "mouse": "hover = focus",
+    "default_focus": "Lanjutkan if a save exists, else Mulai Baru"
+  },
+  "mockups": "mockups/*.png show 1920x1080, 1280x720, 1366x768, 2560x1080, 1920x1200, 1024x768 and the dialogs"
+}

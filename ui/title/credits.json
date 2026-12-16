@@ -1,0 +1,27 @@
+{
+  "title": "Eterna Saga",
+  "tagline": "Petualangan di bawah matahari abadi.",
+  "sections": [
+    {"heading": "Pembuat", "lines": [
+      {"role": "Game, desain & pemrograman", "name": "Tim Eterna Saga"}
+    ]},
+    {"heading": "Seni & Audio", "lines": [
+      {"role": "Karakter, monster, peta & UI", "name": "Dibuat khusus untuk Eterna Saga"},
+      {"role": "Musik & efek suara", "name": "Disintesis khusus untuk Eterna Saga"}
+    ]},
+    {"heading": "Suara (CC0)", "lines": [
+      {"role": "Suara karakter", "name": "Cici Fyre, Brandon Song", "note": "OpenGameArt.org"},
+      {"role": "Suara hewan", "name": "Jofae, YostPeter", "note": "Freesound.org"}
+    ]},
+    {"heading": "Font", "lines": [
+      {"role": "Fredoka One", "name": "Milena Brandão", "note": "SIL Open Font License 1.1"},
+      {"role": "Inter", "name": "Rasmus Andersson", "note": "SIL Open Font License 1.1"}
+    ]},
+    {"heading": "Engine", "lines": [
+      {"role": "Dibuat dengan", "name": "Godot Engine", "note": "Lisensi MIT · godotengine.org/license"}
+    ]},
+    {"heading": "Terima kasih", "lines": [
+      {"name": "Terima kasih sudah bermain!"}
+    ]}
+  ]
+}
