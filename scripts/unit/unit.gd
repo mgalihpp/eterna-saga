@@ -172,7 +172,7 @@ func face_cell(c: Vector2i) -> void:
 	_face(c - cell)
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false, dmg_kind := "") -> void:
 	if dead:
 		return
 	var head := position + Vector2(0, head_y)
@@ -190,7 +190,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 		_squash = Vector2(1.16, 0.84)
 	if map.feel != null:
 		map.feel.on_hit(attacker, self, is_crit, hp == 0)
-	map.spawn_text(head, str(amount) + ("!" if is_crit else ""), Color.WHITE, 1.0, "taken" if self is Player else ("crit" if is_crit else "normal"))
+	map.spawn_text(head, str(amount) + ("!" if is_crit else ""), Color.WHITE, 1.0, "taken" if self is Player else ("crit" if is_crit else (dmg_kind if dmg_kind != "" else "normal")))
 	hp_changed.emit(self)
 	queue_redraw()
 	if hp == 0:
@@ -375,7 +375,7 @@ func _status_tick() -> void:
 			if self is Player:
 				amount = mini(amount, maxi(hp - 1, 0))
 			if amount > 0:
-				take_hit(from, amount, false, false, "", true)
+				take_hit(from, amount, false, false, "", true, "dot")
 	if statuses.get("stone", 0.0) > 0.0 and not dead and hp > max_hp * 0.25:
 		hp = maxi(hp - maxi(int(max_hp * 0.01), 1), int(max_hp * 0.25))
 		hp_changed.emit(self)

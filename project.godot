@@ -34,7 +34,7 @@ enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [gui]
 
-theme/custom_font="res://ui/fonts/Inter-Variable.ttf"
+theme/custom_font="res://ui/fonts/ui_font.tres"
 
 [physics]
 

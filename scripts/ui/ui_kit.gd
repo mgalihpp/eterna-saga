@@ -4,6 +4,11 @@ class_name UiKit
 
 static var _boxes: Dictionary = {}
 
+## Text sizes were drawn for a 1080p window; at 720p-900p the 9-11 px ones are unreadable. Every UI size goes
+## through here, which lifts the small ones (9 -> 11, 10 -> 12, 11 -> 13, 12 -> 13, 13 -> 14).
+static func fs(n: int) -> int:
+	return {9: 11, 10: 12, 11: 13, 12: 13, 13: 14}.get(n, n)
+
 
 ## A StyleBoxTexture of a frame with its design 9-slice margins.
 static func box(frame_name: String) -> StyleBoxTexture:
@@ -53,30 +58,18 @@ static func panel(parent: Node, pos: Vector2, panel_size: Vector2, title: String
 		sun.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.add_child(sun)
 		c.set_meta("title", label(c, title, 13, "title", Vector2(24, 3)))
-		tiny_button(c, "btn_mini", Vector2(panel_size.x - 21, 5), _fold_panel.bind(c))
 	c.set_meta("fixed", c.get_child_count())
 	c.set_meta("full", panel_size)
 	return c
-
-
-## The dash button of a HUD panel: folds it to its title bar and back.
-static func _fold_panel(c: Control) -> void:
-	var folded := not bool(c.get_meta("folded", false))
-	c.set_meta("folded", folded)
-	var full: Vector2 = c.get_meta("full")
-	for i in range(int(c.get_meta("fixed")), c.get_child_count()):
-		(c.get_child(i) as CanvasItem).visible = not folded
-	(c.get_child(0) as Control).size.y = 27.0 if folded else full.y
-	c.size.y = 27.0 if folded else full.y
 
 
 static func label(parent: Node, text: String, size := 12, color_name := "text", pos := Vector2.ZERO) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.position = pos
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", fs(size))
 	l.add_theme_color_override("font_color", UiDB.color(color_name))
-	if color_name == "title" or color_name == "header":
+	if color_name == "title" or color_name == "header" or color_name == "gold_dk":
 		l.add_theme_font_override("font", UiDB.title_font())
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
@@ -95,7 +88,7 @@ static func button(parent: Node, text: String, kind := "normal", on_press := Cal
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE  # Keep the keyboard for the hotbar.
-	b.add_theme_font_size_override("font_size", 12)
+	b.add_theme_font_size_override("font_size", fs(12))
 	var base := {"normal": "button_normal", "primary": "button_primary", "gold": "button_gold"}[kind] as String
 	b.add_theme_stylebox_override("normal", box(base))
 	b.add_theme_stylebox_override("hover", box("button_hover" if kind == "normal" else base))

@@ -60,14 +60,24 @@ func _process(delta: float) -> void:
 
 
 const GRASS := Color("#8cc46a")
-const DIRT := Color("#d8b078")
+const GRASS_DARK := Color("#7db75d")
+const GRASS_LIGHT := Color("#9bd07a")
+const DIRT := Color("#e0bb86")
+const DIRT_EDGE := Color("#b98d57")
 const TREE := Color("#4e8a3a")
-const TREE_LIGHT := Color("#689e4e")
+const TREE_EDGE := Color("#2f5c27")
+const TREE_LIGHT := Color("#7ab45c")
 const OUTLINE := Color("#2a1810")
 
 
-## Soft look of the design page: flat light green, dark round bushes where the map is blocked, a tan path,
-## small outlined dots (red monsters, purple NPCs) and a white arrow for the player.
+## A stable 0..1 value per cell, so the look does not shimmer when the view moves.
+static func _noise(x: int, y: int) -> float:
+	return float(((x * 73856093) ^ (y * 19349663)) & 1023) / 1023.0
+
+
+## Soft look of the design page, drawn only when the view moves (the layer is cached). Every shape is
+## anti-aliased and built in passes (edge colour first, fill on top) so the path and the tree clumps read as
+## one outlined silhouette instead of a pile of separate dots.
 func paint_terrain(cv: CanvasItem) -> void:
 	if map == null or not is_instance_valid(map.player):
 		return
@@ -76,17 +86,35 @@ func paint_terrain(cv: CanvasItem) -> void:
 	var center := Vector2(map.player.cell)
 	var origin := (center - view / 2.0).clamp(Vector2.ZERO, cells - view)
 	var px := size.x / view.x
+	var x0 := maxi(int(floor(origin.x)) - 1, 0)
+	var y0 := maxi(int(floor(origin.y)) - 1, 0)
+	var x1 := mini(int(ceil(origin.x + view.x)) + 1, MovementMap.MAP_SIZE.x)
+	var y1 := mini(int(ceil(origin.y + view.y)) + 1, MovementMap.MAP_SIZE.y)
 	cv.draw_rect(Rect2(Vector2.ZERO, size), GRASS)
+	var dirt: Array[Vector2] = []
+	var trees: Array[Vector3] = []
 	var ground: Variant = map.get("ground")
-	if ground is Dictionary:
-		for c: Vector2i in ground:
-			if ground[c] == "dirt":
-				cv.draw_circle((Vector2(c) - origin + Vector2(0.5, 0.5)) * px, px * 0.95, DIRT)
-	for x in MovementMap.MAP_SIZE.x:
-		for y in MovementMap.MAP_SIZE.y:
+	for x in range(x0, x1):
+		for y in range(y0, y1):
+			var at := (Vector2(x, y) - origin + Vector2(0.5, 0.5)) * px
+			var n := _noise(x, y)
 			if not map.is_walkable(Vector2i(x, y)):
-				var p := (Vector2(x, y) - origin + Vector2(0.5, 0.5)) * px
-				cv.draw_circle(p, px * (0.62 if (x * 7 + y * 3) % 3 else 0.5), TREE if (x + y) % 2 == 0 else TREE_LIGHT)
+				trees.append(Vector3(at.x, at.y, n))
+				continue
+			if ground is Dictionary and ground.get(Vector2i(x, y), "") == "dirt":
+				dirt.append(at)
+			elif n < 0.4:
+				cv.draw_circle(at + Vector2(n - 0.2, 0.3) * px, px * (0.18 + n * 0.25), GRASS_DARK if n < 0.2 else GRASS_LIGHT, true, -1.0, true)
+	for at in dirt:
+		cv.draw_circle(at, px * 1.02, DIRT_EDGE, true, -1.0, true)
+	for at in dirt:
+		cv.draw_circle(at, px * 0.82, DIRT, true, -1.0, true)
+	for t in trees:
+		cv.draw_circle(Vector2(t.x, t.y), px * (0.8 + t.z * 0.12), TREE_EDGE, true, -1.0, true)
+	for t in trees:
+		cv.draw_circle(Vector2(t.x, t.y), px * (0.64 + t.z * 0.1), TREE, true, -1.0, true)
+	for t in trees:
+		cv.draw_circle(Vector2(t.x - px * 0.14, t.y - px * 0.16), px * 0.3, TREE_LIGHT, true, -1.0, true)
 
 
 func _view() -> Dictionary:

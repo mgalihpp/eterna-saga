@@ -44,13 +44,30 @@ static func skill_icons() -> Dictionary:
 	return _icons
 
 
-## Fredoka for window titles and big numbers, like the design page. Inter (body) is the project default font.
+## The design page uses Fredoka One for window titles, numbers and damage numbers. The project ships the Fredoka
+## variable font, so this is it at its heaviest weight (700), which is Fredoka One. Inter (body) is the project
+## default font.
 static var _title_font: Font
 
 static func title_font() -> Font:
 	if _title_font == null:
-		_title_font = load("res://ui/fonts/Fredoka-Variable.ttf")
+		var fv := FontVariation.new()
+		fv.base_font = load("res://ui/fonts/Fredoka-Variable.ttf")
+		fv.variation_opentype = {2003265652: 700.0}  # "wght"
+		_title_font = fv
 	return _title_font
+
+
+## Overhead names: Inter Bold (the design page).
+static var _name_font: Font
+
+static func name_font() -> Font:
+	if _name_font == null:
+		var fv := FontVariation.new()
+		fv.base_font = load("res://ui/fonts/Inter-Variable.ttf")
+		fv.variation_opentype = {2003265652: 700.0}  # "wght"
+		_name_font = fv
+	return _name_font
 
 
 static func color(name: String) -> Color:

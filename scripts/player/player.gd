@@ -945,10 +945,10 @@ func play_skill_anim() -> void:
 	_play("atk")
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false, dmg_kind := "") -> void:
 	if not is_miss and amount > 0 and not over_time:
 		caster.on_hit()
-	super(attacker, amount, is_crit, is_miss, miss_text, over_time)
+	super(attacker, amount, is_crit, is_miss, miss_text, over_time, dmg_kind)
 	if not is_miss and amount > 0 and not over_time:
 		SkillBuffs.asp_retort(self, attacker)
 
@@ -1065,7 +1065,7 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 32, Color(1, 0.6, 0.2), 2.0)
 		draw_set_transform(Vector2.ZERO)
 	# Overhead (ui_spec): HP 60x6 and SP 60x5 under the feet, the cast bar 76x9 above the head.
-	var font := ThemeDB.fallback_font
+	var font := UiDB.name_font()
 	draw_hp_bar(21.0)
 	var sp_r := Rect2(-30.0, 28.0, 60.0, 5.0)
 	draw_rect(sp_r, Color(0, 0, 0, 0.7))

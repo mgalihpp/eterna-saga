@@ -7,7 +7,7 @@ var value := 0.0
 var max_value := 1.0
 var fill := "bar_fill_hp"
 var text := ""
-var text_size := 11
+var text_size := UiKit.fs(11)
 var hp_colors := false
 var centered_text := true
 
@@ -48,7 +48,7 @@ func _draw() -> void:
 	if w > 0.0:
 		draw_style_box(UiKit.box(fill_name()), Rect2(inner.position, Vector2(maxf(w, 6.0), inner.size.y)))
 	if text != "":
-		var font := ThemeDB.fallback_font
+		var font := UiDB.title_font()
 		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size).x
 		var p := Vector2((size.x - tw) / 2.0 if centered_text else 4.0, size.y / 2.0 + text_size * 0.36)
 		draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, text_size, 3, Color.html("#1e1216"))

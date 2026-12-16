@@ -91,22 +91,22 @@ func _draw() -> void:
 			draw_rect(inner, Color(c.r, c.g, c.b, 0.42))
 	if st == "maxed":
 		draw_style_box(UiKit.box("skill_max_ring"), Rect2(SLOT_AT + Vector2(-5, -5), Vector2(50, 50)))
-	var font := ThemeDB.fallback_font
+	var font := UiDB.title_font()
 	if (learned > 0 or pend > 0) or st == "learnable":
 		var t := "%d/%d" % [lvl, node.max_lv]
-		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10)).x
 		var p := SLOT_AT + Vector2(37 - w, 36)
-		draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color.html("#2a1810"))
-		draw_string(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.html("#fff2c0"))
+		draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), 3, Color.html("#2a1810"))
+		draw_string(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), Color.html("#fff2c0"))
 	if st == "locked":
 		draw_texture(UiDB.frame("skill_lock"), SLOT_AT + Vector2(-4, 29))
 	elif st == "quest":
 		draw_texture(UiDB.frame("skill_quest"), SLOT_AT + Vector2(-4, 29))
 	if pend > 0:
 		var t := "+%d" % pend
-		var pw := maxf(24.0, font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x + 10.0)
+		var pw := maxf(24.0, font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10)).x + 10.0)
 		draw_style_box(UiKit.box("skill_pending"), Rect2(SLOT_AT + Vector2(28, -7), Vector2(pw, 13)))
-		draw_string(font, SLOT_AT + Vector2(28 + (pw - font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x) / 2.0, 3), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+		draw_string(font, SLOT_AT + Vector2(28 + (pw - font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10)).x) / 2.0, 3), t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), Color.WHITE)
 	var parents: Array = node.get("from_parent", [])
 	if not parents.is_empty():
 		var chip := SLOT_AT + Vector2(-7, -7)

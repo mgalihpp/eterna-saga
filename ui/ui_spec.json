@@ -46,7 +46,7 @@
   "gold": "#f2c14e",
   "gold_dk": "#c8902a",
   "text": "#3e2a22",
-  "muted": "#8a6e58",
+  "muted": "#6c523f",
   "good": "#3f8a2e",
   "bad": "#b8402a",
   "link": "#2e5a9a",
@@ -901,6 +901,21 @@
    "color": "#ffd23a",
    "outline": "#6a1e10",
    "burst": "#ffefa0"
+  },
+  "skill": {
+   "size": 21,
+   "color": "#ffb347",
+   "outline": "#5a2a0a"
+  },
+  "magic": {
+   "size": 21,
+   "color": "#c4a8ff",
+   "outline": "#2a1060"
+  },
+  "dot": {
+   "size": 15,
+   "color": "#b0e070",
+   "outline": "#2a3a0e"
   },
   "heal": {
    "size": 18,

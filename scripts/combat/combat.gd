@@ -43,7 +43,7 @@ static func resolve(attacker: Unit, defender: Unit, atk_mult := 1.0, hit_bonus :
 	dmg = elemental_damage(attacker, defender, dmg, element) + pearls
 	dmg = int(dmg * attacker.element_boost(shown))
 	dmg = Defense.finalize(attacker, defender, dmg, kind, shown)
-	defender.take_hit(attacker, dmg, is_crit, false)
+	defender.take_hit(attacker, dmg, is_crit, false, "Miss", false, "skill" if is_skill else "")
 	Defense.reflect(attacker, defender, dmg, kind)
 	attacker.on_blow_landed(defender, dmg, skill or atk_mult != 1.0)
 
@@ -61,7 +61,7 @@ static func magic(attacker: Unit, defender: Unit, atk_mult: float, element := ""
 	dmg = elemental_damage(attacker, defender, dmg, element)
 	var shown := element if element != "" else attacker.atk_element
 	dmg = int(dmg * attacker.element_boost(shown))
-	defender.take_hit(attacker, Defense.finalize(attacker, defender, dmg, "magic", shown), false, false)
+	defender.take_hit(attacker, Defense.finalize(attacker, defender, dmg, "magic", shown), false, false, "Miss", false, "magic")
 
 
 ## Damage that skips the hit roll and DEF: traps, ground ticks, bombs. `amount` is already
@@ -73,7 +73,7 @@ static func fixed(attacker: Unit, defender: Unit, amount: int, element := "", ki
 	var shown := element if element != "" else (attacker.atk_element if attacker != null else ElementDB.NEUTRAL)
 	if attacker != null:
 		dmg = int(dmg * attacker.element_boost(shown))
-	defender.take_hit(attacker, Defense.finalize(attacker, defender, dmg, kind, shown), false, false)
+	defender.take_hit(attacker, Defense.finalize(attacker, defender, dmg, kind, shown), false, false, "Miss", false, "magic" if kind == "magic" else "")
 
 
 ## Telegraphed area skill (boss skills): no hit roll, dodge it by leaving the marked area.

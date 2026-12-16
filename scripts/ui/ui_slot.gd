@@ -86,20 +86,20 @@ func _draw() -> void:
 		draw_style_box(UiKit.box(RARITY_FRAMES[rarity]), r)
 	if cooldown_frac > 0.0:
 		_draw_cooldown()
-	var font := ThemeDB.fallback_font
+	var font := UiDB.title_font()
 	if key_text != "":
-		draw_string_outline(font, Vector2(3.5, 11), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color.html("#1e1216"))
-		draw_string(font, Vector2(3.5, 11), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiDB.color("title"))
+		draw_string_outline(font, Vector2(3.5, 11), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), 3, Color.html("#1e1216"))
+		draw_string(font, Vector2(3.5, 11), key_text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), UiDB.color("title"))
 	if refine > 0:
-		draw_string(font, Vector2(3, 11), "+%d" % refine, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.html("#ffe08a"))
+		draw_string(font, Vector2(3, 11), "+%d" % refine, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), Color.html("#ffe08a"))
 	if equipped:
-		draw_string(font, Vector2(4, size.y - 4), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.html("#7ee060"))
+		draw_string(font, Vector2(4, size.y - 4), "E", HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(11), Color.html("#7ee060"))
 	if show_qty or qty > 1:
 		var t := str(qty)
-		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(11)).x
 		var p := Vector2(size.x - 3.0 - w, size.y - 4.0)
-		draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color.html("#1e1216"))
-		draw_string(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, UiDB.color("title"))
+		draw_string_outline(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(11), 3, Color.html("#1e1216"))
+		draw_string(font, p, t, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(11), UiDB.color("title"))
 
 
 ## Remaining fraction swept clockwise from 12 o'clock (#140c14 at 62%), the seconds in the middle.
@@ -117,7 +117,7 @@ func _draw_cooldown() -> void:
 	for p in poly:
 		draw_colored_polygon(p, Color(0.078, 0.047, 0.078, 0.62))
 	var text := "%.1f" % cooldown_left if cooldown_left < 10.0 else str(ceili(cooldown_left))
-	var font := ThemeDB.fallback_font
+	var font := UiDB.title_font()
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 	var p := Vector2((size.x - w) / 2.0, size.y / 2.0 + 5.0)
 	draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 3, Color.html("#1e1216"))

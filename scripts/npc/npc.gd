@@ -59,7 +59,7 @@ func hit(world_pos: Vector2, m: MovementMap) -> bool:
 
 ## Green name tag under the feet, like a monster's name but marking a friendly NPC.
 func _draw() -> void:
-	var font := ThemeDB.fallback_font
+	var font := UiDB.name_font()
 	for row in [[display_name, 12, 16.0, NAME_COLOR], [title, 10, 29.0, TITLE_COLOR]]:
 		var w := font.get_string_size(row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, row[1]).x
 		var at := Vector2(-w / 2.0, row[2])

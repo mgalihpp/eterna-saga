@@ -1,7 +1,7 @@
 class_name FloatingText
 extends Node2D
 ## Damage number / Miss / EXP popup that floats up and fades out. A `kind` from ui_spec.json
-## ("normal", "crit", "heal", "miss", "sp", "taken", "exp") picks size, colours and outline; other popups
+## ("normal", "crit", "skill", "magic", "dot", "heal", "miss", "sp", "taken", "exp") picks size, colours and outline; other popups
 ## (status words like "Lemah!") use the plain colour. Motion: rise 40 px over 0.8 s, fade over the last
 ## 0.3 s; a crit pops to 1.3x and settles.
 
@@ -48,9 +48,8 @@ func _process(delta: float) -> void:
 
 ## Scale over time: a crit pops to 1.3x and settles to 1.0.
 func pop_scale() -> float:
-	if kind != "crit":
-		return 1.0
-	return lerpf(1.3, 1.0, clampf(_age / POP_SEC, 0.0, 1.0))
+	var peak := 1.3 if kind == "crit" else (1.18 if kind == "skill" or kind == "magic" else 1.0)
+	return lerpf(peak, 1.0, clampf(_age / POP_SEC, 0.0, 1.0))
 
 
 func _draw() -> void:

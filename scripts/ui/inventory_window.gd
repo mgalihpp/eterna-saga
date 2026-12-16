@@ -31,16 +31,16 @@ func mark_dirty() -> void:
 
 
 func build() -> void:
-	var widths := [56, 102, 76]
 	var x := 11.0
 	for i in TABS.size():
 		var b := Button.new()
 		b.text = TABS[i][1]
 		b.position = Vector2(x, 29)
-		b.size = Vector2(widths[i], 24)
-		x += widths[i] + 4
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_font_size_override("font_size", UiKit.fs(12))
+		var tab_w := b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(12)).x + 28.0
+		b.size = Vector2(ceilf(tab_w), 24)
+		x += b.size.x + 6.0
 		b.pressed.connect(set_tab.bind(TABS[i][0]))
 		b.name = "Tab" + TABS[i][0]
 		add_child(b)
@@ -73,8 +73,8 @@ func build() -> void:
 	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bag)
 	UiKit.label(self, "Berat 0", 11, "text", Vector2(40, 299)).name = "WeightText"
-	weight_bar = UiBar.new("bar_fill_weight", Vector2(120, 11))
-	weight_bar.position = Vector2(150, 301)
+	weight_bar = UiBar.new("bar_fill_weight", Vector2(100, 11))
+	weight_bar.position = Vector2(196, 301)
 	add_child(weight_bar)
 	keping_label = UiKit.label(self, "", 13, "gold_dk", Vector2(300, 298))
 	keping_label.size = Vector2(168, 20)
@@ -207,4 +207,4 @@ static func item_tip(id: String) -> Dictionary:
 	rows.append(["Berat", str(d.weight)])
 	if d.sell > 0:
 		rows.append(["Harga jual", "%d Keping" % d.sell])
-	return {"icon": d.icon, "title": d.name, "sub": "%s · %s" % [kinds.get(d.tab, ""), rarity], "rows": rows, "body": d.desc}
+	return {"icon": d.icon, "title": d.name, "sub": "%s / %s" % [kinds.get(d.tab, ""), rarity], "rows": rows, "body": d.desc}

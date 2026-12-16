@@ -36,7 +36,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-6, -8 - pop, 12, 12), data.color)
 		draw_rect(Rect2(-6, -8 - pop, 12, 12), Color.BLACK, false, 1.5)
 	if map != null and map.hover_cell == cell:
-		var font := ThemeDB.fallback_font
+		var font := UiDB.name_font()
 		var label: String = data.name + ("" if amount == 1 else " x%d" % amount)
 		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		var y := -26.0 if data.icon != null else -14.0

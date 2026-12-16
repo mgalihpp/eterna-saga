@@ -132,8 +132,8 @@ func pick_radius() -> float:
 	return maxf(MovementMap.PICK_RADIUS, minf(c.x, c.y) * 0.45)
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
-	super(attacker, amount, is_crit, is_miss, miss_text, over_time)
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false, dmg_kind := "") -> void:
+	super(attacker, amount, is_crit, is_miss, miss_text, over_time, dmg_kind)
 	if dead or is_miss:
 		return
 	if has_sprite() and pending_target == null and hold_anim == "":
@@ -268,7 +268,7 @@ func _draw() -> void:
 		_draw_sprite()
 	else:
 		_draw_box()
-	var font := ThemeDB.fallback_font
+	var font := UiDB.name_font()
 	var label := "%s Lv%d" % [display_name, level]
 	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	var name_color := Color(1, 0.6, 0.15) if boss else (Color(1, 0.55, 0.5) if aggressive else Color.WHITE)

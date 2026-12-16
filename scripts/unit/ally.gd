@@ -47,7 +47,7 @@ func _draw() -> void:
 	draw_shadow(14.0)
 	draw_circle(Vector2(0, -26), 14.0, COLOR)
 	draw_circle(Vector2(0, -50), 9.0, COLOR.lightened(0.3))
-	var font := ThemeDB.fallback_font
+	var font := UiDB.name_font()
 	var label := "%s (%s)" % [display_name, job]
 	var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 	draw_string_outline(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.8))

@@ -41,10 +41,7 @@ var _party_hint: Label
 var _root := Control.new()
 var _npc_dialog: NpcDialog
 var _info_panel: Control
-var _title_label: Label
-var _level_label: Label
-var _hp_bar: UiBar
-var _sp_bar: UiBar
+var _portrait: PortraitRing
 var _base_bar: UiBar
 var _job_bar: UiBar
 var _weight_label: Label
@@ -55,10 +52,8 @@ var _badges := {}
 var _minimap: Minimap
 var _minimap_panel: Control
 var _coord_label: Label
-var _buff_row: Control
-var _buff_key := ""
-var _quest_win: Control
-var _quest_label: Label
+var _buff_row: BuffBar
+var _quest_win: QuestTracker
 var _chat_panel: Control
 var _chat_log: RichTextLabel
 var _chat_input: LineEdit
@@ -463,17 +458,14 @@ func _process(_delta: float) -> void:
 		add_message("MVP di dekat: %s!" % mvp)
 		_mvp_flash = 3.0
 	_mvp_flash = maxf(_mvp_flash - _delta, 0.0)
-	_title_label.text = SkillDB.job_info(player.job).name
-	_level_label.text = "Base %d  ·  Job %d" % [player.level, player.job_level]
-	_hp_bar.set_values(player.hp, player.max_hp, "%s / %s" % [UiKit.format_number(player.hp), UiKit.format_number(player.max_hp)])
-	_sp_bar.set_values(player.sp, player.max_sp, "%s / %s" % [UiKit.format_number(player.sp), UiKit.format_number(player.max_sp)])
+	_portrait.set_state(Minimap.player_portrait(player), player.hp, player.max_hp, player.sp, player.max_sp, player.level)
 	var need := player.exp_to_next()
-	_base_bar.set_values(player.exp_points, need, "%.1f%%" % (100.0 * player.exp_points / maxi(need, 1)))
+	_base_bar.set_values(player.exp_points, need, "Base %d   %s / %s" % [player.level, UiKit.format_number(player.exp_points), UiKit.format_number(need)])
 	if player.job_level >= Player.JOB_MAX_LEVEL:
-		_job_bar.set_values(1, 1, "MAX")
+		_job_bar.set_values(1, 1, "Job %d   MAX" % player.job_level)
 	else:
 		var jneed := player.job_exp_to_next()
-		_job_bar.set_values(player.job_exp, jneed, "%.1f%%" % (100.0 * player.job_exp / maxi(jneed, 1)))
+		_job_bar.set_values(player.job_exp, jneed, "Job %d   %s / %s" % [player.job_level, UiKit.format_number(player.job_exp), UiKit.format_number(jneed)])
 	_weight_label.text = "%s / %s" % [UiKit.format_number(player.weight()), UiKit.format_number(player.max_weight())]
 	_keping_label.text = "%s Keping" % UiKit.format_number(player.keping)
 	_coord_label.text = "MVP di dekat!" if _mvp_flash > 0.0 else "%d, %d" % [player.cell.x, player.cell.y]
@@ -555,7 +547,7 @@ func _update_target() -> void:
 		else:
 			_target_icon.texture = null
 	_target_name.text = m.display_name + ("  [Bos]" if m.boss else "")
-	_target_info.text = "Lv %d · %s" % [m.level, ElementDB.name_of(m.def_element)]
+	_target_info.text = "Lv %d / %s" % [m.level, ElementDB.name_of(m.def_element)]
 	_target_bar.set_values(m.hp, m.max_hp, "%d%%" % roundi(100.0 * m.hp / maxi(m.max_hp, 1)))
 
 
@@ -587,57 +579,9 @@ func _refresh_all() -> void:
 	skill_win.mark_dirty()
 
 
-## One icon per buff, debuff, status ailment and Chi Pearl, with its seconds left under it.
+## Buffs under the portrait ring, debuffs and ailments on the row below (see BuffBar).
 func _update_buffs() -> void:
-	var entries: Array[Dictionary] = []
-	if player.pearls > 0:
-		entries.append({"icon": UiDB.skill_icon("mk_pearlcall"), "label": str(player.pearls), "tip": "Chi Pearl: %d" % player.pearls})
-	for id in player.buffs:
-		var b: Buff = player.buffs[id]
-		if b.id in ["hidden", "tp_performing"]:
-			continue
-		var icon := UiDB.skill_icon(b.id)
-		if icon == null:
-			icon = UiDB.status_icon(b.id)
-		entries.append({
-			"icon": icon,
-			"label": "" if b.left == INF else "%ds" % ceili(b.left),
-			"tip": "%s%s" % [b.name, "" if b.count < 0 else " x%d" % b.count],
-			"bad": b.kind == "debuff",
-		})
-	for st in player.statuses:
-		entries.append({
-			"icon": UiDB.status_icon(st),
-			"label": "%ds" % ceili(player.statuses[st]),
-			"tip": Unit.STATUS_TEXT.get(st, st),
-			"bad": true,
-		})
-	var key := JSON.stringify(entries.map(func(e: Dictionary) -> String: return "%s%s" % [e.tip, e.label]))
-	if key == _buff_key:
-		return
-	_buff_key = key
-	for c in _buff_row.get_children():
-		_buff_row.remove_child(c)
-		c.queue_free()
-	var x := 0.0
-	for e in entries:
-		var icon := Control.new()
-		icon.position = Vector2(x, 0)
-		icon.size = Vector2(28, 40)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.tooltip_text = ""
-		_buff_row.add_child(icon)
-		var frame := UiKit.nine(icon, "slot_casting" if e.get("bad", false) else "slot", Vector2.ZERO, Vector2(28, 28))
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var pic := TextureRect.new()
-		pic.texture = e.icon
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.position = Vector2(3, 3)
-		pic.size = Vector2(22, 22)
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.add_child(pic)
-		UiKit.outline(UiKit.label(icon, e.label, 10, "title", Vector2(2, 27)))
-		x += 31.0
+	_buff_row.set_entries(BuffBar.collect(player))
 
 
 ## Shows the options of Player.ask() as buttons; the answer goes back through Player.answer().
@@ -709,68 +653,41 @@ func _stall_put(id: String, price: SpinBox) -> void:
 	_stall_key = ""
 
 
-## Open quests in the tracker: title, the item and its count, where it drops, what next.
+## Open quests in the tracker (see QuestTracker).
 func _update_quest_tracker() -> void:
-	var open := player.active_quests()
-	_quest_win.visible = not open.is_empty()
-	if open.is_empty():
-		return
-	var lines: Array[String] = []
-	for q in open:
-		lines.append(q.title)
-		for line in player.quest_progress_lines(q):
-			lines.append("  Kumpulkan " + line)
-		if player.quest_ready(q):
-			lines.append("  Lengkap! Serahkan ke NPC pemberi quest.")
-		else:
-			lines.append("  " + NpcDB.source_text(q))
-	_quest_label.text = "\n".join(lines)
-	_quest_win.size.y = _quest_label.get_combined_minimum_size().y + 18.0
-	(_quest_win.get_node("Bg") as Control).size = _quest_win.size
+	_quest_win.refresh(player)
 
 
 # --- building -----------------------------------------------------------------------------
 
 func _build() -> void:
 	# Basic info, top left.
-	_info_panel = UiKit.panel(_root, Vector2(8, 8), Vector2(244, 130), "-")
-	_title_label = _info_panel.get_meta("title")
-	_level_label = UiKit.label(_info_panel, "", 11, "title", Vector2(70, 5))
-	_level_label.size = Vector2(146, 16)
-	_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	UiKit.label(_info_panel, "HP", 11, "muted", Vector2(10, 32))
-	_hp_bar = UiBar.new("bar_fill_hp", Vector2(196, 14))
-	_hp_bar.position = Vector2(36, 32)
-	_info_panel.add_child(_hp_bar)
-	UiKit.label(_info_panel, "SP", 11, "muted", Vector2(10, 50))
-	_sp_bar = UiBar.new("bar_fill_sp", Vector2(196, 14))
-	_sp_bar.position = Vector2(36, 50)
-	_info_panel.add_child(_sp_bar)
-	UiKit.label(_info_panel, "Base", 9, "muted", Vector2(10, 69))
-	_base_bar = UiBar.new("bar_fill_base_exp", Vector2(196, 11))
-	_base_bar.position = Vector2(36, 70)
-	_base_bar.text_size = 9
+	# Round portrait with the HP and SP rings, left of the info panel.
+	_portrait = PortraitRing.new()
+	_portrait.position = Vector2(6, 6)
+	_root.add_child(_portrait)
+	_info_panel = UiKit.panel(_root, Vector2(90, 8), Vector2(244, 70), "")
+	_base_bar = UiBar.new("bar_fill_base_exp", Vector2(224, 14))
+	_base_bar.position = Vector2(10, 8)
 	_info_panel.add_child(_base_bar)
-	UiKit.label(_info_panel, "Job", 9, "muted", Vector2(10, 82))
-	_job_bar = UiBar.new("bar_fill_job_exp", Vector2(196, 11))
-	_job_bar.position = Vector2(36, 83)
-	_job_bar.text_size = 9
+	_job_bar = UiBar.new("bar_fill_job_exp", Vector2(224, 14))
+	_job_bar.position = Vector2(10, 25)
 	_info_panel.add_child(_job_bar)
 	var bag := TextureRect.new()
 	bag.texture = UiDB.menu_icon("bag")
 	bag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bag.position = Vector2(10, 102)
+	bag.position = Vector2(10, 46)
 	bag.size = Vector2(16, 16)
 	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_info_panel.add_child(bag)
-	_weight_label = UiKit.label(_info_panel, "", 11, "text", Vector2(30, 102))
-	_keping_label = UiKit.label(_info_panel, "", 12, "gold_dk", Vector2(110, 102))
+	_weight_label = UiKit.label(_info_panel, "", 11, "text", Vector2(30, 46))
+	_keping_label = UiKit.label(_info_panel, "", 12, "gold_dk", Vector2(110, 46))
 	_keping_label.size = Vector2(126, 18)
 	_keping_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 	# Menu bar under it.
 	_menu = Control.new()
-	_menu.position = Vector2(8, 142)
+	_menu.position = Vector2(90, 82)
 	_menu.size = Vector2(244, 28)
 	_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_menu)
@@ -805,7 +722,7 @@ func _build() -> void:
 			badge.position = b.position + Vector2(10, -6)
 			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			badge.add_theme_font_size_override("font_size", 10)
+			badge.add_theme_font_size_override("font_size", UiKit.fs(10))
 			badge.add_theme_color_override("font_color", Color.WHITE)
 			var bs := StyleBoxFlat.new()
 			bs.bg_color = Color.html("#d4452f")
@@ -837,22 +754,15 @@ func _build() -> void:
 	UiKit.tiny_button(_minimap_panel, "btn_plus", Vector2(137, 195), _minimap.zoom_in).name = "MapZoomIn"
 	UiKit.tiny_button(_minimap_panel, "btn_minus", Vector2(155, 195), _minimap.zoom_out).name = "MapZoomOut"
 
-	_buff_row = Control.new()
-	_buff_row.size = Vector2(176, 40)
-	_buff_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_buff_row = BuffBar.new()
+	_buff_row.position = Vector2(8, 128)
+	_buff_row.tip_requested.connect(show_tip)
+	_buff_row.tip_hidden.connect(hide_tip)
 	_root.add_child(_buff_row)
 
 	# Quest tracker.
-	_quest_win = Control.new()
-	_quest_win.size = Vector2(200, 74)
-	_quest_win.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_quest_win.visible = false
+	_quest_win = QuestTracker.new()
 	_root.add_child(_quest_win)
-	UiKit.nine(_quest_win, "chat_bg", Vector2.ZERO, Vector2(200, 400)).name = "Bg"
-	_quest_label = UiKit.label(_quest_win, "", 11, "title", Vector2(10, 8))
-	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_quest_label.custom_minimum_size = Vector2(180, 0)
-	_quest_label.size = Vector2(180, 0)
 
 	# Chat box, bottom left.
 	_chat_panel = Control.new()
@@ -867,9 +777,9 @@ func _build() -> void:
 		ps.bg_color = UiDB.color("panel") if t == "Umum" else Color(0.12, 0.07, 0.07, 0.75)
 		ps.set_corner_radius_all(6)
 		pill.add_theme_stylebox_override("panel", ps)
-		var pw: float = 17.0 + t.length() * 6.4
+		var pw: float = 22.0 + t.length() * 7.4
 		pill.position = Vector2(tab_x, 9)
-		pill.size = Vector2(pw, 18)
+		pill.size = Vector2(pw, 20)
 		pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_chat_panel.add_child(pill)
 		var pl := UiKit.label(pill, t, 11, "text" if t == "Umum" else "tip_text")
@@ -884,7 +794,7 @@ func _build() -> void:
 	_chat_log.scroll_following = true
 	_chat_log.bbcode_enabled = false
 	_chat_log.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_chat_log.add_theme_font_size_override("normal_font_size", 12)
+	_chat_log.add_theme_font_size_override("normal_font_size", UiKit.fs(12))
 	_chat_log.get_v_scroll_bar().modulate.a = 0.0
 	_chat_log.add_theme_constant_override("outline_size", 3)
 	_chat_log.add_theme_color_override("font_outline_color", Color.html("#1e1216"))
@@ -904,8 +814,8 @@ func _build() -> void:
 	ss.bg_color = UiDB.color("panel")
 	ss.set_corner_radius_all(6)
 	scope.add_theme_stylebox_override("panel", ss)
-	scope.position = Vector2(12, 152)
-	scope.size = Vector2(56, 18)
+	scope.position = Vector2(10, 151)
+	scope.size = Vector2(64, 20)
 	scope.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chat_panel.add_child(scope)
 	var scope_l := UiKit.label(scope, "Umum ▾", 11, "text")
@@ -913,14 +823,14 @@ func _build() -> void:
 	scope_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	scope_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_chat_input = LineEdit.new()
-	_chat_input.position = Vector2(76, 147)
-	_chat_input.size = Vector2(282, 22)
+	_chat_input.position = Vector2(82, 147)
+	_chat_input.size = Vector2(276, 22)
 	_chat_input.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_chat_input.caret_blink = true
 	_chat_input.set("vertical_alignment", VERTICAL_ALIGNMENT_CENTER)
 	_chat_input.placeholder_text = "Tekan Enter untuk ngobrol"
 	_chat_input.flat = true
-	_chat_input.add_theme_font_size_override("font_size", 12)
+	_chat_input.add_theme_font_size_override("font_size", UiKit.fs(12))
 	_chat_input.add_theme_color_override("font_color", UiDB.color("title"))
 	_chat_input.add_theme_color_override("font_placeholder_color", Color(1, 1, 1, 0.45))
 	_chat_input.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
@@ -1065,7 +975,7 @@ void fragment() {
 	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
 	holder.mouse_filter = Control.MOUSE_FILTER_STOP
 	holder.visible = false
-	var box := UiKit.panel(holder, Vector2.ZERO, Vector2(420, 220), "")
+	var box := UiKit.panel(holder, Vector2.ZERO, Vector2(420, 236), "")
 	box.name = "DeathBox"
 	var sun := Sun.new()
 	sun.position = Vector2(210, 4)
@@ -1084,22 +994,24 @@ void fragment() {
 	istyle.set_corner_radius_all(6)
 	info.add_theme_stylebox_override("panel", istyle)
 	info.position = Vector2(22, 106)
-	info.size = Vector2(376, 30)
+	info.size = Vector2(376, 46)
 	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(info)
-	_death_info = UiKit.label(info, "", 12, "good", Vector2(0, 5))
-	_death_info.size = Vector2(376, 20)
+	_death_info = UiKit.label(info, "", 12, "good", Vector2(10, 0))
+	_death_info.size = Vector2(356, 46)
+	_death_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_death_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var wait_l := UiKit.label(box, "Belum ada rekan di dekatmu.", 11, "muted", Vector2(0, 142))
-	wait_l.size = Vector2(420, 16)
+	_death_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var wait_l := UiKit.label(box, "Belum ada rekan di dekatmu.", 11, "muted", Vector2(0, 158))
+	wait_l.size = Vector2(420, 18)
 	wait_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var revive := UiKit.button(box, "Kembali ke titik simpan", "primary", func() -> void: player.revive())
 	revive.name = "ReviveButton"
-	revive.position = Vector2(22, 166)
+	revive.position = Vector2(22, 186)
 	revive.size = Vector2(210, 34)
 	var wait := UiKit.button(box, "Tunggu bantuan", "normal", func() -> void: add_message("Tidak ada rekan yang bisa menolong. Pilih kembali ke titik simpan."))
 	wait.name = "WaitButton"
-	wait.position = Vector2(244, 166)
+	wait.position = Vector2(244, 186)
 	wait.size = Vector2(154, 34)
 	_root.add_child(holder)
 	return holder
@@ -1131,7 +1043,7 @@ func over_ui(pos: Vector2) -> bool:
 	for w in get_tree().get_nodes_in_group("ui_windows"):
 		if (w as Control).is_visible_in_tree() and (w as Control).get_global_rect().has_point(pos):
 			return true
-	for c: Control in [_minimap_panel, _chat_panel, _hotbar_panel, _quest_win, _choice_win]:
+	for c: Control in [_minimap_panel, _chat_panel, _hotbar_panel, _quest_win, _choice_win, _portrait]:
 		if c != null and c.is_visible_in_tree() and c.get_global_rect().has_point(pos):
 			return true
 	return false
@@ -1168,8 +1080,7 @@ func _layout() -> void:
 	if vp == Vector2.ZERO:
 		vp = get_viewport().get_visible_rect().size
 	place_minimap()
-	_buff_row.position = Vector2(vp.x - 176 - 8, 228)
-	_quest_win.position = Vector2(vp.x - 200 - 8, 284)
+	_quest_win.position = Vector2(vp.x - QuestTracker.WIDTH - 8, 284)
 	_chat_panel.position = Vector2(8, vp.y - 178 - 8)
 	_hotbar_panel.position = Vector2((vp.x - 452) / 2.0, vp.y - 62 - 8)
 	_cast_bar.position = Vector2((vp.x - 200) / 2.0, vp.y - 62 - 30)

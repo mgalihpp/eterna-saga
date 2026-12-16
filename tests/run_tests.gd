@@ -1308,7 +1308,7 @@ func _test_liora_quest_clarity() -> void:
 	await process_frame
 	text = _all_text(d)
 	check(text.contains("Daun Bulbit 2/5") and text.contains("Dari Bulbit"), "quest clarity: the dialog shows progress 2/5 and the source")
-	check(map.hud._quest_win.visible and map.hud._quest_label.text.contains("Daun Bulbit 2/5") and map.hud._quest_label.text.contains("Dari Bulbit"), "quest clarity: the HUD tracker shows 2/5 and the source")
+	check(map.hud._quest_win.visible and map.hud._quest_win.plain_text.contains("Daun Bulbit 2/5") and map.hud._quest_win.plain_text.contains("Dari Bulbit"), "quest clarity: the HUD tracker shows 2/5 and the source")
 	var log := []
 	var grab := func(t: String) -> void: log.append(t)
 	player.message.connect(grab)
@@ -1319,7 +1319,7 @@ func _test_liora_quest_clarity() -> void:
 	player.inventory.add("bulbit_leaf", 2)
 	await process_frame
 	await process_frame
-	check(map.hud._quest_label.text.contains("Lengkap") and _all_text(d).contains("Serahkan Daun untuk Ramuan"), "quest clarity: a full count says to hand in")
+	check(map.hud._quest_win.plain_text.contains("Lengkap") and _all_text(d).contains("Serahkan Daun untuk Ramuan"), "quest clarity: a full count says to hand in")
 	_find_button(d, "Serahkan Daun untuk Ramuan").pressed.emit()
 	await process_frame
 	await process_frame
@@ -1364,6 +1364,7 @@ func _test_liora_shop() -> void:
 	var c1 := player.inventory.count("red_tonic")
 	buy.pressed.emit()
 	check(player.keping == 24 and player.inventory.count("red_tonic") == c1 + 1, "shop dialog: the Beli button buys the first item")
+	check(d._shop_win.get_index() > d._win.get_index(), "shop dialog: buying keeps the shop in front of the NPC dialog")
 	d.set_shop_tab("sell")
 	var sellable := ""
 	for id: String in player.inventory.items:

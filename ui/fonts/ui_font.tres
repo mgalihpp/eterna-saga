@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" load_steps=2 format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/Inter-Variable.ttf" id="1_inter"]
+
+[resource]
+base_font = ExtResource("1_inter")
+variation_opentype = {
+2003265652: 560.0
+}
+spacing_glyph = 1

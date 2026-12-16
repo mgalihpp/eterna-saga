@@ -56,7 +56,7 @@ func build() -> void:
 			slots[slot_id] = s
 			var l := UiKit.label(self, cols[c][i][1], 10, "muted", Vector2(clampf(s.position.x - 12, 8, 278), s.position.y + 40))
 			l.size = Vector2(64, 11)
-			l.add_theme_font_size_override("font_size", 9)
+			l.add_theme_font_size_override("font_size", UiKit.fs(9))
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	summary = UiKit.label(self, "", 11, "muted", Vector2(12, 314))
 	summary.name = "Hint"
@@ -77,7 +77,7 @@ func sync() -> void:
 		s.set_icon(null if item == "" else ItemDB.get_item(item).icon)
 		s.rarity = 0 if item == "" else ItemDB.get_item(item).rarity
 		s.queue_redraw()
-	name_label.text = "Kamu · %s" % SkillDB.job_info(p.job).name
+	name_label.text = "Kamu / %s" % SkillDB.job_info(p.job).name
 	var key := "%s%s" % [p.job, p.gender]
 	if key != _preview_job and p._sheets.has("idle"):
 		_preview_job = key

@@ -113,8 +113,8 @@ func _build_detail() -> void:
 	detail_body.position = d + Vector2(8, 94)
 	detail_body.size = Vector2(174, 206)
 	detail_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	detail_body.add_theme_font_size_override("normal_font_size", 11)
-	detail_body.add_theme_font_size_override("bold_font_size", 11)
+	detail_body.add_theme_font_size_override("normal_font_size", UiKit.fs(11))
+	detail_body.add_theme_font_size_override("bold_font_size", UiKit.fs(11))
 	detail_body.add_theme_color_override("default_color", UiDB.color("text"))
 	add_child(detail_body)
 	detail_minus = UiKit.tiny_button(self, "btn_minus", d + Vector2(8, 308), func() -> void: remove_point(selected))
@@ -161,7 +161,7 @@ func _rebuild() -> void:
 		b.position = Vector2(12 + i * 110, 32)
 		b.size = Vector2(106, 24)
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", 12)
+		b.add_theme_font_size_override("font_size", UiKit.fs(12))
 		b.pressed.connect(show_job.bind(j))
 		b.name = "Tab_" + j
 		_tabs_box.add_child(b)
@@ -189,7 +189,7 @@ func _rebuild() -> void:
 			var why := p.change_job_blocker(kids[k])
 			lock.tooltip_text = "Butuh job %s. %s" % [SkillDB.job_info(kids[k]).name, "Syarat ganti job: " + why if why != "" else "Syarat terpenuhi: tekan tombol Ganti job."]
 			lock.focus_mode = Control.FOCUS_NONE
-			lock.add_theme_font_size_override("font_size", 12)
+			lock.add_theme_font_size_override("font_size", UiKit.fs(12))
 			for st in ["normal", "hover", "pressed", "disabled"]:
 				lock.add_theme_stylebox_override(st, UiKit.box("tab_inactive"))
 			lock.add_theme_color_override("font_disabled_color", UiDB.color("muted"))
@@ -385,7 +385,7 @@ func _refresh_detail() -> void:
 	var kind := "Aktif" if s.type == "active" else "Pasif"
 	if n.quest:
 		kind = "Quest"
-	detail_sub.text = "%s%s" % [kind, "" if str(s.element) in ["", "null", "<null>", "neutral", "netral"] or s.element == null else " · " + str(s.element).capitalize()]
+	detail_sub.text = "%s%s" % [kind, "" if str(s.element) in ["", "null", "<null>", "neutral", "netral"] or s.element == null else " / " + str(s.element).capitalize()]
 	var lvl := plan.level(selected)
 	detail_level.text = "%d/%d" % [lvl, n.max_lv]
 	detail_pips.set_levels(hud.player.skill_level(selected), plan.planned(selected), n.max_lv)
@@ -396,13 +396,13 @@ func _refresh_detail() -> void:
 		text += "[color=%s]🔒 %s[/color]\n\n" % [lc, lock.text]
 	var lines := plan.requirement_lines(selected)
 	if not lines.is_empty():
-		text += "[color=#8a6a5a]Syarat[/color]\n"
+		text += "[color=#6c523f]Syarat[/color]\n"
 		for l in lines:
 			var col := "#2f8a3a" if l.ok else "#b8402a"
 			text += "[color=%s]%s %s%s[/color]\n" % [col, "✓" if l.ok else "✗", l.text, " (%s)" % l.parent_job if l.parent_job != "" else ""]
 	if not (n.required_by as Array).is_empty():
 		var opens: Array = (n.required_by as Array).map(func(x: Variant) -> String: return SkillDB.get_skill(str(x)).name)
-		text += "[color=#8a6a5a]Membuka[/color]\n%s\n" % ", ".join(opens)
+		text += "[color=#6c523f]Membuka[/color]\n%s\n" % ", ".join(opens)
 	text += "\n" + str(s.desc)
 	detail_body.text = text
 	detail_plus.disabled = plan.add_blocker(selected) != ""
@@ -494,7 +494,7 @@ class Grid extends Control:
 		draw_line(Vector2(0, qrow * CELL.y - 3), Vector2(434, qrow * CELL.y - 3), Color.html("#a07c5a"), 1.0)
 		var font := ThemeDB.fallback_font
 		var qt := "Skill quest (0 poin)"
-		draw_string(font, Vector2(430 - font.get_string_size(qt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x, qrow * CELL.y + 8), qt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiDB.color("muted"))
+		draw_string(font, Vector2(430 - font.get_string_size(qt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10)).x, qrow * CELL.y + 8), qt, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(10), UiDB.color("muted"))
 		var met_lines: Array = []
 		var unmet_lines: Array = []
 		for l: Dictionary in tree.lines:

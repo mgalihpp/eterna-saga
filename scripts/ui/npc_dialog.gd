@@ -137,7 +137,9 @@ func _render() -> void:
 		return
 	_win.set_title(npc.display_name)
 	_set_portrait()
-	_win.open()
+	# Only open it once: _render() also runs after every purchase, and re-opening would lift the dialog over the shop.
+	if not _win.visible:
+		_win.open()
 	_text(npc.lines.greet)
 	if npc.has_quest():
 		var q: Dictionary = npc.quest
@@ -230,7 +232,7 @@ func _label(s: String) -> Label:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(WIDTH - 2.0 * UiWindow.PAD - PORTRAIT.x - 18.0, 0)
 	l.add_theme_color_override("font_color", UiDB.color("text"))
-	l.add_theme_font_size_override("font_size", 13)
+	l.add_theme_font_size_override("font_size", UiKit.fs(13))
 	return l
 
 
@@ -242,7 +244,7 @@ func _option(s: String, on_press: Callable) -> void:
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 28)
-	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_font_size_override("font_size", UiKit.fs(13))
 	b.add_theme_constant_override("h_separation", 8)
 	var hi := StyleBoxFlat.new()
 	hi.bg_color = Color(UiDB.color("gold"), 0.6)
@@ -284,7 +286,7 @@ func _build_shop() -> void:
 		var l := Label.new()
 		l.text = pair[0]
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.add_theme_font_size_override("font_size", 12)
+		l.add_theme_font_size_override("font_size", UiKit.fs(12))
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tab.add_child(l)
 		var kind: String = pair[1]

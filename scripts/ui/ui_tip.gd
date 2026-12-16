@@ -26,7 +26,7 @@ func _init() -> void:
 func _line(text: String, size: int, color: Color, wrap := true) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", UiKit.fs(size))
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if wrap:
@@ -60,14 +60,14 @@ func show_tip(data: Dictionary, near: Vector2) -> void:
 	head.add_child(names)
 	var t := Label.new()
 	t.text = str(data.get("title", ""))
-	t.add_theme_font_size_override("font_size", 14)
+	t.add_theme_font_size_override("font_size", UiKit.fs(14))
 	t.add_theme_color_override("font_color", UiDB.color("title"))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	names.add_child(t)
 	if data.get("sub", "") != "":
 		var s := Label.new()
 		s.text = data.sub
-		s.add_theme_font_size_override("font_size", 11)
+		s.add_theme_font_size_override("font_size", UiKit.fs(11))
 		s.add_theme_color_override("font_color", muted)
 		s.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		names.add_child(s)
@@ -77,14 +77,14 @@ func show_tip(data: Dictionary, near: Vector2) -> void:
 		_box.add_child(r)
 		var k := Label.new()
 		k.text = str(row[0])
-		k.add_theme_font_size_override("font_size", 11)
+		k.add_theme_font_size_override("font_size", UiKit.fs(11))
 		k.add_theme_color_override("font_color", muted)
 		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		k.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.add_child(k)
 		var v := Label.new()
 		v.text = str(row[1])
-		v.add_theme_font_size_override("font_size", 11)
+		v.add_theme_font_size_override("font_size", UiKit.fs(11))
 		v.add_theme_color_override("font_color", UiDB.color("gold") if row.size() < 3 else Color.html(row[2]))
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.add_child(v)
