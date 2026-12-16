@@ -128,6 +128,11 @@ func _shortcuts() -> void:
 	check(int(ProjectSettings.get_setting("display/window/size/window_width_override")) == 1920 and int(ProjectSettings.get_setting("display/window/size/window_height_override")) == 1080, "window: the game opens at 1920x1080")
 	check(int(ProjectSettings.get_setting("display/window/size/mode", 0)) == 0 and bool(ProjectSettings.get_setting("display/window/size/resizable", true)), "window: windowed and resizable by default, not fullscreen")
 	check(ProjectSettings.get_setting("display/window/stretch/mode") == "canvas_items" and ProjectSettings.get_setting("display/window/stretch/aspect") == "expand", "window: the UI scales with the window")
+	check(int(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter")) == 2 and GameSettings.smooth, "sharpness: canvas textures default to linear with mipmaps")
+	for path in ["res://assets/sprites/player/vanguard/vanguard_f_atk.png", "res://assets/sprites/monsters/bulbit_idle_s.png", "res://assets/sprites/world/tree_round.svg", "res://assets/sprites/npc/liora.svg", "res://ui/icons/menu/bag.png"]:
+		var img: Image = (load(path) as Texture2D).get_image()
+		check(img.has_mipmaps(), "sharpness: %s has mipmaps, so a downscaled draw stays smooth" % path.get_file())
+	check((load("res://assets/sprites/world/tree_round.svg") as Texture2D).get_width() >= 504 * 3 - 2 and (load("res://assets/sprites/npc/liora.svg") as Texture2D).get_width() >= 200 * 3 - 2, "sharpness: SVG props are rasterized at 3x, then scaled down")
 	_key(KEY_Z, true)
 	check(hud.party_win.visible, "shortcuts: Alt+Z opens the party window")
 	hud._process(0.0)
