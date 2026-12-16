@@ -4,7 +4,7 @@ class_name MonsterDB
 ## "sprite" names a sheet set in MonsterSprites; monsters without one are drawn as a
 ## placeholder "shape". Drops may carry an "amount" (default 1). Optional behavior fields:
 ## knockback_on_hit (tiles), curl_at (HP fraction) + curl_def, flee_at (HP fraction),
-## wander (tiles from home), respawn_sec, boss (orange name). Elements (ElementDB):
+## wander (tiles from home), respawn_sec, boss (orange name), race (skills read it: "plant", "undead" ...). Elements (ElementDB):
 ## element + element_level (1-4) for defense, atk_element for its blows; all default neutral.
 
 const PATH := "res://data/monsters.json"
@@ -20,6 +20,10 @@ static var _monsters: Dictionary = {}
 
 static func get_monster(id: String) -> Dictionary:
 	return _all()[id]
+
+
+static func ids() -> Array:
+	return _all().keys()
 
 
 static func has_monster(id: String) -> bool:
@@ -91,5 +95,7 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"wander": int(r.get("wander", Monster.WANDER_RADIUS)),
 		"respawn_sec": float(r.get("respawn_sec", 0.0)),
 		"boss": bool(r.get("boss", false)),
+		"race": str(r.get("race", "")),
+		"size": str(r.get("size", "small")),
 		"drops": drops,
 	}

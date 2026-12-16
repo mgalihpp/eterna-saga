@@ -173,6 +173,21 @@ func _land() -> void:
 		Skill.ROOT: p.apply_stun(STUN_SEC)
 
 
+## The wind-up is on (the tell); a Redacted Line may cut it short.
+func is_casting() -> bool:
+	return skill != Skill.NONE and _telling
+
+
+func interrupt_cast() -> void:
+	if not is_casting():
+		return
+	_telling = false
+	if is_instance_valid(decal):
+		decal.queue_free()
+	decal = null
+	_end_skill()
+
+
 func _end_skill() -> void:
 	cooldowns[skill] = SKILLS[skill].cd
 	skill = Skill.NONE

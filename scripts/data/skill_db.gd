@@ -8,10 +8,10 @@ const PATH := "res://data/skills/skills_all.json"
 const INDEX_PATH := "res://data/skills/index.json"
 
 ## Design-page element -> ElementDB id. "weapon" and null mean "use the attacker's element" (""),
-## holy and ghost have no counterpart yet so they hit as neutral.
+## holy and ghost are their own pair (each beats the other) outside the five-element ring.
 const ELEMENT_MAP := {
 	"fire": "ember", "water": "arus", "wind": "angin", "earth": "batu", "poison": "spora",
-	"neutral": "netral", "holy": "netral", "ghost": "netral", "weapon": "",
+	"neutral": "netral", "holy": "holy", "ghost": "ghost", "weapon": "",
 }
 ## The first learnable skill of a fresh Fledgling gates changing job at this level.
 const BASIC_TRAINING := "fl_basic_training"
@@ -92,6 +92,52 @@ static func level_value(id: String, key: String, lv: int) -> float:
 	if arr.is_empty():
 		return 0.0
 	return float(arr[clampi(lv - 1, 0, arr.size() - 1)])
+
+
+## One entry of a per-level array (clamped to the last), or the value itself when it is not an array.
+static func pick(v: Variant, lv: int) -> Variant:
+	if v is Array:
+		return v[clampi(lv - 1, 0, v.size() - 1)] if not v.is_empty() else 0.0
+	return v
+
+
+## The numeric modifiers of the skill's "buff" block at one level: key -> float. Text entries
+## (weapon_element) are left out, see buff_text().
+static func buff_stats(id: String, lv: int) -> Dictionary:
+	var out := {}
+	var b: Variant = get_skill(id).buff
+	if not b is Dictionary:
+		return out
+	for key: String in b.get("stats", {}):
+		var v: Variant = pick(b.stats[key], lv)
+		if v is float or v is int:
+			out[key] = float(v)
+	return out
+
+
+## A text entry of the "buff" block at one level ("weapon_element" -> "fire"), or "".
+static func buff_text(id: String, key: String, lv: int) -> String:
+	var b: Variant = get_skill(id).buff
+	if not b is Dictionary or not b.get("stats", {}).has(key):
+		return ""
+	var v: Variant = pick(b.stats[key], lv)
+	return v if v is String else ""
+
+
+## Seconds the buff lasts at a level: the buff block's dur_ms, else the skill's own.
+static func dur_sec(id: String, lv: int) -> float:
+	var b: Variant = get_skill(id).buff
+	if b is Dictionary and b.has("dur_ms"):
+		return float(pick(b.dur_ms, lv)) / 1000.0
+	return level_value(id, "dur_ms", lv) / 1000.0
+
+
+## {type, chance, dur_ms} of the skill's status at a level, or {} when it has none.
+static func status_at(id: String, lv: int) -> Dictionary:
+	var st: Variant = get_skill(id).status
+	if not st is Dictionary:
+		return {}
+	return {"type": str(st.type), "chance": float(pick(st.chance, lv)), "dur_ms": float(pick(st.get("dur_ms", 0), lv))}
 
 
 ## The numbers one cast needs at a given skill level.

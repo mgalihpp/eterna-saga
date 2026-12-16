@@ -1,0 +1,209 @@
+{
+	"vo_quickstep_benison": {
+		"hp": 15
+	},
+	"ar_granite_hex": {
+		"items": {
+			"ember_shard": 1
+		}
+	},
+	"ar_glass_sanctum": {
+		"items": {
+			"azure_prism": 1
+		}
+	},
+	"vo_sanctum_gate": {
+		"items": {
+			"azure_votive_shard": 1
+		}
+	},
+	"lm_erasure_script": {
+		"items": {
+			"amber_prism": 1
+		}
+	},
+	"lm_kindle_inscription": {
+		"items": {
+			"kindling_ink": 1
+		}
+	},
+	"lm_tide_inscription": {
+		"items": {
+			"tidewater_ink": 1
+		}
+	},
+	"lm_gale_inscription": {
+		"items": {
+			"galeleaf_ink": 1
+		}
+	},
+	"lm_loam_inscription": {
+		"items": {
+			"loam_ink": 1
+		}
+	},
+	"lm_codex_field": {
+		"items": {
+			"amber_prism": 1
+		}
+	},
+	"lm_blank_page": {
+		"items": {
+			"azure_prism": 1,
+			"amber_prism": 1
+		}
+	},
+	"lm_wild_footnote": {
+		"items": {
+			"amber_prism": 2
+		}
+	},
+	"lm_essence_rewrite": {
+		"any_of": [
+			"kindling_ink",
+			"tidewater_ink",
+			"galeleaf_ink",
+			"loam_ink"
+		]
+	},
+	"bm_slipcoil_trap": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_bramble_clamp": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_stonejolt_mine": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_whirlgust_charge": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_frostjaw_trap": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_drowsedust_pod": {
+		"items": {
+			"snare_kit": 1
+		}
+	},
+	"bm_cinderburst_cache": {
+		"items": {
+			"snare_kit": 2
+		}
+	},
+	"or_fontkissed_arms": {
+		"items": {
+			"font_water_vial": 1
+		}
+	},
+	"or_garden_of_solace": {
+		"items": {
+			"azure_votive_shard": 1
+		}
+	},
+	"or_bastion_bloom": {
+		"items": {
+			"azure_votive_shard": 1
+		}
+	},
+	"or_lattice_of_absolution": {
+		"items": {
+			"azure_votive_shard": 1
+		}
+	},
+	"as_inner_inferno": {
+		"pearls": 5
+	},
+	"as_bronze_lotus": {
+		"pearls": 5
+	},
+	"as_palm_snare": {
+		"pearls": 1
+	},
+	"as_shadowless_stride": {
+		"pearls": 1,
+		"free_with": "as_inner_inferno"
+	},
+	"as_pearl_volley": {
+		"pearls_per_level": true
+	},
+	"as_marrow_palm": {
+		"pearls": 1
+	},
+	"as_skyward_breaker": {
+		"pearls": 1
+	},
+	"as_sundering_zenith": {
+		"pearls": 5
+	},
+	"as_thunderclap_palm": {
+		"hp": 10
+	},
+	"fw_ore_smelting": {
+		"keep": {
+			"pocket_furnace": 1
+		}
+	},
+	"fw_field_mending": {
+		"items": {
+			"iron_bar": 1
+		}
+	},
+	"ap_alembic_brewing": {
+		"keep": {
+			"mixing_bowl": 1,
+			"recipe_book": 1
+		}
+	},
+	"ap_blisterbloat_orb": {
+		"items": {
+			"bloat_bottle": 1
+		}
+	},
+	"ap_gleamcoat_mail": {
+		"items": {
+			"gleam_lacquer_tin": 1
+		}
+	},
+	"ap_gleamcoat_blade": {
+		"items": {
+			"gleam_lacquer_tin": 1
+		}
+	},
+	"ap_cinderpot_toss": {
+		"items": {
+			"cinderpot": 1
+		}
+	},
+	"ap_sprout_sentries": {
+		"items": {
+			"sprout_jar": 1
+		}
+	},
+	"ap_vial_familiar": {
+		"items": {
+			"slime_seed": 1
+		},
+		"first_time_only": true
+	},
+	"sh_miasma_patch": {
+		"items": {
+			"crimson_shardstone": 1
+		}
+	},
+	"sh_plague_brand": {
+		"items": {
+			"crimson_shardstone": 1
+		}
+	}
+}

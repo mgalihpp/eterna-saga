@@ -16,6 +16,7 @@
 		"job_exp": 8,
 		"color": "#73bfff",
 		"element": "arus",
+		"race": "formless",
 		"shape": "blob",
 		"drops": [
 			{
@@ -49,6 +50,7 @@
 		"job_exp": 10,
 		"color": "#73cc4c",
 		"element": "spora",
+		"race": "insect",
 		"shape": "worm",
 		"drops": [
 			{
@@ -82,6 +84,7 @@
 		"job_exp": 14,
 		"color": "#ebd9b2",
 		"element": "angin",
+		"race": "brute",
 		"shape": "rabbit",
 		"drops": [
 			{
@@ -115,6 +118,7 @@
 		"job_exp": 20,
 		"color": "#b25940",
 		"element": "batu",
+		"race": "brute",
 		"element_level": 2,
 		"shape": "boar",
 		"aggressive": true,
@@ -152,6 +156,7 @@
 		"job_exp": 9,
 		"color": "#7cc35a",
 		"element": "spora",
+		"race": "plant",
 		"sprite": "bulbit",
 		"drops": [
 			{
@@ -181,6 +186,7 @@
 		"job_exp": 11,
 		"color": "#f2f0e6",
 		"element": "angin",
+		"race": "brute",
 		"element_level": 2,
 		"sprite": "fluffle",
 		"knockback_on_hit": 1,
@@ -212,6 +218,7 @@
 		"job_exp": 18,
 		"color": "#a89a80",
 		"element": "batu",
+		"race": "formless",
 		"element_level": 3,
 		"sprite": "pebbloc",
 		"curl_at": 0.5,
@@ -240,6 +247,7 @@
 		"job_exp": 15,
 		"color": "#e8a040",
 		"element": "angin",
+		"race": "brute",
 		"sprite": "chirpkin",
 		"aggressive": true,
 		"aggro_range": 3,
@@ -273,6 +281,7 @@
 		"job_exp": 400,
 		"color": "#5d7a3a",
 		"element": "spora",
+		"race": "plant",
 		"element_level": 2,
 		"atk_element": "spora",
 		"sprite": "mossback",

@@ -33,5 +33,15 @@
 		"name": "Arus",
 		"color": "#3a8cff",
 		"beats": "ember"
+	},
+	"holy": {
+		"name": "Suci",
+		"color": "#fff3a0",
+		"beats": "ghost"
+	},
+	"ghost": {
+		"name": "Hantu",
+		"color": "#b9a2ff",
+		"beats": "holy"
 	}
 }

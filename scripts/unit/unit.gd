@@ -8,6 +8,15 @@ extends Node2D
 signal step_finished(cell: Vector2i)
 signal died(unit: Unit)
 signal hp_changed(unit: Unit)
+## Buffs or statuses came or went: the Player recalculates its numbers.
+signal buffs_changed
+
+## Timed statuses that stop a unit from acting (the unit still takes hits).
+const DISABLING: Array[String] = ["stun", "freeze", "stone", "sleep"]
+## Statuses a boss shrugs off.
+const STATUS_NAMES: Array[String] = ["stun", "freeze", "stone", "sleep", "poison", "bleed", "blind", "confuse", "silence"]
+## Seconds a hit that damaged this unit still counts as "recent" (bosses see through Lie Still).
+const RECENT_HIT_SEC := 5.0
 
 const DIR_NAMES: Array[String] = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
 
@@ -46,6 +55,22 @@ var atk_element := ElementDB.NEUTRAL
 var def_element := ElementDB.NEUTRAL
 var def_element_level := 1
 
+## What the unit is: "" (plain), "undead", "demon", "insect", "plant", "brute", "dragon" ... Skills read it.
+var race := ""
+## "small", "medium" or "large": weapon size penalties read it.
+var body_size := "small"
+## Buff id -> Buff. See Buff and mod().
+var buffs: Dictionary[String, Buff] = {}
+## Timed statuses: name (STATUS_NAMES) -> seconds left. Stun keeps its own timer in _stun_t.
+var statuses: Dictionary[String, float] = {}
+## Seconds the unit may not walk (a snare), though it can still fight.
+var _root_t := 0.0
+## Seconds since the engine started at the last damage taken, for the "hit within 5 s" rules.
+var last_damaged_sec := -1000.0
+var _dot_t := 0.0
+## Element and level to give back when stone wears off.
+var _stone_prev: Array = []
+
 var _moving := false
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
@@ -76,6 +101,8 @@ func teleport_to(target_cell: Vector2i) -> void:
 
 ## new_path comes from AStarGrid2D.get_id_path(cell, goal); its first entry is the current cell.
 func walk(new_path: Array[Vector2i]) -> void:
+	if is_rooted():
+		return
 	path = new_path.slice(1)
 	if not _moving:
 		_start_next_step(0.0)
@@ -96,7 +123,7 @@ func is_moving() -> bool:
 
 
 func is_alive_target(u: Unit) -> bool:
-	return u != null and is_instance_valid(u) and not u.dead
+	return u != null and is_instance_valid(u) and not u.dead and (u.targetable_by(self) if self is Monster else true)
 
 
 func in_attack_range(other: Unit) -> bool:
@@ -111,7 +138,7 @@ func in_range(other: Unit, tiles: int) -> bool:
 
 ## One frame of "go hit that unit": walk next to it, then swing every attack_delay_ms.
 func update_attack(other: Unit) -> void:
-	if is_stunned():
+	if is_stunned() or has_status("confuse"):
 		return
 	if in_attack_range(other):
 		path.clear()  # Finish the current step, then stand still and fight.
@@ -127,11 +154,11 @@ func update_attack(other: Unit) -> void:
 
 ## Magic ATK range for magic skills. Monsters have no INT, so they use their plain ATK.
 func matk_min() -> int:
-	return atk_min
+	return int(atk_min * (1.0 + mod("int_pct") / 100.0))
 
 
 func matk_max() -> int:
-	return atk_max
+	return int(atk_max * (1.0 + mod("int_pct") / 100.0))
 
 
 ## Turn toward a grid cell without moving.
@@ -139,13 +166,18 @@ func face_cell(c: Vector2i) -> void:
 	_face(c - cell)
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
 	if dead:
 		return
 	var head := position + Vector2(0, head_y)
 	if is_miss:
 		map.spawn_text(head, miss_text, Color(0.8, 0.8, 1.0))
 		return
+	if amount > 0:
+		last_damaged_sec = Time.get_ticks_msec() / 1000.0
+		if statuses.has("sleep") and not over_time:
+			statuses.erase("sleep")
+			buffs_changed.emit()
 	hp = maxi(hp - amount, 0)
 	_flash = 0.15
 	map.spawn_text(head, str(amount) + ("!" if is_crit else ""), Color(1, 0.85, 0.2) if is_crit else Color.WHITE, 1.4 if is_crit else 1.0)
@@ -161,11 +193,240 @@ func _die(_killer: Unit) -> void:
 	path.clear()
 	_stun_t = 0.0
 	_slow_t = 0.0
+	if statuses.has("stone"):
+		_end_status("stone")
+	statuses.clear()
+	strip_buffs(["buff", "debuff", "toggle"])
 	died.emit(self)
 
 
+## True while the unit cannot act: stunned, frozen, turned to stone or asleep.
 func is_stunned() -> bool:
-	return _stun_t > 0.0
+	if _stun_t > 0.0:
+		return true
+	for st in DISABLING:
+		if statuses.get(st, 0.0) > 0.0:
+			return true
+	return false
+
+
+func has_status(status: String) -> bool:
+	return (_stun_t > 0.0 if status == "stun" else statuses.get(status, 0.0) > 0.0)
+
+
+## Whether a status can land at all: the dead, and bosses, resist every status.
+func status_immune(_status: String) -> bool:
+	return dead
+
+
+## Puts a status on the unit for `sec` seconds; false when it is immune. Poison and bleed hurt
+## over time, sleep ends on damage, blind cuts HIT and FLEE, silence blocks skills, confuse
+## makes a monster wander. `from` gets the credit for the damage.
+func apply_status(status: String, sec: float, from: Unit = null) -> bool:
+	if dead or sec <= 0.0 or status_immune(status):
+		return false
+	if status == "stun":
+		apply_stun(sec)
+		return true
+	if not status in STATUS_NAMES:
+		return false
+	statuses[status] = maxf(statuses.get(status, 0.0), sec)
+	if status in ["freeze", "stone", "sleep"]:
+		path.clear()
+	if status == "stone" and _stone_prev.is_empty():
+		_stone_prev = [def_element, def_element_level]
+		def_element = "batu"
+		def_element_level = 1
+	if from != null:
+		set_meta("status_from", from)
+	if map != null:
+		map.spawn_text(position + Vector2(0, head_y - 12.0), STATUS_TEXT.get(status, status), STATUS_COLOR.get(status, Color.WHITE))
+	buffs_changed.emit()
+	return true
+
+
+func clear_status(status: String) -> void:
+	if status == "stun":
+		_stun_t = 0.0
+	else:
+		statuses.erase(status)
+		_end_status(status)
+	buffs_changed.emit()
+
+
+func clear_statuses(which: Array) -> int:
+	var n := 0
+	for st: String in which:
+		if has_status(st):
+			clear_status(st)
+			n += 1
+	return n
+
+
+# --- buffs ---------------------------------------------------------------------
+
+func add_buff(b: Buff) -> void:
+	buffs[b.id] = b
+	buffs_changed.emit()
+
+
+func remove_buff(id: String) -> bool:
+	var b: Buff = buffs.get(id)
+	var had := buffs.erase(id)
+	if had:
+		SkillBuffs.on_ended(self, b)
+		buffs_changed.emit()
+	return had
+
+
+func has_buff(id: String) -> bool:
+	return buffs.has(id)
+
+
+func get_buff(id: String) -> Buff:
+	return buffs.get(id)
+
+
+## Sum of one modifier key over every buff, debuff and toggle on the unit.
+func mod(key: String) -> float:
+	var total := 0.0
+	for id in buffs:
+		total += buffs[id].mod(key)
+	return total
+
+
+## Removes every buff of the kinds given ("buff", "debuff"); returns how many went.
+func strip_buffs(kinds: Array) -> int:
+	var gone: Array[String] = []
+	for id in buffs:
+		if buffs[id].kind in kinds:
+			gone.append(id)
+	for id in gone:
+		var ended: Buff = buffs[id]
+		buffs.erase(id)
+		SkillBuffs.on_ended(self, ended)
+	if not gone.is_empty():
+		buffs_changed.emit()
+	return gone.size()
+
+
+## Hits the unit may still ignore a flinch for (Unbowed Stance); spends one when `spend`.
+func _tick_buffs(delta: float) -> void:
+	var gone: Array[String] = []
+	for id in buffs:
+		var b: Buff = buffs[id]
+		b.left -= delta
+		if b.left <= 0.0 or b.count == 0:
+			gone.append(id)
+	for id in gone:
+		var ended: Buff = buffs[id]
+		buffs.erase(id)
+		SkillBuffs.on_ended(self, ended)
+		_on_buff_ended(id)
+	if not gone.is_empty():
+		buffs_changed.emit()
+	var changed := false
+	for st in statuses.keys():
+		statuses[st] -= delta
+		if statuses[st] <= 0.0:
+			statuses.erase(st)
+			_end_status(st)
+			changed = true
+	_root_t = maxf(_root_t - delta, 0.0)
+	if not statuses.is_empty():
+		_dot_t += delta
+		if _dot_t >= 1.0:
+			_dot_t -= 1.0
+			_status_tick()
+	else:
+		_dot_t = 0.0
+	if changed:
+		buffs_changed.emit()
+
+
+func _end_status(status: String) -> void:
+	if status == "stone" and not _stone_prev.is_empty():
+		def_element = _stone_prev[0]
+		def_element_level = _stone_prev[1]
+		_stone_prev = []
+
+
+## A buff ran out by itself (override for per-buff goodbyes).
+func _on_buff_ended(_id: String) -> void:
+	pass
+
+
+## One second of poison, bleed or stone: a slice of max HP, which may kill a monster.
+func _status_tick() -> void:
+	var from: Unit = get_meta("status_from") if has_meta("status_from") and is_instance_valid(get_meta("status_from")) else null
+	for st in ["poison", "bleed"]:
+		if statuses.get(st, 0.0) > 0.0 and not dead:
+			var amount := maxi(int(max_hp * (0.02 if st == "poison" else 0.015)), 1)
+			if self is Player:
+				amount = mini(amount, maxi(hp - 1, 0))
+			if amount > 0:
+				take_hit(from, amount, false, false, "", true)
+	if statuses.get("stone", 0.0) > 0.0 and not dead and hp > max_hp * 0.25:
+		hp = maxi(hp - maxi(int(max_hp * 0.01), 1), int(max_hp * 0.25))
+		hp_changed.emit(self)
+
+
+## True while a snare or a lock keeps the unit from walking.
+func is_rooted() -> bool:
+	return _root_t > 0.0
+
+
+func root(sec: float) -> void:
+	if dead:
+		return
+	_root_t = maxf(_root_t, sec)
+	path.clear()
+
+
+## Hit and flee after buffs and blindness.
+func hit_now() -> float:
+	return hit + mod("hit") - (25.0 if has_status("blind") else 0.0)
+
+
+func flee_now() -> float:
+	return flee + mod("flee") - (10.0 if has_status("blind") else 0.0) + (flee * mod("agi_pct") / 100.0 if not self is Player else 0.0)
+
+
+## DEF after percent buffs and debuffs.
+func def_now() -> int:
+	var pct := mod("def_pct") + mod("soft_def_pct") + (0.0 if self is Player else mod("vit_pct"))
+	return maxi(int(def * (1.0 + pct / 100.0)) + int(mod("def_soft")), 0)
+
+
+## Multiplier on every blow from percent ATK buffs and debuffs.
+func atk_mult_now() -> float:
+	return maxf(1.0 + mod("atk_pct") / 100.0, 0.0)
+
+
+func atk_flat_now() -> int:
+	return int(mod("atk"))
+
+
+## Milliseconds between auto attacks after ASPD buffs and debuffs.
+func attack_delay_now() -> float:
+	return attack_delay_ms / clampf(1.0 + mod("aspd_pct") / 100.0, 0.2, 4.0)
+
+
+## A debuff or buff's walk speed change, folded into step_time_factor().
+func move_factor() -> float:
+	return 1.0 / clampf(1.0 + (mod("move_pct") + mod("move_speed_pct")) / 100.0, 0.2, 4.0)
+
+
+## Whether this unit can be picked as a target by `by` right now (Lie Still, hiding).
+func targetable_by(by: Unit) -> bool:
+	if dead:
+		return false
+	if has_buff("fl_lie_still") or has_buff("pw_dusk_burrow") or has_buff("sh_umbral_veil"):
+		if has_buff("fl_lie_still"):
+			return by is Monster and (by as Monster).boss and Time.get_ticks_msec() / 1000.0 - last_damaged_sec < RECENT_HIT_SEC
+		var m := by as Monster
+		return m != null and (m.boss or m.race in ["insect", "demon"])
+	return true
 
 
 func apply_stun(sec: float) -> void:
@@ -176,6 +437,17 @@ func apply_stun(sec: float) -> void:
 
 
 ## Walk speed drops by pct (0.3 = 30% slower) for sec seconds.
+const STATUS_TEXT := {
+	"freeze": "Beku!", "stone": "Batu!", "sleep": "Tidur!", "poison": "Racun!", "bleed": "Berdarah!",
+	"blind": "Buta!", "confuse": "Bingung!", "silence": "Bisu!",
+}
+const STATUS_COLOR := {
+	"freeze": Color(0.6, 0.9, 1.0), "stone": Color(0.7, 0.7, 0.7), "sleep": Color(0.7, 0.7, 1.0),
+	"poison": Color(0.7, 0.4, 0.9), "bleed": Color(1, 0.3, 0.3), "blind": Color(0.5, 0.5, 0.5),
+	"confuse": Color(1, 0.7, 0.9), "silence": Color(0.8, 0.8, 0.8),
+}
+
+
 func apply_slow(pct: float, sec: float) -> void:
 	if dead:
 		return
@@ -190,13 +462,13 @@ func is_slowed() -> bool:
 
 ## How much longer each step takes right now (1.0 = normal).
 func step_time_factor() -> float:
-	return 1.0 / (1.0 - _slow_pct) if is_slowed() else 1.0
+	return (1.0 / (1.0 - _slow_pct) if is_slowed() else 1.0) * move_factor()
 
 
 ## Shoves the unit up to `tiles` cells along grid direction dir (each axis -1, 0 or 1),
 ## stopping in front of the first blocked cell. Cancels its walk. Returns the cells moved.
 func knockback(dir: Vector2i, tiles: int) -> int:
-	if dead or dir == Vector2i.ZERO:
+	if dead or dir == Vector2i.ZERO or (is_rooted() and has_buff("ol_lockstep_duel_lock")):
 		return 0
 	var dest := cell
 	for i in tiles:
@@ -223,9 +495,29 @@ func slide_to(dest: Vector2i, ms: float) -> void:
 
 func _attack(other: Unit) -> void:
 	_face(other.cell - cell)
-	_attack_cd = attack_delay_ms
+	_attack_cd = attack_delay_now()
 	_lunge = (other.position - position).normalized() * 10.0
 	Combat.resolve(self, other)
+
+
+## Extra true damage each of this unit's blows carries (Chi Pearls); it also lands on a miss.
+func pearl_damage() -> int:
+	return 0
+
+
+## Damage factor from weapon vs. the defender's size (an axe against a small monster).
+func size_factor(_defender: Unit) -> float:
+	return 1.0
+
+
+## Damage factor for a blow of this element (field and weapon buffs).
+func element_boost(_element: String) -> float:
+	return 1.0
+
+
+## A blow of this unit just landed for `dmg` (steal habits, weapon wear ...).
+func on_blow_landed(_defender: Unit, _dmg: int, _skill: bool) -> void:
+	pass
 
 
 ## Subclasses put their per-frame brain here.
@@ -239,7 +531,8 @@ func _process(delta: float) -> void:
 	_flash = maxf(_flash - delta, 0.0)
 	_stun_t = maxf(_stun_t - delta, 0.0)
 	_slow_t = maxf(_slow_t - delta, 0.0)
-	if not _moving and not path.is_empty() and not is_stunned():
+	_tick_buffs(delta)
+	if not _moving and not path.is_empty() and not is_stunned() and not is_rooted():
 		_start_next_step(0.0)  # Resume a walk that a stun held back.
 	if _moving:
 		_elapsed += delta * 1000.0
@@ -253,7 +546,7 @@ func _process(delta: float) -> void:
 
 
 func _start_next_step(carry_ms: float) -> void:
-	if path.is_empty() or is_stunned():
+	if path.is_empty() or is_stunned() or is_rooted():
 		return
 	var next: Vector2i = path.pop_front()
 	var step := next - cell

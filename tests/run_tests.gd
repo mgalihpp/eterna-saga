@@ -39,6 +39,7 @@ func _run() -> void:
 	await _test_save_is_per_map()
 	await _test_grassland_spawns()
 	_test_element_table()
+	_test_holy_ghost()
 	await _test_element_damage()
 	await _test_element_data()
 	await _test_ember_strike()
@@ -59,6 +60,7 @@ func _run() -> void:
 	await _test_liora_quest_clarity()
 	await _test_liora_shop()
 	await _test_keping_quest_save()
+	await load("res://tests/skill_handler_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -590,6 +592,24 @@ func _test_element_table() -> void:
 	check(ring_ok and beaten.size() == ElementDB.all_ids().size() - 1, "element: every non-neutral element is beaten by exactly one element")
 
 
+func _test_holy_ghost() -> void:
+	check(ElementDB.has("holy") and ElementDB.has("ghost") and ElementDB.name_of("holy") == "Suci" and ElementDB.name_of("ghost") == "Hantu", "element: holy (Suci) and ghost (Hantu) exist")
+	check(is_equal_approx(ElementDB.multiplier("holy", "ghost"), 1.4) and is_equal_approx(ElementDB.multiplier("ghost", "holy"), 1.4), "element: holy and ghost each hit the other for x1.4")
+	check(is_equal_approx(ElementDB.multiplier("holy", "ghost", 4), 1.1) and ElementDB.multiplier("holy", "holy") == 1.0, "element: the bonus shrinks with the level and holy on holy is x1.0")
+	var others := ["ember", "spora", "angin", "batu", "arus", "netral"]
+	var untouched := true
+	for o in others:
+		untouched = untouched and ElementDB.multiplier("holy", o) == 1.0 and ElementDB.multiplier(o, "holy") == 1.0 and ElementDB.multiplier("ghost", o) == 1.0 and ElementDB.multiplier(o, "ghost") == 1.0
+	check(untouched, "element: holy and ghost are neutral against the five-ring and neutral")
+	check(is_equal_approx(ElementDB.multiplier("ember", "spora"), 1.4) and is_equal_approx(ElementDB.multiplier("spora", "ember"), 0.6) and is_equal_approx(ElementDB.multiplier("arus", "ember"), 1.4), "element: the five-element ring keeps its multipliers")
+	var skill_ids_ok := true
+	for id: String in SkillDB.all_ids():
+		var e: Variant = SkillDB.get_skill(id).element
+		if e != null and str(e) in ["holy", "ghost"]:
+			skill_ids_ok = skill_ids_ok and SkillDB.element_id(e) == str(e)
+	check(skill_ids_ok, "element: holy and ghost skills hit with their own element")
+
+
 ## Damage through the real Combat code: exact numbers with ATK fixed at 20 and DEF 0.
 func _test_element_damage() -> void:
 	_delete_save()
@@ -648,7 +668,7 @@ func _test_ember_strike() -> void:
 	check(SkillDB.has_skill(EMBER) and SkillDB.element_id(SkillDB.get_skill(EMBER).element) == "ember", "skill data: fire maps to the ember element")
 	check(SkillDB.at_level(PS, 1).element == "", "skill data: Ironfall Strike (element weapon) uses the weapon element")
 	check(SkillDB.element_id("water") == "arus" and SkillDB.element_id("wind") == "angin" and SkillDB.element_id("earth") == "batu" and SkillDB.element_id("poison") == "spora", "skill data: water/wind/earth/poison map to arus/angin/batu/spora")
-	check(SkillDB.element_id("neutral") == "netral" and SkillDB.element_id("holy") == "netral" and SkillDB.element_id("ghost") == "netral" and SkillDB.element_id(null) == "", "skill data: neutral, holy, ghost are neutral; null is the weapon's")
+	check(SkillDB.element_id("neutral") == "netral" and SkillDB.element_id("holy") == "holy" and SkillDB.element_id("ghost") == "ghost" and SkillDB.element_id(null) == "", "skill data: neutral stays neutral, holy and ghost are their own elements; null is the weapon's")
 	player.job = "arcanist"
 	player.gain_exp(0, player.job_exp_to_next())
 	check(player.learn_skill(EMBER), "learn Cinder Lance with a skill point")
@@ -712,7 +732,7 @@ func _test_skill_data() -> void:
 			twice.append(h)
 	check(unclassified.is_empty(), "skills: every handler is classified %s" % [unclassified])
 	check(dead_names.is_empty() and twice.is_empty(), "skills: no handler listed twice or listed but unused %s %s" % [dead_names, twice])
-	check(SkillCaster.support_of("magic_hit") == "active" and SkillCaster.support_of("passive_stat") == "passive" and SkillCaster.support_of("trap") == "unsupported", "skills: support_of tells active, passive and unsupported apart")
+	check(SkillCaster.support_of("magic_hit") == "active" and SkillCaster.support_of("passive_stat") == "passive" and SkillCaster.support_of("trap") == "active" and SkillCaster.support_of("nonsense") == "unsupported", "skills: support_of tells active, passive and unsupported apart")
 	# Effects and decals: every skill points at sheets that exist and have the size fx.json says.
 	check(SkillFx.all_ids().size() == 330, "fx: 330 effects in fx.json (%d)" % SkillFx.all_ids().size())
 	var missing := []
@@ -850,9 +870,9 @@ func _test_skill_rules() -> void:
 	player.set_gear("shield", false)
 	check(not player.has_gear("shield"), "rules: gear comes off")
 	check(player.caster.blocker("vg_blade_discipline").contains("belum dipelajari") and player.caster.blocker("fl_basic_training") != "", "rules: unlearned and passive skills cannot be cast")
-	player.skill_levels["vg_unbowed_stance"] = 1
+	player.skill_levels["fw_edgecraft"] = 1
 	var sp_before := player.sp
-	check(player.caster.blocker("vg_unbowed_stance").contains("belum didukung") and not player.caster.begin("vg_unbowed_stance") and player.sp == sp_before, "rules: an unsupported handler refuses and costs nothing")
+	check(player.caster.blocker("fw_edgecraft").contains("pasif") and not player.caster.begin("fw_edgecraft") and player.sp == sp_before, "rules: a passive skill (even with an active handler) refuses and costs nothing")
 	player.set_gear("shield", true)
 	player.sp = 0
 	check(player.caster.blocker("tp_rampart_slam").contains("SP"), "rules: no SP, no cast")
@@ -1014,8 +1034,8 @@ func _test_skill_targeting() -> void:
 	check(player.queued_skill.is_empty() and (player.caster.is_casting() or player.caster.global_ms > 0.0), "targeting: the player walked into range and cast it")
 	player.caster.cancel()
 	var sp := player.sp
-	map.request_skill("vg_unbowed_stance")
-	check(player.sp == sp and not player.caster.is_casting(), "targeting: an unsupported skill does nothing")
+	map.request_skill("fw_edgecraft")
+	check(player.sp == sp and not player.caster.is_casting(), "targeting: a passive skill does nothing")
 
 
 func _test_fx_nodes() -> void:
@@ -1303,7 +1323,7 @@ func _test_liora_quest_clarity() -> void:
 ## Buying and selling at Liora's shop, including the no-money and full-bag cases.
 func _test_liora_shop() -> void:
 	var npc := _liora()
-	check(npc.shop.size() == 3 and npc.shop[0].item == "red_tonic" and npc.shop[0].price == 40, "shop: Liora sells Tonik Merah for 40")
+	check(npc.shop.size() >= 3 and npc.shop[0].item == "red_tonic" and npc.shop[0].price == 40, "shop: Liora sells Tonik Merah for 40")
 	var c0 := player.inventory.count("red_tonic")
 	player.keping = 39
 	check(not player.buy_item("red_tonic", 40) and player.keping == 39 and player.inventory.count("red_tonic") == c0, "shop: 39 Keping cannot buy a 40 tonic")

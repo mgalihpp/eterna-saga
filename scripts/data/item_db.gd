@@ -19,6 +19,14 @@ static func has_item(id: String) -> bool:
 	return _all().has(id)
 
 
+static func all_ids() -> Array:
+	return _all().keys()
+
+
+static func is_unidentified(id: String) -> bool:
+	return not get_item(id).appraise.is_empty()
+
+
 static func is_usable(id: String) -> bool:
 	return get_item(id).type == Type.USABLE
 
@@ -39,6 +47,8 @@ static func _parse(r: Dictionary) -> Dictionary:
 		"desc": str(r.get("desc", "")),
 		## Keping an NPC pays for one of this item. 0 = cannot be sold.
 		"sell": maxi(int(r.get("sell", 0)), 0),
+		## [{item, chance}] an unidentified item turns into (Jeweler's Squint). Empty = nothing to appraise.
+		"appraise": r.get("appraise", []),
 	}
 	if r.has("heal_hp"):
 		item.heal_hp = int(r.heal_hp)

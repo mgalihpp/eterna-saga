@@ -87,6 +87,8 @@ func setup(data: Dictionary) -> void:
 	wander_radius = data.get("wander", WANDER_RADIUS)
 	respawn_sec = data.get("respawn_sec", 0.0)
 	boss = data.get("boss", false)
+	race = str(data.get("race", ""))
+	body_size = "large" if boss else str(data.get("size", "small"))
 	knockback_on_hit = data.get("knockback_on_hit", 0)
 	curl_at = data.get("curl_at", 0.0)
 	curl_def = data.get("curl_def", 0)
@@ -97,6 +99,21 @@ func setup(data: Dictionary) -> void:
 	hp = max_hp
 	_think = randf_range(0.5, 3.0)
 	_bob = randf() * TAU
+
+
+## Bosses shrug off every status.
+func status_immune(status: String) -> bool:
+	return super(status) or boss
+
+
+## A monster that is winding up a skill (the boss telegraph). Subclasses say so.
+func is_casting() -> bool:
+	return false
+
+
+## Ends the wind-up without landing it.
+func interrupt_cast() -> void:
+	pass
 
 
 func has_sprite() -> bool:
@@ -115,8 +132,8 @@ func pick_radius() -> float:
 	return maxf(MovementMap.PICK_RADIUS, minf(c.x, c.y) * 0.45)
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
-	super(attacker, amount, is_crit, is_miss, miss_text)
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
+	super(attacker, amount, is_crit, is_miss, miss_text, over_time)
 	if dead or is_miss:
 		return
 	if has_sprite() and pending_target == null and hold_anim == "":
@@ -147,7 +164,7 @@ func _attack(other: Unit) -> void:
 		super(other)
 		return
 	_face(other.cell - cell)
-	_attack_cd = attack_delay_ms
+	_attack_cd = attack_delay_now()
 	play("atk")
 	pending_target = other
 	_pending_ms = anims.atk.hit_frame * anims.atk.ms

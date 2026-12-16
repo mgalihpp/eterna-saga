@@ -31,7 +31,32 @@
 		"shop": [
 			{"item": "red_tonic", "price": 40},
 			{"item": "red_potion", "price": 25},
-			{"item": "blue_potion", "price": 30}
+			{"item": "blue_potion", "price": 30},
+			{"item": "ember_shard", "price": 36},
+			{"item": "azure_prism", "price": 45},
+			{"item": "amber_prism", "price": 45},
+			{"item": "kindling_ink", "price": 60},
+			{"item": "tidewater_ink", "price": 60},
+			{"item": "galeleaf_ink", "price": 60},
+			{"item": "loam_ink", "price": 60},
+			{"item": "font_water_vial", "price": 75},
+			{"item": "azure_votive_shard", "price": 75},
+			{"item": "gleam_lacquer_tin", "price": 90},
+			{"item": "bloat_bottle", "price": 90},
+			{"item": "sprout_jar", "price": 90},
+			{"item": "slime_seed", "price": 120},
+			{"item": "cinderpot", "price": 60},
+			{"item": "snare_kit", "price": 54},
+			{"item": "crimson_shardstone", "price": 60},
+			{"item": "mixing_bowl", "price": 180},
+			{"item": "recipe_book", "price": 240},
+			{"item": "pocket_furnace", "price": 270},
+			{"item": "iron_ore", "price": 30},
+			{"item": "iron_bar", "price": 75},
+			{"item": "wood_branch", "price": 9},
+			{"item": "hardwood", "price": 24},
+			{"item": "ironwood", "price": 45},
+			{"item": "arrow", "price": 5}
 		]
 	}
 }

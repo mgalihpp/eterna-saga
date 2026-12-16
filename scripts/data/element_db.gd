@@ -1,7 +1,8 @@
 class_name ElementDB
 ## Element table, loaded once from res://data/elements.json. Five elements form one ring:
 ## each one beats the next ("beats"), so every element is strong against one and weak
-## against another. "netral" (neutral) never gains or loses against anything.
+## against another. Holy and ghost stand outside the ring as a pair that beat each other
+## and meet the other five as neutral. "netral" (neutral) never gains or loses against anything.
 ##
 ## Damage multiplier for an attack of element A hitting a defender of element D at level L:
 ## - A beats D: 1 + (strong_pct - level_step_pct * (L - 1)) / 100, never a negative bonus.

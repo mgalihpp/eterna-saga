@@ -6,16 +6,19 @@ extends RefCounted
 ## Timing: cast_ms (cut by DEX: x (1 - DEX/150)) runs first; moving, a new target or a hit on an
 ## interruptible skill cancels it and costs nothing. SP is paid when the cast completes, then the
 ## skill's own cooldown starts and the global delay (delay_ms) blocks every skill and auto attack.
-## Handlers listed in IMPLEMENTED do something; PASSIVE ones feed recalc(); every other handler is
-## listed in UNSUPPORTED and refuses to cast without spending anything. A test keeps the three
-## lists covering every handler in skills_all.json.
+## Handlers listed in IMPLEMENTED do something (the damage and heal ones here, the rest in
+## SkillBuffs, SkillZones, SkillSummons and SkillMisc); PASSIVE ones feed recalc(); a handler in
+## UNSUPPORTED would refuse to cast without spending anything (none is left). A skill whose
+## type is "passive" never casts, whatever its handler (Quickhand Habit is a "steal" passive).
+## A test keeps the three lists covering every handler in skills_all.json.
 
-const IMPLEMENTED: Array[String] = ["physical_hit", "multi_hit", "magic_hit", "heal"]
-const PASSIVE: Array[String] = ["passive_stat", "passive_mastery"]
-const UNSUPPORTED: Array[String] = [
-	"buff", "debuff", "ground_zone", "trap", "toggle", "crafting", "warp", "summon", "steal",
-	"vending", "appraise", "cosmetic", "random_cast", "loot_pickup",
+const IMPLEMENTED: Array[String] = [
+	"physical_hit", "multi_hit", "magic_hit", "heal", "buff", "debuff", "ground_zone", "trap",
+	"toggle", "crafting", "warp", "summon", "steal", "vending", "appraise", "cosmetic",
+	"random_cast", "loot_pickup",
 ]
+const PASSIVE: Array[String] = ["passive_stat", "passive_mastery"]
+const UNSUPPORTED: Array[String] = []
 ## Gap between two hits of one multi-hit skill.
 const HIT_GAP_SEC := 0.12
 ## The cast bar and decal warning use this much of a cast, never less than a flash.
@@ -30,6 +33,13 @@ var cooldowns: Dictionary[String, float] = {}
 var global_ms := 0.0
 ## The cast in progress: {skill, target, cell, left_ms, total_ms, decal, fx}. Empty = none.
 var casting: Dictionary = {}
+## The performance (song or dance) playing, and the last one for Echo Refrain: {id, level, sp}.
+var performance: GroundEffect
+var last_performance: Dictionary = {}
+## True once a Vial Familiar exists or is stored: recasting then needs no Slime Seed.
+var stored_familiar := false
+## Skills on the current cast list of an ally target: the unit the running cast aims at.
+var cast_target: Unit
 
 
 func _init(p: Player) -> void:
@@ -75,12 +85,17 @@ func blocker(id: String) -> String:
 	if lv == 0:
 		return "%s belum dipelajari" % SkillDB.get_skill(id).name
 	var s: Dictionary = SkillDB.get_skill(id)
-	if s.type != "active" or support_of(s.handler) != "active":
+	if not s.type in ["active", "toggle"] or support_of(s.handler) != "active":
 		return "%s belum bisa dipakai (%s)" % [s.name, "pasif" if s.type == "passive" else "belum didukung"]
 	if player.dead or player.is_stunned():
 		return "tidak bisa memakai skill sekarang"
+	if player.has_status("silence"):
+		return "tidak bisa memakai skill (Bisu)"
+	if not player.stall.is_empty():
+		return "tutup lapak dulu"
 	if is_casting():
 		return "masih merapal skill"
+	var turning_off: bool = s.type == "toggle" and player.has_buff(id)
 	var weapon: String = _weapon_problem(s)
 	if weapon != "":
 		return weapon
@@ -91,10 +106,26 @@ func blocker(id: String) -> String:
 		return "skill masih delay"
 	if cooldown_left(id) > 0.0:
 		return "%s masih cooldown %.1f s" % [s.name, cooldown_left(id) / 1000.0]
-	var sp_cost: int = int(SkillDB.level_value(id, "sp", lv))
-	if player.sp < sp_cost:
+	var sp_cost := sp_cost_of(id, lv)
+	if player.sp < sp_cost and not (turning_off and id != "tp_arrowbane_bastion"):
 		return "SP tidak cukup buat %s (butuh %d)" % [s.name, sp_cost]
+	if not turning_off:
+		var paid := SkillCost.problem(player, id, lv)
+		if paid != "":
+			return "%s %s" % [s.name, paid]
+		return SkillHandlers.problem(self, s, lv)
 	return ""
+
+
+## SP a cast costs now: the skill's own, cut or raised by SP cost buffs; Echo Refrain pays
+## half of the last performance.
+func sp_cost_of(id: String, lv: int) -> int:
+	if id == "tb_echo_refrain":
+		return int(ceil(float(last_performance.get("sp", 0)) / 2.0))
+	var base := SkillDB.level_value(id, "sp", lv)
+	if base <= 0.0:
+		return 0
+	return maxi(int(base * (1.0 + player.mod("sp_cost_pct") / 100.0)), 1)
 
 
 func _weapon_problem(s: Dictionary) -> String:
@@ -121,10 +152,20 @@ func begin(id: String, target: Unit = null, cell := Vector2i.ZERO) -> bool:
 		player.face_cell(cell)
 	elif skill.target == "ground":
 		player.face_cell(cell)
+	elif skill.target == "ally":
+		if target == null or not is_instance_valid(target) or target.dead:
+			target = player
+		cell = target.cell
+		if target != player:
+			player.face_cell(cell)
+	var bad := SkillHandlers.target_problem(self, sd, skill, target, cell)
+	if bad != "":
+		player.message.emit(bad)
+		return false
 	if skill.cast_ms <= 0.0:
 		_finish(skill, target, cell)
 		return true
-	var total: float = skill.cast_ms * clampf(1.0 - player.stat("dex") / 150.0, 0.0, 1.0)
+	var total: float = cast_time_of(skill)
 	if total <= 0.0:
 		_finish(skill, target, cell)
 		return true
@@ -132,6 +173,11 @@ func begin(id: String, target: Unit = null, cell := Vector2i.ZERO) -> bool:
 	_start_cast_fx(sd, skill, cell)
 	player.message.emit("Merapal %s..." % skill.name)
 	return true
+
+
+## Cast time in ms after DEX and cast buffs (Murmured Hastening, Nocturne).
+func cast_time_of(skill: Dictionary) -> float:
+	return maxf(skill.cast_ms * clampf(1.0 - player.stat("dex") / 150.0, 0.0, 1.0) * clampf(1.0 + player.mod("cast_pct") / 100.0, 0.0, 4.0), 0.0)
 
 
 ## Cancels the cast in progress; nothing was paid yet.
@@ -146,10 +192,21 @@ func cancel(reason := "") -> void:
 
 ## A hit interrupts a cast of a skill that allows it.
 func on_hit() -> void:
-	if casting.is_empty():
+	var calm := player.get_buff("vg_unbowed_stance")
+	if calm != null and calm.count > 0:
+		calm.count -= 1
+		if calm.count == 0:
+			player.message.emit("%s habis" % calm.name)
+			player.remove_buff("vg_unbowed_stance")
 		return
-	if SkillDB.get_skill(casting.skill.id).interrupt:
+	if player.mod("no_flinch") > 0.0 or casting.is_empty():
+		return
+	if SkillDB.get_skill(casting.skill.id).interrupt and not _tethered_cast():
 		cancel("Rapalan terputus")
+
+
+func _tethered_cast() -> bool:
+	return false
 
 
 func cast_progress() -> float:
@@ -184,25 +241,59 @@ func _end_cast_fx() -> void:
 
 func _finish(skill: Dictionary, target: Unit, cell: Vector2i) -> void:
 	var id: String = skill.id
-	var sp_cost: int = skill.sp
-	if player.sp < sp_cost or player.dead:
+	var sd := SkillDB.get_skill(id)
+	if player.dead:
 		return
+	if id in SkillZones.PERFORMANCE_IDS and performance != null and is_instance_valid(performance) and performance.id == id:
+		SkillZones.stop_performance(self)  # The same song again is "stop".
+		global_ms = skill.delay_ms
+		return
+	var turning_off: bool = sd.type == "toggle" and player.has_buff(id)
+	var sp_cost := 0 if (turning_off and id != "tp_arrowbane_bastion") else sp_cost_of(id, skill.level)
+	if player.sp < sp_cost:
+		return
+	if not turning_off:
+		var short := SkillCost.problem(player, id, skill.level)
+		if short != "":
+			player.message.emit("%s %s" % [skill.name, short])
+			return
+		SkillCost.pay(player, id, skill.level)
 	player.sp -= sp_cost
 	if skill.cd_ms > 0.0:
 		cooldowns[id] = skill.cd_ms
-	global_ms = skill.delay_ms
-	player.start_skill_delay(skill.delay_ms)
-	var sd := SkillDB.get_skill(id)
+	var delay: float = maxf(skill.delay_ms * (1.0 + player.mod("aftercast_pct") / 100.0), 0.0)
+	global_ms = delay
+	player.start_skill_delay(delay)
+	if skill.cast_ms > 0.0 and player.has_buff("or_murmured_hastening"):
+		player.remove_buff("or_murmured_hastening")
 	if sd.anim.motion != "none":
 		player.play_skill_anim()
 	player.map.spawn_text(player.position + Vector2(0, player.head_y - 20.0), skill.name + "!", Color(1, 0.6, 0.2), 1.2)
-	_spawn_release_fx(sd, skill, target, cell)
+	resolve(sd, skill, target, cell)
+	player.stats_changed.emit()
+
+
+## Runs the skill's effect (everything after the SP and costs were paid).
+func resolve(sd: Dictionary, skill: Dictionary, target: Unit, cell: Vector2i) -> void:
 	match skill.handler:
 		"heal":
+			_spawn_release_fx(sd, skill, target, cell)
 			_heal(skill)
-		_:
+		"physical_hit", "multi_hit", "magic_hit":
+			_spawn_release_fx(sd, skill, target, cell)
 			_damage(sd, skill, target, cell)
-	player.stats_changed.emit()
+		_:
+			SkillHandlers.cast(self, sd, skill, target, cell)
+
+
+## Casts a skill at no cost with no cast time and no delay: Echo Quill's spells, a random page.
+func cast_free(id: String, lv: int, target: Unit) -> void:
+	if target == null or target.dead or player.dead:
+		return
+	var skill := SkillDB.at_level(id, lv)
+	var sd := SkillDB.get_skill(id)
+	player.map.spawn_text(player.position + Vector2(0, player.head_y - 20.0), skill.name + "!", Color(0.7, 0.85, 1.0), 1.0)
+	resolve(sd, skill, target, target.cell)
 
 
 func _spawn_release_fx(sd: Dictionary, skill: Dictionary, target: Unit, cell: Vector2i) -> void:
@@ -266,12 +357,17 @@ func _hit_all(sd: Dictionary, skill: Dictionary, victims: Array[Unit], magic: bo
 
 
 func _roll_status(sd: Dictionary, skill: Dictionary, v: Unit) -> void:
-	var st: Variant = sd.status
-	if not st is Dictionary or v.dead or st.type != "stun":
+	var st: Dictionary = SkillDB.status_at(sd.id, skill.level)
+	if st.is_empty() or v.dead:
 		return
 	var chance: float = SkillDB.level_value(skill.id, "chance", skill.level)
+	if chance <= 0.0:
+		chance = st.chance
+	var dur: float = SkillDB.level_value(skill.id, "dur_ms", skill.level)
+	if dur <= 0.0:
+		dur = st.dur_ms
 	if randf() * 100.0 < chance:
-		v.apply_stun(SkillDB.level_value(skill.id, "dur_ms", skill.level) / 1000.0)
+		v.apply_status(st.type, dur / 1000.0, player)
 
 
 ## Skills with a non-weapon element, and magic_hit, ignore DEF and the hit roll.

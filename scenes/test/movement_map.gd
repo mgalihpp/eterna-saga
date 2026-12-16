@@ -66,6 +66,32 @@ func _ready() -> void:
 
 
 ## Where the player appears on a fresh start and after dying. Maps override this.
+## The developer cheat panel lives in scripts/debug, which release exports leave out (see
+## export_presets.cfg). Nothing here names it statically: it is loaded by path, in debug builds only.
+const DEBUG_PANEL_PATH := "res://scripts/debug/debug_panel.gd"
+var _debug_panel: Control
+
+
+## F1: shows or hides the cheat panel. Does nothing outside a debug build or when the script is
+## not in the package.
+func toggle_debug_panel() -> bool:
+	if not OS.is_debug_build():
+		return false
+	if _debug_panel == null:
+		var script: Script = load(DEBUG_PANEL_PATH) if ResourceLoader.exists(DEBUG_PANEL_PATH) else null
+		if script == null:
+			return false
+		_debug_panel = script.new()
+		_debug_panel.call("setup", self)
+		hud.add_child(_debug_panel)
+	_debug_panel.visible = not _debug_panel.visible
+	return true
+
+
+func debug_panel() -> Control:
+	return _debug_panel
+
+
 func start_cell() -> Vector2i:
 	return START_CELL
 
@@ -107,6 +133,53 @@ func add_unit(u: Unit, at: Vector2i) -> void:
 
 
 ## Places an NPC from npcs.json on its tile. The tile is blocked, so nothing walks onto it.
+## Friends standing on the map (stand-ins for party members).
+func allies() -> Array[Ally]:
+	var out: Array[Ally] = []
+	for u in units.get_children():
+		if u is Ally and not (u as Ally).dead:
+			out.append(u)
+	return out
+
+
+func ally_at(world_pos: Vector2) -> Ally:
+	for a in allies():
+		if a.picked(world_pos) or a.cell == world_to_cell(world_pos):
+			return a
+	return null
+
+
+func add_ally(job: String, weapon: String, at: Vector2i) -> Ally:
+	var a := Ally.new()
+	a.job = job
+	a.weapon_type = weapon
+	add_unit(a, at)
+	a.learn_all_of_job()
+	return a
+
+
+## Wall effects of the ground skills: true when one swallows this blow.
+func zone_blocks(attacker: Unit, defender: Unit, kind: String) -> bool:
+	return SkillZones.blocks(self, attacker, defender, kind)
+
+
+## A monster that is not part of a spawner: it still pays EXP and drops when it dies.
+func spawn_monster(id: String, at: Vector2i) -> Monster:
+	var m := MonsterSpawner.make(id)
+	m.home = at
+	add_unit(m, at)
+	m.died.connect(_on_loose_monster_died)
+	return m
+
+
+func _on_loose_monster_died(unit: Unit) -> void:
+	var m := unit as Monster
+	player.gain_exp(m.base_exp, m.job_exp)
+	for drop in m.drops:
+		if randf() * 100.0 < drop[1]:
+			drop_item(drop[0], m.cell, drop[2])
+
+
 func add_npc(npc_id: String) -> Npc:
 	var npc := Npc.new()
 	npc.setup(npc_id, NpcDB.get_npc(npc_id), self)
@@ -152,6 +225,14 @@ func add_decal(cells: Array[Vector2i], color: Color, sec: float, style: String, 
 func add_skill_fx(fx_id: String, at: Vector2, facing := 0, life := 0.0, to := Vector2.ZERO) -> SkillFx:
 	var fx := SkillFx.new()
 	fx.setup(fx_id, at, facing, life, to)
+	units.add_child(fx)
+	return fx
+
+
+## A looping effect stretched between two units (Vigil Tether rope, Lockstep chain).
+func add_skill_beam(fx_id: String, a: Unit, b: Unit, life := 0.0, reach_tiles := 0.0, base := Color.WHITE) -> SkillFx:
+	var fx := SkillFx.new()
+	fx.setup_beam(fx_id, a, b, life, reach_tiles, base)
 	units.add_child(fx)
 	return fx
 
@@ -223,6 +304,10 @@ func request_skill(id: String) -> void:
 	if skill.target == "ground":
 		_pending_skill = skill
 		skill_targeting = true
+	elif skill.target == "ally" and player.ally_target == null and not (skill.id in ["tp_hallowed_shelter", "or_murmured_hastening", "tp_vigil_tether"]):
+		player.use_skill(skill)
+	elif skill.target == "ally" and player.ally_target == null:
+		hud.add_message("%s butuh kawan: klik kawan dulu" % skill.name)
 	elif not player.use_skill(skill):
 		if skill.target == "enemy":
 			_pending_skill = skill
@@ -278,6 +363,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
 			KEY_F5: save_game(true)
+			KEY_F1: toggle_debug_panel()
 			KEY_ESCAPE:
 				skill_targeting = false
 				hud.close_npc()
@@ -298,7 +384,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		var m := monster_at(mouse)
 		var it := item_at(mouse)
 		var npc := npc_at(mouse)
-		if skill_targeting and _pending_skill.target == "ground":
+		var friend := ally_at(mouse)
+		if friend != null and m == null:
+			target_cell = NO_CELL
+			player.ally_target = friend
+			if skill_targeting and _pending_skill.target == "ally":
+				player.use_skill(_pending_skill)
+			else:
+				hud.add_message("Kawan dipilih: %s" % friend.display_name)
+		elif skill_targeting and _pending_skill.target == "ground":
 			target_cell = NO_CELL
 			player.use_skill(_pending_skill, m.cell if m != null else world_to_cell(mouse))
 		elif m != null:

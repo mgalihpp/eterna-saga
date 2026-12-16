@@ -95,5 +95,222 @@
 		"icon": "tonic",
 		"heal_hp": 25,
 		"desc": "Pulihkan 25 HP"
+	},
+	"ember_shard": {
+		"name": "Ember Shard",
+		"type": "etc",
+		"color": "#e5483a",
+		"sell": 12,
+		"desc": "Katalis merah. Dipakai Granite Hex."
+	},
+	"azure_prism": {
+		"name": "Azure Prism",
+		"type": "etc",
+		"color": "#4a8fe8",
+		"sell": 15,
+		"desc": "Katalis biru. Dipakai Glass Sanctum dan Blank Page."
+	},
+	"amber_prism": {
+		"name": "Amber Prism",
+		"type": "etc",
+		"color": "#f2c14e",
+		"sell": 15,
+		"desc": "Katalis kuning. Dipakai Codex Field, Erasure Script, Wild Footnote."
+	},
+	"kindling_ink": {
+		"name": "Kindling Ink",
+		"type": "etc",
+		"color": "#ff7a3a",
+		"sell": 20,
+		"desc": "Tinta api. Dipakai Kindle Inscription dan Essence Rewrite."
+	},
+	"tidewater_ink": {
+		"name": "Tidewater Ink",
+		"type": "etc",
+		"color": "#3a8cff",
+		"sell": 20,
+		"desc": "Tinta air. Dipakai Tide Inscription dan Essence Rewrite."
+	},
+	"galeleaf_ink": {
+		"name": "Galeleaf Ink",
+		"type": "etc",
+		"color": "#9fe0ff",
+		"sell": 20,
+		"desc": "Tinta angin. Dipakai Gale Inscription dan Essence Rewrite."
+	},
+	"loam_ink": {
+		"name": "Loam Ink",
+		"type": "etc",
+		"color": "#b5a58a",
+		"sell": 20,
+		"desc": "Tinta tanah. Dipakai Loam Inscription dan Essence Rewrite."
+	},
+	"font_water_vial": {
+		"name": "Vial of Font Water",
+		"type": "etc",
+		"color": "#e8f4ff",
+		"sell": 25,
+		"desc": "Air suci. Dipakai Fontkissed Arms."
+	},
+	"azure_votive_shard": {
+		"name": "Azure Votive Shard",
+		"type": "etc",
+		"color": "#6aa8ff",
+		"sell": 25,
+		"desc": "Katalis kuil. Dipakai Sanctum Gate dan sihir Oracle."
+	},
+	"gleam_lacquer_tin": {
+		"name": "Gleam Lacquer Tin",
+		"type": "etc",
+		"color": "#c0c8d0",
+		"sell": 30,
+		"desc": "Kaleng pernis. Dipakai Gleamcoat Mail dan Blade."
+	},
+	"bloat_bottle": {
+		"name": "Botol Gelembung",
+		"type": "etc",
+		"color": "#f06a50",
+		"sell": 30,
+		"desc": "Dipakai Blisterbloat Orb."
+	},
+	"sprout_jar": {
+		"name": "Toples Tunas",
+		"type": "etc",
+		"color": "#5aa04a",
+		"sell": 30,
+		"desc": "Dipakai Sprout Sentries."
+	},
+	"slime_seed": {
+		"name": "Benih Lendir",
+		"type": "etc",
+		"color": "#7ad9a0",
+		"sell": 40,
+		"desc": "Dipakai Vial Familiar saat membuat familiar pertama."
+	},
+	"cinderpot": {
+		"name": "Pot Bara",
+		"type": "etc",
+		"color": "#d8381e",
+		"sell": 20,
+		"desc": "Dipakai Cinderpot Toss."
+	},
+	"snare_kit": {
+		"name": "Snare Kit",
+		"type": "etc",
+		"color": "#a07850",
+		"sell": 18,
+		"desc": "Item jebakan Beastmaster."
+	},
+	"crimson_shardstone": {
+		"name": "Crimson Shardstone",
+		"type": "etc",
+		"color": "#c3243b",
+		"sell": 20,
+		"desc": "Katalis batu merah. Dipakai Miasma Patch dan Plague Brand."
+	},
+	"mixing_bowl": {
+		"name": "Mangkuk Racik",
+		"type": "etc",
+		"color": "#d9c9a0",
+		"sell": 60,
+		"desc": "Alat Alembic Brewing, tidak habis dipakai."
+	},
+	"recipe_book": {
+		"name": "Buku Resep",
+		"type": "etc",
+		"color": "#8a5a2a",
+		"sell": 80,
+		"desc": "Resep Alembic Brewing, tidak habis dipakai."
+	},
+	"pocket_furnace": {
+		"name": "Tungku Saku",
+		"type": "etc",
+		"color": "#3a3430",
+		"sell": 90,
+		"desc": "Alat Ore Smelting, tidak habis dipakai."
+	},
+	"iron_ore": {
+		"name": "Bijih Besi",
+		"type": "etc",
+		"color": "#8a8a8a",
+		"sell": 10,
+		"desc": "Dilebur Ore Smelting jadi Batang Besi."
+	},
+	"iron_bar": {
+		"name": "Batang Besi",
+		"type": "etc",
+		"color": "#b8c0c8",
+		"sell": 25,
+		"desc": "Bahan Field Mending."
+	},
+	"wood_branch": {
+		"name": "Ranting Kayu",
+		"type": "etc",
+		"color": "#c89a60",
+		"sell": 3,
+		"desc": "Bahan Fletcher's Whittle, jadi 10 anak panah."
+	},
+	"hardwood": {
+		"name": "Kayu Keras",
+		"type": "etc",
+		"color": "#9a6a3a",
+		"sell": 8,
+		"desc": "Bahan Fletcher's Whittle, jadi 30 anak panah."
+	},
+	"ironwood": {
+		"name": "Kayu Besi",
+		"type": "etc",
+		"color": "#6a4a2a",
+		"sell": 15,
+		"desc": "Bahan Fletcher's Whittle, jadi 50 anak panah."
+	},
+	"arrow": {
+		"name": "Anak Panah",
+		"type": "etc",
+		"color": "#d8c8a0",
+		"sell": 1,
+		"desc": "Peluru busur."
+	},
+	"mystery_stone": {
+		"name": "Batu Misterius",
+		"type": "etc",
+		"color": "#9a9aaa",
+		"sell": 5,
+		"desc": "Belum diidentifikasi. Pakai Jeweler's Squint.",
+		"appraise": [
+			{
+				"item": "polished_ruby",
+				"chance": 15
+			},
+			{
+				"item": "polished_sapphire",
+				"chance": 15
+			},
+			{
+				"item": "plain_pebble",
+				"chance": 70
+			}
+		]
+	},
+	"polished_ruby": {
+		"name": "Rubi Poles",
+		"type": "etc",
+		"color": "#e03a4a",
+		"sell": 120,
+		"desc": "Batu berharga hasil appraise."
+	},
+	"polished_sapphire": {
+		"name": "Safir Poles",
+		"type": "etc",
+		"color": "#3a5ae0",
+		"sell": 120,
+		"desc": "Batu berharga hasil appraise."
+	},
+	"plain_pebble": {
+		"name": "Kerikil Biasa",
+		"type": "etc",
+		"color": "#a8a090",
+		"sell": 1,
+		"desc": "Ternyata cuma kerikil."
 	}
 }

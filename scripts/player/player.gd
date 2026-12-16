@@ -6,6 +6,8 @@ extends Unit
 ## using the RO classic style formulas from the GDD.
 
 signal stats_changed
+## A skill wants the player to pick one of `options` (HUD shows buttons; answer(i) picks).
+signal choice_requested(title: String, options: Array)
 signal message(text: String)
 ## The player stands next to this NPC and wants to talk: the map opens its dialog.
 signal npc_reached(npc: Npc)
@@ -38,6 +40,19 @@ const WEAPON_TYPES: Array[String] = [
 ]
 ## Gear the skill data asks for (gear_req).
 const GEAR_TYPES: Array[String] = ["arrows", "shield", "falcon", "cart", "mount"]
+## Passive keys that feed mod() straight: passive key -> [mod key it adds to, gear it needs ("" = none)].
+const PASSIVE_KEYS := {
+	"flee": ["flee", ""], "hit": ["hit", ""], "dex": ["dex", ""], "str": ["str", ""], "int": ["int", ""],
+	"aspd_pct": ["aspd_pct", ""], "maxhp_flat": ["maxhp_flat", ""], "resist_holy_pct": ["resist_holy_pct", ""],
+	"sp_regen_maxsp_pct": ["sp_regen_maxsp_pct", ""], "sp_regen_flat": ["sp_regen_flat", ""],
+	"hp_regen_still_flat": ["hp_regen_still_flat", ""], "hp_regen_still_maxhp_pct": ["hp_regen_still_maxhp_pct", ""],
+	"potion_heal_pct": ["potion_heal_pct", ""], "npc_buy_discount_pct": ["npc_buy_discount_pct", ""],
+	"npc_sell_bonus_pct": ["npc_sell_bonus_pct", ""], "aspd_pct_mounted": ["aspd_pct", "mount"],
+	"move_speed_pct_mounted": ["move_speed_pct", "mount"], "atk_flat_mounted": ["atk", "mount"],
+	"cart_move_pct": ["move_pct", "cart"],
+}
+const PEARL_SEC := 600.0
+const PEARL_DAMAGE := 3
 const QUEST_ACCEPTED := "accepted"
 const QUEST_DONE := "done"
 
@@ -55,6 +70,23 @@ const QUEST_DONE := "done"
 ## What the player wields; skills with weapon_req/weapon_forbid check it. The starting blade is a dagger.
 @export var weapon_type := "dagger"
 
+## Wielded weapon snapped (Red-Hot Edge): it adds no ATK until Field Mending fixes it.
+var weapon_broken := false
+## Chi Pearls kept by Pearlcall (each is +3 true damage); they fade after PEARL_SEC.
+var pearls := 0
+var pearl_left := 0.0
+## Where Pilgrim's Leap and Sanctum Gate bring you back to, and the places Sanctum Gate remembers.
+var save_point := Vector2i.ZERO
+var warp_memos: Array[Vector2i] = []
+## Cart look picked with Cart Repaint (0 = the plain cart).
+var cart_model := 0
+## The open stall of Roadside Stall: {slots: [{item, amount, price}], max_slots}. Empty = closed.
+var stall: Dictionary = {}
+## Sum of the passive skills' unconditional modifiers, rebuilt by recalc().
+var _passive_mods: Dictionary = {}
+## The Ally the next ally-target skill goes to, and the choice waiting for an answer.
+var ally_target: Unit
+var pending_choice: Dictionary = {}
 var level := 1
 var exp_points := 0
 var job_level := 1
@@ -91,12 +123,14 @@ var _anim_ms := 0.0
 
 func _ready() -> void:
 	head_y = -95.0
+	buffs_changed.connect(recalc)
 	_load_sheets()
 	stats = start_stats.duplicate()
 	stat_points = start_stat_points
 	recalc()
 	hp = max_hp
 	sp = max_sp
+	save_point = spawn_cell
 	inventory.add("red_potion", 5)
 	inventory.add("blue_potion", 2)
 
@@ -106,18 +140,51 @@ func _load_sheets() -> void:
 		_sheets[anim] = load(SPRITE_PATH % [job, job, gender, anim])
 
 
+## Buffs, debuffs and toggles plus what the learned passives add (PASSIVE_KEYS).
+func mod(key: String) -> float:
+	return super(key) + _passive_mods.get(key, 0.0)
+
+
+## Adds up the passives of the learned skills whose weapon rule and gear rule fit right now.
+func _rebuild_passive_mods() -> void:
+	_passive_mods = {}
+	for id: String in skill_levels:
+		var lv: int = skill_levels[id]
+		var s := SkillDB.get_skill(id)
+		if lv <= 0 or not s.handler in ["passive_stat", "passive_mastery"] or not s.buff is Dictionary:
+			continue
+		if not s.weapon_req.is_empty() and not weapon_type in s.weapon_req:
+			continue
+		for key: String in s.buff.get("stats", {}):
+			if not PASSIVE_KEYS.has(key):
+				continue
+			var rule: Array = PASSIVE_KEYS[key]
+			if rule[1] != "" and not has_gear(rule[1]):
+				continue
+			var v: Variant = SkillDB.pick(s.buff.stats[key], lv)
+			if v is float or v is int:
+				_passive_mods[rule[0]] = _passive_mods.get(rule[0], 0.0) + float(v)
+
+
+## The stat as fights see it: the points spent plus buffs and debuffs ("str", "str_pct").
 func stat(stat_name: String) -> int:
+	var v := float(stats[stat_name]) + mod(stat_name)
+	return maxi(int(v * (1.0 + mod(stat_name + "_pct") / 100.0)), 1)
+
+
+## The points spent on a stat, without buffs.
+func base_stat(stat_name: String) -> int:
 	return stats[stat_name]
 
 
 ## Cost to raise a stat by one point, RO classic: floor((value - 1) / 10) + 2.
 func stat_cost(stat_name: String) -> int:
-	return floori((stat(stat_name) - 1) / 10.0) + 2
+	return floori((base_stat(stat_name) - 1) / 10.0) + 2
 
 
 func raise_stat(stat_name: String) -> bool:
 	var cost := stat_cost(stat_name)
-	if stat_points < cost or stat(stat_name) >= MAX_STAT:
+	if stat_points < cost or base_stat(stat_name) >= MAX_STAT:
 		return false
 	stat_points -= cost
 	stats[stat_name] += 1
@@ -127,6 +194,7 @@ func raise_stat(stat_name: String) -> bool:
 
 ## Turns base stats + level into combat numbers (GDD formulas, rounded down).
 func recalc() -> void:
+	_rebuild_passive_mods()
 	var s_str := stat("str")
 	var s_agi := stat("agi")
 	var s_vit := stat("vit")
@@ -136,9 +204,10 @@ func recalc() -> void:
 	# ATK melee = STR + floor(STR/10)^2 + floor(DEX/5) + floor(LUK/5) + weapon ATK.
 	var status_atk := s_str + floori(s_str / 10.0) ** 2 + floori(s_dex / 5.0) + floori(s_luk / 5.0)
 	var mastery := passive_atk_flat()
-	atk_max = status_atk + weapon_atk + mastery
+	var wpn := 0 if weapon_broken else weapon_atk
+	atk_max = status_atk + wpn + mastery
 	# DEX raises the minimum roll of the weapon part.
-	atk_min = status_atk + mastery + int(weapon_atk * clampf(0.3 + s_dex / 100.0, 0.0, 1.0))
+	atk_min = status_atk + mastery + int(wpn * clampf(0.3 + s_dex / 100.0, 0.0, 1.0))
 	hit = level + s_dex
 	flee = level + s_agi
 	crit = 1.0 + s_luk * 0.3
@@ -147,12 +216,12 @@ func recalc() -> void:
 	# ASPD = 200 - WeaponDelay x (1 - AGI/250 - DEX/1000); delay = (200 - ASPD) x 20 ms.
 	aspd = 200.0 - weapon_delay * (1.0 - s_agi / 250.0 - s_dex / 1000.0)
 	attack_delay_ms = (200.0 - aspd) * 20.0
-	atk_element = weapon_element
-	# MaxHP = BaseHP x (1 + VIT/100), MaxSP = BaseSP x (1 + INT/100).
+	atk_element = weapon_buff_element()
+	# MaxHP = BaseHP x (1 + VIT/100), MaxSP = BaseSP x (1 + INT/100), then the percent and flat buffs.
 	var base_hp := 100 + level * 15 + floori(level * level * 0.5)
 	var base_sp := 20 + level * 3
-	max_hp = int(base_hp * (1.0 + s_vit / 100.0))
-	max_sp = int(base_sp * (1.0 + s_int / 100.0))
+	max_hp = maxi(int(base_hp * (1.0 + s_vit / 100.0) * (1.0 + mod("maxhp_pct_water") / 100.0)) + int(mod("maxhp_flat")), 1)
+	max_sp = int(base_sp * (1.0 + s_int / 100.0) * (1.0 + mod("maxsp_pct") / 100.0))
 	hp = mini(hp, max_hp)
 	sp = mini(sp, max_sp)
 	stats_changed.emit()
@@ -215,12 +284,16 @@ func set_gear(name: String, on: bool) -> void:
 		gear[name] = true
 	else:
 		gear.erase(name)
+	if not skill_levels.is_empty():
+		recalc()
 
 
 func equip_weapon(type: String) -> bool:
 	if not type in WEAPON_TYPES:
 		return false
 	weapon_type = type
+	SkillBuffs.on_weapon_changed(self)
+	recalc()
 	return true
 
 
@@ -269,6 +342,80 @@ func passive_atk_flat() -> int:
 	return total
 
 
+## The element the wielded weapon strikes with: an Inscription, Font water or poison coating wins
+## over the weapon's own.
+func weapon_buff_element() -> String:
+	for id in buffs:
+		var e: Variant = buffs[id].data.get("weapon_element")
+		if e != null:
+			return SkillDB.element_id(e) if SkillDB.ELEMENT_MAP.has(str(e)) else str(e)
+	return weapon_element
+
+
+func pearl_damage() -> int:
+	return pearls * PEARL_DAMAGE
+
+
+func _tick_pearls(delta: float) -> void:
+	if pearls > 0:
+		pearl_left -= delta
+		if pearl_left <= 0.0:
+			pearls = 0
+			stats_changed.emit()
+
+
+func add_pearl(max_pearls: int) -> bool:
+	if pearls >= max_pearls:
+		return false
+	pearls += 1
+	pearl_left = PEARL_SEC
+	stats_changed.emit()
+	return true
+
+
+func size_factor(defender: Unit) -> float:
+	if weapon_type == "axe" and defender.body_size == "small" and mod("size_penalty_off") <= 0.0:
+		return Combat.AXE_SMALL_PENALTY
+	return 1.0
+
+
+## Field buff of the same element: Codex Field's +damage.
+func element_boost(element: String) -> float:
+	var field := get_buff("lm_codex_field")
+	if field != null and element != "" and str(field.data.get("element", "")) == element:
+		return 1.0 + field.mod("elem_dmg_pct") / 100.0
+	return 1.0
+
+
+## Red-Hot Edge wears the weapon, Quickhand Habit tries to lift an item on every hit.
+func on_blow_landed(defender: Unit, _dmg: int, skill: bool) -> void:
+	if has_buff("fw_redhot_edge") and not weapon_broken and not weapon_type in ["axe", "mace"] and randf() < 0.001:
+		break_weapon()
+	if not skill and defender is Monster:
+		SkillSteal.quickhand(self, defender as Monster)
+	if not skill:
+		SkillBuffs.echo_quill(self, defender)
+
+
+func break_weapon() -> void:
+	weapon_broken = true
+	recalc()
+	message.emit("Senjatamu patah! Perbaiki dengan Field Mending")
+
+
+func repair_weapon() -> void:
+	weapon_broken = false
+	recalc()
+
+
+## Bladecatch: the caught blow is answered at once with a critical strike.
+func counter_strike(attacker: Unit, crit_pct: float) -> void:
+	if attacker == null or attacker.dead:
+		return
+	var dmg := int(atk_max * (1.4 if randf() * 100.0 < crit_pct else 1.0))
+	Combat.fixed(self, attacker, dmg, "", "melee")
+
+
 func matk_min() -> int:
 	return maxi(stat("int") + floori(stat("int") / 7.0) ** 2 + level, 1)
 
@@ -277,8 +424,28 @@ func matk_max() -> int:
 	return maxi(stat("int") + floori(stat("int") / 7.0) ** 2 + level + floori(stat("int") / 2.0), 1)
 
 
+## Asks the player to pick one of `options`; `on_pick` gets the index.
+func ask(title: String, options: Array, on_pick: Callable) -> void:
+	pending_choice = {"title": title, "options": options, "cb": on_pick}
+	choice_requested.emit(title, options)
+
+
+func answer(index: int) -> void:
+	if pending_choice.is_empty():
+		return
+	var c := pending_choice
+	pending_choice = {}
+	if index >= 0 and index < c.options.size():
+		c.cb.call(index)
+
+
+## Picks up an item at once, wherever it lies.
+func take_now(item: GroundItem) -> void:
+	_take(item)
+
+
 func move_to(goal: Vector2i) -> bool:
-	if dead:
+	if dead or not stall.is_empty():
 		return false
 	target = null
 	pickup_target = null
@@ -289,7 +456,7 @@ func move_to(goal: Vector2i) -> bool:
 
 
 func attack(monster: Unit) -> void:
-	if dead or not is_alive_target(monster):
+	if dead or not stall.is_empty() or not is_alive_target(monster):
 		return
 	if monster != target:
 		queued_skill = {}
@@ -437,6 +604,7 @@ func buy_item(item_id: String, price: int) -> bool:
 	if not inventory.can_add(item_id):
 		message.emit("Tas penuh, tidak bisa membeli %s" % ItemDB.get_item(item_id).name)
 		return false
+	price = maxi(int(price * (1.0 - clampf(mod("npc_buy_discount_pct"), 0.0, 90.0) / 100.0)), 1)
 	keping -= price
 	inventory.add(item_id)
 	message.emit("Beli %s, -%d Keping" % [ItemDB.get_item(item_id).name, price])
@@ -452,6 +620,7 @@ func sell_item(item_id: String) -> bool:
 	if price <= 0:
 		message.emit("%s tidak bisa dijual" % ItemDB.get_item(item_id).name)
 		return false
+	price = int(price * (1.0 + mod("npc_sell_bonus_pct") / 100.0))
 	inventory.remove(item_id)
 	keping = mini(keping + price, MAX_KEPING)
 	message.emit("Jual %s, +%d Keping" % [ItemDB.get_item(item_id).name, price])
@@ -480,6 +649,9 @@ func use_skill(skill: Dictionary, cell := MovementMap.NO_CELL) -> bool:
 			queued_skill["cell"] = cell
 			target = null
 			return true
+		"ally":
+			path.clear()
+			return caster.begin(skill.id, ally_target if is_instance_valid(ally_target) else null)
 		_:
 			path.clear()
 			return caster.begin(skill.id)
@@ -490,8 +662,9 @@ func use_item(id: String) -> void:
 		return
 	var data := ItemDB.get_item(id)
 	if data.has("heal_hp"):
-		hp = mini(hp + data.heal_hp, max_hp)
-		map.spawn_text(position + Vector2(0, -60), "+%d" % data.heal_hp, Color(0.4, 1, 0.4))
+		var healed := int(data.heal_hp * (1.0 + mod("potion_heal_pct") / 100.0))
+		hp = mini(hp + healed, max_hp)
+		map.spawn_text(position + Vector2(0, -60), "+%d" % healed, Color(0.4, 1, 0.4))
 	if data.has("heal_sp"):
 		sp = mini(sp + data.heal_sp, max_sp)
 		map.spawn_text(position + Vector2(0, -60), "+%d SP" % data.heal_sp, Color(0.5, 0.7, 1))
@@ -534,7 +707,13 @@ func _tick(delta: float) -> void:
 	if dead:
 		return
 	_regen(delta)
+	_tick_pearls(delta)
 	caster.tick(delta)
+	SkillBuffs.tick_toggles(self, delta)
+	if not stall.is_empty():
+		path.clear()
+		target = null
+		queued_skill = {}
 	if is_stunned():
 		caster.cancel("Rapalan terputus")
 		return  # No attacks, skills or pickups; a walk resumes once the stun ends.
@@ -599,22 +778,33 @@ func play_skill_anim() -> void:
 	_play("atk")
 
 
-func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
-	if not is_miss and amount > 0:
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss", over_time := false) -> void:
+	if not is_miss and amount > 0 and not over_time:
 		caster.on_hit()
-	super(attacker, amount, is_crit, is_miss, miss_text)
+	super(attacker, amount, is_crit, is_miss, miss_text, over_time)
+	if not is_miss and amount > 0 and not over_time:
+		SkillBuffs.asp_retort(self, attacker)
 
 
 func _regen(delta: float) -> void:
 	# GDD: HP every 6 s = floor(MaxHP/200) + floor(VIT/5); SP every 8 s = floor(MaxSP/100) + floor(INT/6) + 1.
+	if has_buff("fl_lie_still"):
+		return
 	_hp_regen_t += delta
 	_sp_regen_t += delta
 	if _hp_regen_t >= HP_REGEN_SEC:
 		_hp_regen_t = 0.0
-		hp = mini(hp + maxi(floori(max_hp / 200.0) + floori(stat("vit") / 5.0), 1), max_hp)
+		var heal := maxi(floori(max_hp / 200.0) + floori(stat("vit") / 5.0), 1)
+		if not _moving:
+			heal += int(mod("hp_regen_still_flat") + max_hp * mod("hp_regen_still_maxhp_pct") / 100.0)
+		hp = mini(hp + maxi(int(heal * (1.0 + mod("hp_regen_pct") / 100.0)), 1), max_hp)
 	if _sp_regen_t >= SP_REGEN_SEC:
 		_sp_regen_t = 0.0
-		sp = mini(sp + floori(max_sp / 100.0) + floori(stat("int") / 6.0) + 1, max_sp)
+		if not has_buff("as_inner_inferno"):
+			var back := floori(max_sp / 100.0) + floori(stat("int") / 6.0) + 1
+			if not _moving:
+				back += int(mod("sp_regen_flat"))
+			sp = mini(sp + maxi(int(back * (1.0 + (mod("sp_regen_pct") + mod("sp_regen_maxsp_pct")) / 100.0)), 1), max_sp)
 
 
 func _die(killer: Unit) -> void:
@@ -656,7 +846,7 @@ func _anim_done() -> bool:
 func _update_anim(delta: float) -> void:
 	_anim_ms += delta * 1000.0
 	var want := _anim
-	if dead:
+	if dead or has_buff("fl_lie_still"):
 		want = "die"
 	elif _anim == "atk" and not _anim_done():
 		want = "atk"

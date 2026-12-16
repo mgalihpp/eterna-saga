@@ -9,6 +9,8 @@ const ICON_SIZE := 28.0
 const CLOSE_DIST := 3
 ## Distance from the top of the screen, in pixels.
 const TOP := 16.0
+## Height of the scrolling item lists of the shop page.
+const SHOP_HEIGHT := 300.0
 const BG := Color(0.08, 0.09, 0.12, 0.94)
 const BORDER := Color(0.5, 0.55, 0.65)
 
@@ -117,6 +119,15 @@ func _objective(q: Dictionary) -> void:
 
 func _render_shop() -> void:
 	_text("Keping kamu: %d" % _player.keping)
+	# The long lists scroll so the page stays on screen however many items the shop has.
+	var outer := _box
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0, SHOP_HEIGHT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	outer.add_child(scroll)
+	_box = VBoxContainer.new()
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_box)
 	_section("Beli")
 	for entry in npc.shop:
 		_item_row(entry.item, "%d Keping" % entry.price, "Beli", _buy.bind(entry.item, entry.price))
@@ -129,6 +140,7 @@ func _render_shop() -> void:
 			_item_row(id, "x%d  |  +%d Keping" % [_player.inventory.count(id), sell], "Jual 1", _sell.bind(id))
 	if not sellable:
 		_text("Tidak ada barang yang bisa dijual.")
+	_box = outer
 	_button("Kembali", _back)
 
 

@@ -53,6 +53,14 @@ var _info_win: PanelContainer
 var _quest_win: PanelContainer
 var _quest_label: Label
 var _hint_label: Label
+## Window a skill uses to ask something (choose a model, a destination, an item to appraise).
+var _choice_win: PanelContainer
+var _choice_box: VBoxContainer
+## The vending stall window and what it shows now.
+var _stall_win: PanelContainer
+var _stall_box: VBoxContainer
+var _stall_key := ""
+var _buff_label: Label
 var _log: Array[String] = []
 
 
@@ -69,6 +77,7 @@ func setup(m: MovementMap) -> void:
 	player.inventory.changed.connect(_rebuild_inventory)
 	player.stats_changed.connect(_update_footer)
 	player.message.connect(add_message)
+	player.choice_requested.connect(_show_choice)
 	_rebuild_inventory()
 	add_message("Selamat datang di Eterna Saga (preview)")
 	add_message("Klik monster: serang. Klik item: ambil. 1-9: hotbar (S: skill, Pin buat pasang skill)")
@@ -131,12 +140,89 @@ func _process(_delta: float) -> void:
 	for i in SLOTS:
 		_hotbar_labels[i].text = _slot_text(i)
 	_update_quest_tracker()
+	_update_buffs()
+	_update_stall()
 	_hint_label.visible = map.skill_targeting
 	if map.skill_targeting:
 		var pending := map.pending_skill()
 		_hint_label.text = "%s: klik %s (klik kanan / Esc batal)" % [pending.name, "tanah" if pending.target == "ground" else "monster target"]
 	_cast_bar.visible = player.caster.is_casting()
 	_cast_bar.value = player.caster.cast_progress()
+
+
+## One line per buff, debuff or status on the player, plus the Chi Pearls.
+func _update_buffs() -> void:
+	var lines: Array[String] = []
+	if player.pearls > 0:
+		lines.append("Chi Pearl: %d" % player.pearls)
+	for id in player.buffs:
+		var b: Buff = player.buffs[id]
+		if b.id in ["hidden", "tp_performing"]:
+			continue
+		lines.append("%s%s%s" % [b.name, "" if b.left == INF else " %ds" % ceili(b.left), "" if b.count < 0 else " x%d" % b.count])
+	for st in player.statuses:
+		lines.append("%s %ds" % [Unit.STATUS_TEXT.get(st, st), ceili(player.statuses[st])])
+	_buff_label.text = "\n".join(lines)
+	_buff_label.visible = not lines.is_empty()
+
+
+## Shows the options of Player.ask() as buttons; the answer goes back through Player.answer().
+func _show_choice(title: String, options: Array) -> void:
+	for c in _choice_box.get_children():
+		c.queue_free()
+	_label(_choice_box, title, 14).add_theme_color_override("font_color", Color(1, 0.85, 0.5))
+	for i in options.size():
+		_button(_choice_box, str(options[i]), _pick_choice.bind(i))
+	_button(_choice_box, "Batal", _pick_choice.bind(-1))
+	_choice_win.visible = true
+
+
+func _pick_choice(i: int) -> void:
+	_choice_win.visible = false
+	if i >= 0:
+		player.answer(i)
+	else:
+		player.pending_choice = {}
+
+
+func choice_window_visible() -> bool:
+	return _choice_win.visible
+
+
+## The stall window: bag items to put up (price and amount), what is up, a close button.
+func _update_stall() -> void:
+	_stall_win.visible = not player.stall.is_empty()
+	if player.stall.is_empty():
+		_stall_key = ""
+		return
+	var key := JSON.stringify([player.stall.items, player.inventory.items, player.stall.earned])
+	if key == _stall_key:
+		return
+	_stall_key = key
+	for c in _stall_box.get_children():
+		c.queue_free()
+	_label(_stall_box, "Slot %d/%d  untung %d keping" % [player.stall.items.size(), player.stall.slots, player.stall.earned], 12)
+	for it: Dictionary in player.stall.items:
+		_label(_stall_box, "%s x%d @ %d" % [ItemDB.get_item(it.id).name, it.qty, it.price], 12)
+	for id in ItemDB.all_ids():
+		if player.inventory.count(id) > 0:
+			var row := HBoxContainer.new()
+			_stall_box.add_child(row)
+			_label(row, "%s x%d" % [ItemDB.get_item(id).name, player.inventory.count(id)], 12).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var price := SpinBox.new()
+			price.min_value = 1
+			price.max_value = SkillMisc.MAX_PRICE
+			price.value = maxi(ItemDB.get_item(id).get("sell", 1) * 2, 1)
+			row.add_child(price)
+			_button(row, "Pasang", _stall_put.bind(id, price))
+	_button(_stall_box, "Tutup lapak", SkillMisc.close_stall.bind(player))
+
+
+func _stall_put(id: String, price: SpinBox) -> void:
+	var why := SkillMisc.stall_add(player, id, player.inventory.count(id), int(price.value))
+	if why != "":
+		add_message(why)
+	_stall_key = ""
 
 
 ## Open quests under the basic info: title, the item and its count, where it drops, what next.
@@ -298,6 +384,27 @@ func _build() -> void:
 	_quest_win.visible = false
 	_quest_label = _label(_quest_win.get_child(0) as VBoxContainer, "", 12)
 	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+	_buff_label = _label(root, "", 12)
+	_buff_label.position = Vector2(300, 10)
+	_buff_label.add_theme_color_override("font_color", Color(0.8, 1, 0.8))
+
+	_choice_win = _window(root, "")
+	_choice_win.set_anchors_preset(Control.PRESET_CENTER)
+	_choice_win.custom_minimum_size = Vector2(260, 0)
+	_choice_win.visible = false
+	_choice_box = _choice_win.get_child(0) as VBoxContainer
+
+	_stall_win = _window(root, "Lapak")
+	_stall_win.position = Vector2(420, 120)
+	_stall_win.custom_minimum_size = Vector2(340, 0)
+	_stall_win.visible = false
+	var stall_scroll := ScrollContainer.new()
+	stall_scroll.custom_minimum_size = Vector2(0, 260)
+	(_stall_win.get_child(0) as VBoxContainer).add_child(stall_scroll)
+	_stall_box = VBoxContainer.new()
+	_stall_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stall_scroll.add_child(_stall_box)
 	_quest_label.custom_minimum_size = Vector2(250, 0)
 
 	# Status window, top right.
