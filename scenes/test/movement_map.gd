@@ -428,6 +428,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event is InputEventMouse:
 		return
+	# A click on a window or panel belongs to the UI, whatever Control did or did not swallow it.
+	if hud != null and hud.over_ui((event as InputEventMouse).position):
+		if event is InputEventMouseButton and not (event as InputEventMouseButton).pressed:
+			_dragging_ground = false
+		return
 	# Map the event's own screen position into map space (not the OS cursor),
 	# so injected/test input lands where it says.
 	var mouse: Vector2 = (make_input_local(event) as InputEventMouse).position

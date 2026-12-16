@@ -458,6 +458,11 @@ func _process(_delta: float) -> void:
 	if player == null:
 		return
 	_update_fps(_delta)
+	var mvp := _minimap.mvp_alert()
+	if mvp != "":
+		add_message("MVP di dekat: %s!" % mvp)
+		_mvp_flash = 3.0
+	_mvp_flash = maxf(_mvp_flash - _delta, 0.0)
 	_title_label.text = SkillDB.job_info(player.job).name
 	_level_label.text = "Base %d  ·  Job %d" % [player.level, player.job_level]
 	_hp_bar.set_values(player.hp, player.max_hp, "%s / %s" % [UiKit.format_number(player.hp), UiKit.format_number(player.max_hp)])
@@ -471,7 +476,7 @@ func _process(_delta: float) -> void:
 		_job_bar.set_values(player.job_exp, jneed, "%.1f%%" % (100.0 * player.job_exp / maxi(jneed, 1)))
 	_weight_label.text = "%s / %s" % [UiKit.format_number(player.weight()), UiKit.format_number(player.max_weight())]
 	_keping_label.text = "%s Keping" % UiKit.format_number(player.keping)
-	_coord_label.text = "%d, %d" % [player.cell.x, player.cell.y]
+	_coord_label.text = "MVP di dekat!" if _mvp_flash > 0.0 else "%d, %d" % [player.cell.x, player.cell.y]
 	_update_badges()
 	if prune_hotbar() > 0:
 		_refresh_hotbar()
@@ -817,6 +822,14 @@ func _build() -> void:
 	# Minimap, top right.
 	_minimap_panel = UiKit.panel(_root, Vector2.ZERO, Vector2(176, 212), "Peta")
 	var well := UiKit.nine(_minimap_panel, "inset", Vector2(5, 31), Vector2(166, 166))
+	var grip := Control.new()
+	grip.name = "MapGrip"
+	grip.position = Vector2(0, 0)
+	grip.size = Vector2(176, 27)
+	grip.mouse_filter = Control.MOUSE_FILTER_STOP
+	grip.mouse_default_cursor_shape = Control.CURSOR_MOVE
+	grip.gui_input.connect(_map_header_input)
+	_minimap_panel.add_child(grip)
 	_minimap = Minimap.new(map, 160.0)
 	_minimap.position = Vector2(3, 3)
 	well.add_child(_minimap)
@@ -1101,11 +1114,60 @@ func death_screen_visible() -> bool:
 	return _death_layer.visible
 
 
+## The minimap sits where the player dragged it (kept on screen), else in the top right corner.
+func place_minimap() -> void:
+	var vp := _root.size
+	if vp == Vector2.ZERO:
+		vp = get_viewport().get_visible_rect().size
+	var at := Vector2(vp.x - 176 - 8, 8)
+	if GameSettings.panel_positions.has("Peta"):
+		at = GameSettings.panel_positions["Peta"]
+	_minimap_panel.position = Vector2(clampf(at.x, 8.0 - 120.0, vp.x - 56.0), clampf(at.y, 0.0, vp.y - 40.0))
+
+
+## True when the point (viewport coordinates) lies on a visible window or HUD panel: a click there is the
+## UI's, never the world's (no walking, talking or picking up through a panel).
+func over_ui(pos: Vector2) -> bool:
+	for w in get_tree().get_nodes_in_group("ui_windows"):
+		if (w as Control).is_visible_in_tree() and (w as Control).get_global_rect().has_point(pos):
+			return true
+	for c: Control in [_minimap_panel, _chat_panel, _hotbar_panel, _quest_win, _choice_win]:
+		if c != null and c.is_visible_in_tree() and c.get_global_rect().has_point(pos):
+			return true
+	return false
+
+
+func reset_minimap() -> void:
+	GameSettings.panel_positions.erase("Peta")
+	place_minimap()
+
+
+var _mvp_flash := 0.0
+var _map_drag := false
+var _map_drag_from := Vector2.ZERO
+
+
+func _map_header_input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed:
+			_map_drag = true
+			_map_drag_from = _minimap_panel.get_global_mouse_position() - _minimap_panel.global_position
+		elif _map_drag:
+			_map_drag = false
+			GameSettings.panel_positions["Peta"] = _minimap_panel.position
+			GameSettings.save_file()
+	elif event is InputEventMouseMotion and _map_drag:
+		var vp := _root.size
+		var to := _minimap_panel.get_global_mouse_position() - _map_drag_from
+		_minimap_panel.global_position = Vector2(clampf(to.x, 8.0 - 120.0, vp.x - 56.0), clampf(to.y, 0.0, vp.y - 40.0))
+
+
 func _layout() -> void:
 	var vp := _root.size
 	if vp == Vector2.ZERO:
 		vp = get_viewport().get_visible_rect().size
-	_minimap_panel.position = Vector2(vp.x - 176 - 8, 8)
+	place_minimap()
 	_buff_row.position = Vector2(vp.x - 176 - 8, 228)
 	_quest_win.position = Vector2(vp.x - 200 - 8, 284)
 	_chat_panel.position = Vector2(8, vp.y - 178 - 8)

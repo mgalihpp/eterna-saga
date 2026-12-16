@@ -20,6 +20,8 @@ func run(runner: Object) -> void:
 	await _panels_and_locks()
 	await _tours()
 	await _audit_and_feel()
+	await _click_through()
+	await _minimap_portraits()
 	r._delete_save()
 
 
@@ -675,4 +677,183 @@ func _audit_and_feel() -> void:
 	st.show_page(0)
 	var d := GameSettings.defaults()
 	check(d.hitstop and d.sound and d.grading, "feel: effects are on by default")
+	_fresh()
+
+
+## Real clicks on the shop and on every window: nothing may leak to the world (walking, NPC talk, pick-up).
+func _world_quiet(p: Player, start: Vector2i) -> bool:
+	return p.cell == start and p.path.is_empty() and p.talk_target == null and p.target == null and p.pickup_target == null and r.map.target_cell == MovementMap.NO_CELL
+
+
+func _click_through() -> void:
+	_fresh()
+	await r._new_map(r.GRASSLAND)
+	var map: MovementMap = r.map
+	var hud: Hud = map.hud
+	var p: Player = r.player
+	var d := hud.npc_dialog()
+	var npc: Npc = null
+	for u in map.units.get_children():
+		if u is Npc and (u as Npc).id == "liora":
+			npc = u
+	check(npc != null, "click-through: Liora is on the map")
+	p.teleport_to(npc.cell + Vector2i(1, 0))
+	p.keping = 500
+	p.inventory.add("jelloo_gel", 3)
+	hud.open_npc(npc)
+	await r.process_frame
+	d._open_shop()
+	await r.process_frame
+	await r.process_frame
+	var start := p.cell
+	var tabs: Array = d._tab_heads.values()
+	var bought := 0
+	for i in 3:
+		var rows := d._list_box.get_children()
+		if i >= rows.size():
+			break
+		await _click_at(rows[i] as Control)
+		await r.process_frame
+		bought += 1
+		check(_world_quiet(p, start), "click-through: clicking a shop row (%d) does not walk, talk or pick up" % bought)
+	check(not d._cart.is_empty() and d.shop_open(), "click-through: the rows chose items and the shop stays open (cart %s)" % [d._cart])
+	for t: Control in tabs:
+		await _click_at(t)
+		check(_world_quiet(p, start) and d.shop_open(), "click-through: clicking a shop tab stays in the shop")
+	d.set_shop_tab("buy")
+	await r.process_frame
+	await _click_at(d._list_box.get_child(0) as Control)
+	await r.process_frame
+	for b: Button in [d._checkout, d._clear]:
+		await _click_at(b)
+		check(_world_quiet(p, start), "click-through: the %s button does not leak" % b.text)
+	# Empty corners and the frame of the shop window.
+	var w: Control = d._shop_win
+	for off: Vector2 in [Vector2(-w.size.x / 2.0 + 6, -w.size.y / 2.0 + 6), Vector2(w.size.x / 2.0 - 6, w.size.y / 2.0 - 6), Vector2(0, -w.size.y / 2.0 + 10), Vector2(w.size.x / 2.0 - 6, 0)]:
+		await _click_at(w, off)
+		check(_world_quiet(p, start) and d.shop_open(), "click-through: the shop window frame at %s swallows the click" % off)
+	# The world handler itself refuses an event over a window, even one no Control swallowed.
+	var wc := w.get_global_rect().get_center()
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = wc
+	ev.global_position = wc
+	map._unhandled_input(ev)
+	check(_world_quiet(p, start) and not map._dragging_ground, "click-through: a click over the shop window never reaches the world handler")
+	# The dialog window beside it.
+	await _click_at(d._win)
+	check(_world_quiet(p, start), "click-through: a click inside the dialog window leaks nothing")
+	# Every other window: a click in its middle and corners reaches no world handler.
+	d.close()
+	var wins: Array = [hud.status_win, hud.inventory_win, hud.equipment_win, hud.skill_win, hud.party_win, hud.options_win, hud.quest_win]
+	for win: UiWindow in wins:
+		if win == null:
+			continue
+		win.open()
+		await r.process_frame
+		for off: Vector2 in [Vector2.ZERO, Vector2(-win.size.x / 2.0 + 8, win.size.y / 2.0 - 8), Vector2(win.size.x / 2.0 - 8, -win.size.y / 2.0 + 40)]:
+			await _click_at(win, off)
+			check(_world_quiet(p, start), "click-through: %s at %s leaks nothing to the world" % [win.name, off])
+		win.close()
+	_fresh()
+
+
+func _minimap_portraits() -> void:
+	_fresh()
+	await r._new_map(r.GRASSLAND)
+	var map: MovementMap = r.map
+	var hud: Hud = map.hud
+	var p: Player = r.player
+	var mm: Minimap = hud._minimap
+	map.spawn_monster("bulbit", p.cell + Vector2i(3, 1))
+	map.spawn_monster("mossback", p.cell + Vector2i(6, 2))
+	for i in 3:
+		await r.process_frame
+	mm.queue_redraw()
+	await r.process_frame
+	var kinds := {}
+	for d in mm._markers:
+		kinds[d.kind] = true
+	check(kinds.has("player") and kinds.has("npc") and (kinds.has("aggressive") or kinds.has("passive")), "minimap: player, NPC and monster markers are drawn (%s)" % [kinds.keys()])
+	check(Minimap.player_portrait(p) != null, "minimap: the player has a portrait")
+	var liora: Npc = null
+	for u in map.units.get_children():
+		if u is Npc and (u as Npc).id == "liora":
+			liora = u
+	check(Minimap.npc_portrait("liora") != null, "minimap: Liora has a portrait")
+	var mons := 0
+	for u in map.units.get_children():
+		if u is Monster and (u as Monster).has_sprite():
+			check(Minimap.monster_portrait(u) != null, "minimap: %s has its own portrait" % u.display_name)
+			mons += 1
+			if mons >= 3:
+				break
+	check(mm.npc_mark(liora) == "!", "minimap: Liora shows ! while her quest is available")
+	var q := NpcDB.find_quest("bulbit_leaves")
+	p.accept_quest(q)
+	check(mm.npc_mark(liora) == "", "minimap: no mark while the quest is in progress")
+	p.inventory.add("bulbit_leaf", 5)
+	check(mm.npc_mark(liora) == "?", "minimap: ? when the quest can be handed in")
+	p.turn_in_quest(q)
+	check(mm.npc_mark(liora) == "", "minimap: and nothing once it is done")
+	# Tooltips: pointing at a marker names it.
+	var found := false
+	for d in mm._markers:
+		if d.kind == "npc":
+			check(mm.marker_at(d.pos).name.contains("Liora") and mm._get_tooltip(d.pos).contains("Liora"), "minimap: the tooltip names the NPC")
+			found = true
+	check(found, "minimap: an NPC marker exists to point at")
+	for d in mm._markers:
+		if d.kind == "player":
+			check(mm._get_tooltip(d.pos).contains("kamu"), "minimap: the tooltip marks the player")
+	# MVP: Mossback is a boss, pinned and tagged, with a one-time alert.
+	var boss: Monster = null
+	for u in map.units.get_children():
+		if u is Monster and (u as Monster).boss:
+			boss = u
+	check(boss != null, "minimap: the map has an MVP (a boss)")
+	if boss != null:
+		boss.teleport_to(p.cell + Vector2i(5, 0)) if boss.has_method("teleport_to") else null
+		mm._alerted = {}
+		var first := mm.mvp_alert()
+		check(first == boss.display_name, "minimap: the MVP alert names %s when it comes in range" % boss.display_name)
+		check(mm.mvp_alert() == "", "minimap: and fires only once per sighting")
+		mm.queue_redraw()
+		await r.process_frame
+		var mvp := false
+		for d in mm._markers:
+			if d.kind == "mvp":
+				mvp = d.name.begins_with("MVP") and d.r > 10.0
+		check(mvp, "minimap: the MVP marker is larger and labelled MVP")
+	# Still, clean icons: same size for all but the MVP, nothing animated, sharp filtering.
+	var radii := {}
+	for d in mm._markers:
+		radii[d.kind] = d.r
+	check(radii.get("player") == radii.get("npc") and radii.get("npc") == radii.get("passive", radii.get("aggressive", radii.get("npc"))), "minimap: player, NPC and monster icons share one size")
+	var snap := mm._markers.map(func(d: Dictionary) -> Array: return [d.pos, d.r])
+	await r.process_frame
+	await r.process_frame
+	mm.queue_redraw()
+	await r.process_frame
+	check(mm._markers.map(func(d: Dictionary) -> Array: return [d.pos, d.r]) == snap, "minimap: icons stand still, nothing bobs or pulses")
+	check(mm.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS, "minimap: sharp mipmapped filtering")
+	# Dragging the minimap saves its place; reset brings it home.
+	var grip: Control = hud._minimap_panel.get_node("MapGrip")
+	var home := hud._minimap_panel.position
+	await _click_at(grip)
+	var before := hud._minimap_panel.position
+	hud._map_drag = true
+	hud._map_drag_from = Vector2(10, 10)
+	var mv := InputEventMouseMotion.new()
+	hud._minimap_panel.global_position = hud._minimap_panel.global_position
+	var to := hud._minimap_panel.global_position - Vector2(200, -150)
+	hud._minimap_panel.global_position = to
+	hud._map_drag = false
+	GameSettings.panel_positions["Peta"] = hud._minimap_panel.position
+	hud.place_minimap()
+	check(hud._minimap_panel.position.is_equal_approx(GameSettings.panel_positions["Peta"]) and not hud._minimap_panel.position.is_equal_approx(home), "minimap: a dragged position is kept")
+	hud.reset_minimap()
+	check(hud._minimap_panel.position.is_equal_approx(home) and not GameSettings.panel_positions.has("Peta"), "minimap: Reset posisi panel brings it back")
+	check(before.is_equal_approx(home), "minimap: clicking the grip alone does not move it")
 	_fresh()

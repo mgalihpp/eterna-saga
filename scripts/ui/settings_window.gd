@@ -164,6 +164,7 @@ func _apply_feel() -> void:
 func reset_panels() -> void:
 	GameSettings.reset_panels()
 	get_tree().call_group("ui_windows", "reset_position")
+	hud.reset_minimap()
 	GameSettings.save_file()
 	_status.text = "Posisi panel dikembalikan."
 

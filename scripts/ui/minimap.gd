@@ -1,19 +1,39 @@
 class_name Minimap
 extends Control
-## Top-down minimap of the map grid: walkable cells green, blocked cells dark, the player a white dot,
-## monsters red, NPCs purple. Zoom 1 shows the whole map; higher zoom follows the player.
+## Top-down minimap of the map grid. Every marker is a small round portrait: the player's own, each NPC's
+## (with ! or ? for Liora's quest), each monster type's and an MVP's (a little larger, with an MVP tag). Still pictures: no ring, disc or animation. Zoom 1 shows the whole map; higher zoom follows the player.
 
 var map: MovementMap
 var zoom := 1
 var _t := 0.0
+var _terrain: Control
+var _terrain_key: Array = []
 
 
 func _init(m: MovementMap, side: float) -> void:
 	map = m
 	size = Vector2(side, side)
 	custom_minimum_size = size
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_terrain = TerrainLayer.new()
+	_terrain.mm = self
+	_terrain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_terrain.size = size
+	add_child(_terrain)
+	_terrain.show_behind_parent = true
+
+
+## The ground and trees, drawn only when the view moves.
+class TerrainLayer:
+	extends Control
+	var mm: Minimap
+
+	func _draw() -> void:
+		if mm != null and mm.map != null and is_instance_valid(mm.map.player):
+			mm.paint_terrain(self)
+
 
 
 func zoom_in() -> void:
@@ -28,6 +48,12 @@ func zoom_out() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if map != null and is_instance_valid(map.player):
+		var key := [map.player.cell, zoom]
+		if key != _terrain_key:
+			_terrain_key = key
+			_terrain.queue_redraw()
+	# Terrain is drawn only when the view changes; the markers four times a second.
 	if _t >= 0.25:
 		_t = 0.0
 		queue_redraw()
@@ -42,7 +68,7 @@ const OUTLINE := Color("#2a1810")
 
 ## Soft look of the design page: flat light green, dark round bushes where the map is blocked, a tan path,
 ## small outlined dots (red monsters, purple NPCs) and a white arrow for the player.
-func _draw() -> void:
+func paint_terrain(cv: CanvasItem) -> void:
 	if map == null or not is_instance_valid(map.player):
 		return
 	var cells := Vector2(MovementMap.MAP_SIZE)
@@ -50,27 +76,187 @@ func _draw() -> void:
 	var center := Vector2(map.player.cell)
 	var origin := (center - view / 2.0).clamp(Vector2.ZERO, cells - view)
 	var px := size.x / view.x
-	draw_rect(Rect2(Vector2.ZERO, size), GRASS)
+	cv.draw_rect(Rect2(Vector2.ZERO, size), GRASS)
 	var ground: Variant = map.get("ground")
 	if ground is Dictionary:
 		for c: Vector2i in ground:
 			if ground[c] == "dirt":
-				draw_circle((Vector2(c) - origin + Vector2(0.5, 0.5)) * px, px * 0.95, DIRT)
+				cv.draw_circle((Vector2(c) - origin + Vector2(0.5, 0.5)) * px, px * 0.95, DIRT)
 	for x in MovementMap.MAP_SIZE.x:
 		for y in MovementMap.MAP_SIZE.y:
 			if not map.is_walkable(Vector2i(x, y)):
 				var p := (Vector2(x, y) - origin + Vector2(0.5, 0.5)) * px
-				draw_circle(p, px * (0.62 if (x * 7 + y * 3) % 3 else 0.5), TREE if (x + y) % 2 == 0 else TREE_LIGHT)
+				cv.draw_circle(p, px * (0.62 if (x * 7 + y * 3) % 3 else 0.5), TREE if (x + y) % 2 == 0 else TREE_LIGHT)
+
+
+func _view() -> Dictionary:
+	var cells := Vector2(MovementMap.MAP_SIZE)
+	var view := cells / float(zoom)
+	var center := Vector2(map.player.cell)
+	var origin := (center - view / 2.0).clamp(Vector2.ZERO, cells - view)
+	return {"center": center, "origin": origin, "px": size.x / view.x}
+
+
+func _draw() -> void:
+	if map == null or not is_instance_valid(map.player):
+		return
+	var v := _view()
+	var center: Vector2 = v.center
+	var origin: Vector2 = v.origin
+	var px: float = v.px
+	_markers.clear()
+	var drawn: Array[Dictionary] = []
 	for u in map.units.get_children():
 		var c: Vector2 = Vector2(map.world_to_cell(u.position))
 		var p := (c - origin + Vector2(0.5, 0.5)) * px
 		if u is Monster and not u.dead:
-			draw_circle(p, 3.6, OUTLINE)
-			draw_circle(p, 2.6, Color("#e85a3a"))
-		elif u is Npc:
-			draw_circle(p, 5.4, OUTLINE)
-			draw_circle(p, 4.4, Color("#c8a0ff"))
+			var m := u as Monster
+			if m.boss:
+				# An MVP is shown even when it is off the visible part: pinned to the edge of the map.
+				var edge := p.clamp(Vector2(16, 16), size - Vector2(16, 16))
+				drawn.append({"pos": edge, "r": 12.0, "kind": "mvp", "tex": monster_portrait(m), "name": "MVP: %s" % m.display_name, "color": m.color})
+			elif Rect2(Vector2.ZERO, size).grow(6.0).has_point(p):
+				drawn.append({"pos": p, "r": 10.0, "kind": "aggressive" if m.aggressive else "passive", "tex": monster_portrait(m), "name": m.display_name, "color": m.color})
+		elif u is Npc and Rect2(Vector2.ZERO, size).grow(6.0).has_point(p):
+			var n := u as Npc
+			drawn.append({"pos": p, "r": 10.0, "kind": "npc", "tex": npc_portrait(n.id), "name": "%s, %s" % [n.display_name, n.title] if n.title != "" else n.display_name, "color": Color("#c8a0ff"), "mark": npc_mark(n)})
 	var pp := (center - origin + Vector2(0.5, 0.5)) * px
-	var arrow := PackedVector2Array([pp + Vector2(-3, -5), pp + Vector2(-3, 7), pp + Vector2(0, 4), pp + Vector2(4, 8), pp + Vector2(6, 6), pp + Vector2(2, 2), pp + Vector2(7, 1)])
-	draw_colored_polygon(arrow, Color.WHITE)
-	draw_polyline(arrow + PackedVector2Array([arrow[0]]), OUTLINE, 1.3)
+	drawn.append({"pos": pp, "r": 10.0, "kind": "player", "tex": player_portrait(map.player), "name": "%s (kamu)" % SkillDB.job_info(map.player.job).name, "color": Color.WHITE})
+	# MVPs and the player last, so they sit above the crowd.
+	drawn.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return RANK[x.kind] < RANK[y.kind])
+	for d in drawn:
+		_marker(d)
+		_markers.append(d)
+
+
+const RANK := {"passive": 0, "aggressive": 1, "npc": 2, "mvp": 3, "player": 4}
+static var _tex_cache: Dictionary = {}
+var _markers: Array[Dictionary] = []
+var _mvp_seen := false
+
+
+## One still portrait, no disc, ring or animation: the picture at the same size for everyone (MVPs a little
+## larger) with a small MVP tag under a mini boss and a ! or ? over an NPC.
+func _marker(d: Dictionary) -> void:
+	var pos: Vector2 = (d.pos as Vector2).round()
+	var r: float = d.r
+	var kind: String = d.kind
+	var tex: Texture2D = d.tex
+	if tex != null:
+		var sz := tex.get_size()
+		var k := (r * 2.0) / maxf(sz.x, sz.y)
+		var out := (sz * k).round()
+		draw_texture_rect(tex, Rect2((pos - out / 2.0).round(), out), false)
+	else:
+		draw_circle(pos, r * 0.6, d.color)
+	var f := ThemeDB.fallback_font
+	if kind == "mvp":
+		var tag := Rect2((pos + Vector2(-9, r - 4)).round(), Vector2(18, 9))
+		draw_rect(tag, OUTLINE)
+		draw_rect(tag.grow(-1), Color("#ffc83a"))
+		draw_string(f, tag.position + Vector2(0, 7), "MVP", HORIZONTAL_ALIGNMENT_CENTER, 18, 8, OUTLINE)
+	var mark: String = d.get("mark", "")
+	if mark != "":
+		var b := (pos + Vector2(r - 3, -r + 2)).round()
+		draw_string_outline(f, b + Vector2(-3, 5), mark, HORIZONTAL_ALIGNMENT_CENTER, 7, 13, 3, OUTLINE)
+		draw_string(f, b + Vector2(-3, 5), mark, HORIZONTAL_ALIGNMENT_CENTER, 7, 13, Color("#ffd23a") if mark == "!" else Color("#8ff07a"))
+
+
+## "!" when the NPC has a quest to give, "?" when the quest can be handed in, "" otherwise.
+func npc_mark(n: Npc) -> String:
+	if not n.has_quest() or not is_instance_valid(map.player):
+		return ""
+	var q: Dictionary = n.quest
+	var st := map.player.quest_state(q.id)
+	if st == "":
+		return "!"
+	if st == Player.QUEST_ACCEPTED and map.player.quest_ready(q):
+		return "?"
+	return ""
+
+
+## The name under the pointer (an MVP wins over what is drawn beneath it), "" when over nothing.
+func marker_at(pos: Vector2) -> Dictionary:
+	var best := {}
+	for d in _markers:
+		if pos.distance_to(d.pos) <= float(d.r) + 2.0 and (best.is_empty() or RANK[d.kind] >= RANK[best.kind]):
+			best = d
+	return best
+
+
+func _get_tooltip(at_position: Vector2) -> String:
+	var d := marker_at(at_position)
+	return str(d.get("name", ""))
+
+
+## True once per MVP sighting: when an MVP first comes within ALERT_TILES of the player. Returns its name or "".
+const ALERT_TILES := 24
+var _alerted: Dictionary = {}
+
+
+func mvp_alert() -> String:
+	if map == null or not is_instance_valid(map.player):
+		return ""
+	var near := {}
+	var out := ""
+	for u in map.units.get_children():
+		if u is Monster and u.boss and not u.dead:
+			var id := u.get_instance_id()
+			if maxi(absi(u.cell.x - map.player.cell.x), absi(u.cell.y - map.player.cell.y)) <= ALERT_TILES:
+				near[id] = true
+				if not _alerted.has(id):
+					out = "%s" % u.display_name
+	_alerted = near
+	return out
+
+
+static func player_portrait(p: Player) -> Texture2D:
+	var key := "player:%s:%s" % [p.job, p.gender]
+	if not _tex_cache.has(key):
+		var tex: Texture2D = p.get("_sheets")["idle"] if p.get("_sheets") != null and p.get("_sheets").has("idle") else null
+		if tex == null:
+			return null
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(5, 3, 55, 55)
+		_tex_cache[key] = at
+	return _tex_cache[key]
+
+
+static func monster_portrait(m: Monster) -> Texture2D:
+	if not m.has_sprite():
+		return null
+	var key := "monster:%s" % m.id
+	if not _tex_cache.has(key):
+		var a: Dictionary = m.anims.idle
+		var at := AtlasTexture.new()
+		at.atlas = a.texture
+		var cell := Rect2i(Vector2i.ZERO, Vector2i(a.cell))
+		at.region = Rect2(cell)
+		# Crop to the opaque part so a small monster still fills its round portrait.
+		var img: Image = (a.texture as Texture2D).get_image()
+		if img != null:
+			if img.is_compressed():
+				img.decompress()
+			var used := img.get_region(cell).get_used_rect()
+			if used.size.x > 0 and used.size.y > 0:
+				var side := maxi(used.size.x, used.size.y) + 4
+				var mid := used.get_center()
+				at.region = Rect2(mid.x - side / 2.0, mid.y - side / 2.0, side, side).intersection(Rect2(cell))
+		_tex_cache[key] = at
+	return _tex_cache[key]
+
+
+static func npc_portrait(id: String) -> Texture2D:
+	var key := "npc:" + id
+	if not _tex_cache.has(key):
+		var path: String = NpcDB.SPRITE_PATH % id
+		if not ResourceLoader.exists(path):
+			return null
+		var tex: Texture2D = load(path)
+		var k := tex.get_width() / Npc.ART_WIDTH
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(NpcDialog.HEAD_ART.position.x * k, (NpcDialog.HEAD_ART.position.y + 14.0) * k, NpcDialog.HEAD_ART.size.x * k, NpcDialog.HEAD_ART.size.x * k)
+		_tex_cache[key] = at
+	return _tex_cache[key]
