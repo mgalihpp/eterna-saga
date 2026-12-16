@@ -1,0 +1,527 @@
+{
+ "monsters": {
+  "bulbit": {
+   "hit": {
+    "cell": [
+     120,
+     108
+    ],
+    "cell_s": [
+     52,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9306
+    ]
+   },
+   "idle": {
+    "cell": [
+     120,
+     108
+    ],
+    "cell_s": [
+     52,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9306
+    ]
+   },
+   "atk": {
+    "cell": [
+     120,
+     108
+    ],
+    "cell_s": [
+     52,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9306
+    ]
+   },
+   "walk": {
+    "cell": [
+     120,
+     108
+    ],
+    "cell_s": [
+     52,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9306
+    ]
+   },
+   "die": {
+    "cell": [
+     225,
+     108
+    ],
+    "cell_s": [
+     98,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9306
+    ]
+   }
+  },
+  "fluffle": {
+   "idle": {
+    "cell": [
+     126,
+     106
+    ],
+    "cell_s": [
+     55,
+     46
+    ],
+    "ground": [
+     0.5,
+     0.9577
+    ]
+   },
+   "hit": {
+    "cell": [
+     126,
+     106
+    ],
+    "cell_s": [
+     55,
+     46
+    ],
+    "ground": [
+     0.5,
+     0.9577
+    ]
+   },
+   "walk": {
+    "cell": [
+     126,
+     106
+    ],
+    "cell_s": [
+     55,
+     46
+    ],
+    "ground": [
+     0.5,
+     0.9577
+    ]
+   },
+   "atk": {
+    "cell": [
+     126,
+     106
+    ],
+    "cell_s": [
+     55,
+     46
+    ],
+    "ground": [
+     0.5,
+     0.9577
+    ]
+   },
+   "die": {
+    "cell": [
+     126,
+     114
+    ],
+    "cell_s": [
+     55,
+     50
+    ],
+    "ground": [
+     0.5,
+     0.8947
+    ]
+   }
+  },
+  "pebbloc": {
+   "idle": {
+    "cell": [
+     147,
+     87
+    ],
+    "cell_s": [
+     64,
+     38
+    ],
+    "ground": [
+     0.5,
+     0.8448
+    ]
+   },
+   "hit": {
+    "cell": [
+     147,
+     87
+    ],
+    "cell_s": [
+     64,
+     38
+    ],
+    "ground": [
+     0.5,
+     0.8448
+    ]
+   },
+   "atk": {
+    "cell": [
+     147,
+     87
+    ],
+    "cell_s": [
+     64,
+     38
+    ],
+    "ground": [
+     0.5,
+     0.8448
+    ]
+   },
+   "walk": {
+    "cell": [
+     147,
+     87
+    ],
+    "cell_s": [
+     64,
+     38
+    ],
+    "ground": [
+     0.5,
+     0.8448
+    ]
+   },
+   "die": {
+    "cell": [
+     225,
+     98
+    ],
+    "cell_s": [
+     98,
+     42
+    ],
+    "ground": [
+     0.5,
+     0.8615
+    ]
+   }
+  },
+  "chirpkin": {
+   "idle": {
+    "cell": [
+     135,
+     108
+    ],
+    "cell_s": [
+     59,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9167
+    ]
+   },
+   "hit": {
+    "cell": [
+     135,
+     108
+    ],
+    "cell_s": [
+     59,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9167
+    ]
+   },
+   "die": {
+    "cell": [
+     141,
+     108
+    ],
+    "cell_s": [
+     61,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9167
+    ]
+   },
+   "atk": {
+    "cell": [
+     135,
+     108
+    ],
+    "cell_s": [
+     59,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9167
+    ]
+   },
+   "walk": {
+    "cell": [
+     135,
+     108
+    ],
+    "cell_s": [
+     59,
+     47
+    ],
+    "ground": [
+     0.5,
+     0.9167
+    ]
+   }
+  },
+  "mossback": {
+   "hit": {
+    "cell": [
+     324,
+     226
+    ],
+    "cell_s": [
+     141,
+     99
+    ],
+    "ground": [
+     0.5,
+     0.8013
+    ]
+   },
+   "idle": {
+    "cell": [
+     324,
+     226
+    ],
+    "cell_s": [
+     141,
+     99
+    ],
+    "ground": [
+     0.5,
+     0.8013
+    ]
+   },
+   "atk": {
+    "cell": [
+     324,
+     226
+    ],
+    "cell_s": [
+     141,
+     99
+    ],
+    "ground": [
+     0.5,
+     0.8013
+    ]
+   },
+   "sk1_tell": {
+    "frames": 4,
+    "ms": 250,
+    "loop": true,
+    "skill": "Seruduk Lumut",
+    "part": "aba-aba",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   },
+   "walk": {
+    "cell": [
+     324,
+     226
+    ],
+    "cell_s": [
+     141,
+     99
+    ],
+    "ground": [
+     0.5,
+     0.8013
+    ]
+   },
+   "die": {
+    "cell": [
+     324,
+     226
+    ],
+    "cell_s": [
+     141,
+     99
+    ],
+    "ground": [
+     0.5,
+     0.8013
+    ]
+   },
+   "sk1_run": {
+    "frames": 4,
+    "ms": 80,
+    "loop": true,
+    "skill": "Seruduk Lumut",
+    "part": "lari",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   },
+   "sk3_tell": {
+    "frames": 4,
+    "ms": 300,
+    "loop": false,
+    "hold_last": true,
+    "skill": "Hentak Akar",
+    "part": "aba-aba",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   },
+   "sk2_tell": {
+    "frames": 4,
+    "ms": 200,
+    "loop": true,
+    "skill": "Awan Spora",
+    "part": "aba-aba",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   },
+   "sk2_cast": {
+    "frames": 6,
+    "ms": 120,
+    "loop": false,
+    "hit_frame": 2,
+    "skill": "Awan Spora",
+    "part": "lepas",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   },
+   "sk3_slam": {
+    "frames": 5,
+    "ms": 110,
+    "loop": false,
+    "hit_frame": 0,
+    "skill": "Hentak Akar",
+    "part": "hentak",
+    "cell": [
+     360,
+     266
+    ],
+    "cell_s": [
+     157,
+     116
+    ],
+    "ground": [
+     0.5,
+     0.7401
+    ]
+   }
+  }
+ },
+ "rows": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "ms": 300,
+   "loop": true
+  },
+  "walk": {
+   "frames": 8,
+   "ms": 100,
+   "loop": true
+  },
+  "atk": {
+   "frames": 6,
+   "ms": 120,
+   "loop": false,
+   "hit_frame": 3
+  },
+  "hit": {
+   "frames": 3,
+   "ms": 100,
+   "loop": false
+  },
+  "die": {
+   "frames": 5,
+   "ms": 150,
+   "loop": false,
+   "hold_last": true
+  }
+ },
+ "scale": {
+  "concept_px_per_unit": 0.75,
+  "sprite_px_per_unit": 0.32653,
+  "note": "Same px per unit as the player sheets: a monster _s sheet sits next to a player _s sheet at true size."
+ },
+ "note": "One sheet per monster and animation: {id}_{anim}.png (concept size) and {id}_{anim}_s.png (sprite size). Rows are directions (S, SW, W, NW, N, NE, E, SE), columns are frames left to right. ground = ground point in cell fractions (x, y). atk: the blow lands on hit_frame (0-based). hit: frame 0 has a light white flash baked in; die: frame 0 too, then the body falls and holds the last frame (fade it out in the engine). No ground shadow in the sheets: draw a blob shadow under the ground point (Fluffle floats, keep its shadow on the ground).",
+ "camera": "Same top-down ~45 degree RO-like camera as the player sheets. East-side rows are drawn, not mirrored, so light stays top-left."
+}
