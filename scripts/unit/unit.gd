@@ -40,6 +40,11 @@ var path: Array[Vector2i] = []
 var hp := 0
 var dead := false
 var target: Unit
+## Element of the blows this unit deals (ElementDB). The player's is the weapon's.
+var atk_element := ElementDB.NEUTRAL
+## Element this unit takes damage as, and that element's level (1-4, see ElementDB).
+var def_element := ElementDB.NEUTRAL
+var def_element_level := 1
 
 var _moving := false
 var _from := Vector2.ZERO

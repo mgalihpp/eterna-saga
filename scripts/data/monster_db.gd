@@ -29,6 +29,21 @@ static func _all() -> Dictionary:
 	return _monsters
 
 
+## "element" is the defense element (ElementDB), "atk_element" the element of its blows.
+static func _element(id: String, value: String) -> String:
+	if not ElementDB.has(value):
+		push_error("MonsterDB: %s has unknown element '%s'" % [id, value])
+		return ElementDB.NEUTRAL
+	return value
+
+
+static func _element_level(id: String, value: int) -> int:
+	if value < 1 or value > ElementDB.max_level():
+		push_error("MonsterDB: %s has element_level %d, must be 1..%d" % [id, value, ElementDB.max_level()])
+		return clampi(value, 1, ElementDB.max_level())
+	return value
+
+
 static func _parse(id: String, r: Dictionary) -> Dictionary:
 	var sprite := str(r.get("sprite", ""))
 	if sprite != "" and not MonsterSprites.has_monster(sprite):
@@ -56,6 +71,9 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"exp": int(r.exp),
 		"job_exp": int(r.job_exp),
 		"color": Color.html(r.color),
+		"def_element": _element(id, str(r.get("element", ElementDB.NEUTRAL))),
+		"def_element_level": _element_level(id, int(r.get("element_level", 1))),
+		"atk_element": _element(id, str(r.get("atk_element", ElementDB.NEUTRAL))),
 		"shape": SHAPES.get(shape, Monster.Shape.BLOB),
 		"sprite": sprite,
 		"aggressive": bool(r.get("aggressive", false)),

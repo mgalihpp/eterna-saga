@@ -32,6 +32,7 @@ static func at_level(id: String, lv: int) -> Dictionary:
 		"range": s.range,
 		"hit_bonus": s.hit_bonus,
 		"after_delay_ms": s.after_delay_ms,
+		"element": s.element,
 	}
 
 
@@ -54,7 +55,12 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"hit_bonus": int(r.get("hit_bonus", 0)),
 		## Delay after the cast before the next attack or skill.
 		"after_delay_ms": float(r.get("after_delay_ms", 0)),
+		## Element of the hit (ElementDB). Empty = the caster's attack element (the weapon's).
+		"element": str(r.get("element", "")),
 	}
+	if skill.element != "" and not ElementDB.has(skill.element):
+		push_error("SkillDB: %s has unknown element '%s'" % [id, skill.element])
+		skill.element = ""
 	for key in ["sp", "atk_pct"]:
 		if skill[key].size() != skill.max_level:
 			push_error("SkillDB: %s.%s has %d entries, max_level is %d" % [id, key, skill[key].size(), skill.max_level])

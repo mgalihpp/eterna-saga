@@ -69,6 +69,9 @@ func setup(data: Dictionary) -> void:
 	job_exp = data.job_exp
 	color = data.color
 	shape = data.shape
+	def_element = data.def_element
+	def_element_level = data.def_element_level
+	atk_element = data.atk_element
 	max_hp = data.hp
 	atk_min = data.atk[0]
 	atk_max = data.atk[1]

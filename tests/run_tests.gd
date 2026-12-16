@@ -37,6 +37,10 @@ func _run() -> void:
 	await _test_grassland_map()
 	await _test_save_is_per_map()
 	await _test_grassland_spawns()
+	_test_element_table()
+	await _test_element_damage()
+	await _test_element_data()
+	await _test_ember_strike()
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -527,3 +531,98 @@ func _test_mossback_skills() -> void:
 	boss.free()
 	player.teleport_to(p0)
 	player.hp = player.max_hp
+
+
+const EMBER := "vg_ember_strike"
+
+
+## Element table: exact factors, the level step, neutral and same-element hits.
+func _test_element_table() -> void:
+	check(is_equal_approx(ElementDB.multiplier("ember", "spora"), 1.4), "element: ember hits spora x1.4")
+	check(is_equal_approx(ElementDB.multiplier("spora", "ember"), 0.6), "element: spora hits ember x0.6")
+	check(is_equal_approx(ElementDB.multiplier("arus", "ember"), 1.4) and is_equal_approx(ElementDB.multiplier("ember", "arus"), 0.6), "element: the ring wraps (arus beats ember)")
+	check(ElementDB.multiplier("ember", "ember") == 1.0 and ElementDB.multiplier("ember", "angin") == 1.0, "element: same element and unrelated elements are x1.0")
+	check(ElementDB.multiplier("netral", "spora") == 1.0 and ElementDB.multiplier("ember", "netral") == 1.0, "element: neutral never gains or loses")
+	check(is_equal_approx(ElementDB.multiplier("ember", "spora", 4), 1.1) and is_equal_approx(ElementDB.multiplier("spora", "ember", 4), 0.9), "element: defender level 4 shrinks the bonus and the penalty to 10%")
+	check(is_equal_approx(ElementDB.multiplier("ember", "spora", 9), 1.1), "element: level above the max is clamped")
+	var beaten := {}
+	var ring_ok := true
+	for id in ElementDB.all_ids():
+		if id == ElementDB.NEUTRAL:
+			continue
+		for other in ElementDB.all_ids():
+			if ElementDB.beats(id, other):
+				beaten[other] = beaten.get(other, 0) + 1
+	for id in ElementDB.all_ids():
+		if id != ElementDB.NEUTRAL and beaten.get(id, 0) != 1:
+			ring_ok = false
+	check(ring_ok and beaten.size() == ElementDB.all_ids().size() - 1, "element: every non-neutral element is beaten by exactly one element")
+
+
+## Damage through the real Combat code: exact numbers with ATK fixed at 20 and DEF 0.
+func _test_element_damage() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	var m := _spawn("grubby", Vector2i(10, 10))
+	m.def = 0
+	m.def_element = "spora"
+	m.def_element_level = 1
+	player.atk_min = 20
+	player.atk_max = 20
+	player.atk_element = "ember"
+	m.hp = 200
+	Combat.area(player, m, 1.0)
+	check(m.hp == 200 - 28, "element: ember on spora deals 28 (20 x1.4)")
+	m.def_element_level = 4
+	m.hp = 200
+	Combat.area(player, m, 1.0)
+	check(m.hp == 200 - 22, "element: the same hit on a level 4 spora deals 22 (20 x1.1)")
+	m.def_element = "ember"
+	m.def_element_level = 1
+	player.atk_element = "spora"
+	m.hp = 200
+	Combat.area(player, m, 1.0)
+	check(m.hp == 200 - 12, "element: spora on ember deals 12 (20 x0.6)")
+	player.atk_element = ElementDB.NEUTRAL
+	m.hp = 200
+	Combat.area(player, m, 1.0)
+	check(m.hp == 200 - 20, "element: neutral hits deal the plain 20")
+	m.hp = 200
+	player.atk_element = "spora"
+	m.def_element = "ember"
+	Combat.area(player, m, 0.0)
+	check(m.hp == 199, "element: damage never drops below 1")
+
+
+## Monsters carry their elements from monsters.json; the player's blows follow the weapon.
+func _test_element_data() -> void:
+	check(MonsterDB.get_monster("grubby").def_element == "spora" and MonsterDB.get_monster("grubby").atk_element == ElementDB.NEUTRAL, "monster data: Grubby is spora, neutral blows")
+	var snar := MonsterDB.get_monster("snarlhog")
+	check(snar.def_element == "batu" and snar.def_element_level == 2, "monster data: Snarlhog is batu at element level 2")
+	check(MonsterDB.get_monster("mossback").atk_element == "spora", "monster data: Mossback blows are spora")
+	var m := _spawn("pebbloc", Vector2i(12, 8))
+	check(m.def_element == "batu" and m.def_element_level == 3, "monster: Pebbloc gets batu level 3 from its data")
+	player.weapon_element = "ember"
+	player.recalc()
+	check(player.atk_element == "ember", "player: the weapon element becomes the attack element")
+	player.weapon_element = ElementDB.NEUTRAL
+	player.recalc()
+	check(player.atk_element == ElementDB.NEUTRAL, "player: back to neutral with the starting blade")
+
+
+## Ember Strike is an elemental skill: element and numbers come from skills.json.
+func _test_ember_strike() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	check(SkillDB.has_skill(EMBER) and SkillDB.get_skill(EMBER).element == "ember", "skill data: Ember Strike is an ember skill")
+	check(SkillDB.get_skill(PS).element == "", "skill data: Power Strike uses the weapon element")
+	player.gain_exp(0, player.job_exp_to_next())
+	check(player.learn_skill(EMBER), "learn Ember Strike with a skill point")
+	var cast := player.skill_cast(EMBER)
+	check(cast.element == "ember" and cast.sp == 7 and cast.atk_pct == 120, "Ember Strike lv1: 7 SP, 120%, ember")
+	var m := _spawn("grubby", Vector2i(10, 10))
+	m.def_element = "spora"
+	m.def_element_level = 1
+	player.atk_element = ElementDB.NEUTRAL
+	check(Combat.elemental_damage(player, m, 24, cast.element) == 33, "Ember Strike on spora: 24 x1.4 = 33")
+	check(Combat.elemental_damage(player, m, 24, "") == 24, "a neutral player's plain skill keeps 24")

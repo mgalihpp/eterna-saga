@@ -34,6 +34,8 @@ const DEATH_EXP_PENALTY := 0.01
 ## Placeholder weapon (GDD sample "Belati Rimba": ATK 17). Delay sets the base ASPD.
 @export var weapon_atk := 17
 @export var weapon_delay := 50.0
+## Element of the weapon's blows (ElementDB). The starting blade is neutral.
+@export var weapon_element := ElementDB.NEUTRAL
 @export_enum("m", "f") var gender := "m"
 
 var level := 1
@@ -114,6 +116,7 @@ func recalc() -> void:
 	# ASPD = 200 - WeaponDelay x (1 - AGI/250 - DEX/1000); delay = (200 - ASPD) x 20 ms.
 	aspd = 200.0 - weapon_delay * (1.0 - s_agi / 250.0 - s_dex / 1000.0)
 	attack_delay_ms = (200.0 - aspd) * 20.0
+	atk_element = weapon_element
 	# MaxHP = BaseHP x (1 + VIT/100), MaxSP = BaseSP x (1 + INT/100).
 	var base_hp := 100 + level * 15 + floori(level * level * 0.5)
 	var base_sp := 20 + level * 3
@@ -278,7 +281,7 @@ func _cast(skill: Dictionary, other: Unit) -> void:
 	_lunge = (other.position - position).normalized() * 18.0
 	_play("atk")
 	map.spawn_text(position + Vector2(0, head_y - 20.0), skill.name + "!", Color(1, 0.6, 0.2), 1.2)
-	Combat.resolve(self, other, skill.atk_pct / 100.0, skill.hit_bonus)
+	Combat.resolve(self, other, skill.atk_pct / 100.0, skill.hit_bonus, skill.element)
 	_attack_cd = maxf(_attack_cd, skill.after_delay_ms)
 	stats_changed.emit()
 

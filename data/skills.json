@@ -19,5 +19,23 @@
 		"range": 1,
 		"hit_bonus": 20,
 		"after_delay_ms": 800
+	},
+	"vg_ember_strike": {
+		"name": "Ember Strike",
+		"max_level": 3,
+		"sp": [
+			7,
+			8,
+			10
+		],
+		"atk_pct": [
+			120,
+			140,
+			160
+		],
+		"range": 1,
+		"hit_bonus": 10,
+		"after_delay_ms": 700,
+		"element": "ember"
 	}
 }

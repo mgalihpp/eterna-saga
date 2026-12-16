@@ -13,6 +13,7 @@ const HOTBAR := [
 	{"key": "1", "skill": "vg_power_strike"},
 	{"key": "2", "item": "red_potion"},
 	{"key": "3", "item": "blue_potion"},
+	{"key": "4", "skill": "vg_ember_strike"},
 ]
 
 var map: MovementMap

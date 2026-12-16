@@ -1,0 +1,37 @@
+{
+	"rules": {
+		"strong_pct": 40,
+		"weak_pct": 40,
+		"level_step_pct": 10,
+		"max_level": 4
+	},
+	"netral": {
+		"name": "Netral",
+		"color": "#d0d0d0"
+	},
+	"ember": {
+		"name": "Ember",
+		"color": "#ff7a3a",
+		"beats": "spora"
+	},
+	"spora": {
+		"name": "Spora",
+		"color": "#8a6ad9",
+		"beats": "angin"
+	},
+	"angin": {
+		"name": "Angin",
+		"color": "#9fe0ff",
+		"beats": "batu"
+	},
+	"batu": {
+		"name": "Batu",
+		"color": "#b5a58a",
+		"beats": "arus"
+	},
+	"arus": {
+		"name": "Arus",
+		"color": "#3a8cff",
+		"beats": "ember"
+	}
+}

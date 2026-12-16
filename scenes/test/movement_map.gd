@@ -212,6 +212,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_1: hud.hotbar_use(0)
 			KEY_2: hud.hotbar_use(1)
 			KEY_3: hud.hotbar_use(2)
+			KEY_4: hud.hotbar_use(3)
 			KEY_A: hud.toggle_status()
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
