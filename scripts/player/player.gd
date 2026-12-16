@@ -123,6 +123,7 @@ var _anim_ms := 0.0
 
 func _ready() -> void:
 	head_y = -95.0
+	lunge_px = 0.0
 	buffs_changed.connect(recalc)
 	_load_sheets()
 	stats = start_stats.duplicate()
@@ -774,7 +775,6 @@ func start_skill_delay(ms: float) -> void:
 
 ## Skills with a body motion play the attack sheet (the body-motion atlases are not imported).
 func play_skill_anim() -> void:
-	_lunge = facing_vector() * 14.0
 	_play("atk")
 
 
@@ -832,6 +832,15 @@ func _attack(other: Unit) -> void:
 	_play("atk")
 
 
+## Where a sheet's cell is drawn, relative to the unit's position. The ground point between the
+## feet (feet_y of the cell) sits exactly on the origin for every animation, rounded to whole
+## pixels so idle, walk, attack and death share one anchor. Nothing here depends on state.
+static func sprite_rect(anim: String) -> Rect2:
+	var a: Dictionary = ANIMS[anim]
+	var cell_size: Vector2 = a.cell
+	return Rect2(Vector2(-roundf(cell_size.x * 0.5), -roundf(cell_size.y * a.feet_y)), cell_size)
+
+
 func _play(anim: String) -> void:
 	_anim = anim
 	_anim_ms = 0.0
@@ -864,7 +873,7 @@ func _draw() -> void:
 	frame = frame % a.frames if a.loop else mini(frame, a.frames - 1)
 	var cell_size: Vector2 = a.cell
 	var src := Rect2(Vector2(frame, facing) * cell_size, cell_size)
-	var dst := Rect2(Vector2(-cell_size.x * 0.5, -cell_size.y * a.feet_y) + _lunge, cell_size)
+	var dst := sprite_rect(_anim)
 	var glow := 1.0 + 2.0 * _flash / 0.15
 	var tint := Color(glow, glow, glow)
 	if is_slowed():

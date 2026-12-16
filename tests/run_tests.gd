@@ -61,6 +61,7 @@ func _run() -> void:
 	await _test_liora_shop()
 	await _test_keping_quest_save()
 	await load("res://tests/skill_handler_tests.gd").new().run(self)
+	await load("res://tests/motion_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)

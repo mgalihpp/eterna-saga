@@ -80,6 +80,10 @@ var _attack_cd := 0.0
 var _chase_cell := Vector2i(-999, -999)
 ## Visual offsets: a short lunge on attack and a white flash when hit.
 var _lunge := Vector2.ZERO
+## How far the body slides toward its target on a swing (monsters). The player keeps 0: its attack
+## sheets already carry their own small lunge, and a code slide stacked on top made the feet step
+## forward and glide back after every swing.
+var lunge_px := 10.0
 var _flash := 0.0
 ## Status effects: stun blocks steps, attacks and skills; slow stretches every step.
 var _stun_t := 0.0
@@ -496,7 +500,7 @@ func slide_to(dest: Vector2i, ms: float) -> void:
 func _attack(other: Unit) -> void:
 	_face(other.cell - cell)
 	_attack_cd = attack_delay_now()
-	_lunge = (other.position - position).normalized() * 10.0
+	_lunge = (other.position - position).normalized() * lunge_px
 	Combat.resolve(self, other)
 
 
