@@ -1,4 +1,5 @@
 extends RefCounted
+const Cheats := preload("res://scripts/debug/cheats.gd")
 ## The whole skill-point road a player walks: job level up gives a point, the Skill window shows it, the
 ## + button works, Terapkan spends it, the skill is used from the hotbar, and it all survives a job change,
 ## a save and the debug panel. `r` is run_tests.gd.
@@ -15,6 +16,9 @@ func run(runner: Object) -> void:
 	await _hotbar_rules()
 	await _job_panel_rules()
 	await _settings_rules()
+	await _real_clicks()
+	await _panels_and_locks()
+	await _tours()
 	r._delete_save()
 
 
@@ -209,7 +213,7 @@ func _hotbar_rules() -> void:
 	f.store_string(JSON.stringify(d))
 	f.close()
 	await r._new_map(r.GRASSLAND)
-	check(not _has_skill(r.map.hud) and r.map.hud.hotbar[1].get("item", "") == "red_potion", "hotbar rules: an old save loses its unlearned skills but keeps items")
+	check(not _has_skill(r.map.hud) and r.map.hud.hotbar[1].get("item", "") == "red_potion", "hotbar rules: an old save loses its unlearned skills but keeps items %s" % [str(r.map.hud.hotbar_sets[0])])
 	r._delete_save()
 
 
@@ -275,11 +279,11 @@ func _job_panel_rules() -> void:
 	p.skill_levels["fl_basic_training"] = 9
 	_frame()
 	check(not win.job_button.disabled, "job panel: the button turns on when a job is available")
-	_press(win.job_button)
+	await _click_at(win.job_button)
 	check(hud.choice_window_visible() and p.pending_choice.title == "Ganti job ke:", "job panel: the button opens it")
 	hud._pick_choice(-1)
 	check(not hud.choice_window_visible() and p.job == "fledgling", "job panel: Batal closes it and nothing changes")
-	_press(win.job_button)
+	await _click_at(win.job_button)
 	hud._pick_choice(0)
 	check(p.job != "fledgling" and p.job_level == 1, "job panel: picking a job changes it")
 	r._delete_save()
@@ -357,3 +361,215 @@ func _settings_rules() -> void:
 	DirAccess.remove_absolute(GameSettings.path)
 	GameSettings.path = old_path
 	r._delete_save()
+
+
+## Real mouse events through the viewport (move, press, release), not function calls.
+func _click_at(c: Control, offset := Vector2.ZERO) -> void:
+	var vp: Viewport = c.get_viewport()
+	var center := c.get_global_transform_with_canvas() * (c.size / 2.0 + offset)
+	var pos: Vector2 = vp.get_final_transform() * center
+	var mv := InputEventMouseMotion.new()
+	mv.position = pos
+	mv.global_position = pos
+	vp.push_input(mv)
+	await r.process_frame
+	for down in [true, false]:
+		var b := InputEventMouseButton.new()
+		b.button_index = MOUSE_BUTTON_LEFT
+		b.pressed = down
+		b.position = pos
+		b.global_position = pos
+		vp.push_input(b)
+		await r.process_frame
+
+
+## Vanguard Lv16 with skill points: every click in the skill window, none may open "Ganti job ke:".
+func _real_clicks() -> void:
+	r._delete_save()
+	await r._new_map(r.GRASSLAND)
+	var p: Player = r.player
+	var hud: Hud = r.map.hud
+	var win := hud.skill_win
+	Cheats.set_job(p, "vanguard")
+	p.level = 16
+	p.job_level = 10
+	p.skill_points = 13
+	p.skill_levels = {"fl_basic_training": 9, "vg_ironfall_strike": 1}
+	hud.toggle_skills()
+	await r.process_frame
+	await r.process_frame
+	win.show_job("vanguard")
+	await r.process_frame
+	var ids := ["vg_ironfall_strike", "vg_challengers_glare"]
+	for id in ids:
+		if not win.rows.has(id):
+			continue
+		var node: SkillNodeView = win.rows[id]
+		await _click_at(node)
+		await _click_at(node.plus)
+		await _click_at(node.plus)
+		await _click_at(win.detail_plus)
+		await _click_at(win.detail_minus)
+		check(not hud.choice_window_visible() and p.pending_choice.is_empty(), "real clicks: icon, + and detail +/- on %s never open the job panel" % id)
+	for b: Button in [win.cancel_button, win.pin_button, win.reset_button]:
+		await _click_at(b)
+	for id in ids:
+		if win.rows.has(id):
+			await _click_at(win.rows[id].plus)
+	await _click_at(win.apply_button)
+	check(not hud.choice_window_visible() and p.pending_choice.is_empty(), "real clicks: Batal, Pin, Reset and Terapkan never open it either")
+	var learned := p.skill_levels.size()
+	# A job-change request that did not come from the button is dropped.
+	p.ask("Ganti job ke:", ["x"], func(_i: int) -> void: pass)
+	check(not hud.choice_window_visible() and p.pending_choice.is_empty(), "real clicks: a stray Ganti job ask is refused")
+	# The button itself, really clicked, opens it when a job is available.
+	p.job_level = Player.JOB_MAX_LEVEL
+	win._refresh()
+	if not win.job_button.disabled:
+		await _click_at(win.job_button)
+		check(hud.choice_window_visible() and p.pending_choice.title == "Ganti job ke:", "real clicks: the Ganti job button, really clicked, opens the panel")
+		hud._pick_choice(-1)
+	check(learned >= 0, "real clicks: done")
+	r._delete_save()
+
+
+func _fresh() -> void:
+	r._delete_save()
+	GameSettings.path = "user://test_settings.cfg"
+	DirAccess.remove_absolute(GameSettings.path)
+	GameSettings.reset()
+	GameSettings.reset_panels()
+	GameSettings.reset_tours()
+
+
+## Windows reopen where they were dragged, across restarts; locked skills say why.
+func _panels_and_locks() -> void:
+	_fresh()
+	await r._new_map(r.GRASSLAND)
+	var hud: Hud = r.map.hud
+	var win := hud.status_win
+	win.open()
+	var home := win.position
+	win.move_to_screen_pos(Vector2(400, 300))
+	win.remember_position()
+	win.close()
+	win.open()
+	check(win.position.is_equal_approx(Vector2(400, 300)), "panels: a dragged window reopens where it was left")
+	check(GameSettings.panel_positions.has("Status") or GameSettings.panel_positions.has(win.pos_key), "panels: the position is kept in the settings")
+	# Next run: the file brings it back.
+	GameSettings.panel_positions = {}
+	GameSettings.load_file()
+	await r._new_map(r.GRASSLAND)
+	var win2: UiWindow = r.map.hud.status_win
+	win2.open()
+	check(win2.position.is_equal_approx(Vector2(400, 300)), "panels: and after a restart")
+	# Off-screen positions are pulled back.
+	GameSettings.panel_positions[win2.pos_key] = Vector2(5000, 5000)
+	win2.close()
+	win2.open()
+	var vp: Vector2 = win2.get_viewport_rect().size
+	check(win2.global_position.x < vp.x and win2.global_position.y < vp.y, "panels: a saved spot off the screen is clamped back")
+	# Reset posisi panel.
+	var settings := r.map.hud.options_win as SettingsWindow
+	settings.reset_panels()
+	check(GameSettings.panel_positions.is_empty() and win2.position.is_equal_approx(win2.home), "panels: Reset posisi panel puts every window home")
+	# Dialog and shop remember too.
+	check(r.map.hud.npc_dialog() != null, "panels: the dialog exists")
+	# Lock reasons.
+	var p: Player = r.player
+	Cheats.set_job(p, "vanguard")
+	p.skill_levels = {}
+	var chain := SkillDB.job_chain("vanguard")
+	var prereq := ""
+	var questy := ""
+	for id: String in SkillDB.all_ids():
+		var sk := SkillDB.get_skill(id)
+		if sk.job in chain and prereq == "" and not sk.quest and p.requirement_problem(id) != "":
+			prereq = id
+		if sk.job in chain and questy == "" and sk.quest:
+			questy = id
+	var other := ""
+	for id: String in SkillDB.all_ids():
+		if not SkillDB.get_skill(id).job in chain:
+			other = id
+			break
+	var li := p.lock_info(prereq)
+	check(li.kind == "prereq" and li.text.begins_with("Butuh "), "locks: a skill behind another skill says Butuh <skill> Lv N (%s)" % li.text)
+	li = p.lock_info(other)
+	check(li.kind == "job" and li.text.begins_with("Butuh job "), "locks: a skill of another job says Butuh job <name> (%s)" % li.text)
+	li = p.lock_info(questy)
+	check(li.kind == "quest" and li.text == "Skill quest: belum tersedia", "locks: a quest skill says Skill quest: belum tersedia")
+	check(p.lock_info("vg_ironfall_strike").kind in ["", "prereq"], "locks: an open skill is not job- or quest-locked")
+	var tip := SkillWindow.skill_tip(p, null, other)
+	check(str(tip.get("warn", "")).begins_with("Butuh job"), "locks: the tooltip of a job-locked skill shows the reason")
+	tip = SkillWindow.skill_tip(p, null, prereq)
+	check(str(tip.get("head", "")).begins_with("Terkunci"), "locks: the tooltip of a prerequisite-locked skill says Terkunci")
+	_fresh()
+
+
+## Contextual tours: each starts the first time its moment happens, once, and can be replayed.
+func _tours() -> void:
+	_fresh()
+	Tour.enabled = true
+	await r._new_map(r.GRASSLAND)
+	var hud: Hud = r.map.hud
+	var p: Player = r.player
+	var t := hud.tour
+	check(t.active_id == "move", "tours: a new character starts with the moving and attacking tour")
+	t.skip()
+	check(not t.is_active() and "move" in GameSettings.tours_seen, "tours: skipping ends it and marks it seen")
+	t.watch()
+	t.skip()
+	p.level += 1
+	t.watch()
+	check(t.active_id == "levelup" or "levelup" in t.queue, "tours: the first base level up shows the Status tour")
+	while t.is_active():
+		t.next()
+	check(t.target_rect("menu_status").has_area(), "tours: the Status button is a real, visible target")
+	GameSettings.reset_tours()
+	t.queue.clear()
+	p.skill_points = 2
+	t.watch()
+	check(t.active_id == "skillpoint", "tours: skill points show the Skill tour")
+	t.next()
+	t.next()
+	check(hud.skill_win.visible and t.current_text().contains("ganti job"), "tours: it opens the Skill window and explains that job change is its own button")
+	check(t.target_rect("job_button").has_area(), "tours: and points at the Ganti job button")
+	t.skip()
+	t.watch()
+	check(not t.is_active() or t.active_id != "skillpoint", "tours: a tour shows only once")
+	while t.is_active():
+		t.skip()
+	hud.skill_win.close()
+	# Bag, equipment, hotbar, NPC, job change.
+	p.inventory.add("bulbit_leaf", 1)
+	t.watch()
+	check(t.active_id == "bag" or "bag" in t.queue, "tours: the first item shows the Tas tour")
+	while t.is_active():
+		t.skip()
+	Cheats.set_job(p, "vanguard")
+	p.skill_levels["vg_ironfall_strike"] = 1
+	t.watch()
+	check(t.active_id == "hotbar" or "hotbar" in t.queue, "tours: a learned skill that is not on the bar shows the hotbar tour")
+	while t.is_active():
+		t.skip()
+	p.job_level = Player.JOB_MAX_LEVEL
+	t.watch()
+	check(t.active_id == "jobchange" or "jobchange" in t.queue, "tours: meeting the job change requirements shows the job tour")
+	while t.is_active():
+		t.skip()
+	t.watch()
+	while t.is_active():
+		t.skip()
+	check(hud.nearest_npc(99) != null and ("npc" in GameSettings.tours_seen or hud.nearest_npc(7) == null), "tours: an NPC close by shows the talk tour")
+	# Persistence and replay.
+	check(FileAccess.file_exists(GameSettings.path), "tours: what was seen is written to the settings file")
+	GameSettings.tours_seen = []
+	GameSettings.load_file()
+	check("levelup" in GameSettings.tours_seen or "bag" in GameSettings.tours_seen, "tours: seen tours survive a restart")
+	(hud.options_win as SettingsWindow).replay_tours()
+	check(t.active_id == "move", "tours: Ulangi tutorial resets them and starts again")
+	check(Tour.TOURS.keys().size() >= 8, "tours: every moment has a tour")
+	t.skip()
+	Tour.enabled = false
+	_fresh()

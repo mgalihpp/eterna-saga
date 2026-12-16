@@ -16,7 +16,7 @@ var _status: Label
 
 
 func _init(h: Hud) -> void:
-	super._init("Pengaturan", Vector2(372, 404))
+	super._init("Pengaturan", Vector2(372, 480))
 	hud = h
 	position = Vector2(454, 50)
 	_add_row("resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
@@ -27,13 +27,16 @@ func _init(h: Hud) -> void:
 	_add_row("smooth", "Filter tekstur", [true, false], ["Halus", "Tajam"])
 	_add_row("skill_fx", "Efek skill", [true, false], ["Nyala", "Mati"])
 	_add_row("shadows", "Bayangan", [true, false], ["Nyala", "Mati"])
+	_add_row("show_fps", "Hitung FPS", [false, true], ["Mati", "Nyala"])
 	var y := 8.0 + ROW_H * rows.size() + 6.0
 	_status = UiKit.label(content, "", 10, "muted", Vector2(0, y))
 	_status.size = Vector2(content.size.x, 14)
 	apply_button = _button("Terapkan", "primary", Vector2(0, y + 20), Vector2(160, 30), apply_pending)
 	default_button = _button("Kembalikan default", "normal", Vector2(168, y + 20), Vector2(172, 30), restore_defaults)
-	_button("Simpan game (F10)", "normal", Vector2(0, y + 58), Vector2(160, 30), func() -> void: hud.map.save_game(true))
-	_button("Lanjut main", "normal", Vector2(168, y + 58), Vector2(172, 30), close)
+	_button("Reset posisi panel", "normal", Vector2(0, y + 58), Vector2(160, 30), reset_panels)
+	_button("Ulangi tutorial", "normal", Vector2(168, y + 58), Vector2(172, 30), replay_tours)
+	_button("Simpan game (F10)", "normal", Vector2(0, y + 96), Vector2(160, 30), func() -> void: hud.map.save_game(true))
+	_button("Lanjut main", "normal", Vector2(168, y + 96), Vector2(172, 30), close)
 	sync_from_settings()
 
 
@@ -115,6 +118,24 @@ func restore_defaults() -> void:
 	GameSettings.save_file()
 	sync_from_settings()
 	_status.text = "Pengaturan dikembalikan ke default."
+
+
+## Every window goes back to where it first opened.
+func reset_panels() -> void:
+	GameSettings.reset_panels()
+	get_tree().call_group("ui_windows", "reset_position")
+	GameSettings.save_file()
+	_status.text = "Posisi panel dikembalikan."
+
+
+## Forget the seen tours and show the first one again.
+func replay_tours() -> void:
+	GameSettings.reset_tours()
+	GameSettings.save_file()
+	hud.tour.queue.clear()
+	hud.tour.skip()
+	close()
+	hud.tour.trigger("move")
 
 
 func open() -> void:

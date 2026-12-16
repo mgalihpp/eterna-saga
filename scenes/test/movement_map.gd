@@ -32,6 +32,8 @@ const ENEMY_RING := Color(1, 0.3, 0.3)
 var astar := AStarGrid2D.new()
 ## Ground markers (boss skill warnings): above the tiles, below every unit.
 var decals := Node2D.new()
+## Ground tiles, drawn once (see GroundLayer).
+var ground_layer := GroundLayer.new()
 var hover_cell := NO_CELL
 var target_cell := NO_CELL
 var _dragging_ground := false
@@ -50,6 +52,10 @@ func _ready() -> void:
 	add_child(decals)
 	move_child(decals, units.get_index())
 	_place_obstacles()
+	ground_layer.map = self
+	ground_layer.show_behind_parent = true
+	add_child(ground_layer)
+	move_child(ground_layer, 0)
 	player.map = self
 	player.spawn_cell = start_cell()
 	player.teleport_to(player.spawn_cell)
@@ -58,8 +64,8 @@ func _ready() -> void:
 	player.npc_reached.connect(_on_npc_reached)
 	hud.setup(self)
 	GameSettings.startup(get_window())
-	if loaded:
-		hud.add_message("Save dimuat: Lv %d / Job %d" % [player.level, player.job_level])
+	if not loaded:
+		hud.tour.trigger("move")
 	var autosave := Timer.new()
 	autosave.wait_time = AUTOSAVE_SEC
 	autosave.autostart = true
@@ -480,7 +486,6 @@ func _outline(c: Vector2i, inset: float, color: Color, width: float) -> void:
 
 
 func _draw() -> void:
-	_draw_ground()
 	if is_walkable(hover_cell):
 		draw_colored_polygon(_diamond(hover_cell), HOVER)
 	for c in player.path:
@@ -492,14 +497,14 @@ func _draw() -> void:
 
 
 ## Flat colored tiles with a grid; dark tiles are blocked. Maps with real ground art override this.
-func _draw_ground() -> void:
+func paint_ground(canvas: CanvasItem) -> void:
 	for y in MAP_SIZE.y:
 		for x in MAP_SIZE.x:
 			var c := Vector2i(x, y)
 			var poly := _diamond(c)
 			if astar.is_point_solid(c):
-				draw_colored_polygon(poly, ROCK)
+				canvas.draw_colored_polygon(poly, ROCK)
 			else:
-				draw_colored_polygon(poly, GRASS_A if (x + y) % 2 == 0 else GRASS_B)
+				canvas.draw_colored_polygon(poly, GRASS_A if (x + y) % 2 == 0 else GRASS_B)
 			poly.append(poly[0])
-			draw_polyline(poly, GRID_LINE, 1.0)
+			canvas.draw_polyline(poly, GRID_LINE, 1.0)

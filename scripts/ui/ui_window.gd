@@ -17,6 +17,11 @@ var folded := false
 var _dock: Button
 
 var _title_label: Label
+## Key under which the dragged position is remembered (GameSettings.panel_positions); the title by default.
+var pos_key := ""
+## Where the window first opened, for "Reset posisi panel".
+var home := Vector2.ZERO
+var _home_set := false
 var _body: NinePatchRect
 var _bar: NinePatchRect
 var _drag_from := Vector2.ZERO
@@ -27,6 +32,8 @@ var _mini_btn: TextureButton
 
 func _init(window_title := "", window_size := Vector2(300, 200)) -> void:
 	title = window_title
+	pos_key = window_title
+	add_to_group("ui_windows")
 	full_size = window_size
 	size = window_size
 	custom_minimum_size = window_size
@@ -70,6 +77,11 @@ func resize_window(new_size: Vector2) -> void:
 
 func open() -> void:
 	_undock()
+	if not _home_set:
+		_home_set = true
+		home = position
+	if has_saved_position():
+		position = GameSettings.panel_positions[pos_key]
 	visible = true
 	move_to_front()
 	_keep_on_screen()
@@ -160,8 +172,11 @@ func _input(event: InputEvent) -> void:
 func _bar_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+		var was_dragging := _dragging
 		_dragging = mb.pressed
 		_drag_from = get_global_mouse_position() - global_position
+		if was_dragging and not mb.pressed:
+			remember_position()
 		accept_event()
 	elif event is InputEventMouseMotion and _dragging:
 		move_to_screen_pos(get_global_mouse_position() - _drag_from)
@@ -174,6 +189,26 @@ func move_to_screen_pos(global_pos: Vector2) -> void:
 	global_pos.x = clampf(global_pos.x, 60.0 - size.x, vp.x - 60.0)
 	global_pos.y = clampf(global_pos.y, 0.0, vp.y - HEADER)
 	global_position = global_pos
+
+
+func has_saved_position() -> bool:
+	return pos_key != "" and GameSettings.panel_positions.has(pos_key)
+
+
+## Keeps where the player left the window, for the next time it opens and the next run.
+func remember_position() -> void:
+	if pos_key == "":
+		return
+	GameSettings.panel_positions[pos_key] = global_position
+	GameSettings.save_file()
+
+
+## Back to where the window first opened, forgetting the dragged spot.
+func reset_position() -> void:
+	GameSettings.panel_positions.erase(pos_key)
+	if _home_set:
+		position = home
+		_keep_on_screen()
 
 
 func _keep_on_screen() -> void:

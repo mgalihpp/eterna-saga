@@ -42,6 +42,7 @@ func _init() -> void:
 func setup(p: Player) -> void:
 	_player = p
 	_win = UiWindow.new("", Vector2(WIDTH, 200))
+	_win.pos_key = "Dialog"
 	add_child(_win)
 	_win.closed.connect(close)
 	var frame := UiKit.nine(_win.content, "slot", Vector2.ZERO, PORTRAIT)
@@ -101,8 +102,14 @@ func _process(_delta: float) -> void:
 
 func _place() -> void:
 	var vp := get_viewport_rect().size
-	_win.global_position = Vector2(roundf((vp.x - WIDTH) / 2.0 - 18.0), roundf(vp.y * 0.38))
-	_shop_win.global_position = Vector2(24, 181)
+	if _win.has_saved_position():
+		_win.position = GameSettings.panel_positions[_win.pos_key]
+	else:
+		_win.global_position = Vector2(roundf((vp.x - WIDTH) / 2.0 - 18.0), roundf(vp.y * 0.38))
+	if _shop_win.has_saved_position():
+		_shop_win.position = GameSettings.panel_positions[_shop_win.pos_key]
+	else:
+		_shop_win.global_position = Vector2(24, 181)
 
 
 func _distance() -> int:
@@ -153,11 +160,6 @@ func _render() -> void:
 	if not npc.shop.is_empty():
 		_option("Toko", _open_shop)
 	_option("Tutup", close)
-	var hint := _label("Klik pilihan, atau tekan 1 sampai %d" % _options.size())
-	hint.add_theme_font_size_override("font_size", 10)
-	hint.add_theme_color_override("font_color", UiDB.color("muted"))
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_box.add_child(hint)
 	_fit.call_deferred()
 
 
@@ -263,8 +265,9 @@ func _option(s: String, on_press: Callable) -> void:
 # --- shop -------------------------------------------------------------------------------------
 
 func _open_shop() -> void:
+	if not _shop_win.has_saved_position():
+		_shop_win.global_position = Vector2(24, 181)
 	_shop_win.open()
-	_shop_win.global_position = Vector2(24, 181)
 	_render_shop()
 
 

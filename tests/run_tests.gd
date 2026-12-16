@@ -20,6 +20,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	SaveGame.path = TEST_SAVE
+	GameSettings.path = "user://test_settings.cfg"
 	_delete_save()
 	await _new_map()
 	_test_data_files()

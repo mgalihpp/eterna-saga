@@ -30,6 +30,9 @@ var equipment_win: EquipmentWindow
 var skill_win: SkillWindow
 var party_win: UiWindow
 var options_win: UiWindow
+var tour: Tour
+var _fps_label: Label
+var _fps_timer := 0.0
 var _party_box: VBoxContainer
 var _party_rows: Array = []
 var _party_hint: Label
@@ -114,14 +117,15 @@ func setup(m: MovementMap) -> void:
 	add_child(_npc_dialog)
 	_npc_dialog.setup(player)
 	add_child(tip)
+	tour = Tour.new(self)
+	add_child(tour)
+	get_viewport().size_changed.connect(func() -> void: get_tree().call_group("ui_windows", "_keep_on_screen"))
 	player.stats_changed.connect(_refresh_all)
 	player.inventory.changed.connect(_refresh_all)
 	player.message.connect(add_message)
 	player.choice_requested.connect(_show_choice)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	add_message("Selamat datang di Eterna Saga (preview)")
-	add_message("Klik monster: serang. Klik item: ambil. F1-F9: hotbar, seret skill atau item ke slot. Alt+E tas, Alt+S skill, Alt+A status, Alt+Q perlengkapan.")
 
 
 func add_message(text: String) -> void:
@@ -177,12 +181,70 @@ func show_party() -> void:
 	_refresh_party()
 
 
+## Where a tour step points, in screen coordinates ("" or unknown = nothing).
+func tour_target(key: String) -> Rect2:
+	var c: Control = null
+	match key:
+		"menu_status": c = _menu.get_node_or_null("MenuStatus")
+		"menu_bag": c = _menu.get_node_or_null("MenuTas")
+		"menu_equip": c = _menu.get_node_or_null("MenuPerlengkapan")
+		"menu_skill": c = _menu.get_node_or_null("MenuSkill")
+		"win_status": c = status_win
+		"win_skill": c = skill_win
+		"job_button": c = skill_win.job_button
+		"hotbar": c = _hotbar_panel
+		"npc":
+			var n := nearest_npc(99)
+			if n != null:
+				var at := n.get_global_transform_with_canvas().origin
+				return Rect2(at - Vector2(30, 100), Vector2(60, 110))
+	if c == null or not c.is_visible_in_tree():
+		return Rect2()
+	return c.get_global_rect()
+
+
+func tour_open(key: String) -> void:
+	match key:
+		"status": status_win.open()
+		"skill": skill_win.open()
+
+
+## The closest NPC within `tiles` tiles of the player, or null.
+func nearest_npc(tiles: int) -> Npc:
+	var best: Npc = null
+	var best_d := tiles + 1
+	for u in map.units.get_children():
+		var n := u as Npc
+		if n != null:
+			var d := maxi(absi(n.cell.x - player.cell.x), absi(n.cell.y - player.cell.y))
+			if d < best_d:
+				best = n
+				best_d = d
+	return best
+
+
+## True when an active skill is learned but sits on no hotbar slot.
+func has_unpinned_skill() -> bool:
+	for id: String in player.skill_levels:
+		if player.skill_levels[id] > 0 and SkillDB.has_skill(id) and SkillDB.get_skill(id).type == "active":
+			var pinned := false
+			for set_slots: Array in hotbar_sets:
+				for slot: Dictionary in set_slots:
+					pinned = pinned or slot.get("skill", "") == id
+			if not pinned:
+				return true
+	return false
+
+
 func show_options() -> void:
 	options_win.toggle()
 
 
 ## Esc: the dialog first, then the window on top, and with nothing open the options.
 func escape() -> void:
+	if tour.is_active():
+		tour.skip()
+		return
 	if npc_dialog().is_open():
 		close_npc()
 		return
@@ -395,6 +457,7 @@ func _hotbar_tip(i: int) -> void:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
+	_update_fps(_delta)
 	_title_label.text = SkillDB.job_info(player.job).name
 	_level_label.text = "Base %d  ·  Job %d" % [player.level, player.job_level]
 	_hp_bar.set_values(player.hp, player.max_hp, "%s / %s" % [UiKit.format_number(player.hp), UiKit.format_number(player.max_hp)])
@@ -432,6 +495,22 @@ func _process(_delta: float) -> void:
 	equipment_win.sync()
 	status_win.sync()
 	inventory_win.sync()
+
+
+func _update_fps(delta: float) -> void:
+	if _fps_label == null:
+		_fps_label = UiKit.outline(UiKit.label(_root, "", 11, "text", Vector2(0, 4)))
+		_fps_label.add_theme_color_override("font_color", Color.WHITE)
+		_fps_label.size = Vector2(160, 16)
+	_fps_label.visible = GameSettings.show_fps
+	if not GameSettings.show_fps:
+		return
+	_fps_timer -= delta
+	if _fps_timer <= 0.0:
+		_fps_timer = 0.5
+		_fps_label.text = "%d FPS  %.1f ms" % [Engine.get_frames_per_second(), 1000.0 / maxf(Engine.get_frames_per_second(), 1.0)]
+	_fps_label.position.x = (get_viewport().get_visible_rect().size.x - _fps_label.size.x) / 2.0
+	_fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _toggle_fullscreen() -> void:
@@ -557,6 +636,9 @@ func _update_buffs() -> void:
 
 ## Shows the options of Player.ask() as buttons; the answer goes back through Player.answer().
 func _show_choice(title: String, options: Array) -> void:
+	if title.begins_with("Ganti job") and not skill_win.job_request_open:
+		player.pending_choice = {}
+		return
 	for c in _choice_box.get_children():
 		_choice_box.remove_child(c)
 		c.queue_free()
@@ -912,7 +994,7 @@ func _build() -> void:
 	_party_box = VBoxContainer.new()
 	_party_box.size = party_win.content.size - Vector2(0, 34)
 	party_win.content.add_child(_party_box)
-	_party_hint = UiKit.label(party_win.content, "Belum ada rekan di party. Ajak teman dengan\nsistem party (belum ada di preview).", 10, "muted", Vector2(0, 100))
+	_party_hint = UiKit.label(party_win.content, "Belum ada rekan.", 10, "muted", Vector2(0, 100))
 	options_win = SettingsWindow.new(self)
 	_root.add_child(options_win)
 

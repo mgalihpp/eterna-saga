@@ -58,7 +58,7 @@ func build() -> void:
 			l.size = Vector2(64, 11)
 			l.add_theme_font_size_override("font_size", 9)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	summary = UiKit.label(self, "Seret item ke slot, atau klik kanan untuk pakai", 11, "muted", Vector2(12, 314))
+	summary = UiKit.label(self, "", 11, "muted", Vector2(12, 314))
 	summary.name = "Hint"
 
 

@@ -20,14 +20,19 @@ static var ui_scale := 1.0
 static var smooth := true
 static var skill_fx := true
 static var shadows := true
+static var show_fps := false
+## Window key -> where the player last dragged it (canvas coordinates).
+static var panel_positions: Dictionary = {}
+## Tour ids the player has seen or skipped.
+static var tours_seen: Array = []
 
 
 static func defaults() -> Dictionary:
-	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true}
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false}
 
 
 static func values() -> Dictionary:
-	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows}
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps}
 
 
 ## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
@@ -49,10 +54,20 @@ static func set_values(d: Dictionary) -> void:
 	smooth = bool(d.get("smooth", true))
 	skill_fx = bool(d.get("skill_fx", true))
 	shadows = bool(d.get("shadows", true))
+	show_fps = bool(d.get("show_fps", false))
 
 
+## Back to the default choices (panel positions and seen tours are kept; see reset_panels / reset_tours).
 static func reset() -> void:
 	set_values(defaults())
+
+
+static func reset_panels() -> void:
+	panel_positions = {}
+
+
+static func reset_tours() -> void:
+	tours_seen = []
 
 
 static func save_file() -> bool:
@@ -66,6 +81,11 @@ static func save_file() -> bool:
 	cf.set_value("graphics", "smooth", smooth)
 	cf.set_value("graphics", "skill_fx", skill_fx)
 	cf.set_value("graphics", "shadows", shadows)
+	cf.set_value("display", "show_fps", show_fps)
+	for k: String in panel_positions:
+		var v: Vector2 = panel_positions[k]
+		cf.set_value("panels", k, [v.x, v.y])
+	cf.set_value("tours", "seen", tours_seen)
 	return cf.save(path) == OK
 
 
@@ -84,7 +104,16 @@ static func load_file() -> bool:
 		"smooth": cf.get_value("graphics", "smooth", true),
 		"skill_fx": cf.get_value("graphics", "skill_fx", true),
 		"shadows": cf.get_value("graphics", "shadows", true),
+		"show_fps": cf.get_value("display", "show_fps", false),
 	})
+	panel_positions = {}
+	if cf.has_section("panels"):
+		for k in cf.get_section_keys("panels"):
+			var a: Variant = cf.get_value("panels", k)
+			if a is Array and a.size() == 2:
+				panel_positions[k] = Vector2(float(a[0]), float(a[1]))
+	var seen: Variant = cf.get_value("tours", "seen", [])
+	tours_seen = seen if seen is Array else []
 	return true
 
 
@@ -96,6 +125,8 @@ static func is_headless() -> bool:
 static func apply(window: Window) -> void:
 	Engine.max_fps = fps_cap
 	window.content_scale_factor = ui_scale
+	if window.get_tree() != null:
+		window.get_tree().call_group("ui_windows", "_keep_on_screen")
 	window.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if smooth else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	if is_headless():
 		return

@@ -70,7 +70,7 @@ func build() -> void:
 	pin_button = UiKit.button(self, "Pin ke hotbar", "normal", _pin)
 	pin_button.position = Vector2(12, 400)
 	pin_button.size = Vector2(104, 28)
-	job_button = UiKit.button(self, "Ganti job...", "gold", _change_job)
+	job_button = UiKit.button(self, "Ganti job...", "gold", _job_button_pressed)
 	job_button.position = Vector2(122, 400)
 	job_button.size = Vector2(96, 28)
 	reset_button = UiKit.button(self, "Reset", "normal", _reset)
@@ -82,7 +82,7 @@ func build() -> void:
 	apply_button = UiKit.button(self, "Terapkan", "primary", _apply)
 	apply_button.position = Vector2(560, 400)
 	apply_button.size = Vector2(90, 28)
-	hint_label = UiKit.label(self, "Seret ikon ke F1 sampai F9", 11, "muted", Vector2(226, 406))
+	hint_label = UiKit.label(self, "", 11, "muted", Vector2(226, 406))
 	_rebuild()
 
 
@@ -186,6 +186,8 @@ func _rebuild() -> void:
 			lock.position = Vector2(12 + (chain.size() + k) * 110, 32)
 			lock.size = Vector2(106, 24)
 			lock.disabled = true
+			var why := p.change_job_blocker(kids[k])
+			lock.tooltip_text = "Butuh job %s. %s" % [SkillDB.job_info(kids[k]).name, "Syarat ganti job: " + why if why != "" else "Syarat terpenuhi: tekan tombol Ganti job."]
 			lock.focus_mode = Control.FOCUS_NONE
 			lock.add_theme_font_size_override("font_size", 12)
 			for st in ["normal", "hover", "pressed", "disabled"]:
@@ -274,6 +276,16 @@ func _pin() -> void:
 	hud.add_message("%s dipasang di F%d" % [SkillDB.get_skill(selected).name, hud.pin_skill(selected) + 1])
 
 
+## True while _change_job asks, so the HUD can tell this request from any other Player.ask().
+var job_request_open := false
+
+
+## A press counts only while the pointer really is on the button (a stray or scripted `pressed` does not).
+func _job_button_pressed() -> void:
+	if job_button.is_hovered():
+		_change_job()
+
+
 ## Only the "Ganti job..." button calls this, and only a job whose conditions are met is offered.
 ## Nothing else in the window (+, Terapkan, Batal, Reset, Pin, a skill icon) can open the job panel.
 func _change_job() -> void:
@@ -284,7 +296,9 @@ func _change_job() -> void:
 		hud.add_message("Belum bisa ganti job: %s" % why)
 		return
 	var names: Array = kids.map(func(j: String) -> String: return SkillDB.job_info(j).name)
+	job_request_open = true
 	p.ask("Ganti job ke:", names, func(i: int) -> void: p.change_job(kids[i]))
+	job_request_open = false
 
 
 func sync() -> void:
@@ -335,7 +349,7 @@ func _refresh_detail() -> void:
 		detail_name.visible = true
 		detail_name.text = "Pilih skill"
 		detail_body.visible = true
-		detail_body.text = "Klik ikon skill untuk melihat syaratnya.\nKlik dua kali atau tombol + untuk menambah poin, klik kanan untuk menarik kembali."
+		detail_body.text = ""
 		return
 	var s := SkillDB.get_skill(selected)
 	var n: Dictionary = nodes[selected]
@@ -349,6 +363,10 @@ func _refresh_detail() -> void:
 	detail_level.text = "%d/%d" % [lvl, n.max_lv]
 	detail_pips.set_levels(hud.player.skill_level(selected), plan.planned(selected), n.max_lv)
 	var text := ""
+	var lock := hud.player.lock_info(selected, plan.pending)
+	if lock.kind != "" and not (lock.kind == "quest" and hud.player.skill_level(selected) > 0):
+		var lc: String = {"job": "#2a5aa8", "prereq": "#b8402a", "quest": "#8a6a2a"}[lock.kind]
+		text += "[color=%s]🔒 %s[/color]\n\n" % [lc, lock.text]
 	var lines := plan.requirement_lines(selected)
 	if not lines.is_empty():
 		text += "[color=#8a6a5a]Syarat[/color]\n"
@@ -358,8 +376,6 @@ func _refresh_detail() -> void:
 	if not (n.required_by as Array).is_empty():
 		var opens: Array = (n.required_by as Array).map(func(x: Variant) -> String: return SkillDB.get_skill(str(x)).name)
 		text += "[color=#8a6a5a]Membuka[/color]\n%s\n" % ", ".join(opens)
-	if n.quest:
-		text += "[color=#8a6a2a]Dipelajari lewat quest, tanpa poin.[/color]\n"
 	text += "\n" + str(s.desc)
 	detail_body.text = text
 	detail_plus.disabled = plan.add_blocker(selected) != ""
@@ -376,7 +392,6 @@ static func skill_tip(player: Player, plan: SkillPlan, id: String) -> Dictionary
 	var s := SkillDB.get_skill(id)
 	var lvl := pl.level(id)
 	var lines := pl.requirement_lines(id)
-	var locked := player.requirement_problem(id, pl.pending) != ""
 	var req: Array = []
 	for l in lines:
 		req.append({"text": "%s%s" % [l.text, " (%s)" % l.parent_job if l.parent_job != "" else ""], "ok": l.ok})
@@ -392,10 +407,11 @@ static func skill_tip(player: Player, plan: SkillPlan, id: String) -> Dictionary
 		"body": str(s.desc),
 		"req": req,
 	}
-	if locked:
-		tip.head = "Masih kekunci. Butuh:"
-	if s.quest:
-		tip.warn = "Skill quest: dipelajari lewat NPC, 0 poin."
+	var lock := player.lock_info(id, pl.pending)
+	if lock.kind == "prereq":
+		tip.head = "Terkunci. Butuh:"
+	elif lock.kind != "":
+		tip.warn = lock.text
 	return tip
 
 

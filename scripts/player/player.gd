@@ -272,6 +272,21 @@ func learn_blocker(id: String, pending := {}) -> String:
 	return requirement_problem(id, pending)
 
 
+## Why a skill cannot be used yet, for the skill window: {"kind": "job" | "prereq" | "quest" | "", "text": ...}.
+## "job": it belongs to a job the player is not in. "prereq": another skill must reach a level first.
+## "quest": it is learned from a quest (none gives it yet). kind "" means it is open.
+func lock_info(id: String, pending := {}) -> Dictionary:
+	var s := SkillDB.get_skill(id)
+	if not s.job in SkillDB.job_chain(job):
+		return {"kind": "job", "text": "Butuh job %s" % SkillDB.job_info(s.job).name}
+	if s.quest and skill_level(id) < 1:
+		return {"kind": "quest", "text": "Skill quest: belum tersedia"}
+	var why := requirement_problem(id, pending)
+	if why != "":
+		return {"kind": "prereq", "text": why.substr(0, 1).to_upper() + why.substr(1)}
+	return {"kind": "", "text": ""}
+
+
 ## What the skill still needs from other skills (levels from the bag of points counted), or "".
 func requirement_problem(id: String, pending := {}) -> String:
 	var s := SkillDB.get_skill(id)

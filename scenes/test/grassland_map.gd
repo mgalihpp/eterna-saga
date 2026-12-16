@@ -51,8 +51,6 @@ var ground: Dictionary[Vector2i, String] = {}
 func _ready() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	super()
-	if not NpcDB.ids_on(scene_file_path).is_empty():
-		hud.add_message("Liora (nama hijau, dekat gerbang): klik dia buat quest dan toko")
 
 
 func start_cell() -> Vector2i:
@@ -115,7 +113,7 @@ func _add_prop(kind: String, at: Vector2i) -> Sprite2D:
 	return s
 
 
-func _draw_ground() -> void:
+func paint_ground(canvas: CanvasItem) -> void:
 	for y in MAP_SIZE.y:
 		for x in MAP_SIZE.x:
 			var c := Vector2i(x, y)
@@ -123,7 +121,7 @@ func _draw_ground() -> void:
 			var uvs := PackedVector2Array()
 			for v in poly:
 				uvs.append(v / TILE_TEX_SIZE)
-			draw_colored_polygon(poly, Color.WHITE, uvs, TILE_TEX[ground.get(c, "grass")])
+			canvas.draw_colored_polygon(poly, Color.WHITE, uvs, TILE_TEX[ground.get(c, "grass")])
 
 
 ## Stable pseudo random 0..1 per cell, so the flower patches look the same every run.

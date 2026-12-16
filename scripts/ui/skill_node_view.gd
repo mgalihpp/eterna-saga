@@ -77,11 +77,15 @@ func _draw() -> void:
 	var inner := Rect2(SLOT_AT + Vector2(3, 3), Vector2(34, 34))
 	if icon != null:
 		var tint := Color.WHITE
+		var lock_kind: String = win.hud.player.lock_info(id, win.plan.pending).kind
 		if st == "locked" or (st == "quest" and learned == 0):
 			tint = Color(0.55, 0.55, 0.55)
 		draw_texture_rect(icon, inner, false, tint)
 		if st == "locked":
-			draw_rect(inner, Color(0.227, 0.165, 0.165, 0.35))
+			# Prerequisite: reddish. Another job: blue.
+			draw_rect(inner, Color(0.16, 0.22, 0.42, 0.5) if lock_kind == "job" else Color(0.227, 0.165, 0.165, 0.35))
+		elif st == "quest" and learned == 0:
+			draw_rect(inner, Color(0.45, 0.32, 0.05, 0.4))
 		elif st == "learnable":
 			var c := UiDB.color("panel")
 			draw_rect(inner, Color(c.r, c.g, c.b, 0.42))
