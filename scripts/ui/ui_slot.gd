@@ -63,6 +63,7 @@ func _notification(what: int) -> void:
 func _gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
 	if mb != null and mb.pressed:
+		AudioManager.ui("ui_click")
 		pressed.emit(mb.button_index, mb.double_click)
 
 

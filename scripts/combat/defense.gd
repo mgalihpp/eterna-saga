@@ -41,6 +41,7 @@ static func redirect_target(defender: Unit) -> Unit:
 static func blocked(attacker: Unit, defender: Unit, kind: String, skill: bool) -> bool:
 	if defender.map != null and defender.map.has_method("zone_blocks") and defender.map.zone_blocks(attacker, defender, kind):
 		defender.map.spawn_text(defender.position + Vector2(0, defender.head_y), "Terblok", Color(0.7, 0.9, 1.0))
+		AudioManager.on_block(defender)
 		return true
 	if skill or kind == "magic":
 		return false
@@ -48,6 +49,7 @@ static func blocked(attacker: Unit, defender: Unit, kind: String, skill: bool) -
 	if catch != null and kind == "melee" and _in_front(attacker, defender):
 		defender.remove_buff("wd_bladecatch_stance")
 		defender.map.spawn_text(defender.position + Vector2(0, defender.head_y), "Tangkis!", Color(1, 0.9, 0.4))
+		AudioManager.on_block(defender)
 		defender.set_meta("counter_ready", true)
 		if defender is Player:
 			(defender as Player).counter_strike(attacker, catch.mod("crit_on_counter_pct"))
@@ -55,6 +57,7 @@ static func blocked(attacker: Unit, defender: Unit, kind: String, skill: bool) -
 	var reflex := defender.get_buff("tp_bulwark_reflex")
 	if reflex != null and kind == "melee" and randf() * 100.0 < reflex.mod("block_pct"):
 		defender.map.spawn_text(defender.position + Vector2(0, defender.head_y), "Blok", Color(0.8, 0.9, 1.0))
+		AudioManager.on_block(defender)
 		var guard := defender.get_buff("tp_repelling_guard")
 		if guard != null and randf() * 100.0 < guard.mod("push_pct"):
 			attacker.knockback((attacker.cell - defender.cell).sign(), 1)

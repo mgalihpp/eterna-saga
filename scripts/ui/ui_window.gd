@@ -75,6 +75,8 @@ func open() -> void:
 		home = position
 	if has_saved_position():
 		position = GameSettings.panel_positions[pos_key]
+	if not visible:
+		AudioManager.ui("ui_window_open")
 	visible = true
 	move_to_front()
 	_keep_on_screen()
@@ -83,6 +85,7 @@ func open() -> void:
 func close() -> void:
 	if visible:
 		visible = false
+		AudioManager.ui("ui_window_close")
 		closed.emit()
 
 

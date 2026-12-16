@@ -200,10 +200,12 @@ func stat_cost(stat_name: String) -> int:
 func raise_stat(stat_name: String) -> bool:
 	var cost := stat_cost(stat_name)
 	if stat_points < cost or base_stat(stat_name) >= MAX_STAT:
+		AudioManager.ui("ui_error")
 		return false
 	stat_points -= cost
 	stats[stat_name] += 1
 	recalc()
+	AudioManager.ui("ui_stat_up")
 	return true
 
 
@@ -317,10 +319,14 @@ func reset_skills() -> int:
 
 func learn_skill(id: String) -> bool:
 	if learn_blocker(id) != "":
+		AudioManager.ui("ui_error")
 		return false
 	skill_points -= 1
 	skill_levels[id] = skill_level(id) + 1
 	recalc()
+	AudioManager.ui("ui_skill_up")
+	if SkillDB.get_skill(id).type == "passive":
+		AudioManager.skill_event(id, "release", position)
 	return true
 
 
@@ -620,6 +626,7 @@ func accept_quest(q: Dictionary) -> bool:
 	if dead or quest_state(q.id) != "":
 		return false
 	quests[q.id] = QUEST_ACCEPTED
+	AudioManager.ui("ui_quest_accept")
 	message.emit("Quest diterima: %s" % q.title)
 	return true
 
@@ -630,10 +637,12 @@ func turn_in_quest(q: Dictionary) -> bool:
 	if dead or quest_state(q.id) != QUEST_ACCEPTED:
 		return false
 	if not quest_ready(q):
+		AudioManager.ui("ui_error")
 		message.emit("Itemnya belum lengkap")
 		return false
 	var reward: Dictionary = q.reward
 	if not inventory.can_add_all(q.need, reward["items"]):
+		AudioManager.ui("ui_error")
 		message.emit("Tas penuh, kosongkan satu slot dulu")
 		return false
 	for id in q.need:
@@ -642,6 +651,7 @@ func turn_in_quest(q: Dictionary) -> bool:
 		inventory.add(id, reward["items"][id])
 	keping = mini(keping + int(reward["keping"]), MAX_KEPING)
 	quests[q.id] = QUEST_DONE
+	AudioManager.ui("ui_quest_complete")
 	message.emit("Quest selesai: %s, +%d Keping" % [q.title, reward["keping"]])
 	stats_changed.emit()
 	if reward["exp"] > 0:
@@ -654,14 +664,17 @@ func buy_item(item_id: String, price: int) -> bool:
 	if dead:
 		return false
 	if keping < price:
+		AudioManager.ui("ui_error")
 		message.emit("Keping kurang, butuh %d" % price)
 		return false
 	if not inventory.can_add(item_id):
+		AudioManager.ui("ui_error")
 		message.emit("Tas penuh, tidak bisa membeli %s" % ItemDB.get_item(item_id).name)
 		return false
 	price = maxi(int(price * (1.0 - clampf(mod("npc_buy_discount_pct"), 0.0, 90.0) / 100.0)), 1)
 	keping -= price
 	inventory.add(item_id)
+	AudioManager.ui("ui_buy")
 	message.emit("Beli %s, -%d Keping" % [ItemDB.get_item(item_id).name, price])
 	stats_changed.emit()
 	return true
@@ -673,11 +686,13 @@ func sell_item(item_id: String) -> bool:
 		return false
 	var price: int = ItemDB.get_item(item_id).sell
 	if price <= 0:
+		AudioManager.ui("ui_error")
 		message.emit("%s tidak bisa dijual" % ItemDB.get_item(item_id).name)
 		return false
 	price = int(price * (1.0 + mod("npc_sell_bonus_pct") / 100.0))
 	inventory.remove(item_id)
 	keping = mini(keping + price, MAX_KEPING)
+	AudioManager.ui("ui_sell")
 	message.emit("Jual %s, +%d Keping" % [ItemDB.get_item(item_id).name, price])
 	stats_changed.emit()
 	return true
@@ -716,6 +731,7 @@ func use_item(id: String) -> void:
 	if dead or not ItemDB.is_usable(id) or not inventory.remove(id):
 		return
 	var data := ItemDB.get_item(id)
+	AudioManager.ui("ui_item_use_potion")
 	if data.cure:
 		statuses.clear()
 		buffs_changed.emit()
@@ -776,6 +792,7 @@ func equip_blocker(id: String) -> String:
 func equip_item(id: String) -> bool:
 	var why := equip_blocker(id)
 	if why != "":
+		AudioManager.ui("ui_error")
 		message.emit("%s: %s" % [ItemDB.get_item(id).name, why] if id != "" else why)
 		return false
 	var slot := equip_slot_for(id)
@@ -789,6 +806,7 @@ func equip_item(id: String) -> bool:
 		_bare_weapon = {"type": weapon_type, "atk": weapon_atk, "delay": weapon_delay}
 	equipment[slot] = id
 	_apply_equipment()
+	AudioManager.ui("ui_equip")
 	message.emit("Pakai %s" % ItemDB.get_item(id).name)
 	return true
 
@@ -808,6 +826,7 @@ func unequip_slot(slot: String) -> bool:
 		weapon_delay = _bare_weapon.delay
 		_bare_weapon = {}
 	_apply_equipment()
+	AudioManager.ui("ui_equip")
 	message.emit("Lepas %s" % ItemDB.get_item(id).name)
 	return true
 
@@ -851,6 +870,8 @@ func gain_exp(amount: int, job_amount := 0) -> void:
 		recalc()
 		hp = max_hp
 		sp = max_sp
+		AudioManager.ui("ui_level_up")
+		AudioManager.voice(self, "levelup")
 		map.spawn_text(position + Vector2(0, -90), "LEVEL UP! Lv %d" % level, Color(1, 0.9, 0.3), 1.6)
 		message.emit("Level up! Sekarang Lv %d, dapat %d stat point" % [level, gained])
 	stats_changed.emit()
@@ -864,6 +885,7 @@ func _gain_job_exp(amount: int) -> void:
 		job_exp -= job_exp_to_next()
 		job_level += 1
 		skill_points += 1
+		AudioManager.ui("ui_job_level_up")
 		map.spawn_text(position + Vector2(0, -105), "JOB LEVEL UP! Job %d" % job_level, Color(0.6, 1, 0.6), 1.3)
 		message.emit("Job level up! Job %d, dapat 1 skill point (buka Skill, S)" % job_level)
 	if job_level >= JOB_MAX_LEVEL:
@@ -913,12 +935,14 @@ func _tick(delta: float) -> void:
 func _take(item: GroundItem) -> void:
 	var data := ItemDB.get_item(item.item_id)
 	if inventory.add(item.item_id, item.amount):
+		AudioManager.ui("ui_item_pickup")
 		message.emit("Dapat %s x%d" % [data.name, item.amount])
 		for q in active_quests():
 			if q.need.has(item.item_id):
 				message.emit("Quest %s: %s%s" % [q.title, ", ".join(quest_progress_lines(q)), "  (sudah lengkap, balik ke NPC)" if quest_ready(q) else ""])
 		item.queue_free()
 	else:
+		AudioManager.ui("ui_error")
 		message.emit("Inventory penuh")
 
 

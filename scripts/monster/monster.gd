@@ -59,6 +59,7 @@ var _bob := 0.0
 ## Walking home after losing the chase; ignores the player until it gets there.
 var _returning := false
 var _calm := 0.0
+var _idle_t := randf_range(1.0, AudioManager.IDLE_MAX)
 
 
 func setup(data: Dictionary) -> void:
@@ -151,6 +152,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 	if target == null and attacker != null and not _returning and _calm <= 0.0:
 		target = attacker
 		_chase_cell = Vector2i(-999, -999)
+		AudioManager.boss_aggro(self)
 
 
 func _die(killer: Unit) -> void:
@@ -160,6 +162,7 @@ func _die(killer: Unit) -> void:
 
 
 func _attack(other: Unit) -> void:
+	AudioManager.monster_sound(self, "attack")
 	if not has_sprite():
 		super(other)
 		return
@@ -199,9 +202,20 @@ func _tick(delta: float) -> void:
 				Combat.resolve(self, pending_target)
 			pending_target = null
 	_calm = maxf(_calm - delta, 0.0)
+	_idle_cry(delta)
 	if is_stunned():
 		return
 	_think_ai(delta)
+
+
+## Now and then a monster near the player makes its idle sound.
+func _idle_cry(delta: float) -> void:
+	_idle_t -= delta
+	if _idle_t > 0.0:
+		return
+	_idle_t = randf_range(AudioManager.IDLE_MIN, AudioManager.IDLE_MAX)
+	if map != null and map.player != null and in_range(map.player, 9):
+		AudioManager.monster_sound(self, "idle")
 
 
 ## The per-frame brain: chase or fight the target, leash home, aggro, wander.
@@ -225,6 +239,7 @@ func _think_ai(delta: float) -> void:
 		target = map.player
 		_chase_cell = Vector2i(-999, -999)
 		map.spawn_text(position + Vector2(0, head_y - 8.0), "!", Color(1, 0.3, 0.2), 1.4)
+		AudioManager.boss_aggro(self)
 		return
 	_think -= delta
 	if _think <= 0.0 and not _moving:

@@ -12,6 +12,9 @@ const SCALES: Array[float] = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5]
 ## Shown in Pengaturan and logged at start, so a report says which build it came from.
 const BUILD := "2026-12-16 jobtrace"
 
+## Volume sliders (Pengaturan > Volume), percent per bus; the bus names are AudioManager.BUSES.
+const VOLUME_KEYS := ["vol_master", "vol_bgm", "vol_sfx", "vol_ui", "vol_voice", "vol_ambience"]
+
 const FEEL_KEYS := ["hitstop", "shake", "smooth_cam", "squash", "grading", "particles", "wind", "bloom", "sound"]
 
 static var path := "user://settings.cfg"
@@ -36,6 +39,12 @@ static var particles := true
 static var wind := true
 static var bloom := true
 static var sound := true
+static var vol_master := 100
+static var vol_bgm := 100
+static var vol_sfx := 100
+static var vol_ui := 100
+static var vol_voice := 100
+static var vol_ambience := 100
 ## Window key -> where the player last dragged it (canvas coordinates).
 static var panel_positions: Dictionary = {}
 ## Tour ids the player has seen or skipped.
@@ -43,11 +52,11 @@ static var tours_seen: Array = []
 
 
 static func defaults() -> Dictionary:
-	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "sound": true}
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "sound": true, "vol_master": 100, "vol_bgm": 100, "vol_sfx": 100, "vol_ui": 100, "vol_voice": 100, "vol_ambience": 100}
 
 
 static func values() -> Dictionary:
-	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "sound": sound}
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "sound": sound, "vol_master": vol_master, "vol_bgm": vol_bgm, "vol_sfx": vol_sfx, "vol_ui": vol_ui, "vol_voice": vol_voice, "vol_ambience": vol_ambience}
 
 
 ## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
@@ -79,6 +88,28 @@ static func set_values(d: Dictionary) -> void:
 	wind = bool(d.get("wind", true))
 	bloom = bool(d.get("bloom", true))
 	sound = bool(d.get("sound", true))
+	vol_master = _percent(d.get("vol_master", 100))
+	vol_bgm = _percent(d.get("vol_bgm", 100))
+	vol_sfx = _percent(d.get("vol_sfx", 100))
+	vol_ui = _percent(d.get("vol_ui", 100))
+	vol_voice = _percent(d.get("vol_voice", 100))
+	vol_ambience = _percent(d.get("vol_ambience", 100))
+
+
+## One volume slider (key of VOLUME_KEYS), 0..100.
+static func set_volume(key: String, percent: int) -> void:
+	var v := clampi(percent, 0, 100)
+	match key:
+		"vol_master": vol_master = v
+		"vol_bgm": vol_bgm = v
+		"vol_sfx": vol_sfx = v
+		"vol_ui": vol_ui = v
+		"vol_voice": vol_voice = v
+		"vol_ambience": vol_ambience = v
+
+
+static func _percent(v: Variant) -> int:
+	return clampi(int(v), 0, 100) if v is int or v is float else 100
 
 
 ## Back to the default choices (panel positions and seen tours are kept; see reset_panels / reset_tours).
@@ -108,6 +139,8 @@ static func save_file() -> bool:
 	cf.set_value("display", "show_fps", show_fps)
 	for k: String in FEEL_KEYS:
 		cf.set_value("feel", k, values()[k])
+	for k: String in VOLUME_KEYS:
+		cf.set_value("audio", k, values()[k])
 	for k: String in panel_positions:
 		var v: Vector2 = panel_positions[k]
 		cf.set_value("panels", k, [v.x, v.y])
@@ -140,6 +173,12 @@ static func load_file() -> bool:
 		"wind": cf.get_value("feel", "wind", true),
 		"bloom": cf.get_value("feel", "bloom", true),
 		"sound": cf.get_value("feel", "sound", true),
+		"vol_master": cf.get_value("audio", "vol_master", 100),
+		"vol_bgm": cf.get_value("audio", "vol_bgm", 100),
+		"vol_sfx": cf.get_value("audio", "vol_sfx", 100),
+		"vol_ui": cf.get_value("audio", "vol_ui", 100),
+		"vol_voice": cf.get_value("audio", "vol_voice", 100),
+		"vol_ambience": cf.get_value("audio", "vol_ambience", 100),
 	})
 	panel_positions = {}
 	if cf.has_section("panels"):
@@ -159,6 +198,7 @@ static func is_headless() -> bool:
 ## Puts the current values to work on `window`.
 static func apply(window: Window) -> void:
 	Engine.max_fps = fps_cap
+	AudioManager.apply_settings()
 	window.content_scale_factor = ui_scale
 	if window.get_tree() != null:
 		window.get_tree().call_group("ui_windows", "_keep_on_screen")

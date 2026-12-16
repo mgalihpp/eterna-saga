@@ -443,6 +443,7 @@ static func _tick_trap(e: GroundEffect, _delta: float) -> void:
 ## A monster stepped on the trap (or the fuse ran out): its effect, then it is gone.
 static func _spring(e: GroundEffect, victim: Monster) -> void:
 	var p := e.owner_unit
+	AudioManager.skill_event(e.id, "impact", victim.position if victim != null else p.map.cell_to_world(e.data.cell))
 	var lv := e.lv
 	var value := SkillDB.level_value(e.id, "value", lv)
 	var burst := float(value) + float(e.data.get("owner_dex", p.stat("dex"))) * 2.0 + float(e.data.get("owner_int", p.stat("int")))
@@ -508,6 +509,7 @@ static func _talon_pluck(c: SkillCaster, sd: Dictionary, lv: int, cell: Vector2i
 				p.inventory.add("snare_kit", 1)
 			e.end("plucked")
 			n += 1
+	AudioManager.skill_event(sd.id, "impact", p.map.cell_to_world(cell))
 	p.map.spawn_text(p.map.cell_to_world(cell), "Jebakan dicabut: %d" % n, Color(1, 0.95, 0.6))
 	SkillFxPlayer.play(p.map, sd, ["summon", "hit", "release"], p, [], cell)
 
@@ -536,8 +538,10 @@ static func plague_explode(target: Unit, b: Buff) -> void:
 	if victims.is_empty():
 		return
 	var total := float(p.atk_max) * float(b.data.power) / 100.0
+	var prev := AudioManager.begin_skill("sh_plague_brand")
 	for m in victims:
 		Combat.fixed(p, m, int(total / victims.size()), "spora", "area")
+	AudioManager.end_skill(prev)
 	SkillFxPlayer.play(p.map, SkillDB.get_skill("sh_plague_brand"), ["hit"], p, victims, target.cell)
 
 

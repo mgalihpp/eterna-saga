@@ -91,11 +91,13 @@ static func burst(orb: Summon) -> void:
 	var p := orb.owner_unit
 	var dmg := int(orb.hp * BURST_FRACTION)
 	var hit: Array[Unit] = []
+	var prev := AudioManager.begin_skill(orb.skill_id)
 	for u in p.map.units.get_children():
 		var m := u as Monster
 		if m != null and not m.dead and maxi(absi(m.cell.x - orb.cell.x), absi(m.cell.y - orb.cell.y)) <= ORB_RADIUS:
 			Combat.fixed(p, m, dmg, "", "area")
 			hit.append(m)
+	AudioManager.end_skill(prev)
 	SkillFxPlayer.play(p.map, SkillDB.get_skill(orb.skill_id), ["hit", "release"], p, hit, orb.cell)
 
 

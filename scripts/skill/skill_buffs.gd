@@ -588,7 +588,9 @@ static func tick_sentinel(p: Player) -> void:
 		var sd := SkillDB.get_skill("el_sentinel_flame")
 		var lv: int = b.data.lv
 		p.remove_buff("el_sentinel_flame")
+		var prev := AudioManager.begin_skill(sd.id)
 		Combat.magic(p, m, SkillDB.level_value(sd.id, "power", lv) / 100.0, "ember")
+		AudioManager.end_skill(prev)
 		if not m.dead:
 			m.knockback(Vector2i((m.cell - p.cell).sign()), int(SkillDB.level_value(sd.id, "knockback", lv)))
 		SkillFxPlayer.play(p.map, sd, ["hit", "release"], p, [m], m.cell)

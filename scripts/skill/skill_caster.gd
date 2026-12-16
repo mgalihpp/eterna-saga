@@ -76,6 +76,7 @@ func tick(delta: float) -> void:
 		var c := casting
 		_end_cast_fx()
 		casting = {}
+		AudioManager.cast_stop()
 		_finish(c.skill, c.target, c.cell)
 
 
@@ -141,6 +142,7 @@ func _weapon_problem(s: Dictionary) -> String:
 func begin(id: String, target: Unit = null, cell := Vector2i.ZERO) -> bool:
 	var why: String = blocker(id)
 	if why != "":
+		AudioManager.ui("ui_error")
 		player.message.emit(why)
 		return false
 	var skill: Dictionary = SkillDB.at_level(id, player.skill_level(id))
@@ -160,8 +162,10 @@ func begin(id: String, target: Unit = null, cell := Vector2i.ZERO) -> bool:
 			player.face_cell(cell)
 	var bad := SkillHandlers.target_problem(self, sd, skill, target, cell)
 	if bad != "":
+		AudioManager.ui("ui_error")
 		player.message.emit(bad)
 		return false
+	AudioManager.cast_start(id, skill.cast_ms)
 	if skill.cast_ms <= 0.0:
 		_finish(skill, target, cell)
 		return true
@@ -186,6 +190,7 @@ func cancel(reason := "") -> void:
 		return
 	_end_cast_fx()
 	casting = {}
+	AudioManager.cast_stop()
 	if reason != "":
 		player.message.emit(reason)
 
@@ -275,6 +280,9 @@ func _finish(skill: Dictionary, target: Unit, cell: Vector2i) -> void:
 
 ## Runs the skill's effect (everything after the SP and costs were paid).
 func resolve(sd: Dictionary, skill: Dictionary, target: Unit, cell: Vector2i) -> void:
+	var off: bool = sd.type == "toggle" and player.has_buff(sd.id)
+	AudioManager.skill_release(sd.id, off, skill.handler in ["physical_hit", "multi_hit", "magic_hit"])
+	var prev := AudioManager.begin_skill(sd.id)
 	match skill.handler:
 		"heal":
 			_spawn_release_fx(sd, skill, target, cell)
@@ -284,6 +292,7 @@ func resolve(sd: Dictionary, skill: Dictionary, target: Unit, cell: Vector2i) ->
 			_damage(sd, skill, target, cell)
 		_:
 			SkillHandlers.cast(self, sd, skill, target, cell)
+	AudioManager.end_skill(prev)
 
 
 ## Casts a skill at no cost with no cast time and no delay: Echo Quill's spells, a random page.
@@ -340,6 +349,7 @@ func _hit_all(sd: Dictionary, skill: Dictionary, victims: Array[Unit], magic: bo
 	if player.dead:
 		return
 	var knock: int = int(SkillDB.level_value(skill.id, "knockback", skill.level))
+	var prev := AudioManager.begin_skill(skill.id)
 	for v in victims:
 		if not player.is_alive_target(v):
 			continue
@@ -354,6 +364,7 @@ func _hit_all(sd: Dictionary, skill: Dictionary, victims: Array[Unit], magic: bo
 		if knock > 0 and not v.dead:
 			v.knockback(_step_away(v), knock)
 		_roll_status(sd, skill, v)
+	AudioManager.end_skill(prev)
 
 
 func _roll_status(sd: Dictionary, skill: Dictionary, v: Unit) -> void:

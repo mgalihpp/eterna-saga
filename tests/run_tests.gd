@@ -23,6 +23,13 @@ func _run() -> void:
 	GameSettings.path = "user://test_settings.cfg"
 	_delete_save()
 	await _new_map()
+	if "audio" in OS.get_cmdline_user_args():
+		# godot --headless --path . -s res://tests/run_tests.gd -- audio : only the audio checks.
+		await load("res://tests/audio_tests.gd").new().run(self)
+		_delete_save()
+		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
+		quit(_fails)
+		return
 	_test_data_files()
 	_test_job_and_skills()
 	await _test_death_penalty()
@@ -65,6 +72,7 @@ func _run() -> void:
 	await load("res://tests/motion_tests.gd").new().run(self)
 	await load("res://tests/ui_tests.gd").new().run(self)
 	await load("res://tests/skill_flow_tests.gd").new().run(self)
+	await load("res://tests/audio_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)

@@ -62,6 +62,7 @@ func end() -> void:
 		return
 	if kind == "wall" and is_instance_valid(owner_unit) and owner_unit.map != null:
 		owner_unit.map.astar.set_point_solid(cell, false)
+		AudioManager.skill_event(skill_id, "impact", position)  # The ice block shatters.
 	if kind == "orb" and is_instance_valid(owner_unit):
 		SkillSummons.burst(self)
 	for f: Variant in data.get("fx", []):
@@ -85,7 +86,9 @@ func _shoot() -> void:
 			best_d = d
 	if best != null:
 		var dmg := int(owner_unit.atk_max * power / 100.0)
+		var prev := AudioManager.begin_skill(skill_id)
 		Combat.fixed(owner_unit, best, dmg, "", "melee")
+		AudioManager.end_skill(prev)
 
 
 func _follow(delta: float) -> void:
@@ -100,7 +103,9 @@ func _follow(delta: float) -> void:
 			best = m
 			break
 	if best != null:
+		var prev := AudioManager.begin_skill(skill_id)
 		Combat.fixed(owner_unit, best, int(owner_unit.atk_max * 0.5), "", "melee")
+		AudioManager.end_skill(prev)
 
 
 func _draw() -> void:

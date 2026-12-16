@@ -2,7 +2,7 @@ class_name GameFeel
 extends Node
 ## The polish that fits the RO-like 2.5D look, each part switchable in Pengaturan (GameSettings):
 ## smooth camera, hit stop, screen shake on crits, day-night and per-map colour grading, drifting leaves and
-## dust, a light haze, footsteps by surface, wind and a music loop that turns tense in a fight.
+## dust and a light haze. Sound lives in AudioManager.
 
 const SHAKE_PX := 5.0
 const SHAKE_SEC := 0.25
@@ -10,7 +10,6 @@ const STOP_SCALE := 0.06
 const STOP_SEC := 0.05
 ## Seconds for a whole day-night cycle.
 const DAY_SEC := 1200.0
-const COMBAT_HOLD := 4.0
 
 var map: MovementMap
 var player: Player
@@ -22,12 +21,6 @@ var haze: ColorRect
 var clock := 0.25
 var _shake := 0.0
 var _stopped := false
-var _foot := AudioStreamPlayer.new()
-var _wind := AudioStreamPlayer.new()
-var _calm := AudioStreamPlayer.new()
-var _fight := AudioStreamPlayer.new()
-var _combat_until := 0.0
-var _audio_ready := false
 var _time := 0.0
 ## Per-map colour grade multiplied over the day-night tint.
 var grade := Color(1.0, 1.0, 1.0)
@@ -40,7 +33,6 @@ func setup(m: MovementMap) -> void:
 	grade = m.color_grade() if m.has_method("color_grade") else Color.WHITE
 	map.add_child(modulate_node)
 	_build_particles()
-	player.step_finished.connect(_on_step)
 	apply_settings()
 
 
@@ -100,7 +92,7 @@ func apply_settings() -> void:
 		modulate_node.color = Color.WHITE
 	for p in map.get_tree().get_nodes_in_group("wind_props"):
 		(p as CanvasItem).material = WindShader.material_for(p) if GameSettings.wind else null
-	_set_audio(GameSettings.sound)
+	AudioManager.apply_settings()
 
 
 ## The day-night tint for a cycle position 0..1 (0 = dawn, 0.25 = noon, 0.5 = dusk, 0.75 = night).
@@ -133,16 +125,10 @@ func _process(delta: float) -> void:
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * SHAKE_PX * (_shake / SHAKE_SEC)
 	elif camera != null and camera.offset != Vector2.ZERO:
 		camera.offset = Vector2.ZERO
-	if _audio_ready:
-		var fighting := Time.get_ticks_msec() / 1000.0 < _combat_until
-		_fight.volume_db = move_toward(_fight.volume_db, -8.0 if fighting else -60.0, 60.0 * delta)
-		_calm.volume_db = move_toward(_calm.volume_db, -60.0 if fighting else -12.0, 60.0 * delta)
 
 
 ## A hit landed: attacker/defender, crit or not. Hit stop and shake only for the player's side.
 func on_hit(attacker: Unit, defender: Unit, crit: bool, killed: bool) -> void:
-	if attacker == player or defender == player:
-		_combat_until = Time.get_ticks_msec() / 1000.0 + COMBAT_HOLD
 	if crit and GameSettings.shake and attacker == player:
 		_shake = SHAKE_SEC
 	if (crit or killed) and GameSettings.hitstop and attacker == player and not _stopped and not GameSettings.is_headless():
@@ -155,34 +141,3 @@ func _hit_stop() -> void:
 	await get_tree().create_timer(STOP_SEC, true, false, true).timeout
 	Engine.time_scale = 1.0
 	_stopped = false
-
-
-func _on_step(c: Vector2i) -> void:
-	if not _audio_ready or not GameSettings.sound:
-		return
-	var surface := "grass"
-	if "ground" in map:
-		surface = str(map.ground.get(c, "grass"))
-	_foot.stream = Synth.footstep(surface)
-	_foot.pitch_scale = randf_range(0.92, 1.08)
-	_foot.play()
-
-
-func _set_audio(on: bool) -> void:
-	if on and not _audio_ready and not GameSettings.is_headless():
-		for p: AudioStreamPlayer in [_foot, _wind, _calm, _fight]:
-			p.bus = "Master"
-			add_child(p)
-		_foot.volume_db = -14.0
-		_wind.stream = Synth.wind()
-		_wind.volume_db = -22.0
-		_calm.stream = Synth.music(false)
-		_calm.volume_db = -12.0
-		_fight.stream = Synth.music(true)
-		_fight.volume_db = -60.0
-		_audio_ready = true
-		for p: AudioStreamPlayer in [_wind, _calm, _fight]:
-			p.play()
-	if _audio_ready:
-		for p: AudioStreamPlayer in [_wind, _calm, _fight]:
-			p.stream_paused = not on

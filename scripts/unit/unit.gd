@@ -177,6 +177,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 		return
 	var head := position + Vector2(0, head_y)
 	if is_miss:
+		AudioManager.on_hit(attacker, self, 0, false, true, over_time)
 		map.spawn_text(head, miss_text, Color(0.8, 0.8, 1.0), 1.0, "miss" if miss_text == "Miss" else "")
 		return
 	if amount > 0:
@@ -185,6 +186,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 			statuses.erase("sleep")
 			buffs_changed.emit()
 	hp = maxi(hp - amount, 0)
+	AudioManager.on_hit(attacker, self, amount, is_crit, false, over_time)
 	_flash = 0.15
 	if GameSettings.squash:
 		_squash = Vector2(1.16, 0.84)
@@ -199,6 +201,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 
 func _die(_killer: Unit) -> void:
 	dead = true
+	AudioManager.on_death(self)
 	target = null
 	path.clear()
 	_stun_t = 0.0
@@ -237,6 +240,7 @@ func apply_status(status: String, sec: float, from: Unit = null) -> bool:
 		return false
 	if status == "stun":
 		apply_stun(sec)
+		AudioManager.status_applied(self, status)
 		return true
 	if not status in STATUS_NAMES:
 		return false
@@ -247,6 +251,7 @@ func apply_status(status: String, sec: float, from: Unit = null) -> bool:
 		_stone_prev = [def_element, def_element_level]
 		def_element = "batu"
 		def_element_level = 1
+	AudioManager.status_applied(self, status)
 	if from != null:
 		set_meta("status_from", from)
 	if map != null:
@@ -504,6 +509,7 @@ func slide_to(dest: Vector2i, ms: float) -> void:
 
 
 func _attack(other: Unit) -> void:
+	AudioManager.swing(self)
 	_face(other.cell - cell)
 	_attack_cd = attack_delay_now()
 	_lunge = (other.position - position).normalized() * lunge_px

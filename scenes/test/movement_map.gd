@@ -70,6 +70,7 @@ func _ready() -> void:
 	feel = GameFeel.new()
 	add_child(feel)
 	feel.setup(self)
+	AudioManager.enter_map(self, player)
 	if not loaded:
 		hud.tour.trigger("move")
 	var autosave := Timer.new()
@@ -303,6 +304,7 @@ func drop_item(id: String, near: Vector2i, amount := 1) -> GroundItem:
 	item.cell = at
 	item.position = cell_to_world(at)
 	units.add_child(item)
+	AudioManager.play_at("ui_item_drop", item.position)
 	return item
 
 

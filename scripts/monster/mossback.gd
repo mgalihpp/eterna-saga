@@ -12,11 +12,11 @@ extends Monster
 enum Skill { NONE, CHARGE, SPORE, ROOT }
 
 const SKILLS := {
-	Skill.CHARGE: {"name": "Seruduk Lumut", "tell": 1.0, "cd": 12.0, "atk": 2.0,
+	Skill.CHARGE: {"name": "Seruduk Lumut", "audio": "seruduk_lumut", "tell": 1.0, "cd": 12.0, "atk": 2.0,
 		"tell_anim": "sk1_tell", "act_anim": "sk1_run", "color": Color(1.0, 0.2, 0.15), "style": "line"},
-	Skill.SPORE: {"name": "Awan Spora", "tell": 0.8, "cd": 15.0, "atk": 0.6,
+	Skill.SPORE: {"name": "Awan Spora", "audio": "awan_spora", "tell": 0.8, "cd": 15.0, "atk": 0.6,
 		"tell_anim": "sk2_tell", "act_anim": "sk2_cast", "color": Color(0.45, 0.95, 0.3), "style": "circle"},
-	Skill.ROOT: {"name": "Hentak Akar", "tell": 1.2, "cd": 18.0, "atk": 1.2,
+	Skill.ROOT: {"name": "Hentak Akar", "audio": "hentak_akar", "tell": 1.2, "cd": 18.0, "atk": 1.2,
 		"tell_anim": "sk3_tell", "act_anim": "sk3_slam", "color": Color(0.95, 0.55, 0.15), "style": "cone"},
 }
 const CHARGE_TILES := 4
@@ -79,6 +79,7 @@ func start_skill(s: Skill, other: Unit) -> bool:
 	_telling = true
 	_skill_t = info.tell
 	_hit_t = -1.0
+	AudioManager.monster_skill(self, info.audio, "warn")
 	map.spawn_text(position + Vector2(0, head_y - 18.0), info.name + "!", Color(1, 0.6, 0.15), 1.3)
 	return true
 
@@ -162,6 +163,9 @@ func _update_skill(delta: float) -> void:
 func _land() -> void:
 	var info: Dictionary = SKILLS[skill]
 	var p := map.player
+	AudioManager.monster_skill(self, info.audio, "release")
+	if skill == Skill.ROOT:
+		AudioManager.play_at("sk_zone_earth", position)  # The root slam shakes the ground.
 	if skill != Skill.CHARGE:
 		map.add_decal(skill_cells, info.color, 0.45, "burst")
 	if not is_alive_target(p) or not p.cell in skill_cells:

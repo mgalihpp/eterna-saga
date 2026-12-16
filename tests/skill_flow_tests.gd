@@ -662,10 +662,13 @@ func _audit_and_feel() -> void:
 	map.feel.on_hit(p, p, true, false)
 	check(map.feel._shake == 0.0, "feel: shake off means no shake")
 	GameSettings.shake = true
-	# Footsteps and music are built in code.
-	check(Synth.footstep("grass").data.size() > 100 and Synth.footstep("dirt").data.size() > 100, "feel: footsteps exist for grass and dirt")
-	check(Synth.footstep("grass").data != Synth.footstep("dirt").data, "feel: and they differ by surface")
-	check(Synth.music(false, 1.0).loop_mode == AudioStreamWAV.LOOP_FORWARD and Synth.wind(1.0).loop_mode == AudioStreamWAV.LOOP_FORWARD, "feel: wind and music loop")
+	# Footsteps and music come from the audio pack through AudioManager.
+	AudioManager.reset_log()
+	for i in 8:
+		AudioManager.footstep()
+	var sfc := AudioManager.surface()
+	check(AudioManager.was_fired("footstep_%s_1" % sfc) and AudioManager.was_fired("footstep_%s_4" % sfc), "feel: footsteps play every variant of the surface")
+	check(AudioManager.stream_of("bgm_field_grass") is AudioStreamOggVorbis and (AudioManager.stream_of("bgm_field_grass") as AudioStreamOggVorbis).loop, "feel: the field music loops")
 	# Culling: a far unit skips its redraw.
 	map._process(0.0)
 	check(map.view_rect.size.x > 0 and map.view_rect.size.x < 1e5, "feel: the on-screen rectangle is tracked for culling")

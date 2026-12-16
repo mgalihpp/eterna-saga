@@ -1,0 +1,2526 @@
+{
+ "bgm": {
+  "bgm_title": {
+   "file": "bgm/bgm_title.ogg",
+   "use": "Judul / layar login",
+   "bpm": 76,
+   "bars": 16,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 50.53
+  },
+  "bgm_town": {
+   "file": "bgm/bgm_town.ogg",
+   "use": "Kota awal (safe zone, NPC, toko)",
+   "bpm": 108,
+   "bars": 32,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 71.11
+  },
+  "bgm_field_grass": {
+   "file": "bgm/bgm_field_grass.ogg",
+   "use": "Padang rumput luar kota (test map)",
+   "bpm": 132,
+   "bars": 32,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 58.18
+  },
+  "bgm_dungeon": {
+   "file": "bgm/bgm_dungeon.ogg",
+   "use": "Dungeon / area battle",
+   "bpm": 96,
+   "bars": 32,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 80.0
+  },
+  "bgm_boss": {
+   "file": "bgm/bgm_boss.ogg",
+   "use": "Mini boss / MVP muncul (Mossback)",
+   "bpm": 152,
+   "bars": 32,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 50.53
+  }
+ },
+ "sfx": {
+  "ui": {
+   "ui_click": {
+    "file": "sfx/ui/ui_click.wav",
+    "use": "Klik tombol / pilih item di window",
+    "channels": 1,
+    "seconds": 0.055
+   },
+   "ui_window_open": {
+    "file": "sfx/ui/ui_window_open.wav",
+    "use": "Buka window (inventory, status, skill, shop, dll)",
+    "channels": 1,
+    "seconds": 1.77
+   },
+   "ui_window_close": {
+    "file": "sfx/ui/ui_window_close.wav",
+    "use": "Tutup window",
+    "channels": 1,
+    "seconds": 1.75
+   },
+   "ui_error": {
+    "file": "sfx/ui/ui_error.wav",
+    "use": "Error / aksi ditolak (SP kurang, tas penuh, skill belum bisa)",
+    "channels": 1,
+    "seconds": 0.24
+   },
+   "ui_level_up": {
+    "file": "sfx/ui/ui_level_up.wav",
+    "use": "Naik base level (efek cahaya level up)",
+    "channels": 2,
+    "seconds": 3.0
+   },
+   "ui_job_level_up": {
+    "file": "sfx/ui/ui_job_level_up.wav",
+    "use": "Naik job level (beda dari base level, lebih ringan)",
+    "channels": 2,
+    "seconds": 3.52
+   },
+   "ui_buy": {
+    "file": "sfx/ui/ui_buy.wav",
+    "use": "Beli item di toko (zeny keluar)",
+    "channels": 1,
+    "seconds": 2.95
+   },
+   "ui_sell": {
+    "file": "sfx/ui/ui_sell.wav",
+    "use": "Jual item ke toko (zeny masuk)",
+    "channels": 1,
+    "seconds": 1.97
+   },
+   "ui_item_pickup": {
+    "file": "sfx/ui/ui_item_pickup.wav",
+    "use": "Ambil item dari tanah",
+    "channels": 1,
+    "seconds": 1.76
+   },
+   "ui_item_drop": {
+    "file": "sfx/ui/ui_item_drop.wav",
+    "use": "Item jatuh dari monster (drop loot muncul di tanah)",
+    "channels": 1,
+    "seconds": 0.45
+   },
+   "ui_quest_accept": {
+    "file": "sfx/ui/ui_quest_accept.wav",
+    "use": "Terima quest dari NPC",
+    "channels": 1,
+    "seconds": 2.92
+   },
+   "ui_quest_complete": {
+    "file": "sfx/ui/ui_quest_complete.wav",
+    "use": "Quest selesai / lapor ke NPC",
+    "channels": 2,
+    "seconds": 3.6
+   },
+   "ui_skill_up": {
+    "file": "sfx/ui/ui_skill_up.wav",
+    "use": "Pakai skill point (naikin level skill di window Skill)",
+    "channels": 1,
+    "seconds": 1.76
+   },
+   "ui_stat_up": {
+    "file": "sfx/ui/ui_stat_up.wav",
+    "use": "Naikin stat (STR/AGI/VIT/INT/DEX/LUK) di window Status",
+    "channels": 1,
+    "seconds": 1.74
+   },
+   "ui_equip": {
+    "file": "sfx/ui/ui_equip.wav",
+    "use": "Pasang / lepas equipment",
+    "channels": 1,
+    "seconds": 0.37
+   },
+   "ui_item_use_potion": {
+    "file": "sfx/ui/ui_item_use_potion.wav",
+    "use": "Minum potion / pakai item konsumsi (Tonik Merah, dll)",
+    "channels": 1,
+    "seconds": 0.865
+   },
+   "ui_chat": {
+    "file": "sfx/ui/ui_chat.wav",
+    "use": "Pesan chat masuk",
+    "channels": 1,
+    "seconds": 0.14
+   },
+   "ui_notify": {
+    "file": "sfx/ui/ui_notify.wav",
+    "use": "Tutorial / tur panduan muncul, notifikasi",
+    "channels": 1,
+    "seconds": 2.79
+   },
+   "ui_dialog": {
+    "file": "sfx/ui/ui_dialog.wav",
+    "use": "Ngobrol dengan NPC (dialog box muncul / next)",
+    "channels": 1,
+    "seconds": 0.06
+   }
+  },
+  "combat": {
+   "hit_slash_light_1": {
+    "file": "sfx/combat/hit_slash_light_1.wav",
+    "use": "Serangan biasa kena target, senjata: dagger, katar (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.24
+   },
+   "hit_slash_light_2": {
+    "file": "sfx/combat/hit_slash_light_2.wav",
+    "use": "Serangan biasa kena target, senjata: dagger, katar (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.24
+   },
+   "hit_slash_1": {
+    "file": "sfx/combat/hit_slash_1.wav",
+    "use": "Serangan biasa kena target, senjata: sword_1h (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.4
+   },
+   "hit_slash_2": {
+    "file": "sfx/combat/hit_slash_2.wav",
+    "use": "Serangan biasa kena target, senjata: sword_1h (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.4
+   },
+   "hit_slash_heavy_1": {
+    "file": "sfx/combat/hit_slash_heavy_1.wav",
+    "use": "Serangan biasa kena target, senjata: sword_2h, axe (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.54
+   },
+   "hit_slash_heavy_2": {
+    "file": "sfx/combat/hit_slash_heavy_2.wav",
+    "use": "Serangan biasa kena target, senjata: sword_2h, axe (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.54
+   },
+   "hit_pierce_1": {
+    "file": "sfx/combat/hit_pierce_1.wav",
+    "use": "Serangan biasa kena target, senjata: spear (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.29
+   },
+   "hit_pierce_2": {
+    "file": "sfx/combat/hit_pierce_2.wav",
+    "use": "Serangan biasa kena target, senjata: spear (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.29
+   },
+   "hit_blunt_1": {
+    "file": "sfx/combat/hit_blunt_1.wav",
+    "use": "Serangan biasa kena target, senjata: mace, staff, book (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.5
+   },
+   "hit_blunt_2": {
+    "file": "sfx/combat/hit_blunt_2.wav",
+    "use": "Serangan biasa kena target, senjata: mace, staff, book (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.5
+   },
+   "hit_punch_1": {
+    "file": "sfx/combat/hit_punch_1.wav",
+    "use": "Serangan biasa kena target, senjata: knuckle, unarmed (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.28
+   },
+   "hit_punch_2": {
+    "file": "sfx/combat/hit_punch_2.wav",
+    "use": "Serangan biasa kena target, senjata: knuckle, unarmed (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.28
+   },
+   "hit_whip_1": {
+    "file": "sfx/combat/hit_whip_1.wav",
+    "use": "Serangan biasa kena target, senjata: whip (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.31
+   },
+   "hit_whip_2": {
+    "file": "sfx/combat/hit_whip_2.wav",
+    "use": "Serangan biasa kena target, senjata: whip (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.31
+   },
+   "hit_string_1": {
+    "file": "sfx/combat/hit_string_1.wav",
+    "use": "Serangan biasa kena target, senjata: instrument (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.726
+   },
+   "hit_string_2": {
+    "file": "sfx/combat/hit_string_2.wav",
+    "use": "Serangan biasa kena target, senjata: instrument (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.723
+   },
+   "hit_arrow_1": {
+    "file": "sfx/combat/hit_arrow_1.wav",
+    "use": "Serangan biasa kena target, senjata: bow (panah kena target) (variasi 1, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.17
+   },
+   "hit_arrow_2": {
+    "file": "sfx/combat/hit_arrow_2.wav",
+    "use": "Serangan biasa kena target, senjata: bow (panah kena target) (variasi 2, acak 1/2)",
+    "channels": 1,
+    "seconds": 0.17
+   },
+   "swing_light": {
+    "file": "sfx/combat/swing_light.wav",
+    "use": "Ayunan senjata ringan (dagger, sword_1h, knuckle) kalau perlu whoosh terpisah",
+    "channels": 1,
+    "seconds": 0.16
+   },
+   "swing_heavy": {
+    "file": "sfx/combat/swing_heavy.wav",
+    "use": "Ayunan senjata berat (sword_2h, axe, spear, mace, staff)",
+    "channels": 1,
+    "seconds": 0.28
+   },
+   "bow_shot": {
+    "file": "sfx/combat/bow_shot.wav",
+    "use": "Tarik dan lepas busur (bow), sebelum panah kena",
+    "channels": 1,
+    "seconds": 0.723
+   },
+   "hit_critical": {
+    "file": "sfx/combat/hit_critical.wav",
+    "use": "Critical hit (tambahan di atas suara hit)",
+    "channels": 2,
+    "seconds": 0.848
+   },
+   "hit_miss": {
+    "file": "sfx/combat/hit_miss.wav",
+    "use": "Serangan meleset (MISS)",
+    "channels": 1,
+    "seconds": 0.22
+   },
+   "hit_block": {
+    "file": "sfx/combat/hit_block.wav",
+    "use": "Serangan ditangkis perisai (block / guard)",
+    "channels": 1,
+    "seconds": 0.72
+   },
+   "body_fall_grass": {
+    "file": "sfx/combat/body_fall_grass.wav",
+    "use": "Badan jatuh ke rumput (karakter atau monster mati)",
+    "channels": 1,
+    "seconds": 0.42
+   },
+   "footstep_grass_1": {
+    "file": "sfx/combat/footstep_grass_1.wav",
+    "use": "Langkah di rumput (variasi 1, ganti tiap langkah)",
+    "channels": 1,
+    "seconds": 0.179
+   },
+   "footstep_grass_2": {
+    "file": "sfx/combat/footstep_grass_2.wav",
+    "use": "Langkah di rumput (variasi 2, ganti tiap langkah)",
+    "channels": 1,
+    "seconds": 0.179
+   },
+   "footstep_grass_3": {
+    "file": "sfx/combat/footstep_grass_3.wav",
+    "use": "Langkah di rumput (variasi 3, ganti tiap langkah)",
+    "channels": 1,
+    "seconds": 0.18
+   },
+   "footstep_grass_4": {
+    "file": "sfx/combat/footstep_grass_4.wav",
+    "use": "Langkah di rumput (variasi 4, ganti tiap langkah)",
+    "channels": 1,
+    "seconds": 0.179
+   },
+   "footstep_stone_1": {
+    "file": "sfx/combat/footstep_stone_1.wav",
+    "use": "Langkah di jalan batu kota (variasi 1)",
+    "channels": 1,
+    "seconds": 0.12
+   },
+   "footstep_stone_2": {
+    "file": "sfx/combat/footstep_stone_2.wav",
+    "use": "Langkah di jalan batu kota (variasi 2)",
+    "channels": 1,
+    "seconds": 0.121
+   },
+   "footstep_stone_3": {
+    "file": "sfx/combat/footstep_stone_3.wav",
+    "use": "Langkah di jalan batu kota (variasi 3)",
+    "channels": 1,
+    "seconds": 0.12
+   },
+   "footstep_stone_4": {
+    "file": "sfx/combat/footstep_stone_4.wav",
+    "use": "Langkah di jalan batu kota (variasi 4)",
+    "channels": 1,
+    "seconds": 0.12
+   }
+  },
+  "ambience": {
+   "amb_field_grass": {
+    "file": "sfx/ambience/amb_field_grass.wav",
+    "use": "Ambience padang rumput (angin + burung), loop di belakang BGM",
+    "channels": 2,
+    "seconds": 23.0,
+    "loop": true
+   }
+  },
+  "monster": {
+   "mob_bulbit_idle": {
+    "file": "sfx/monster/mob_bulbit_idle.wav",
+    "use": "Bulbit idle (cicit kecil + daun gemerisik)",
+    "channels": 1,
+    "seconds": 0.563
+   },
+   "mob_bulbit_attack": {
+    "file": "sfx/monster/mob_bulbit_attack.wav",
+    "use": "Bulbit attack (lompat + tamparan daun)",
+    "channels": 1,
+    "seconds": 0.32
+   },
+   "mob_bulbit_hit": {
+    "file": "sfx/monster/mob_bulbit_hit.wav",
+    "use": "Bulbit kena hit",
+    "channels": 1,
+    "seconds": 0.217
+   },
+   "mob_bulbit_die": {
+    "file": "sfx/monster/mob_bulbit_die.wav",
+    "use": "Bulbit mati (cicit turun + pop kelopak)",
+    "channels": 1,
+    "seconds": 0.915
+   },
+   "mob_fluffle_idle": {
+    "file": "sfx/monster/mob_fluffle_idle.wav",
+    "use": "Fluffle idle (siulan angin lembut)",
+    "channels": 1,
+    "seconds": 0.811
+   },
+   "mob_fluffle_attack": {
+    "file": "sfx/monster/mob_fluffle_attack.wav",
+    "use": "Fluffle attack (tiup puff)",
+    "channels": 1,
+    "seconds": 0.484
+   },
+   "mob_fluffle_hit": {
+    "file": "sfx/monster/mob_fluffle_hit.wav",
+    "use": "Fluffle kena hit (poff + cicit)",
+    "channels": 1,
+    "seconds": 0.217
+   },
+   "mob_fluffle_die": {
+    "file": "sfx/monster/mob_fluffle_die.wav",
+    "use": "Fluffle mati (biji dandelion buyar)",
+    "channels": 2,
+    "seconds": 1.89
+   },
+   "mob_pebbloc_idle": {
+    "file": "sfx/monster/mob_pebbloc_idle.wav",
+    "use": "Pebbloc idle (cangkang batu klik-klak)",
+    "channels": 1,
+    "seconds": 0.392
+   },
+   "mob_pebbloc_attack": {
+    "file": "sfx/monster/mob_pebbloc_attack.wav",
+    "use": "Pebbloc attack (seruduk batu)",
+    "channels": 1,
+    "seconds": 0.54
+   },
+   "mob_pebbloc_hit": {
+    "file": "sfx/monster/mob_pebbloc_hit.wav",
+    "use": "Pebbloc kena hit (clack keras + menggelinding)",
+    "channels": 1,
+    "seconds": 0.427
+   },
+   "mob_pebbloc_die": {
+    "file": "sfx/monster/mob_pebbloc_die.wav",
+    "use": "Pebbloc mati (cangkang retak + runtuh)",
+    "channels": 1,
+    "seconds": 0.81
+   },
+   "mob_chirpkin_idle": {
+    "file": "sfx/monster/mob_chirpkin_idle.wav",
+    "use": "Chirpkin idle (cip cip)",
+    "channels": 1,
+    "seconds": 0.474,
+    "source": "recording"
+   },
+   "mob_chirpkin_attack": {
+    "file": "sfx/monster/mob_chirpkin_attack.wav",
+    "use": "Chirpkin attack (patuk + cuit marah)",
+    "channels": 1,
+    "seconds": 0.35,
+    "source": "recording"
+   },
+   "mob_chirpkin_hit": {
+    "file": "sfx/monster/mob_chirpkin_hit.wav",
+    "use": "Chirpkin kena hit (ciak!)",
+    "channels": 1,
+    "seconds": 0.184,
+    "source": "recording"
+   },
+   "mob_chirpkin_die": {
+    "file": "sfx/monster/mob_chirpkin_die.wav",
+    "use": "Chirpkin mati (cuit turun + bulu berhamburan)",
+    "channels": 1,
+    "seconds": 0.855,
+    "source": "recording"
+   },
+   "mob_mossback_idle": {
+    "file": "sfx/monster/mob_mossback_idle.wav",
+    "use": "Mossback idle (dengus babi hutan)",
+    "channels": 1,
+    "seconds": 0.819,
+    "source": "recording"
+   },
+   "mob_mossback_attack": {
+    "file": "sfx/monster/mob_mossback_attack.wav",
+    "use": "Mossback attack (geram + injak berat)",
+    "channels": 1,
+    "seconds": 0.891,
+    "source": "recording"
+   },
+   "mob_mossback_hit": {
+    "file": "sfx/monster/mob_mossback_hit.wav",
+    "use": "Mossback kena hit (geram kesakitan)",
+    "channels": 1,
+    "seconds": 0.582,
+    "source": "recording"
+   },
+   "mob_mossback_die": {
+    "file": "sfx/monster/mob_mossback_die.wav",
+    "use": "Mossback mati (raungan panjang + tumbang berat)",
+    "channels": 2,
+    "seconds": 3.043,
+    "source": "recording"
+   },
+   "mob_mossback_charge_warn": {
+    "file": "sfx/monster/mob_mossback_charge_warn.wav",
+    "use": "Mossback skill Seruduk Lumut: peringatan 1 detik (dengus + garuk kuku)",
+    "channels": 1,
+    "seconds": 0.908
+   },
+   "mob_mossback_charge": {
+    "file": "sfx/monster/mob_mossback_charge.wav",
+    "use": "Mossback skill Seruduk Lumut: lari seruduk 4 petak + tabrakan",
+    "channels": 2,
+    "seconds": 1.6
+   },
+   "mob_mossback_spore_warn": {
+    "file": "sfx/monster/mob_mossback_spore_warn.wav",
+    "use": "Mossback skill Awan Spora: peringatan 0.8 detik (menggembung desis)",
+    "channels": 1,
+    "seconds": 0.82
+   },
+   "mob_mossback_spore": {
+    "file": "sfx/monster/mob_mossback_spore.wav",
+    "use": "Mossback skill Awan Spora: awan spora lepas (radius 2 + slow)",
+    "channels": 2,
+    "seconds": 1.8
+   },
+   "mob_mossback_root_warn": {
+    "file": "sfx/monster/mob_mossback_root_warn.wav",
+    "use": "Mossback skill Hentak Akar: peringatan 1.2 detik (gemuruh + akar berderit)",
+    "channels": 1,
+    "seconds": 1.213
+   },
+   "mob_mossback_root": {
+    "file": "sfx/monster/mob_mossback_root.wav",
+    "use": "Mossback skill Hentak Akar: hentakan + akar mencuat (cone 3 + stun)",
+    "channels": 2,
+    "seconds": 1.546
+   }
+  },
+  "voice": {
+   "voice_m_attack_1": {
+    "file": "sfx/voice/voice_m_attack_1.wav",
+    "use": "Teriakan serang (cowok), variasi 1, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.438,
+    "source": "recording"
+   },
+   "voice_m_attack_2": {
+    "file": "sfx/voice/voice_m_attack_2.wav",
+    "use": "Teriakan serang (cowok), variasi 2, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.607,
+    "source": "recording"
+   },
+   "voice_m_attack_3": {
+    "file": "sfx/voice/voice_m_attack_3.wav",
+    "use": "Teriakan serang (cowok), variasi 3, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.614,
+    "source": "recording"
+   },
+   "voice_m_hurt_1": {
+    "file": "sfx/voice/voice_m_hurt_1.wav",
+    "use": "Kena hit (cowok), variasi 1",
+    "channels": 1,
+    "seconds": 0.493,
+    "source": "recording"
+   },
+   "voice_m_hurt_2": {
+    "file": "sfx/voice/voice_m_hurt_2.wav",
+    "use": "Kena hit (cowok), variasi 2",
+    "channels": 1,
+    "seconds": 0.446,
+    "source": "recording"
+   },
+   "voice_m_death": {
+    "file": "sfx/voice/voice_m_death.wav",
+    "use": "Mati (cowok)",
+    "channels": 1,
+    "seconds": 1.121,
+    "source": "recording"
+   },
+   "voice_m_cast": {
+    "file": "sfx/voice/voice_m_cast.wav",
+    "use": "Mulai cast skill (cowok)",
+    "channels": 1,
+    "seconds": 0.54,
+    "source": "recording"
+   },
+   "voice_m_levelup": {
+    "file": "sfx/voice/voice_m_levelup.wav",
+    "use": "Seneng waktu level up (cowok), opsional",
+    "channels": 1,
+    "seconds": 1.065,
+    "source": "recording"
+   },
+   "voice_f_attack_1": {
+    "file": "sfx/voice/voice_f_attack_1.wav",
+    "use": "Teriakan serang (cewek), variasi 1, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.366,
+    "source": "recording"
+   },
+   "voice_f_attack_2": {
+    "file": "sfx/voice/voice_f_attack_2.wav",
+    "use": "Teriakan serang (cewek), variasi 2, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.382,
+    "source": "recording"
+   },
+   "voice_f_attack_3": {
+    "file": "sfx/voice/voice_f_attack_3.wav",
+    "use": "Teriakan serang (cewek), variasi 3, acak saat skill/serangan kuat",
+    "channels": 1,
+    "seconds": 0.332,
+    "source": "recording"
+   },
+   "voice_f_hurt_1": {
+    "file": "sfx/voice/voice_f_hurt_1.wav",
+    "use": "Kena hit (cewek), variasi 1",
+    "channels": 1,
+    "seconds": 0.321,
+    "source": "recording"
+   },
+   "voice_f_hurt_2": {
+    "file": "sfx/voice/voice_f_hurt_2.wav",
+    "use": "Kena hit (cewek), variasi 2",
+    "channels": 1,
+    "seconds": 0.368,
+    "source": "recording"
+   },
+   "voice_f_death": {
+    "file": "sfx/voice/voice_f_death.wav",
+    "use": "Mati (cewek)",
+    "channels": 1,
+    "seconds": 0.56,
+    "source": "recording"
+   },
+   "voice_f_cast": {
+    "file": "sfx/voice/voice_f_cast.wav",
+    "use": "Mulai cast skill (cewek)",
+    "channels": 1,
+    "seconds": 0.228,
+    "source": "recording"
+   },
+   "voice_f_levelup": {
+    "file": "sfx/voice/voice_f_levelup.wav",
+    "use": "Seneng waktu level up (cewek), opsional",
+    "channels": 1,
+    "seconds": 0.471,
+    "source": "recording"
+   }
+  },
+  "skill": {
+   "sk_cast_start": {
+    "file": "sfx/skill/sk_cast_start.wav",
+    "use": "Mulai cast skill sihir (lingkaran sihir muncul di kaki)",
+    "channels": 2,
+    "seconds": 1.88
+   },
+   "sk_cast_loop": {
+    "file": "sfx/skill/sk_cast_loop.wav",
+    "use": "Loop selama cast (casting bar jalan), loop seamless 2 detik",
+    "channels": 2,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "sk_impact_fire": {
+    "file": "sfx/skill/sk_impact_fire.wav",
+    "use": "Skill elemen api kena target",
+    "channels": 2,
+    "seconds": 1.2
+   },
+   "sk_impact_water": {
+    "file": "sfx/skill/sk_impact_water.wav",
+    "use": "Skill elemen air/es kena target",
+    "channels": 2,
+    "seconds": 1.0
+   },
+   "sk_impact_wind": {
+    "file": "sfx/skill/sk_impact_wind.wav",
+    "use": "Skill elemen angin/petir kena target",
+    "channels": 2,
+    "seconds": 1.0
+   },
+   "sk_impact_earth": {
+    "file": "sfx/skill/sk_impact_earth.wav",
+    "use": "Skill elemen tanah/batu kena target",
+    "channels": 2,
+    "seconds": 1.0
+   },
+   "sk_impact_holy": {
+    "file": "sfx/skill/sk_impact_holy.wav",
+    "use": "Skill elemen suci kena target",
+    "channels": 2,
+    "seconds": 2.88
+   },
+   "sk_impact_poison": {
+    "file": "sfx/skill/sk_impact_poison.wav",
+    "use": "Skill elemen racun kena target",
+    "channels": 2,
+    "seconds": 0.9
+   },
+   "sk_impact_ghost": {
+    "file": "sfx/skill/sk_impact_ghost.wav",
+    "use": "Skill elemen hantu/arwah kena target",
+    "channels": 2,
+    "seconds": 1.02
+   },
+   "sk_impact_neutral": {
+    "file": "sfx/skill/sk_impact_neutral.wav",
+    "use": "Skill elemen netral (sihir murni) kena target",
+    "channels": 2,
+    "seconds": 0.8
+   },
+   "sk_zone_fire": {
+    "file": "sfx/skill/sk_zone_fire.wav",
+    "use": "Skill area di tanah, elemen api (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.2
+   },
+   "sk_zone_water": {
+    "file": "sfx/skill/sk_zone_water.wav",
+    "use": "Skill area di tanah, elemen air/es (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.2
+   },
+   "sk_zone_wind": {
+    "file": "sfx/skill/sk_zone_wind.wav",
+    "use": "Skill area di tanah, elemen angin/petir (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.2
+   },
+   "sk_zone_earth": {
+    "file": "sfx/skill/sk_zone_earth.wav",
+    "use": "Skill area di tanah, elemen tanah/batu (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.2
+   },
+   "sk_zone_holy": {
+    "file": "sfx/skill/sk_zone_holy.wav",
+    "use": "Skill area di tanah, elemen suci (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.8
+   },
+   "sk_zone_poison": {
+    "file": "sfx/skill/sk_zone_poison.wav",
+    "use": "Skill area di tanah, elemen racun (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.2
+   },
+   "sk_zone_ghost": {
+    "file": "sfx/skill/sk_zone_ghost.wav",
+    "use": "Skill area di tanah, elemen hantu/arwah (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.4
+   },
+   "sk_zone_neutral": {
+    "file": "sfx/skill/sk_zone_neutral.wav",
+    "use": "Skill area di tanah, elemen netral (sihir murni) (ground zone, ~2 detik)",
+    "channels": 2,
+    "seconds": 2.8
+   },
+   "sk_buff": {
+    "file": "sfx/skill/sk_buff.wav",
+    "use": "Buff umum (naik stat, haste, dll)",
+    "channels": 2,
+    "seconds": 2.05
+   },
+   "sk_buff_holy": {
+    "file": "sfx/skill/sk_buff_holy.wav",
+    "use": "Buff suci (berkat, perisai cahaya, dll)",
+    "channels": 2,
+    "seconds": 3.11
+   },
+   "sk_buff_element": {
+    "file": "sfx/skill/sk_buff_element.wav",
+    "use": "Buff elemen (senjata/badan dilapisi elemen)",
+    "channels": 2,
+    "seconds": 2.23
+   },
+   "sk_debuff": {
+    "file": "sfx/skill/sk_debuff.wav",
+    "use": "Debuff / kutukan ke musuh (stat turun, slow, dll)",
+    "channels": 2,
+    "seconds": 2.91
+   },
+   "sk_heal": {
+    "file": "sfx/skill/sk_heal.wav",
+    "use": "Heal (HP pulih)",
+    "channels": 2,
+    "seconds": 2.15
+   },
+   "sk_heal_holy": {
+    "file": "sfx/skill/sk_heal_holy.wav",
+    "use": "Heal suci / resurrection (lebih megah)",
+    "channels": 2,
+    "seconds": 3.14
+   },
+   "sk_strike": {
+    "file": "sfx/skill/sk_strike.wav",
+    "use": "Skill fisik pukulan kuat 1 target (bash, tusuk kuat)",
+    "channels": 1,
+    "seconds": 0.59
+   },
+   "sk_multi": {
+    "file": "sfx/skill/sk_multi.wav",
+    "use": "Skill fisik multi-hit (beberapa pukulan beruntun)",
+    "channels": 1,
+    "seconds": 0.683
+   },
+   "sk_dash": {
+    "file": "sfx/skill/sk_dash.wav",
+    "use": "Skill dash (maju cepat lalu hantam)",
+    "channels": 1,
+    "seconds": 0.61
+   },
+   "sk_spin": {
+    "file": "sfx/skill/sk_spin.wav",
+    "use": "Skill putar (spin, kena sekeliling)",
+    "channels": 1,
+    "seconds": 0.87
+   },
+   "sk_slam": {
+    "file": "sfx/skill/sk_slam.wav",
+    "use": "Skill hantam tanah (slam, getar tanah)",
+    "channels": 2,
+    "seconds": 1.2
+   },
+   "sk_throw": {
+    "file": "sfx/skill/sk_throw.wav",
+    "use": "Skill lempar (pisau, botol, batu)",
+    "channels": 1,
+    "seconds": 0.51
+   },
+   "sk_arrow": {
+    "file": "sfx/skill/sk_arrow.wav",
+    "use": "Skill panah kuat (busur ditarik penuh)",
+    "channels": 2,
+    "seconds": 0.9
+   },
+   "sk_trap_set": {
+    "file": "sfx/skill/sk_trap_set.wav",
+    "use": "Pasang trap di tanah (klik mekanik)",
+    "channels": 1,
+    "seconds": 0.285
+   },
+   "sk_trap_trigger": {
+    "file": "sfx/skill/sk_trap_trigger.wav",
+    "use": "Trap aktif / kena musuh (jepret)",
+    "channels": 1,
+    "seconds": 0.42
+   },
+   "sk_summon": {
+    "file": "sfx/skill/sk_summon.wav",
+    "use": "Summon / panggil makhluk (pop + kilau)",
+    "channels": 2,
+    "seconds": 1.5
+   },
+   "sk_warp": {
+    "file": "sfx/skill/sk_warp.wav",
+    "use": "Warp / teleport / portal",
+    "channels": 2,
+    "seconds": 1.5
+   },
+   "sk_steal": {
+    "file": "sfx/skill/sk_steal.wav",
+    "use": "Steal / mencuri (sabet cepat + koin)",
+    "channels": 1,
+    "seconds": 0.44
+   },
+   "sk_craft_forge": {
+    "file": "sfx/skill/sk_craft_forge.wav",
+    "use": "Crafting tempa logam (Forgewright: palu ke landasan)",
+    "channels": 2,
+    "seconds": 2.262
+   },
+   "sk_craft_brew": {
+    "file": "sfx/skill/sk_craft_brew.wav",
+    "use": "Crafting racik ramuan (Apothecary: gelembung labu kaca)",
+    "channels": 2,
+    "seconds": 2.392
+   },
+   "sk_craft_whittle": {
+    "file": "sfx/skill/sk_craft_whittle.wav",
+    "use": "Crafting raut panah (Strider: serut kayu)",
+    "channels": 1,
+    "seconds": 0.83
+   },
+   "sk_loot_sweep": {
+    "file": "sfx/skill/sk_loot_sweep.wav",
+    "use": "Sapu barang di sekitar (pusaran angin + koin)",
+    "channels": 2,
+    "seconds": 1.2
+   },
+   "sk_random_cast": {
+    "file": "sfx/skill/sk_random_cast.wav",
+    "use": "Skill acak dari buku (halaman dibolak-balik)",
+    "channels": 2,
+    "seconds": 2.46
+   },
+   "sk_vending": {
+    "file": "sfx/skill/sk_vending.wav",
+    "use": "Buka lapak dagang (kanopi terbuka + lonceng toko)",
+    "channels": 1,
+    "seconds": 3.07
+   },
+   "sk_appraise": {
+    "file": "sfx/skill/sk_appraise.wav",
+    "use": "Appraise / taksir item (kilau monokel)",
+    "channels": 1,
+    "seconds": 1.8
+   },
+   "sk_cosmetic": {
+    "file": "sfx/skill/sk_cosmetic.wav",
+    "use": "Ganti tampilan gerobak (cipratan cat + kilau)",
+    "channels": 2,
+    "seconds": 1.9
+   },
+   "sk_toggle_on": {
+    "file": "sfx/skill/sk_toggle_on.wav",
+    "use": "Toggle skill dinyalakan",
+    "channels": 1,
+    "seconds": 1.78
+   },
+   "sk_toggle_off": {
+    "file": "sfx/skill/sk_toggle_off.wav",
+    "use": "Toggle skill dimatikan",
+    "channels": 1,
+    "seconds": 1.75
+   },
+   "sk_stealth": {
+    "file": "sfx/skill/sk_stealth.wav",
+    "use": "Menghilang / sembunyi (stealth, masuk bayangan)",
+    "channels": 2,
+    "seconds": 1.0
+   },
+   "sk_song": {
+    "file": "sfx/skill/sk_song.wav",
+    "use": "Mainkan lagu (Troubadour: petikan alat musik, buff lagu)",
+    "channels": 2,
+    "seconds": 1.874
+   },
+   "sk_passive": {
+    "file": "sfx/skill/sk_passive.wav",
+    "use": "Skill pasif: dipakai saat dapet/naikin level skill pasif (pasif nggak bunyi di battle)",
+    "channels": 1,
+    "seconds": 1.84
+   }
+  },
+  "status": {
+   "st_stun": {
+    "file": "sfx/status/st_stun.wav",
+    "use": "Status stun kena ke target",
+    "channels": 1,
+    "seconds": 0.73
+   },
+   "st_freeze": {
+    "file": "sfx/status/st_freeze.wav",
+    "use": "Status freeze kena ke target",
+    "channels": 2,
+    "seconds": 1.0
+   },
+   "st_blind": {
+    "file": "sfx/status/st_blind.wav",
+    "use": "Status blind kena ke target",
+    "channels": 1,
+    "seconds": 0.511
+   },
+   "st_bleed": {
+    "file": "sfx/status/st_bleed.wav",
+    "use": "Status bleed kena ke target",
+    "channels": 1,
+    "seconds": 0.29
+   },
+   "st_poison": {
+    "file": "sfx/status/st_poison.wav",
+    "use": "Status poison kena ke target",
+    "channels": 1,
+    "seconds": 0.517
+   },
+   "st_sleep": {
+    "file": "sfx/status/st_sleep.wav",
+    "use": "Status sleep kena ke target",
+    "channels": 1,
+    "seconds": 2.6
+   },
+   "st_stone": {
+    "file": "sfx/status/st_stone.wav",
+    "use": "Status stone kena ke target",
+    "channels": 1,
+    "seconds": 0.689
+   },
+   "st_silence": {
+    "file": "sfx/status/st_silence.wav",
+    "use": "Status silence kena ke target",
+    "channels": 1,
+    "seconds": 0.38
+   },
+   "st_confuse": {
+    "file": "sfx/status/st_confuse.wav",
+    "use": "Status confuse kena ke target",
+    "channels": 1,
+    "seconds": 0.65
+   }
+  }
+ },
+ "format": {
+  "sample_rate": 44100,
+  "bgm": "Ogg Vorbis q6 stereo, loop whole file (Godot import: loop=on, loop_offset=0)",
+  "sfx": "WAV PCM 16-bit, mono kecuali yang channels=2 (Godot import: default; loop_mode Forward untuk entry loop=true)",
+  "loudness_lufs": {
+   "bgm": -18.0,
+   "ambience": -26.0,
+   "ui": -20.0,
+   "combat": -17.0,
+   "skill": -17.0,
+   "status": -19.0,
+   "monster": -18.0,
+   "voice": -19.0
+  },
+  "true_peak_max_dbtp": -1.0,
+  "buses_suggested": {
+   "Master": 0,
+   "Music": -2,
+   "SFX": 0,
+   "UI": -2,
+   "Voice": 0,
+   "Ambience": -3
+  },
+  "pitch_random_suggested": "hit_*, footstep_*, mob_* : pitch_scale acak 0.94-1.06 (AudioStreamRandomizer)"
+ },
+ "skills": {
+  "ap_hatchet_practice": {
+   "name": "Hatchet Practice",
+   "job": "apothecary",
+   "release": "sk_passive"
+  },
+  "ap_tincture_lore": {
+   "name": "Tincture Lore",
+   "job": "apothecary",
+   "release": "sk_passive"
+  },
+  "ap_alembic_brewing": {
+   "name": "Alembic Brewing",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_craft_brew"
+  },
+  "ap_tonic_lob": {
+   "name": "Tonic Lob",
+   "job": "apothecary",
+   "release": "sk_heal"
+  },
+  "ap_blisterbloat_orb": {
+   "name": "Blisterbloat Orb",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_summon",
+   "impact": "sk_impact_fire"
+  },
+  "ap_gleamcoat_mail": {
+   "name": "Gleamcoat Mail",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "ap_gleamcoat_blade": {
+   "name": "Gleamcoat Blade",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "ap_cinderpot_toss": {
+   "name": "Cinderpot Toss",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_fire"
+  },
+  "ap_corrosive_flask": {
+   "name": "Corrosive Flask",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_throw",
+   "status": "st_bleed"
+  },
+  "ap_sprout_sentries": {
+   "name": "Sprout Sentries",
+   "job": "apothecary",
+   "release": "sk_summon"
+  },
+  "ap_kinship_charter": {
+   "name": "Kinship Charter",
+   "job": "apothecary",
+   "release": "sk_passive"
+  },
+  "ap_vial_familiar": {
+   "name": "Vial Familiar",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_summon"
+  },
+  "ap_familiar_rekindle": {
+   "name": "Familiar Rekindle",
+   "job": "apothecary",
+   "cast": "sk_cast_start",
+   "release": "sk_heal"
+  },
+  "ar_cinder_lance": {
+   "name": "Cinder Lance",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_fire"
+  },
+  "ar_rime_needles": {
+   "name": "Rime Needles",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_water"
+  },
+  "ar_volt_thread": {
+   "name": "Volt Thread",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_wind"
+  },
+  "ar_lantern_wisps": {
+   "name": "Lantern Wisps",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_ghost"
+  },
+  "ar_ember_comet": {
+   "name": "Ember Comet",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_fire"
+  },
+  "ar_squall_crown": {
+   "name": "Squall Crown",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_wind"
+  },
+  "ar_rimebind": {
+   "name": "Rimebind",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_water",
+   "status": "st_freeze"
+  },
+  "ar_granite_hex": {
+   "name": "Granite Hex",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff",
+   "status": "st_stone"
+  },
+  "ar_blazing_curtain": {
+   "name": "Blazing Curtain",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_fire"
+  },
+  "ar_glass_sanctum": {
+   "name": "Glass Sanctum",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_ghost"
+  },
+  "ar_still_mind": {
+   "name": "Still Mind",
+   "job": "arcanist",
+   "release": "sk_passive"
+  },
+  "ar_mana_veil": {
+   "name": "Mana Veil",
+   "job": "arcanist",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "as_callused_knuckles": {
+   "name": "Callused Knuckles",
+   "job": "ascetic",
+   "release": "sk_passive"
+  },
+  "as_pearlcall": {
+   "name": "Pearlcall",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "as_pearl_communion": {
+   "name": "Pearl Communion",
+   "job": "ascetic",
+   "release": "sk_buff"
+  },
+  "as_pearl_volley": {
+   "name": "Pearl Volley",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_throw"
+  },
+  "as_marrow_palm": {
+   "name": "Marrow Palm",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_strike"
+  },
+  "as_willow_sway": {
+   "name": "Willow Sway",
+   "job": "ascetic",
+   "release": "sk_passive"
+  },
+  "as_tempest_trine": {
+   "name": "Tempest Trine",
+   "job": "ascetic",
+   "release": "sk_passive"
+  },
+  "as_cascading_fists": {
+   "name": "Cascading Fists",
+   "job": "ascetic",
+   "release": "sk_multi"
+  },
+  "as_skyward_breaker": {
+   "name": "Skyward Breaker",
+   "job": "ascetic",
+   "release": "sk_strike"
+  },
+  "as_inner_inferno": {
+   "name": "Inner Inferno",
+   "job": "ascetic",
+   "release": "sk_buff"
+  },
+  "as_sundering_zenith": {
+   "name": "Sundering Zenith",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_dash"
+  },
+  "as_bronze_lotus": {
+   "name": "Bronze Lotus Stance",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "as_palm_snare": {
+   "name": "Palm Snare",
+   "job": "ascetic",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff"
+  },
+  "as_shadowless_stride": {
+   "name": "Shadowless Stride",
+   "job": "ascetic",
+   "release": "sk_warp"
+  },
+  "as_thunderclap_palm": {
+   "name": "Thunderclap Palm",
+   "job": "ascetic",
+   "release": "sk_strike",
+   "status": "st_stun"
+  },
+  "bm_wildkin_lore": {
+   "name": "Wildkin Lore",
+   "job": "beastmaster",
+   "release": "sk_passive"
+  },
+  "bm_skybond_pact": {
+   "name": "Skybond Pact",
+   "job": "beastmaster",
+   "release": "sk_passive"
+  },
+  "bm_talon_cascade": {
+   "name": "Talon Cascade",
+   "job": "beastmaster",
+   "cast": "sk_cast_start",
+   "release": "sk_throw"
+  },
+  "bm_ironfeather_drill": {
+   "name": "Ironfeather Drill",
+   "job": "beastmaster",
+   "release": "sk_passive"
+  },
+  "bm_circling_lookout": {
+   "name": "Circling Lookout",
+   "job": "beastmaster",
+   "release": "sk_debuff"
+  },
+  "bm_talon_pluck": {
+   "name": "Talon Pluck",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_trap_trigger"
+  },
+  "bm_slipcoil_trap": {
+   "name": "Slipcoil Trap",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_trap_trigger"
+  },
+  "bm_bramble_clamp": {
+   "name": "Bramble Clamp",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_trap_trigger"
+  },
+  "bm_stonejolt_mine": {
+   "name": "Stonejolt Mine",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_earth",
+   "status": "st_stun"
+  },
+  "bm_whirlgust_charge": {
+   "name": "Whirlgust Charge",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_wind"
+  },
+  "bm_frostjaw_trap": {
+   "name": "Frostjaw Trap",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_water",
+   "status": "st_freeze"
+  },
+  "bm_drowsedust_pod": {
+   "name": "Drowsedust Pod",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_trap_trigger",
+   "status": "st_sleep"
+  },
+  "bm_cinderburst_cache": {
+   "name": "Cinderburst Cache",
+   "job": "beastmaster",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_fire"
+  },
+  "bm_wraithquill_shot": {
+   "name": "Wraithquill Shot",
+   "job": "beastmaster",
+   "release": "sk_arrow"
+  },
+  "el_quake_fang": {
+   "name": "Quake Fang",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_earth"
+  },
+  "el_faultline_rupture": {
+   "name": "Faultline Rupture",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_slam",
+   "impact": "sk_impact_earth"
+  },
+  "el_sinking_bog": {
+   "name": "Sinking Bog",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_neutral"
+  },
+  "el_glacier_rampart": {
+   "name": "Glacier Rampart",
+   "job": "elementalist",
+   "release": "sk_summon",
+   "impact": "sk_impact_water"
+  },
+  "el_frost_bloom": {
+   "name": "Frost Bloom",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_water",
+   "status": "st_freeze"
+  },
+  "el_skyrend_orb": {
+   "name": "Skyrend Orb",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_wind"
+  },
+  "el_hoarfrost_tempest": {
+   "name": "Hoarfrost Tempest",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_water",
+   "status": "st_freeze"
+  },
+  "el_tribunal_of_storms": {
+   "name": "Tribunal of Storms",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_wind",
+   "status": "st_blind"
+  },
+  "el_comet_hail": {
+   "name": "Comet Hail",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_fire",
+   "status": "st_stun"
+  },
+  "el_corona_burst": {
+   "name": "Corona Burst",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_fire"
+  },
+  "el_pyre_glyph": {
+   "name": "Pyre Glyph",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_fire"
+  },
+  "el_undertow_spheres": {
+   "name": "Undertow Spheres",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_throw",
+   "impact": "sk_impact_water"
+  },
+  "el_scrying_eye": {
+   "name": "Scrying Eye",
+   "job": "elementalist",
+   "release": "sk_debuff"
+  },
+  "el_sentinel_flame": {
+   "name": "Sentinel Flame",
+   "job": "elementalist",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_element"
+  },
+  "fl_basic_training": {
+   "name": "Basic Training",
+   "job": "fledgling",
+   "release": "sk_passive"
+  },
+  "fl_field_dressing": {
+   "name": "Field Dressing",
+   "job": "fledgling",
+   "release": "sk_heal"
+  },
+  "fl_lie_still": {
+   "name": "Lie Still",
+   "job": "fledgling",
+   "release": "sk_toggle_on",
+   "off": "sk_toggle_off"
+  },
+  "fw_anvilfall_tremor": {
+   "name": "Anvilfall Tremor",
+   "job": "forgewright",
+   "release": "sk_debuff",
+   "status": "st_stun"
+  },
+  "fw_bellows_fury": {
+   "name": "Bellows Fury",
+   "job": "forgewright",
+   "release": "sk_buff"
+  },
+  "fw_hilt_lashing": {
+   "name": "Hilt Lashing",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_anvil_wisdom": {
+   "name": "Anvil Wisdom",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_even_temper": {
+   "name": "Even Temper",
+   "job": "forgewright",
+   "release": "sk_buff"
+  },
+  "fw_redhot_edge": {
+   "name": "Red-Hot Edge",
+   "job": "forgewright",
+   "release": "sk_buff"
+  },
+  "fw_furnace_heart": {
+   "name": "Furnace Heart",
+   "job": "forgewright",
+   "release": "sk_toggle_on",
+   "off": "sk_toggle_off"
+  },
+  "fw_heat_hardened_hide": {
+   "name": "Heat-Hardened Hide",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_ore_smelting": {
+   "name": "Ore Smelting",
+   "job": "forgewright",
+   "cast": "sk_cast_start",
+   "release": "sk_craft_forge"
+  },
+  "fw_edgecraft": {
+   "name": "Edgecraft",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_heavycraft": {
+   "name": "Heavycraft",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_starmetal_study": {
+   "name": "Starmetal Study",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_prospectors_eye": {
+   "name": "Prospector's Eye",
+   "job": "forgewright",
+   "release": "sk_passive"
+  },
+  "fw_field_mending": {
+   "name": "Field Mending",
+   "job": "forgewright",
+   "cast": "sk_cast_start",
+   "release": "sk_craft_forge"
+  },
+  "fw_magpie_sweep": {
+   "name": "Magpie Sweep",
+   "job": "forgewright",
+   "release": "sk_loot_sweep"
+  },
+  "lm_marginalia": {
+   "name": "Marginalia",
+   "job": "loremaster",
+   "release": "sk_passive"
+  },
+  "lm_wandering_recital": {
+   "name": "Wandering Recital",
+   "job": "loremaster",
+   "release": "sk_passive"
+  },
+  "lm_echo_quill": {
+   "name": "Echo Quill",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "lm_inkwell_ward": {
+   "name": "Inkwell Ward",
+   "job": "loremaster",
+   "release": "sk_buff"
+  },
+  "lm_redacted_line": {
+   "name": "Redacted Line",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff"
+  },
+  "lm_erasure_script": {
+   "name": "Erasure Script",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff"
+  },
+  "lm_kindle_inscription": {
+   "name": "Kindle Inscription",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_element"
+  },
+  "lm_tide_inscription": {
+   "name": "Tide Inscription",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_element"
+  },
+  "lm_gale_inscription": {
+   "name": "Gale Inscription",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_element"
+  },
+  "lm_loam_inscription": {
+   "name": "Loam Inscription",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_element"
+  },
+  "lm_codex_field": {
+   "name": "Codex Field",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_neutral"
+  },
+  "lm_blank_page": {
+   "name": "Blank Page",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_neutral"
+  },
+  "lm_wyrm_bestiary": {
+   "name": "Wyrm Bestiary",
+   "job": "loremaster",
+   "release": "sk_passive"
+  },
+  "lm_wild_footnote": {
+   "name": "Wild Footnote",
+   "job": "loremaster",
+   "release": "sk_random_cast"
+  },
+  "lm_essence_rewrite": {
+   "name": "Essence Rewrite",
+   "job": "loremaster",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff"
+  },
+  "or_censer_swing": {
+   "name": "Censer Swing",
+   "job": "oracle",
+   "release": "sk_passive"
+  },
+  "or_hand_of_fervor": {
+   "name": "Hand of Fervor",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_holy"
+  },
+  "or_murmured_hastening": {
+   "name": "Murmured Hastening",
+   "job": "oracle",
+   "release": "sk_buff_holy"
+  },
+  "or_fontkissed_arms": {
+   "name": "Font-Kissed Arms",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_holy"
+  },
+  "or_aegis_of_mercy": {
+   "name": "Aegis of Mercy",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_buff_holy"
+  },
+  "or_choir_of_plenty": {
+   "name": "Choir of Plenty",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "or_garden_of_solace": {
+   "name": "Garden of Solace",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_holy"
+  },
+  "or_bastion_bloom": {
+   "name": "Bastion Bloom",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_neutral"
+  },
+  "or_thawing_psalm": {
+   "name": "Thawing Psalm",
+   "job": "oracle",
+   "release": "sk_buff_holy"
+  },
+  "or_return_of_breath": {
+   "name": "Return of Breath",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_heal"
+  },
+  "or_seal_of_hush": {
+   "name": "Seal of Hush",
+   "job": "oracle",
+   "release": "sk_debuff",
+   "status": "st_silence"
+  },
+  "or_verdict_brand": {
+   "name": "Verdict Brand",
+   "job": "oracle",
+   "release": "sk_debuff"
+  },
+  "or_requiem_of_rest": {
+   "name": "Requiem of Rest",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_holy"
+  },
+  "or_lattice_of_absolution": {
+   "name": "Lattice of Absolution",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_holy"
+  },
+  "or_martyrs_chorus": {
+   "name": "Martyr's Chorus",
+   "job": "oracle",
+   "cast": "sk_cast_start",
+   "release": "sk_heal"
+  },
+  "ol_alley_bladecraft": {
+   "name": "Alley Bladecraft",
+   "job": "outlaw",
+   "release": "sk_passive"
+  },
+  "ol_crows_reach": {
+   "name": "Crow's Reach",
+   "job": "outlaw",
+   "release": "sk_passive"
+  },
+  "ol_gutter_volley": {
+   "name": "Gutter Volley",
+   "job": "outlaw",
+   "release": "sk_arrow",
+   "status": "st_bleed"
+  },
+  "ol_quickhand_habit": {
+   "name": "Quickhand Habit",
+   "job": "outlaw",
+   "release": "sk_passive"
+  },
+  "ol_purse_shake": {
+   "name": "Purse Shake",
+   "job": "outlaw",
+   "release": "sk_steal"
+  },
+  "ol_blindside_gash": {
+   "name": "Blindside Gash",
+   "job": "outlaw",
+   "release": "sk_arrow"
+  },
+  "ol_prowl_crawl": {
+   "name": "Prowl Crawl",
+   "job": "outlaw",
+   "release": "sk_passive"
+  },
+  "ol_ambush_bloom": {
+   "name": "Ambush Bloom",
+   "job": "outlaw",
+   "release": "sk_spin",
+   "status": "st_blind"
+  },
+  "ol_smugglers_exit": {
+   "name": "Smuggler's Exit",
+   "job": "outlaw",
+   "release": "sk_dash"
+  },
+  "ol_borrowed_craft": {
+   "name": "Borrowed Craft",
+   "job": "outlaw",
+   "release": "sk_passive"
+  },
+  "ol_unlace_helm": {
+   "name": "Unlace Helm",
+   "job": "outlaw",
+   "release": "sk_debuff"
+  },
+  "ol_pry_shield": {
+   "name": "Pry Shield",
+   "job": "outlaw",
+   "release": "sk_debuff"
+  },
+  "ol_peel_armor": {
+   "name": "Peel Armor",
+   "job": "outlaw",
+   "release": "sk_debuff"
+  },
+  "ol_slip_grip": {
+   "name": "Slip Grip",
+   "job": "outlaw",
+   "release": "sk_debuff"
+  },
+  "ol_lockstep_duel": {
+   "name": "Lockstep Duel",
+   "job": "outlaw",
+   "release": "sk_debuff"
+  },
+  "pd_packmule_shoulders": {
+   "name": "Packmule Shoulders",
+   "job": "peddler",
+   "release": "sk_passive"
+  },
+  "pd_hard_bargain": {
+   "name": "Hard Bargain",
+   "job": "peddler",
+   "release": "sk_passive"
+  },
+  "pd_honeyed_pitch": {
+   "name": "Honeyed Pitch",
+   "job": "peddler",
+   "release": "sk_passive"
+  },
+  "pd_trusty_handcart": {
+   "name": "Trusty Handcart",
+   "job": "peddler",
+   "release": "sk_passive"
+  },
+  "pd_roadside_stall": {
+   "name": "Roadside Stall",
+   "job": "peddler",
+   "release": "sk_vending"
+  },
+  "pd_jewelers_squint": {
+   "name": "Jeweler's Squint",
+   "job": "peddler",
+   "cast": "sk_cast_start",
+   "release": "sk_appraise"
+  },
+  "pd_coinpurse_wallop": {
+   "name": "Coinpurse Wallop",
+   "job": "peddler",
+   "release": "sk_strike"
+  },
+  "pd_market_holler": {
+   "name": "Market Holler",
+   "job": "peddler",
+   "release": "sk_buff"
+  },
+  "pd_cart_repaint": {
+   "name": "Cart Repaint",
+   "job": "peddler",
+   "release": "sk_cosmetic"
+  },
+  "pd_barrow_bash": {
+   "name": "Barrow Bash",
+   "job": "peddler",
+   "release": "sk_spin"
+  },
+  "pw_flicker_edge": {
+   "name": "Flicker Edge",
+   "job": "prowler",
+   "release": "sk_passive"
+  },
+  "pw_gutter_feint": {
+   "name": "Gutter Feint",
+   "job": "prowler",
+   "release": "sk_strike"
+  },
+  "pw_viper_kiss": {
+   "name": "Viper Kiss",
+   "job": "prowler",
+   "release": "sk_strike",
+   "impact": "sk_impact_poison",
+   "status": "st_poison"
+  },
+  "pw_bitter_purge": {
+   "name": "Bitter Purge",
+   "job": "prowler",
+   "release": "sk_heal"
+  },
+  "pw_lightfinger_lift": {
+   "name": "Lightfinger Lift",
+   "job": "prowler",
+   "release": "sk_steal"
+  },
+  "pw_dusk_burrow": {
+   "name": "Dusk Burrow",
+   "job": "prowler",
+   "release": "sk_stealth",
+   "off": "sk_toggle_off"
+  },
+  "pw_wisp_footing": {
+   "name": "Wisp Footing",
+   "job": "prowler",
+   "release": "sk_passive"
+  },
+  "pw_recoil_hop": {
+   "name": "Recoil Hop",
+   "job": "prowler",
+   "release": "sk_warp"
+  },
+  "pw_grit_spray": {
+   "name": "Grit Spray",
+   "job": "prowler",
+   "release": "sk_throw",
+   "impact": "sk_impact_earth",
+   "status": "st_blind"
+  },
+  "pw_pebble_snap": {
+   "name": "Pebble Snap",
+   "job": "prowler",
+   "release": "sk_throw",
+   "status": "st_stun"
+  },
+  "sh_talon_discipline": {
+   "name": "Talon Discipline",
+   "job": "shade",
+   "release": "sk_passive"
+  },
+  "sh_razorgale_flurry": {
+   "name": "Razorgale Flurry",
+   "job": "shade",
+   "release": "sk_multi",
+   "status": "st_stun"
+  },
+  "sh_umbral_veil": {
+   "name": "Umbral Veil",
+   "job": "shade",
+   "release": "sk_stealth",
+   "off": "sk_toggle_off"
+  },
+  "sh_underfang": {
+   "name": "Underfang",
+   "job": "shade",
+   "release": "sk_slam"
+  },
+  "sh_dominant_edge": {
+   "name": "Dominant Edge",
+   "job": "shade",
+   "release": "sk_passive"
+  },
+  "sh_shadow_hand": {
+   "name": "Shadow Hand",
+   "job": "shade",
+   "release": "sk_passive"
+  },
+  "sh_scissor_wraith": {
+   "name": "Scissor Wraith",
+   "job": "shade",
+   "release": "sk_spin",
+   "status": "st_bleed"
+  },
+  "sh_nightshade_coating": {
+   "name": "Nightshade Coating",
+   "job": "shade",
+   "release": "sk_buff_element"
+  },
+  "sh_asp_retort": {
+   "name": "Asp Retort",
+   "job": "shade",
+   "release": "sk_buff"
+  },
+  "sh_miasma_patch": {
+   "name": "Miasma Patch",
+   "job": "shade",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_poison",
+   "status": "st_poison"
+  },
+  "sh_plague_brand": {
+   "name": "Plague Brand",
+   "job": "shade",
+   "release": "sk_trap_set",
+   "impact": "sk_impact_poison"
+  },
+  "sh_hornet_needle": {
+   "name": "Hornet Needle",
+   "job": "shade",
+   "release": "sk_throw",
+   "impact": "sk_impact_poison",
+   "status": "st_poison"
+  },
+  "sh_gale_rhythm": {
+   "name": "Gale Rhythm",
+   "job": "shade",
+   "release": "sk_passive"
+  },
+  "st_keen_gaze": {
+   "name": "Keen Gaze",
+   "job": "strider",
+   "release": "sk_passive"
+  },
+  "st_farreach_draw": {
+   "name": "Farreach Draw",
+   "job": "strider",
+   "release": "sk_passive"
+  },
+  "st_windread_focus": {
+   "name": "Windread Focus",
+   "job": "strider",
+   "release": "sk_buff"
+  },
+  "st_thrifty_quiver": {
+   "name": "Thrifty Quiver",
+   "job": "strider",
+   "release": "sk_passive"
+  },
+  "st_twinfeather_shot": {
+   "name": "Twinfeather Shot",
+   "job": "strider",
+   "release": "sk_arrow"
+  },
+  "st_scatterhail_volley": {
+   "name": "Scatterhail Volley",
+   "job": "strider",
+   "release": "sk_arrow"
+  },
+  "st_tendon_pin": {
+   "name": "Tendon Pin",
+   "job": "strider",
+   "release": "sk_arrow"
+  },
+  "st_needlewind_pierce": {
+   "name": "Needlewind Pierce",
+   "job": "strider",
+   "cast": "sk_cast_start",
+   "release": "sk_arrow"
+  },
+  "st_fletchers_whittle": {
+   "name": "Fletcher's Whittle",
+   "job": "strider",
+   "release": "sk_craft_whittle"
+  },
+  "st_rebuff_bolt": {
+   "name": "Rebuff Bolt",
+   "job": "strider",
+   "release": "sk_arrow"
+  },
+  "tp_oathbound_vigor": {
+   "name": "Oathbound Vigor",
+   "job": "templar",
+   "release": "sk_passive"
+  },
+  "tp_twinbrand_sigil": {
+   "name": "Twinbrand Sigil",
+   "job": "templar",
+   "release": "sk_multi",
+   "impact": "sk_impact_holy",
+   "status": "st_blind"
+  },
+  "tp_radiant_crucible": {
+   "name": "Radiant Crucible",
+   "job": "templar",
+   "cast": "sk_cast_start",
+   "release": "sk_multi",
+   "impact": "sk_impact_holy"
+  },
+  "tp_fiendhunters_creed": {
+   "name": "Fiendhunter's Creed",
+   "job": "templar",
+   "release": "sk_passive"
+  },
+  "tp_oathmenders_touch": {
+   "name": "Oathmender's Touch",
+   "job": "templar",
+   "release": "sk_heal_holy"
+  },
+  "tp_bulwark_reflex": {
+   "name": "Bulwark Reflex",
+   "job": "templar",
+   "release": "sk_toggle_on",
+   "off": "sk_toggle_off"
+  },
+  "tp_rampart_slam": {
+   "name": "Rampart Slam",
+   "job": "templar",
+   "release": "sk_dash",
+   "status": "st_stun"
+  },
+  "tp_orbiting_buckler": {
+   "name": "Orbiting Buckler",
+   "job": "templar",
+   "release": "sk_throw"
+  },
+  "tp_mirrored_bulwark": {
+   "name": "Mirrored Bulwark",
+   "job": "templar",
+   "release": "sk_buff"
+  },
+  "tp_arrowbane_bastion": {
+   "name": "Arrowbane Bastion",
+   "job": "templar",
+   "release": "sk_toggle_on",
+   "off": "sk_toggle_off"
+  },
+  "tp_vigil_tether": {
+   "name": "Vigil Tether",
+   "job": "templar",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "tp_hallowed_shelter": {
+   "name": "Hallowed Shelter",
+   "job": "templar",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "tp_pike_drill": {
+   "name": "Pike Drill",
+   "job": "templar",
+   "release": "sk_passive"
+  },
+  "tp_polearm_tempo": {
+   "name": "Polearm Tempo",
+   "job": "templar",
+   "release": "sk_buff"
+  },
+  "tp_repelling_guard": {
+   "name": "Repelling Guard",
+   "job": "templar",
+   "release": "sk_toggle_on",
+   "off": "sk_toggle_off"
+  },
+  "tb_echo_refrain": {
+   "name": "Echo Refrain",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_chordwright_training": {
+   "name": "Chordwright Training",
+   "job": "troubadour",
+   "release": "sk_passive"
+  },
+  "tb_resonant_twang": {
+   "name": "Resonant Twang",
+   "job": "troubadour",
+   "release": "sk_strike"
+  },
+  "tb_allegro_anthem": {
+   "name": "Allegro Anthem",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_quillspell_nocturne": {
+   "name": "Quillspell Nocturne",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_thrumming_dirge": {
+   "name": "Thrumming Dirge",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_whirlstep_training": {
+   "name": "Whirlstep Training",
+   "job": "troubadour",
+   "release": "sk_passive"
+  },
+  "tb_lashflung_arrow": {
+   "name": "Lashflung Arrow",
+   "job": "troubadour",
+   "release": "sk_strike"
+  },
+  "tb_molasses_waltz": {
+   "name": "Molasses Waltz",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_wellspring_reel": {
+   "name": "Wellspring Reel",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_drainsway_rumba": {
+   "name": "Drainsway Rumba",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_twinflame_overture": {
+   "name": "Twinflame Overture",
+   "job": "troubadour",
+   "release": "sk_song"
+  },
+  "tb_moonhush_duet": {
+   "name": "Moonhush Duet",
+   "job": "troubadour",
+   "release": "sk_song",
+   "status": "st_sleep"
+  },
+  "tb_rattlewit_jeer": {
+   "name": "Rattlewit Jeer",
+   "job": "troubadour",
+   "release": "sk_debuff",
+   "status": "st_confuse"
+  },
+  "vg_blade_discipline": {
+   "name": "Blade Discipline",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vg_greatblade_drill": {
+   "name": "Greatblade Drill",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vg_steady_breath": {
+   "name": "Steady Breath",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vg_ironfall_strike": {
+   "name": "Ironfall Strike",
+   "job": "vanguard",
+   "release": "sk_strike",
+   "status": "st_stun"
+  },
+  "vg_challengers_glare": {
+   "name": "Challenger's Glare",
+   "job": "vanguard",
+   "release": "sk_debuff"
+  },
+  "vg_emberquake": {
+   "name": "Emberquake",
+   "job": "vanguard",
+   "release": "sk_slam",
+   "impact": "sk_impact_fire"
+  },
+  "vg_unbowed_stance": {
+   "name": "Unbowed Stance",
+   "job": "vanguard",
+   "release": "sk_buff"
+  },
+  "vg_longhaft_lunge": {
+   "name": "Longhaft Lunge",
+   "job": "vanguard",
+   "release": "sk_strike"
+  },
+  "vg_last_stand_fury": {
+   "name": "Last Stand Fury",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vg_concussive_edge": {
+   "name": "Concussive Edge",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vg_marching_mend": {
+   "name": "Marching Mend",
+   "job": "vanguard",
+   "release": "sk_passive"
+  },
+  "vo_votive_carapace": {
+   "name": "Votive Carapace",
+   "job": "votary",
+   "release": "sk_passive"
+  },
+  "vo_hollowbane_oath": {
+   "name": "Hollowbane Oath",
+   "job": "votary",
+   "release": "sk_passive"
+  },
+  "vo_kindleglow_touch": {
+   "name": "Kindleglow Touch",
+   "job": "votary",
+   "release": "sk_heal_holy"
+  },
+  "vo_quickstep_benison": {
+   "name": "Quickstep Benison",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "vo_leaden_shackle": {
+   "name": "Leaden Shackle",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "release": "sk_debuff"
+  },
+  "vo_threefold_boon": {
+   "name": "Threefold Boon",
+   "job": "votary",
+   "release": "sk_buff_holy"
+  },
+  "vo_vesper_ward": {
+   "name": "Vesper Ward",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "release": "sk_buff"
+  },
+  "vo_clearwater_rite": {
+   "name": "Clearwater Rite",
+   "job": "votary",
+   "release": "sk_buff_holy"
+  },
+  "vo_pilgrims_leap": {
+   "name": "Pilgrim's Leap",
+   "job": "votary",
+   "release": "sk_warp"
+  },
+  "vo_sanctum_gate": {
+   "name": "Sanctum Gate",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "release": "sk_warp"
+  },
+  "vo_veil_of_gales": {
+   "name": "Veil of Gales",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "impact": "sk_zone_neutral"
+  },
+  "vo_dawnspark": {
+   "name": "Dawnspark",
+   "job": "votary",
+   "cast": "sk_cast_start",
+   "impact": "sk_impact_holy"
+  },
+  "wd_lance_discipline": {
+   "name": "Lance Discipline",
+   "job": "warden",
+   "release": "sk_passive"
+  },
+  "wd_gauging_lance": {
+   "name": "Gauging Lance",
+   "job": "warden",
+   "release": "sk_multi"
+  },
+  "wd_breaker_lane": {
+   "name": "Breaker Lane",
+   "job": "warden",
+   "release": "sk_strike"
+  },
+  "wd_comet_lance": {
+   "name": "Comet Lance",
+   "job": "warden",
+   "release": "sk_throw"
+  },
+  "wd_steed_bond": {
+   "name": "Steed Bond",
+   "job": "warden",
+   "release": "sk_passive"
+  },
+  "wd_saddle_poise": {
+   "name": "Saddle Poise",
+   "job": "warden",
+   "release": "sk_passive"
+  },
+  "wd_crescent_reap": {
+   "name": "Crescent Reap",
+   "job": "warden",
+   "cast": "sk_cast_start",
+   "release": "sk_spin"
+  },
+  "wd_greatblade_tempo": {
+   "name": "Greatblade Tempo",
+   "job": "warden",
+   "release": "sk_buff"
+  },
+  "wd_bladecatch_stance": {
+   "name": "Bladecatch Stance",
+   "job": "warden",
+   "release": "sk_buff"
+  },
+  "wd_tumbling_ruin": {
+   "name": "Tumbling Ruin",
+   "job": "warden",
+   "cast": "sk_cast_start",
+   "release": "sk_spin"
+  },
+  "wd_closing_rush": {
+   "name": "Closing Rush",
+   "job": "warden",
+   "cast": "sk_cast_start",
+   "release": "sk_dash"
+  }
+ },
+ "weapon_hits": {
+  "dagger": [
+   "hit_slash_light_1",
+   "hit_slash_light_2"
+  ],
+  "katar": [
+   "hit_slash_light_1",
+   "hit_slash_light_2"
+  ],
+  "sword_1h": [
+   "hit_slash_1",
+   "hit_slash_2"
+  ],
+  "sword_2h": [
+   "hit_slash_heavy_1",
+   "hit_slash_heavy_2"
+  ],
+  "axe": [
+   "hit_slash_heavy_1",
+   "hit_slash_heavy_2"
+  ],
+  "spear": [
+   "hit_pierce_1",
+   "hit_pierce_2"
+  ],
+  "mace": [
+   "hit_blunt_1",
+   "hit_blunt_2"
+  ],
+  "staff": [
+   "hit_blunt_1",
+   "hit_blunt_2"
+  ],
+  "book": [
+   "hit_blunt_1",
+   "hit_blunt_2"
+  ],
+  "knuckle": [
+   "hit_punch_1",
+   "hit_punch_2"
+  ],
+  "unarmed": [
+   "hit_punch_1",
+   "hit_punch_2"
+  ],
+  "whip": [
+   "hit_whip_1",
+   "hit_whip_2"
+  ],
+  "instrument": [
+   "hit_string_1",
+   "hit_string_2"
+  ],
+  "bow": [
+   "hit_arrow_1",
+   "hit_arrow_2"
+  ]
+ },
+ "weapon_swing": {
+  "dagger": "swing_light",
+  "katar": "swing_light",
+  "sword_1h": "swing_light",
+  "sword_2h": "swing_heavy",
+  "axe": "swing_heavy",
+  "spear": "swing_heavy",
+  "mace": "swing_heavy",
+  "staff": "swing_heavy",
+  "book": "swing_heavy",
+  "knuckle": "swing_light",
+  "unarmed": "swing_light",
+  "whip": "swing_light",
+  "instrument": "swing_light",
+  "bow": "bow_shot"
+ },
+ "monsters": {
+  "bulbit": {
+   "idle": "mob_bulbit_idle",
+   "attack": "mob_bulbit_attack",
+   "hit": "mob_bulbit_hit",
+   "die": "mob_bulbit_die"
+  },
+  "fluffle": {
+   "idle": "mob_fluffle_idle",
+   "attack": "mob_fluffle_attack",
+   "hit": "mob_fluffle_hit",
+   "die": "mob_fluffle_die"
+  },
+  "pebbloc": {
+   "idle": "mob_pebbloc_idle",
+   "attack": "mob_pebbloc_attack",
+   "hit": "mob_pebbloc_hit",
+   "die": "mob_pebbloc_die"
+  },
+  "chirpkin": {
+   "idle": "mob_chirpkin_idle",
+   "attack": "mob_chirpkin_attack",
+   "hit": "mob_chirpkin_hit",
+   "die": "mob_chirpkin_die"
+  },
+  "mossback": {
+   "idle": "mob_mossback_idle",
+   "attack": "mob_mossback_attack",
+   "hit": "mob_mossback_hit",
+   "die": "mob_mossback_die",
+   "skills": {
+    "seruduk_lumut": {
+     "warn": "mob_mossback_charge_warn",
+     "release": "mob_mossback_charge"
+    },
+    "awan_spora": {
+     "warn": "mob_mossback_spore_warn",
+     "release": "mob_mossback_spore"
+    },
+    "hentak_akar": {
+     "warn": "mob_mossback_root_warn",
+     "release": "mob_mossback_root"
+    }
+   }
+  }
+ },
+ "voices": {
+  "m": {
+   "attack": [
+    "voice_m_attack_1",
+    "voice_m_attack_2",
+    "voice_m_attack_3"
+   ],
+   "hurt": [
+    "voice_m_hurt_1",
+    "voice_m_hurt_2"
+   ],
+   "death": "voice_m_death",
+   "cast": "voice_m_cast",
+   "levelup": "voice_m_levelup"
+  },
+  "f": {
+   "attack": [
+    "voice_f_attack_1",
+    "voice_f_attack_2",
+    "voice_f_attack_3"
+   ],
+   "hurt": [
+    "voice_f_hurt_1",
+    "voice_f_hurt_2"
+   ],
+   "death": "voice_f_death",
+   "cast": "voice_f_cast",
+   "levelup": "voice_f_levelup"
+  }
+ },
+ "maps": {
+  "test_grass_field": {
+   "bgm": "bgm_field_grass",
+   "ambience": "amb_field_grass",
+   "footsteps": "grass"
+  },
+  "town": {
+   "bgm": "bgm_town",
+   "footsteps": "stone"
+  },
+  "dungeon": {
+   "bgm": "bgm_dungeon",
+   "footsteps": "stone"
+  },
+  "title": {
+   "bgm": "bgm_title"
+  }
+ },
+ "boss_bgm_trigger": "Ganti ke bgm_boss saat Mossback (atau MVP lain) aggro/terlihat, crossfade 1.5 detik, balik ke BGM map saat dia mati."
+}

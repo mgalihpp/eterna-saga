@@ -140,6 +140,7 @@ func current_text() -> String:
 
 func _show_step() -> void:
 	var st: Dictionary = steps[index]
+	AudioManager.ui("ui_notify")
 	if st.has("open"):
 		hud.tour_open(str(st.open))
 	_text.text = st.text

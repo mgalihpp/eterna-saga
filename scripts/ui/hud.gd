@@ -124,6 +124,8 @@ func setup(m: MovementMap) -> void:
 
 
 func add_message(text: String) -> void:
+	if text.begins_with("Kamu: "):
+		AudioManager.ui("ui_chat")
 	_log.append(text)
 	if _log.size() > MAX_LOG:
 		_log.pop_front()

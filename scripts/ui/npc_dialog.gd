@@ -75,6 +75,7 @@ func open(n: Npc) -> void:
 	_cart.clear()
 	visible = true
 	_shop_win.visible = false
+	AudioManager.ui("ui_dialog")
 	_render()
 	_place()
 

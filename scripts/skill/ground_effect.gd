@@ -65,7 +65,9 @@ func _process(delta: float) -> void:
 		end("owner")
 		return
 	left -= delta
+	var prev := AudioManager.begin_skill(id)
 	SkillZones.tick(self, delta)
+	AudioManager.end_skill(prev)
 	if is_queued_for_deletion():
 		return
 	if left <= 0.0:

@@ -5,7 +5,9 @@ extends UiWindow
 ## Applied values go to GameSettings, which saves them to user://settings.cfg.
 
 const ROW_H := 26.0
-const PAGES := ["Tampilan", "Efek & Suara"]
+const PAGES := ["Tampilan", "Efek & Suara", "Volume"]
+## Volume page: setting key -> label (the sliders are 0..100 percent of that bus).
+const VOLUMES := {"vol_master": "Master", "vol_bgm": "Musik (BGM)", "vol_sfx": "Efek (SFX)", "vol_ui": "Antarmuka (UI)", "vol_voice": "Suara karakter", "vol_ambience": "Suasana"}
 
 var hud: Hud
 ## key -> {"options": Array of values, "labels": Array of text, "index": int, "value_label": Label, "prev": Button, "next": Button}
@@ -16,6 +18,8 @@ var page := 0
 var page_buttons: Array[Button] = []
 var _pending: Dictionary = {}
 var _status: Label
+## key -> {"slider": HSlider, "value": Label}
+var sliders: Dictionary = {}
 
 
 func _init(h: Hud) -> void:
@@ -23,7 +27,7 @@ func _init(h: Hud) -> void:
 	hud = h
 	position = Vector2(454, 30)
 	for i in PAGES.size():
-		var tb := _button(PAGES[i], "normal", Vector2(i * 188.0, 0), Vector2(184, 24), show_page.bind(i))
+		var tb := _button(PAGES[i], "normal", Vector2(i * 126.0, 0), Vector2(122, 24), show_page.bind(i))
 		tb.name = "Page%d" % i
 		page_buttons.append(tb)
 	_add_row(0, "resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
@@ -44,6 +48,7 @@ func _init(h: Hud) -> void:
 	_add_row(1, "particles", "Daun & debu", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "wind", "Pohon bergoyang", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "sound", "Suara & musik", [true, false], ["Nyala", "Mati"])
+	_add_volume_rows()
 	var y := 36.0 + ROW_H * 12.0 + 6.0
 	_status = UiKit.label(content, "", 10, "muted", Vector2(0, y))
 	_status.size = Vector2(content.size.x, 14)
@@ -65,6 +70,9 @@ func show_page(i: int) -> void:
 		var row: Dictionary = rows[key]
 		for c: Control in row.controls:
 			c.visible = int(row.page) == i
+	for key: String in sliders:
+		for c: Control in sliders[key].controls:
+			c.visible = i == 2
 	_refresh()
 
 
@@ -92,6 +100,39 @@ func _add_row(pg: int, key: String, text: String, options: Array, labels: Array)
 	rows[key] = row
 
 
+## Page 3: one slider per audio bus. Moving a slider changes the volume at once and is saved when let go.
+func _add_volume_rows() -> void:
+	var i := 0
+	for key: String in VOLUMES:
+		var y := 36.0 + ROW_H * i
+		var name_l := UiKit.label(content, VOLUMES[key], 12, "text", Vector2(0, y + 4))
+		var sl := HSlider.new()
+		sl.min_value = 0
+		sl.max_value = 100
+		sl.step = 1
+		sl.position = Vector2(150, y + 3)
+		sl.size = Vector2(160, 18)
+		sl.value_changed.connect(_on_volume.bind(key))
+		sl.drag_ended.connect(_on_volume_saved)
+		content.add_child(sl)
+		var val := UiKit.label(content, "100%", 12, "text", Vector2(318, y + 4))
+		val.size = Vector2(42, 18)
+		sliders[key] = {"slider": sl, "value": val, "controls": [name_l, sl, val]}
+		i += 1
+
+
+func _on_volume(v: float, key: String) -> void:
+	_pending[key] = int(v)
+	GameSettings.set_volume(key, int(v))
+	(sliders[key].value as Label).text = "%d%%" % int(v)
+	AudioManager.apply_settings()
+
+
+func _on_volume_saved(_changed: bool) -> void:
+	GameSettings.save_file()
+	AudioManager.play_ui("ui_click")
+
+
 ## Moves a row to its previous / next choice (wraps around).
 func step(key: String, dir: int) -> void:
 	var row: Dictionary = rows[key]
@@ -117,6 +158,9 @@ func value_text(key: String) -> String:
 ## The rows show what is applied now, dropping any unapplied choice.
 func sync_from_settings() -> void:
 	_pending = GameSettings.values()
+	for key: String in sliders:
+		(sliders[key].slider as HSlider).set_value_no_signal(float(_pending[key]))
+		(sliders[key].value as Label).text = "%d%%" % int(_pending[key])
 	for key: String in rows:
 		var row: Dictionary = rows[key]
 		row.index = maxi(row.options.find(_pending[key]), 0)
