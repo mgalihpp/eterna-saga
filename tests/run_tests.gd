@@ -35,6 +35,7 @@ func _run() -> void:
 	await _test_death_penalty()
 	await _test_aggressive_chase()
 	await load("res://tests/ranged_attack_tests.gd").new().run(self, self)
+	await load("res://tests/walk_click_tests.gd").new().run(self, self)
 	await _test_leash()
 	_test_new_monster_data()
 	await _test_sprite_monsters()

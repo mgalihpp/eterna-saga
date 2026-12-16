@@ -40,6 +40,10 @@ var view_rect := Rect2(-1e6, -1e6, 2e6, 2e6)
 var hover_cell := NO_CELL
 var target_cell := NO_CELL
 var _dragging_ground := false
+## Seconds the button has been down on the ground. A tap stays on the tile that was clicked; only a real
+## hold follows the pointer while the camera scrolls under it.
+var _hold_sec := 0.0
+const HOLD_FOLLOW_SEC := 0.4
 ## True after pressing the skill key with no target: the next monster click casts it.
 var skill_targeting := false
 var _pending_skill: Dictionary = {}
@@ -448,10 +452,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			player.pickup(it)
 		elif not skill_targeting:
 			_dragging_ground = true
+			_hold_sec = 0.0
 			_walk_to(world_to_cell(mouse))
 		skill_targeting = false
 	elif event is InputEventMouseMotion and _dragging_ground and (event as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT:
 		_walk_to(world_to_cell(mouse))
+
+
+## Map position under the pointer. Tests set pointer_override (Vector2.INF = off) to stand in for a camera scroll.
+var pointer_override := Vector2.INF
+
+
+func pointer_world() -> Vector2:
+	return get_global_mouse_position() if pointer_override == Vector2.INF else pointer_override
 
 
 func _walk_to(goal: Vector2i) -> void:
@@ -473,8 +486,8 @@ func color_grade() -> Color:
 	return Color.WHITE
 
 
-func _process(_delta: float) -> void:
-	hover_cell = world_to_cell(get_global_mouse_position())
+func _process(delta: float) -> void:
+	hover_cell = world_to_cell(pointer_world())
 	view_rect = get_canvas_transform().affine_inverse() * get_viewport_rect()
 	# Holding the button keeps walking toward the tile under the pointer, also while the camera
 	# scrolls under a pointer that is not moving (mouse motion alone would leave the old goal).
@@ -482,7 +495,9 @@ func _process(_delta: float) -> void:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or (hud != null and hud.over_ui(get_viewport().get_mouse_position())):
 			_dragging_ground = false
 		else:
-			_walk_to(hover_cell)
+			_hold_sec += delta
+			if _hold_sec >= HOLD_FOLLOW_SEC:
+				_walk_to(hover_cell)
 	queue_redraw()
 
 
@@ -501,7 +516,7 @@ func _outline(c: Vector2i, inset: float, color: Color, width: float) -> void:
 
 func _draw() -> void:
 	# The camera moves after _process: read the pointer again so the highlight is the tile that is really under it.
-	hover_cell = world_to_cell(get_global_mouse_position())
+	hover_cell = world_to_cell(pointer_world())
 	if is_walkable(hover_cell):
 		draw_colored_polygon(_diamond(hover_cell), HOVER)
 	for c in player.path:
