@@ -172,7 +172,7 @@ func _test_windows() -> void:
 		win.close()
 
 
-# --- buff / debuff rows -----------------------------------------------------------------------------
+# --- buff / debuff row ------------------------------------------------------------------------------
 
 func _test_buff_bar() -> void:
 	var hud: Hud = r.map.hud
@@ -182,29 +182,33 @@ func _test_buff_bar() -> void:
 	p.statuses.clear()
 	p.pearls = 0
 	hud._update_buffs()
-	check(bar.visible_count(0) == 0 and bar.visible_count(1) == 0 and bar.chip(0) == null, "buffs: nothing on, nothing shown")
-	check(bar.global_position.x < 40.0 and bar.global_position.y > 120.0 and bar.global_position.y < 150.0, "buffs: the rows sit under the portrait ring, top left (%s)" % bar.global_position)
+	check(bar.visible_count() == 0 and bar.chip() == null, "buffs: nothing on, nothing shown")
+	check(bar.global_position.x < 40.0 and bar.global_position.y > 80.0 and bar.global_position.y < 150.0, "buffs: the row sits under the portrait ring, top left (%s)" % bar.global_position)
 
-	p.add_buff(Buff.make("t_haste", "Percepat", {"aspd_pct": 12.0, "move_pct": 8.0}, 42.0, p, "buff"))
-	p.add_buff(Buff.make("t_curse_atk", "Senjata rusak", {"atk_pct": -25.0}, 15.0, p, "debuff"))
 	p.statuses["poison"] = 7.0
+	p.add_buff(Buff.make("t_curse_atk", "Senjata rusak", {"atk_pct": -25.0}, 15.0, p, "debuff"))
+	p.add_buff(Buff.make("t_haste", "Percepat", {"aspd_pct": 12.0, "move_pct": 8.0}, 42.0, p, "buff"))
 	hud._update_buffs()
-	check(bar.visible_count(0) == 1 and bar.visible_count(1) == 2, "buffs: buff on row 1, debuff and ailment on row 2")
-	check(bar.cell(1, 0).position.y > bar.cell(0, 0).position.y, "buffs: the debuff row is below the buff row")
-	check(bar.cell(1, 0).has_node("RedMark") and not bar.cell(0, 0).has_node("RedMark"), "buffs: debuffs carry the red mark, buffs do not")
-	check((bar.cell(0, 0).get_node("Timer") as Label).text == "42s" and (bar.cell(1, 1).get_node("Timer") as Label).text == "7s", "buffs: every icon shows its seconds left")
-	check(bar.cell(1, 1).get_node("Icon").texture != null, "buffs: the ailment uses a status icon")
+	check(bar.visible_count() == 3, "buffs: buff, debuff and ailment share one row")
+	check(bar.cell(0).has_node("GreenMark") and bar.cell(1).has_node("RedMark") and bar.cell(2).has_node("RedMark"), "buffs: the buff comes first with a green mark, debuffs and ailments follow with a red one")
+	var same_row := bar.cell(0).position.y == bar.cell(1).position.y and bar.cell(1).position.y == bar.cell(2).position.y
+	check(same_row and bar.cell(1).position.x > bar.cell(0).position.x, "buffs: all icons sit on one line")
+	var gc := ((bar.cell(0) as Panel).get_theme_stylebox("panel") as StyleBoxFlat).border_color
+	var rc := ((bar.cell(1) as Panel).get_theme_stylebox("panel") as StyleBoxFlat).border_color
+	check(gc.g > gc.r and rc.r > rc.g, "buffs: green frame for a buff, red frame for a debuff")
+	check((bar.cell(0).get_node("Timer") as Label).text == "42s" and (bar.cell(2).get_node("Timer") as Label).text == "7s", "buffs: every icon shows its seconds left")
+	check(bar.cell(2).get_node("Icon").texture != null, "buffs: the ailment uses a status icon")
 
 	var shown: Array = []
 	bar.tip_requested.connect(func(d: Dictionary, _o: Object) -> void: shown.append(d))
-	bar.cell(0, 0).mouse_entered.emit()
+	bar.cell(0).mouse_entered.emit()
 	var d0: Dictionary = shown.back()
 	check(d0.title == "Percepat" and d0.body.contains("ASPD +12%") and d0.body.contains("Gerak +8%"), "buffs: the tooltip names the buff and its effect")
 	check(str(d0.rows[0][1]) == "42 dtk", "buffs: the tooltip shows the time left (%s)" % str(d0.rows[0]))
 	p.buffs["t_haste"].left = 41.0
 	hud._update_buffs()
 	check(str(shown.back().rows[0][1]) == "41 dtk", "buffs: an open tooltip follows the clock")
-	bar.cell(0, 0).mouse_exited.emit()
+	bar.cell(0).mouse_exited.emit()
 
 	# A pile: 14 buffs, 13 debuffs and all 10 ailments at once.
 	p.buffs.clear()
@@ -216,39 +220,41 @@ func _test_buff_bar() -> void:
 	for st in ["poison", "stun", "freeze", "stone", "sleep", "curse", "silence", "blind", "confuse", "bleed"]:
 		p.statuses[st] = 9.0
 	hud._update_buffs()
-	check(bar.visible_count(0) == 10 and bar.overflow_count(0) == 4, "buffs: 14 buffs show 10 icons and fold 4 into +4")
-	check(bar.visible_count(1) == 10 and bar.overflow_count(1) == 13, "buffs: 23 debuffs and ailments show 10 icons and fold 13 into +13")
-	check((bar.chip(0).get_node("Text") as Label).text == "+4" and (bar.chip(1).get_node("Text") as Label).text == "+13", "buffs: the chips read +N")
-	var all_inside := true
+	check(bar.visible_count() == 10 and bar.overflow_count() == 27, "buffs: 37 effects show 10 icons and fold 27 into +27")
+	check((bar.chip().get_node("Text") as Label).text == "+27", "buffs: the chip reads +N")
+	var inside := true
 	var overlap := false
-	for row in 2:
-		var rects: Array[Rect2] = []
-		for i in bar.visible_count(row):
-			rects.append(Rect2(bar.cell(row, i).position, bar.cell(row, i).size))
-		rects.append(Rect2(bar.chip(row).position, bar.chip(row).size))
-		for a in rects.size():
-			all_inside = all_inside and rects[a].end.x <= bar.size.x + 0.01 and rects[a].end.y <= bar.size.y
-			for b in range(a + 1, rects.size()):
-				overlap = overlap or rects[a].intersects(rects[b])
-	check(all_inside and not overlap, "buffs: a full pile stays inside its box and no icon overlaps another")
+	var rects: Array[Rect2] = []
+	for i in bar.visible_count():
+		rects.append(Rect2(bar.cell(i).position, bar.cell(i).size))
+	rects.append(Rect2(bar.chip().position, bar.chip().size))
+	for a in rects.size():
+		inside = inside and rects[a].end.x <= bar.size.x + 0.01 and rects[a].end.y <= bar.size.y
+		for b in range(a + 1, rects.size()):
+			overlap = overlap or rects[a].intersects(rects[b])
+	check(inside and not overlap, "buffs: a full pile stays inside its box and no icon overlaps another")
 	shown.clear()
-	bar.chip(0).mouse_entered.emit()
+	bar.chip().mouse_entered.emit()
 	var dm: Dictionary = shown.back()
-	check(dm.title == "+4 lainnya" and dm.rows.size() == 4 and str(dm.rows[0][0]).begins_with("Buff"), "buffs: hovering +4 lists the 4 folded buffs")
-	bar.chip(0).mouse_exited.emit()
-	shown.clear()
-	bar.chip(1).mouse_entered.emit()
-	check(shown.back().rows.size() == 13, "buffs: hovering +13 lists the 13 folded debuffs")
-	bar.chip(1).mouse_exited.emit()
+	check(dm.title == "+27 lainnya" and dm.rows.size() == 27, "buffs: hovering +27 lists the 27 folded effects")
+	check(str(dm.rows[0][0]).begins_with("Buff") and str(dm.rows.back()[0]).contains("debuff"), "buffs: the folded list keeps buffs before debuffs and marks debuffs")
+	bar.chip().mouse_exited.emit()
+
+	# 10 buffs and 12 debuffs: all the buffs show, the debuffs fold.
+	p.buffs.clear()
+	p.statuses.clear()
+	for i in 10:
+		p.add_buff(Buff.make("t_b%d" % i, "Buff %d" % i, {"atk_pct": 1.0}, 20.0, p, "buff"))
+	for i in 12:
+		p.add_buff(Buff.make("t_d%d" % i, "Debuff %d" % i, {"def_pct": -1.0}, 20.0, p, "debuff"))
+	hud._update_buffs()
+	check(bar.visible_count() == 10 and bar.overflow_count() == 12 and bar.cell(9).has_node("GreenMark"), "buffs: buffs take the visible slots first")
 
 	# The pile shrinks: the fold disappears again.
-	for i in range(4, 14):
-		p.buffs.erase("t_b%d" % i)
-	p.statuses.clear()
-	for i in range(0, 13):
-		p.buffs.erase("t_d%d" % i)
+	p.buffs.clear()
+	p.add_buff(Buff.make("t_one", "Satu", {"atk_pct": 1.0}, 5.0, p, "buff"))
 	hud._update_buffs()
-	check(bar.visible_count(0) == 4 and bar.chip(0) == null and bar.visible_count(1) == 0 and bar.chip(1) == null, "buffs: the rows shrink back when effects end")
+	check(bar.visible_count() == 1 and bar.chip() == null, "buffs: the row shrinks back when effects end")
 	p.buffs.clear()
 	hud._update_buffs()
 	await r.process_frame

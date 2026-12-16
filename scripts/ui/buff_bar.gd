@@ -1,9 +1,10 @@
 class_name BuffBar
 extends Control
-## Status icons under the portrait ring: buffs on the first row, debuffs and ailments on the second with
-## a red frame. Each icon carries its seconds left. At most MAX_ICONS icons show per row; the rest fold
-## into a "+N" chip whose tooltip lists them. Hovering an icon asks the HUD for a tooltip (name, effect,
-## time left) through tip_requested / tip_hidden; an open tooltip is refreshed as the seconds tick.
+## One row of status icons under the portrait ring: buffs first (green frame), then debuffs and
+## ailments (red frame and red corner mark). Each icon carries its seconds left. At most MAX_ICONS icons
+## show; the rest fold into a "+N" chip whose tooltip lists them. Hovering an icon asks the HUD for a
+## tooltip (name, effect, time left) through tip_requested / tip_hidden; an open tooltip is refreshed as
+## the seconds tick.
 
 signal tip_requested(data: Dictionary, owner: Object)
 signal tip_hidden(owner: Object)
@@ -13,7 +14,7 @@ const CELL := 26.0
 const GAP := 4.0
 const ROW_H := 40.0
 const BAD_COLOR := Color("#d23c32")
-const GOOD_COLOR := Color("#6b4a38")
+const GOOD_COLOR := Color("#3f9a3a")
 
 const STAT_LABELS := {
 	"atk": "ATK", "matk": "MATK", "def": "DEF", "mdef": "MDEF", "aspd": "ASPD", "move": "Gerak",
@@ -23,10 +24,9 @@ const STAT_LABELS := {
 	"soft_def": "DEF lunak", "sp_cost": "Biaya SP", "potion_heal": "Efek ramuan",
 }
 
-var rows: Array[Array] = [[], []]
-var _cells: Array[Array] = [[], []]
-var _overflow: Array[Dictionary] = [{}, {}]
-var _chips: Array = [null, null]
+var items: Array[Dictionary] = []
+var _cells: Array[Control] = []
+var _chip: Control
 var _structure := ""
 var _hover: Control
 var _hover_data: Callable
@@ -34,7 +34,7 @@ var _hover_data: Callable
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	size = Vector2(MAX_ICONS * (CELL + GAP) + CELL + 6.0, ROW_H * 2.0)
+	size = Vector2(MAX_ICONS * (CELL + GAP) + CELL + 6.0, ROW_H)
 
 
 ## Everything the player has on, as entries for set_entries(): buffs, then debuffs, then ailments.
@@ -97,13 +97,14 @@ static func _long_time(left: float) -> String:
 
 
 func set_entries(entries: Array) -> void:
-	rows = [[], []]
+	items = []
 	for e: Dictionary in entries:
-		rows[1 if e.get("bad", false) else 0].append(e)
-	var shape := []
-	for r in 2:
-		shape.append(rows[r].map(func(e: Dictionary) -> String: return e.key))
-	var structure := JSON.stringify(shape)
+		if not e.get("bad", false):
+			items.append(e)
+	for e: Dictionary in entries:
+		if e.get("bad", false):
+			items.append(e)
+	var structure := JSON.stringify(items.map(func(e: Dictionary) -> String: return e.key))
 	if structure != _structure:
 		_structure = structure
 		_rebuild()
@@ -113,20 +114,20 @@ func set_entries(entries: Array) -> void:
 		tip_requested.emit(_hover_data.call(), self)
 
 
-func visible_count(row: int) -> int:
-	return mini(rows[row].size(), MAX_ICONS)
+func visible_count() -> int:
+	return mini(items.size(), MAX_ICONS)
 
 
-func overflow_count(row: int) -> int:
-	return maxi(rows[row].size() - MAX_ICONS, 0)
+func overflow_count() -> int:
+	return maxi(items.size() - MAX_ICONS, 0)
 
 
-func chip(row: int) -> Control:
-	return _chips[row]
+func chip() -> Control:
+	return _chip
 
 
-func cell(row: int, i: int) -> Control:
-	return _cells[row][i]
+func cell(i: int) -> Control:
+	return _cells[i]
 
 
 func _rebuild() -> void:
@@ -135,29 +136,25 @@ func _rebuild() -> void:
 	for c in get_children():
 		remove_child(c)
 		c.queue_free()
-	_cells = [[], []]
-	_chips = [null, null]
-	for r in 2:
-		var y := r * ROW_H
-		var list: Array = rows[r]
-		for i in mini(list.size(), MAX_ICONS):
-			var c := _make_cell(list[i], r, Vector2(i * (CELL + GAP), y))
-			_cells[r].append(c)
-		if list.size() > MAX_ICONS:
-			_chips[r] = _make_chip(r, Vector2(MAX_ICONS * (CELL + GAP), y))
+	_cells = []
+	_chip = null
+	for i in mini(items.size(), MAX_ICONS):
+		_cells.append(_make_cell(items[i], i, Vector2(i * (CELL + GAP), 0)))
+	if items.size() > MAX_ICONS:
+		_chip = _make_chip(Vector2(MAX_ICONS * (CELL + GAP), 0))
 	_refresh()
 
 
 func _frame(bad: bool) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
-	s.bg_color = Color("#2a1a22e6") if bad else Color("#f4e6c8f2")
+	s.bg_color = Color("#2a1a22e6")
 	s.border_color = BAD_COLOR if bad else GOOD_COLOR
 	s.set_border_width_all(2)
 	s.set_corner_radius_all(3)
 	return s
 
 
-func _make_cell(e: Dictionary, row: int, pos: Vector2) -> Control:
+func _make_cell(e: Dictionary, idx: int, pos: Vector2) -> Control:
 	var bad: bool = e.get("bad", false)
 	var c := Panel.new()
 	c.position = pos
@@ -174,77 +171,70 @@ func _make_cell(e: Dictionary, row: int, pos: Vector2) -> Control:
 	pic.size = Vector2(CELL - 4, CELL - 4)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.add_child(pic)
-	if bad:
-		var mark := ColorRect.new()
-		mark.name = "RedMark"
-		mark.color = BAD_COLOR
-		mark.position = Vector2(CELL - 7, 0)
-		mark.size = Vector2(7, 7)
-		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c.add_child(mark)
+	var mark := ColorRect.new()
+	mark.name = "RedMark" if bad else "GreenMark"
+	mark.color = BAD_COLOR if bad else GOOD_COLOR
+	mark.position = Vector2(CELL - 7, 0)
+	mark.size = Vector2(7, 7)
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(mark)
 	var t := UiKit.outline(UiKit.label(c, "", 10, "title", Vector2(0, CELL - 1)))
 	t.name = "Timer"
 	t.size = Vector2(CELL, 14)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if bad:
-		t.add_theme_color_override("font_color", Color("#ff9a8a"))
+	t.add_theme_color_override("font_color", Color("#ff9a8a") if bad else Color("#b6f0a8"))
 	var badge := UiKit.outline(UiKit.label(c, "", 10, "title", Vector2(0, 0)))
 	badge.name = "Badge"
 	badge.size = Vector2(CELL - 2, 14)
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	badge.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	var idx := _cells[row].size()
-	c.mouse_entered.connect(func() -> void: _enter(c, func() -> Dictionary: return _tip_of(rows[row][idx])))
+	c.mouse_entered.connect(func() -> void: _enter(c, func() -> Dictionary: return _tip_of(items[idx])))
 	c.mouse_exited.connect(func() -> void: _leave(c))
 	return c
 
 
-func _make_chip(row: int, pos: Vector2) -> Control:
+func _make_chip(pos: Vector2) -> Control:
 	var c := Panel.new()
-	c.name = "More%d" % row
+	c.name = "More"
 	c.position = pos
 	c.size = Vector2(CELL + 6, CELL)
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
-	c.add_theme_stylebox_override("panel", _frame(row == 1))
+	var s := _frame(false)
+	s.border_color = Color("#8a7a6a")
+	c.add_theme_stylebox_override("panel", s)
 	add_child(c)
 	var l := UiKit.label(c, "", 11, "title")
 	l.name = "Text"
 	l.size = c.size
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_color", Color("#ffb4a8") if row == 1 else UiDB.color("title"))
-	c.mouse_entered.connect(func() -> void: _enter(c, func() -> Dictionary: return _overflow_tip(row)))
+	c.mouse_entered.connect(func() -> void: _enter(c, func() -> Dictionary: return _overflow_tip()))
 	c.mouse_exited.connect(func() -> void: _leave(c))
 	return c
 
 
 func _refresh() -> void:
-	for r in 2:
-		var list: Array = rows[r]
-		for i in _cells[r].size():
-			var c: Control = _cells[r][i]
-			var e: Dictionary = list[i]
-			(c.get_node("Timer") as Label).text = time_text(e.left)
-			(c.get_node("Badge") as Label).text = e.get("badge", "")
-		var ch: Control = _chips[r]
-		if ch != null:
-			(ch.get_node("Text") as Label).text = "+%d" % overflow_count(r)
+	for i in _cells.size():
+		var e: Dictionary = items[i]
+		(_cells[i].get_node("Timer") as Label).text = time_text(e.left)
+		(_cells[i].get_node("Badge") as Label).text = e.get("badge", "")
+	if _chip != null:
+		(_chip.get_node("Text") as Label).text = "+%d" % overflow_count()
 
 
 func _tip_of(e: Dictionary) -> Dictionary:
 	var bad: bool = e.get("bad", false)
-	var rows_out := [["Sisa waktu", _long_time(e.left), "#ff8a6a" if bad else "#f2c14e"]]
+	var rows_out := [["Sisa waktu", _long_time(e.left), "#ff8a6a" if bad else "#8fe07a"]]
 	return {"icon": e.icon, "title": e.name, "sub": "Debuff" if bad else "Buff", "body": e.get("effect", ""), "rows": rows_out}
 
 
-func _overflow_tip(row: int) -> Dictionary:
-	var list: Array = rows[row]
+func _overflow_tip() -> Dictionary:
 	var rows_out := []
-	for i in range(MAX_ICONS, list.size()):
-		var e: Dictionary = list[i]
+	for i in range(MAX_ICONS, items.size()):
+		var e: Dictionary = items[i]
 		var t := time_text(e.left)
-		rows_out.append([e.name, t if t != "" else "-"])
-	return {"title": "+%d lainnya" % overflow_count(row), "sub": "Debuff" if row == 1 else "Buff", "rows": rows_out}
+		rows_out.append([("%s (debuff)" if e.get("bad", false) else "%s") % e.name, t if t != "" else "-", "#ff8a6a" if e.get("bad", false) else "#8fe07a"])
+	return {"title": "+%d lainnya" % overflow_count(), "sub": "Buff hijau, debuff merah", "rows": rows_out}
 
 
 func _enter(c: Control, data: Callable) -> void:
