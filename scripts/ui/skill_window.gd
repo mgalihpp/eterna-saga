@@ -280,10 +280,36 @@ func _pin() -> void:
 var job_request_open := false
 
 
-## A press counts only while the pointer really is on the button (a stray or scripted `pressed` does not).
+var _job_click_frame := -100
+
+
+## Remembers a real left-button release over the job button (seen before the GUI turns it into `pressed`).
+func _input(event: InputEvent) -> void:
+	super._input(event)
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and visible and job_button.get_global_rect().has_point(mb.position):
+		_job_click_frame = Engine.get_process_frames()
+
+
+## A press counts only when the pointer is on the button and a real mouse release over it just happened.
 func _job_button_pressed() -> void:
-	if job_button.is_hovered():
+	var fresh := Engine.get_process_frames() - _job_click_frame <= 2
+	if job_button.is_hovered() and fresh:
 		_change_job()
+	else:
+		log_job_attempt("refused: hovered=%s fresh=%s" % [job_button.is_hovered(), fresh])
+
+
+## Writes who asked for the job panel into user://job_panel.log (build, job, level, stack).
+func log_job_attempt(what: String) -> void:
+	var f := FileAccess.open("user://job_panel.log", FileAccess.READ_WRITE if FileAccess.file_exists("user://job_panel.log") else FileAccess.WRITE)
+	if f == null:
+		return
+	f.seek_end()
+	f.store_line("[%s] build=%s job=%s lv=%d %s" % [Time.get_datetime_string_from_system(), GameSettings.BUILD, hud.player.job, hud.player.job_level, what])
+	for fr: Dictionary in get_stack():
+		f.store_line("    %s:%d %s" % [fr.source, fr.line, fr.function])
+	f.close()
 
 
 ## Only the "Ganti job..." button calls this, and only a job whose conditions are met is offered.
@@ -296,6 +322,7 @@ func _change_job() -> void:
 		hud.add_message("Belum bisa ganti job: %s" % why)
 		return
 	var names: Array = kids.map(func(j: String) -> String: return SkillDB.job_info(j).name)
+	log_job_attempt("opened")
 	job_request_open = true
 	p.ask("Ganti job ke:", names, func(i: int) -> void: p.change_job(kids[i]))
 	job_request_open = false

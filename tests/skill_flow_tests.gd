@@ -430,6 +430,13 @@ func _real_clicks() -> void:
 		await _click_at(win.job_button)
 		check(hud.choice_window_visible() and p.pending_choice.title == "Ganti job ke:", "real clicks: the Ganti job button, really clicked, opens the panel")
 		hud._pick_choice(-1)
+	# A scripted `pressed` with no mouse release over the button is refused and logged.
+	DirAccess.remove_absolute("user://job_panel.log")
+	for i in 5:
+		await r.process_frame
+	win.job_button.pressed.emit()
+	check(not hud.choice_window_visible() and p.pending_choice.is_empty(), "real clicks: a scripted press on the job button is refused")
+	check(FileAccess.file_exists("user://job_panel.log") and FileAccess.get_file_as_string("user://job_panel.log").contains("build=" + GameSettings.BUILD), "real clicks: and the refusal is logged with the build")
 	check(learned >= 0, "real clicks: done")
 	r._delete_save()
 

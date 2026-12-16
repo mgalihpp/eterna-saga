@@ -9,6 +9,9 @@ const MODES := ["Windowed", "Borderless", "Fullscreen"]
 const FPS_CAPS: Array[int] = [30, 60, 120, 144, 240, 0]
 const SCALES: Array[float] = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5]
 
+## Shown in Pengaturan and logged at start, so a report says which build it came from.
+const BUILD := "2026-12-16 jobtrace"
+
 const FEEL_KEYS := ["hitstop", "shake", "smooth_cam", "squash", "grading", "particles", "wind", "bloom", "sound"]
 
 static var path := "user://settings.cfg"

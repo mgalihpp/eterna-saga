@@ -638,6 +638,7 @@ func _update_buffs() -> void:
 ## Shows the options of Player.ask() as buttons; the answer goes back through Player.answer().
 func _show_choice(title: String, options: Array) -> void:
 	if title.begins_with("Ganti job") and not skill_win.job_request_open:
+		skill_win.log_job_attempt("dropped a stray Ganti job ask")
 		player.pending_choice = {}
 		return
 	for c in _choice_box.get_children():

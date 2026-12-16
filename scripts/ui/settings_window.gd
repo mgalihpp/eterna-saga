@@ -19,7 +19,7 @@ var _status: Label
 
 
 func _init(h: Hud) -> void:
-	super._init("Pengaturan", Vector2(396, 534))
+	super._init("Pengaturan", Vector2(396, 556))
 	hud = h
 	position = Vector2(454, 30)
 	for i in PAGES.size():
@@ -53,6 +53,7 @@ func _init(h: Hud) -> void:
 	_button("Ulangi tutorial", "normal", Vector2(168, y + 58), Vector2(172, 30), replay_tours)
 	_button("Simpan game (F10)", "normal", Vector2(0, y + 96), Vector2(160, 30), func() -> void: hud.map.save_game(true))
 	_button("Lanjut main", "normal", Vector2(168, y + 96), Vector2(172, 30), close)
+	UiKit.label(content, "Build " + GameSettings.BUILD, 10, "muted", Vector2(0, y + 134))
 	sync_from_settings()
 	show_page(0)
 
