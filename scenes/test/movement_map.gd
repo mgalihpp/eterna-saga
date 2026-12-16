@@ -45,8 +45,8 @@ func _ready() -> void:
 	astar.update()
 	_place_obstacles()
 	player.map = self
-	player.spawn_cell = START_CELL
-	player.teleport_to(START_CELL)
+	player.spawn_cell = start_cell()
+	player.teleport_to(player.spawn_cell)
 	var loaded := SaveGame.load_into(player)
 	player.step_finished.connect(_on_player_step_finished)
 	hud.setup(self)
@@ -57,6 +57,11 @@ func _ready() -> void:
 	autosave.autostart = true
 	autosave.timeout.connect(save_game)
 	add_child(autosave)
+
+
+## Where the player appears on a fresh start and after dying. Maps override this.
+func start_cell() -> Vector2i:
+	return START_CELL
 
 
 func save_game(announce := false) -> void:
@@ -259,6 +264,19 @@ func _outline(c: Vector2i, inset: float, color: Color, width: float) -> void:
 
 
 func _draw() -> void:
+	_draw_ground()
+	if is_walkable(hover_cell):
+		draw_colored_polygon(_diamond(hover_cell), HOVER)
+	for c in player.path:
+		draw_circle(cell_to_world(c), 3.0, PATH_DOT)
+	if target_cell != NO_CELL:
+		_outline(target_cell, 3.0, TARGET, 2.0)
+	if player.is_alive_target(player.target):
+		_outline(player.target.cell, 2.0, ENEMY_RING, 2.5)
+
+
+## Flat colored tiles with a grid; dark tiles are blocked. Maps with real ground art override this.
+func _draw_ground() -> void:
 	for y in MAP_SIZE.y:
 		for x in MAP_SIZE.x:
 			var c := Vector2i(x, y)
@@ -269,11 +287,3 @@ func _draw() -> void:
 				draw_colored_polygon(poly, GRASS_A if (x + y) % 2 == 0 else GRASS_B)
 			poly.append(poly[0])
 			draw_polyline(poly, GRID_LINE, 1.0)
-	if is_walkable(hover_cell):
-		draw_colored_polygon(_diamond(hover_cell), HOVER)
-	for c in player.path:
-		draw_circle(cell_to_world(c), 3.0, PATH_DOT)
-	if target_cell != NO_CELL:
-		_outline(target_cell, 3.0, TARGET, 2.0)
-	if player.is_alive_target(player.target):
-		_outline(player.target.cell, 2.0, ENEMY_RING, 2.5)

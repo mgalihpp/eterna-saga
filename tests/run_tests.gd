@@ -4,6 +4,7 @@ extends SceneTree
 ## Exit code = number of failed checks.
 
 const SCENE := "res://scenes/test/movement_test.tscn"
+const GRASSLAND := "res://scenes/test/grassland_test.tscn"
 const PS := "vg_power_strike"
 const TEST_SAVE := "user://test_save.json"
 
@@ -32,18 +33,21 @@ func _run() -> void:
 	await _test_stun_and_slow()
 	await _test_save_roundtrip()
 	await _test_save_rejects_bad_data()
+	await _test_grassland_map()
+	await _test_grassland_spawns()
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
 
 
 ## Fresh map, the way the game boots it (including loading the save, if any).
-func _new_map() -> void:
+## Random spawns would make most checks flaky, so the spawner is removed unless asked for.
+func _new_map(scene := SCENE, keep_spawner := false) -> void:
 	if map != null:
 		map.free()
-	map = load(SCENE).instantiate()
-	# Random spawns would make the checks flaky; tests place their own monsters.
-	map.get_node("MonsterSpawner").free()
+	map = load(scene).instantiate()
+	if not keep_spawner:
+		map.get_node("MonsterSpawner").free()
 	root.add_child(map)
 	await process_frame
 	await process_frame
@@ -307,3 +311,63 @@ func _test_stun_and_slow() -> void:
 	await create_timer(0.3).timeout
 	check(moved == 2 and player.cell == start + Vector2i(-2, 0) and not player.is_moving(), "knockback slides 2 tiles")
 	player.teleport_to(start)
+
+
+func _test_grassland_map() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	var g := map as GrasslandMap
+	check(g != null and player.cell == GrasslandMap.START and player.spawn_cell == GrasslandMap.START, "grassland: player starts at the town gate")
+	var walkable := 0
+	for y in MovementMap.MAP_SIZE.y:
+		for x in MovementMap.MAP_SIZE.x:
+			if g.is_walkable(Vector2i(x, y)):
+				walkable += 1
+	# Flood fill from the start: every walkable tile must be reachable.
+	var seen := {GrasslandMap.START: true}
+	var todo: Array[Vector2i] = [GrasslandMap.START]
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_back()
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if g.is_walkable(c + d) and not seen.has(c + d):
+				seen[c + d] = true
+				todo.append(c + d)
+	check(seen.size() == walkable and walkable > 400, "grassland: all %d walkable tiles connect to the gate (%d reached)" % [walkable, seen.size()])
+	check(not g.find_path(GrasslandMap.START, GrasslandMap.CENTER).is_empty(), "grassland: a path leads from the gate to the boss clearing")
+	var arena_clear := true
+	for y in range(-GrasslandMap.ARENA_RADIUS, GrasslandMap.ARENA_RADIUS + 1):
+		for x in range(-GrasslandMap.ARENA_RADIUS, GrasslandMap.ARENA_RADIUS + 1):
+			arena_clear = arena_clear and g.is_walkable(GrasslandMap.CENTER + Vector2i(x, y))
+	check(arena_clear, "grassland: the boss clearing is free of obstacles")
+	var kinds := {}
+	for u in g.units.get_children():
+		if u.has_meta("prop"):
+			kinds[u.get_meta("prop")] = true
+	check(kinds.size() == 5, "grassland: all 5 prop kinds placed (%s)" % [kinds.keys()])
+	var footprint := true
+	for c: Vector2i in [Vector2i(6, 5), Vector2i(7, 5), Vector2i(6, 6), Vector2i(7, 6), Vector2i(4, 9), Vector2i(20, 8), Vector2i(22, 9), Vector2i(22, 8)]:
+		footprint = footprint and not g.is_walkable(c)
+	check(footprint, "grassland: round tree blocks 2x2, pine 1x1, boulder 3x2")
+	check(g.is_walkable(Vector2i(3, 12)) and g.is_walkable(Vector2i(4, 14)), "grassland: bushes and small rocks are walkable")
+	check(g.ground.get(Vector2i(0, 15), "") == "dirt" and g.ground.get(GrasslandMap.CENTER, "") == "dirt", "grassland: the dirt road runs from the gate to the center")
+	check(g.texture_repeat == CanvasItem.TEXTURE_REPEAT_ENABLED, "grassland: ground textures repeat")
+
+
+func _test_grassland_spawns() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND, true)
+	await process_frame
+	await process_frame
+	var count := {}
+	var boss: Monster = null
+	for u in map.units.get_children():
+		var m := u as Monster
+		if m != null:
+			count[m.id] = count.get(m.id, 0) + 1
+			if m.id == "mossback":
+				boss = m
+	check(count == {"bulbit": 6, "fluffle": 5, "pebbloc": 4, "chirpkin": 4, "mossback": 1}, "grassland: spawner fills the map (%s)" % count)
+	check(boss != null and boss.cell == GrasslandMap.CENTER and boss.home == GrasslandMap.CENTER, "grassland: Mossback spawns in the center")
+	# Let the field run for a while: monsters wander, animate and draw.
+	await create_timer(3.0).timeout
+	check(player.hp > 0, "grassland: the field runs for 3 s without errors")
