@@ -1,0 +1,220 @@
+{
+ "game": "Eterna Saga",
+ "what": "Skill data + animation assets for Godot",
+ "jobs": [
+  {
+   "job": "fledgling",
+   "name": "Fledgling",
+   "tier": 0,
+   "parent": null,
+   "file": "data/fledgling.json",
+   "skills": 3
+  },
+  {
+   "job": "vanguard",
+   "name": "Vanguard",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/vanguard.json",
+   "skills": 11
+  },
+  {
+   "job": "arcanist",
+   "name": "Arcanist",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/arcanist.json",
+   "skills": 12
+  },
+  {
+   "job": "strider",
+   "name": "Strider",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/strider.json",
+   "skills": 10
+  },
+  {
+   "job": "votary",
+   "name": "Votary",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/votary.json",
+   "skills": 12
+  },
+  {
+   "job": "peddler",
+   "name": "Peddler",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/peddler.json",
+   "skills": 10
+  },
+  {
+   "job": "prowler",
+   "name": "Prowler",
+   "tier": 1,
+   "parent": "fledgling",
+   "file": "data/prowler.json",
+   "skills": 10
+  },
+  {
+   "job": "warden",
+   "name": "Warden",
+   "tier": 2,
+   "parent": "vanguard",
+   "file": "data/warden.json",
+   "skills": 11
+  },
+  {
+   "job": "templar",
+   "name": "Templar",
+   "tier": 2,
+   "parent": "vanguard",
+   "file": "data/templar.json",
+   "skills": 15
+  },
+  {
+   "job": "elementalist",
+   "name": "Elementalist",
+   "tier": 2,
+   "parent": "arcanist",
+   "file": "data/elementalist.json",
+   "skills": 14
+  },
+  {
+   "job": "loremaster",
+   "name": "Loremaster",
+   "tier": 2,
+   "parent": "arcanist",
+   "file": "data/loremaster.json",
+   "skills": 15
+  },
+  {
+   "job": "beastmaster",
+   "name": "Beastmaster",
+   "tier": 2,
+   "parent": "strider",
+   "file": "data/beastmaster.json",
+   "skills": 14
+  },
+  {
+   "job": "troubadour",
+   "name": "Troubadour",
+   "tier": 2,
+   "parent": "strider",
+   "file": "data/troubadour.json",
+   "skills": 14
+  },
+  {
+   "job": "oracle",
+   "name": "Oracle",
+   "tier": 2,
+   "parent": "votary",
+   "file": "data/oracle.json",
+   "skills": 15
+  },
+  {
+   "job": "ascetic",
+   "name": "Ascetic",
+   "tier": 2,
+   "parent": "votary",
+   "file": "data/ascetic.json",
+   "skills": 15
+  },
+  {
+   "job": "forgewright",
+   "name": "Forgewright",
+   "tier": 2,
+   "parent": "peddler",
+   "file": "data/forgewright.json",
+   "skills": 15
+  },
+  {
+   "job": "apothecary",
+   "name": "Apothecary",
+   "tier": 2,
+   "parent": "peddler",
+   "file": "data/apothecary.json",
+   "skills": 13
+  },
+  {
+   "job": "shade",
+   "name": "Shade",
+   "tier": 2,
+   "parent": "prowler",
+   "file": "data/shade.json",
+   "skills": 13
+  },
+  {
+   "job": "outlaw",
+   "name": "Outlaw",
+   "tier": 2,
+   "parent": "prowler",
+   "file": "data/outlaw.json",
+   "skills": 15
+  }
+ ],
+ "skills_all": "data/skills_all.json",
+ "body_motions": {
+  "meta": "anim/motions.json",
+  "sheets": "anim/{job}_{m|f}_{motion}.png (+_s.png sprite size)",
+  "note": "Play anim.motion on the caster (none = no body motion; atk = the job attack sheet from the job page anim/frames.json). Effects spawn on the motion hit_frame."
+ },
+ "effects": {
+  "meta": "fx/fx.json",
+  "sheets": "fx/{fx_id}.png (+_s.png)",
+  "count": 330
+ },
+ "decals": {
+  "meta": "decals/decals.json",
+  "textures": "decals/{shape}_{style}.png",
+  "note": "skill.anim.decal = {shape, size (cells), color, style}; tint the white texture with color."
+ },
+ "weapons": {
+  "keys": [
+   "dagger",
+   "sword_1h",
+   "sword_2h",
+   "spear",
+   "axe",
+   "mace",
+   "staff",
+   "bow",
+   "instrument",
+   "whip",
+   "knuckle",
+   "katar",
+   "book",
+   "unarmed"
+  ],
+  "gear": [
+   "shield",
+   "cart",
+   "mount",
+   "falcon",
+   "arrows"
+  ],
+  "rule": "Usable when weapon_req is empty or contains the equipped weapon key, the equipped key is not in weapon_forbid, and every gear_req flag is true. Passives with weapon_req apply only while that weapon is equipped."
+ },
+ "formulas": {
+  "cast": "cast_ms * (1 - DEX/150), floor 0",
+  "delay": "delay_ms = global after-cast delay",
+  "cd": "cd_ms = this skill only",
+  "power": "power = % of ATK (physical) or MATK (magic) per hit",
+  "lv": "every array under lv is indexed by skill level - 1"
+ },
+ "units": {
+  "cell_units": 80,
+  "ground_depth_scale": 0.5,
+  "concept_px_per_unit": 0.75,
+  "sprite_px_per_unit": 0.32653061224489793
+ },
+ "needs_godot": [
+  "handlers: vending, appraise, cosmetic, loot_pickup, random_cast",
+  "stat keys: atk_flat_mounted, melee_reflect_pct, aftercast_pct",
+  "requires_any (Troubadour ensembles)",
+  "dual wield (Shade Scissor Wraith)",
+  "aoe = side or diameter in cells"
+ ]
+}

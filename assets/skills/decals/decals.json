@@ -1,0 +1,221 @@
+{
+ "note": "White + alpha textures, tint with the skill decal.color. Size the Decal to the skill area: aoe/decal.size cells x CELL (80 units) on both ground axes. line and cone point toward +Y of the texture (line: Decal X = width, default 1 cell, Z = length in cells) (the caster faces that way, cone apex/line start at the bottom edge = caster). warn = cast/warning area (animate a fill from 0 to 1 over the cast or warning time), zone = lasting ground area, mark = targeted spot, rune = trap or holy/arcane seal.",
+ "textures": {
+  "circle_warn": {
+   "shape": "circle",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "circle_zone": {
+   "shape": "circle",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "circle_mark": {
+   "shape": "circle",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "circle_rune": {
+   "shape": "circle",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "square_warn": {
+   "shape": "square",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "square_zone": {
+   "shape": "square",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "square_mark": {
+   "shape": "square",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "square_rune": {
+   "shape": "square",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "cone_warn": {
+   "shape": "cone",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "cone_zone": {
+   "shape": "cone",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "cone_mark": {
+   "shape": "cone",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "cone_rune": {
+   "shape": "cone",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "line_warn": {
+   "shape": "line",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "line_zone": {
+   "shape": "line",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "line_mark": {
+   "shape": "line",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "line_rune": {
+   "shape": "line",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "bottom_center"
+  },
+  "cross_warn": {
+   "shape": "cross",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "cross_zone": {
+   "shape": "cross",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "cross_mark": {
+   "shape": "cross",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "cross_rune": {
+   "shape": "cross",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "ring_warn": {
+   "shape": "ring",
+   "style": "warn",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "ring_zone": {
+   "shape": "ring",
+   "style": "zone",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "ring_mark": {
+   "shape": "ring",
+   "style": "mark",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  },
+  "ring_rune": {
+   "shape": "ring",
+   "style": "rune",
+   "px": [
+    256,
+    256
+   ],
+   "origin": "center"
+  }
+ }
+}

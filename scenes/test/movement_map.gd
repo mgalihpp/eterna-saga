@@ -2,7 +2,7 @@ class_name MovementMap
 extends Node2D
 ## Fase 0/1 test map: a 2D isometric tile grid with A* click-to-walk, monsters, auto attack,
 ## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
-## attack it, an item to pick it up. Keys: 1 Power Strike, 2/3 potions, A status, E inventory,
+## attack it, an item to pick it up. Keys: 1-9 hotbar (skills and potions), A status, E inventory,
 ## S skills, F5 save. Progress autosaves (see SaveGame) and loads on start.
 ## Dark tiles are blocked.
 
@@ -147,6 +147,23 @@ func add_decal(cells: Array[Vector2i], color: Color, sec: float, style: String, 
 	return d
 
 
+## Plays a skill effect sheet (assets/skills/fx) at a world position.
+## `life` ends a looping effect after that many seconds; `to` is where a projectile flies.
+func add_skill_fx(fx_id: String, at: Vector2, facing := 0, life := 0.0, to := Vector2.ZERO) -> SkillFx:
+	var fx := SkillFx.new()
+	fx.setup(fx_id, at, facing, life, to)
+	units.add_child(fx)
+	return fx
+
+
+## Paints a skill's ground area (the "decal" block of the skill data) under the units.
+func add_skill_decal(decal: Dictionary, at: Vector2, screen_dir: Vector2, sec: float) -> SkillDecal:
+	var d := SkillDecal.new()
+	d.setup(decal, at, screen_dir, sec)
+	decals.add_child(d)
+	return d
+
+
 func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1.0) -> void:
 	var t := FloatingText.new()
 	t.text = text
@@ -187,19 +204,29 @@ func item_at(world_pos: Vector2) -> GroundItem:
 	return null
 
 
-## Skill key / hotbar: cast the learned level on the current target, or wait for a monster click.
+## The skill waiting for its target click (only meaningful while skill_targeting).
+func pending_skill() -> Dictionary:
+	return _pending_skill
+
+
+## Skill key / hotbar: enemy skills cast on the current target or wait for a monster click, ground
+## skills wait for a ground click, every other skill starts at once. Rules that block it say why.
 func request_skill(id: String) -> void:
 	var skill := player.skill_cast(id)
 	if skill.is_empty():
 		hud.add_message("%s belum dipelajari (buka Skill, S)" % SkillDB.get_skill(id).name)
 		return
-	if player.sp < skill.sp:
-		hud.add_message("SP tidak cukup buat %s (butuh %d)" % [skill.name, skill.sp])
+	var why := player.caster.blocker(id)
+	if why != "":
+		hud.add_message(why)
 		return
-	if player.use_skill(skill):
-		return
-	_pending_skill = skill
-	skill_targeting = true
+	if skill.target == "ground":
+		_pending_skill = skill
+		skill_targeting = true
+	elif not player.use_skill(skill):
+		if skill.target == "enemy":
+			_pending_skill = skill
+			skill_targeting = true
 
 
 ## Monster under the cursor: the body the click lands closest to (relative to that body's
@@ -242,6 +269,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: hud.hotbar_use(1)
 			KEY_3: hud.hotbar_use(2)
 			KEY_4: hud.hotbar_use(3)
+			KEY_5: hud.hotbar_use(4)
+			KEY_6: hud.hotbar_use(5)
+			KEY_7: hud.hotbar_use(6)
+			KEY_8: hud.hotbar_use(7)
+			KEY_9: hud.hotbar_use(8)
 			KEY_A: hud.toggle_status()
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
@@ -266,7 +298,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var m := monster_at(mouse)
 		var it := item_at(mouse)
 		var npc := npc_at(mouse)
-		if m != null:
+		if skill_targeting and _pending_skill.target == "ground":
+			target_cell = NO_CELL
+			player.use_skill(_pending_skill, m.cell if m != null else world_to_cell(mouse))
+		elif m != null:
 			target_cell = NO_CELL
 			player.attack(m)
 			if skill_targeting:

@@ -1,5 +1,5 @@
 class_name SaveGame
-## Local save file (JSON): level, job, stats, skills, inventory, position, HP/SP, keping and quests.
+## Local save file (JSON): level, job (class), weapon, gear, stats, skills, inventory, position, HP/SP, keping and quests.
 ## Writes go to a temp file first and then replace the save, so a crash mid-write
 ## never leaves a half-written save. Loading trusts nothing in the file: unknown ids
 ## are dropped, numbers are clamped, and a blocked position falls back to spawn.
@@ -9,6 +9,9 @@ class_name SaveGame
 const VERSION := 1
 ## Saves made before "map" was stored all come from this map.
 const FIRST_MAP := "res://scenes/test/movement_test.tscn"
+
+## Most points one dropped skill gives back, so a hand-edited save cannot mint points.
+const MAX_REFUND := 10
 
 ## Tests point this somewhere else so they never touch the real save.
 static var path := "user://save.json"
@@ -24,6 +27,9 @@ static func write(player: Player) -> bool:
 		"version": VERSION,
 		"level": player.level,
 		"exp": player.exp_points,
+		"job": player.job,
+		"weapon": player.weapon_type,
+		"gear": player.gear.keys(),
 		"job_level": player.job_level,
 		"job_exp": player.job_exp,
 		"stats": player.stats,
@@ -69,11 +75,28 @@ static func load_into(player: Player) -> bool:
 		player.stats[s] = clampi(_int(stats.get(s), player.stats[s]), 1, Player.MAX_STAT)
 	player.stat_points = maxi(_int(d.get("stat_points"), 0), 0)
 	player.skill_points = maxi(_int(d.get("skill_points"), 0), 0)
+	# Saves from before jobs are Fledgling with a dagger and no gear.
+	var saved_job := str(d.get("job", "fledgling"))
+	player.job = saved_job if SkillDB.has_job(saved_job) else "fledgling"
+	player._load_sheets()
+	var weapon := str(d.get("weapon", "dagger"))
+	player.weapon_type = weapon if weapon in Player.WEAPON_TYPES else "dagger"
+	player.gear.clear()
+	var gear: Variant = d.get("gear")
+	for g in (gear if gear is Array else []):
+		if str(g) in Player.GEAR_TYPES:
+			player.gear[str(g)] = true
+	# A skill the data no longer has (the old Power Strike and Ember Strike ids) or that does not
+	# belong to the saved job line gives its points back instead of vanishing.
 	player.skill_levels.clear()
 	var skills := _dict(d.get("skills"))
+	var chain := SkillDB.job_chain(player.job)
 	for id: String in skills:
-		if SkillDB.has_skill(id):
-			player.skill_levels[id] = clampi(_int(skills[id], 0), 0, SkillDB.get_skill(id).max_level)
+		var lv := maxi(_int(skills[id], 0), 0)
+		if SkillDB.has_skill(id) and SkillDB.get_skill(id).job in chain:
+			player.skill_levels[id] = clampi(lv, 0, SkillDB.get_skill(id).max_level)
+		else:
+			player.skill_points += mini(lv, MAX_REFUND)
 	player.inventory.clear()
 	var items := _dict(d.get("inventory"))
 	for id: String in items:

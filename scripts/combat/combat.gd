@@ -10,11 +10,11 @@ class_name Combat
 ## A skill may name its own element; without one the attacker's atk_element is used.
 
 
-static func resolve(attacker: Unit, defender: Unit, atk_mult := 1.0, hit_bonus := 0, element := "") -> void:
+static func resolve(attacker: Unit, defender: Unit, atk_mult := 1.0, hit_bonus := 0, element := "", skill := false) -> void:
 	if randf() * 100.0 < defender.perfect_dodge:
 		defender.take_hit(attacker, 0, false, true, "Lucky")
 		return
-	var is_skill := atk_mult != 1.0
+	var is_skill := skill or atk_mult != 1.0
 	var is_crit := not is_skill and randf() * 100.0 < attacker.crit
 	var hit_rate := clampf(80.0 + attacker.hit + hit_bonus - defender.flee, 5.0, 95.0)
 	if not is_crit and randf() * 100.0 >= hit_rate:
@@ -26,6 +26,16 @@ static func resolve(attacker: Unit, defender: Unit, atk_mult := 1.0, hit_bonus :
 	else:
 		dmg -= defender.def
 	defender.take_hit(attacker, elemental_damage(attacker, defender, dmg, element), is_crit, false)
+
+
+## Magic skill hit: never misses, ignores DEF, no crit. Random magic ATK min..max times atk_mult,
+## then the element, at least 1. Only a perfect dodge ("Lucky") avoids it, like a physical hit.
+static func magic(attacker: Unit, defender: Unit, atk_mult: float, element := "") -> void:
+	if randf() * 100.0 < defender.perfect_dodge:
+		defender.take_hit(attacker, 0, false, true, "Lucky")
+		return
+	var dmg := int(randi_range(attacker.matk_min(), attacker.matk_max()) * atk_mult)
+	defender.take_hit(attacker, elemental_damage(attacker, defender, dmg, element), false, false)
 
 
 ## Telegraphed area skill (boss skills): no hit roll, dodge it by leaving the marked area.

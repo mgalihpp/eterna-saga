@@ -1,0 +1,7931 @@
+{
+ "fx": {
+  "ap_alembic_brewing_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.2714
+   ],
+   "cell": [
+    69,
+    105
+   ],
+   "cell_s": [
+    30,
+    46
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "cast",
+   "skill": "ap_alembic_brewing",
+   "spawn": "loop"
+  },
+  "ap_alembic_brewing_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.2286
+   ],
+   "cell": [
+    108,
+    105
+   ],
+   "cell_s": [
+    47,
+    46
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "ap_alembic_brewing",
+   "spawn": "once"
+  },
+  "ap_blisterbloat_orb_burst": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.875
+   ],
+   "cell": [
+    213,
+    204
+   ],
+   "cell_s": [
+    93,
+    89
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "ap_blisterbloat_orb",
+   "spawn": "once"
+  },
+  "ap_blisterbloat_orb_summon": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.8431
+   ],
+   "cell": [
+    84,
+    76
+   ],
+   "cell_s": [
+    37,
+    33
+   ],
+   "dirs": 1,
+   "frames": 10,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "summon",
+   "skill": "ap_blisterbloat_orb",
+   "spawn": "loop"
+  },
+  "ap_cinderpot_toss_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    1.3621
+   ],
+   "cell": [
+    111,
+    87
+   ],
+   "cell_s": [
+    48,
+    38
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "ap_cinderpot_toss",
+   "spawn": "once"
+  },
+  "ap_cinderpot_toss_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.8696
+   ],
+   "cell": [
+    60,
+    69
+   ],
+   "cell_s": [
+    26,
+    30
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 95,
+   "part": "zone",
+   "skill": "ap_cinderpot_toss",
+   "spawn": "scatter"
+  },
+  "ap_corrosive_flask_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.96
+   ],
+   "cell": [
+    126,
+    150
+   ],
+   "cell_s": [
+    55,
+    65
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "ap_corrosive_flask",
+   "spawn": "per_target"
+  },
+  "ap_corrosive_flask_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    1.5
+   ],
+   "cell": [
+    84,
+    75
+   ],
+   "cell_s": [
+    37,
+    33
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "ap_corrosive_flask",
+   "spawn": "once"
+  },
+  "ap_familiar_rekindle_release": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9365
+   ],
+   "cell": [
+    81,
+    189
+   ],
+   "cell_s": [
+    35,
+    82
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 105,
+   "part": "release",
+   "skill": "ap_familiar_rekindle",
+   "spawn": "once"
+  },
+  "ap_gleamcoat_blade_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.0714
+   ],
+   "cell": [
+    105,
+    126
+   ],
+   "cell_s": [
+    46,
+    55
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 95,
+   "part": "buff",
+   "skill": "ap_gleamcoat_blade",
+   "spawn": "per_target"
+  },
+  "ap_gleamcoat_mail_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9576
+   ],
+   "cell": [
+    105,
+    177
+   ],
+   "cell_s": [
+    46,
+    77
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "ap_gleamcoat_mail",
+   "spawn": "per_target"
+  },
+  "ap_sprout_sentries_summon": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.9067
+   ],
+   "cell": [
+    90,
+    112
+   ],
+   "cell_s": [
+    39,
+    49
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 95,
+   "part": "summon",
+   "skill": "ap_sprout_sentries",
+   "spawn": "per_target"
+  },
+  "ap_sprout_sentries_thorn": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9
+   ],
+   "cell": [
+    84,
+    90
+   ],
+   "cell_s": [
+    37,
+    39
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "ap_sprout_sentries",
+   "spawn": "per_target"
+  },
+  "ap_tonic_lob_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.1429
+   ],
+   "cell": [
+    93,
+    116
+   ],
+   "cell_s": [
+    40,
+    50
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "ap_tonic_lob",
+   "spawn": "per_target"
+  },
+  "ap_tonic_lob_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    1.5
+   ],
+   "cell": [
+    102,
+    75
+   ],
+   "cell_s": [
+    44,
+    33
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "ap_tonic_lob",
+   "spawn": "once"
+  },
+  "ap_vial_familiar_summon": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.9259
+   ],
+   "cell": [
+    93,
+    122
+   ],
+   "cell_s": [
+    40,
+    53
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "apothecary",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "summon",
+   "skill": "ap_vial_familiar",
+   "spawn": "once"
+  },
+  "ar_blazing_curtain_flames": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.7937
+   ],
+   "cell": [
+    201,
+    240
+   ],
+   "cell_s": [
+    88,
+    104
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": true,
+   "ms": 100,
+   "part": "zone",
+   "skill": "ar_blazing_curtain",
+   "spawn": "loop"
+  },
+  "ar_cinder_lance_fall": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9882
+   ],
+   "cell": [
+    51,
+    382
+   ],
+   "cell_s": [
+    22,
+    167
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "ar_cinder_lance",
+   "spawn": "per_target"
+  },
+  "ar_cinder_lance_impact": {
+   "anchor": "target",
+   "anchor_px": [
+    0.475,
+    0.9663
+   ],
+   "cell": [
+    120,
+    134
+   ],
+   "cell_s": [
+    52,
+    58
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "ar_cinder_lance",
+   "spawn": "per_target"
+  },
+  "ar_cinder_lance_sigil": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7377
+   ],
+   "cell": [
+    87,
+    92
+   ],
+   "cell_s": [
+    38,
+    40
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "under",
+   "loop": true,
+   "ms": 110,
+   "part": "cast",
+   "skill": "ar_cinder_lance",
+   "spawn": "loop"
+  },
+  "ar_ember_comet_ball": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.875
+   ],
+   "cell": [
+    192,
+    192
+   ],
+   "cell_s": [
+    84,
+    84
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "ar_ember_comet",
+   "spawn": "once"
+  },
+  "ar_ember_comet_blast": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5039,
+    0.7154
+   ],
+   "cell": [
+    190,
+    195
+   ],
+   "cell_s": [
+    83,
+    85
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "ar_ember_comet",
+   "spawn": "once"
+  },
+  "ar_glass_sanctum_pillar": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.9167
+   ],
+   "cell": [
+    72,
+    216
+   ],
+   "cell_s": [
+    31,
+    94
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "zone",
+   "skill": "ar_glass_sanctum",
+   "spawn": "loop"
+  },
+  "ar_glass_sanctum_shatter": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4924,
+    0.8
+   ],
+   "cell": [
+    198,
+    248
+   ],
+   "cell_s": [
+    86,
+    108
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "ar_glass_sanctum",
+   "spawn": "once"
+  },
+  "ar_granite_hex_crawl": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5094,
+    0.8102
+   ],
+   "cell": [
+    80,
+    206
+   ],
+   "cell_s": [
+    35,
+    89
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "ar_granite_hex",
+   "spawn": "once"
+  },
+  "ar_granite_hex_glyph": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9667
+   ],
+   "cell": [
+    114,
+    135
+   ],
+   "cell_s": [
+    50,
+    59
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "ar_granite_hex",
+   "spawn": "once"
+  },
+  "ar_lantern_wisps_orb": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.962
+   ],
+   "cell": [
+    84,
+    118
+   ],
+   "cell_s": [
+    37,
+    52
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "proj",
+   "skill": "ar_lantern_wisps",
+   "spawn": "per_target"
+  },
+  "ar_lantern_wisps_pop": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.96
+   ],
+   "cell": [
+    90,
+    112
+   ],
+   "cell_s": [
+    39,
+    49
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "ar_lantern_wisps",
+   "spawn": "per_target"
+  },
+  "ar_mana_veil_shell": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.8929
+   ],
+   "cell": [
+    135,
+    210
+   ],
+   "cell_s": [
+    59,
+    91
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "ar_mana_veil",
+   "spawn": "loop"
+  },
+  "ar_mana_veil_wrap": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9139
+   ],
+   "cell": [
+    129,
+    226
+   ],
+   "cell_s": [
+    56,
+    99
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "ar_mana_veil",
+   "spawn": "once"
+  },
+  "ar_rime_needles_fall": {
+   "anchor": "target",
+   "anchor_px": [
+    0.84,
+    0.9881
+   ],
+   "cell": [
+    112,
+    380
+   ],
+   "cell_s": [
+    49,
+    165
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "ar_rime_needles",
+   "spawn": "per_target"
+  },
+  "ar_rime_needles_impact": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9429
+   ],
+   "cell": [
+    108,
+    105
+   ],
+   "cell_s": [
+    47,
+    46
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "ar_rime_needles",
+   "spawn": "per_target"
+  },
+  "ar_rime_needles_sigil": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7612
+   ],
+   "cell": [
+    72,
+    100
+   ],
+   "cell_s": [
+    31,
+    44
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "under",
+   "loop": true,
+   "ms": 120,
+   "part": "cast",
+   "skill": "ar_rime_needles",
+   "spawn": "loop"
+  },
+  "ar_rimebind_block": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.8372
+   ],
+   "cell": [
+    120,
+    194
+   ],
+   "cell_s": [
+    52,
+    84
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "ar_rimebind",
+   "spawn": "once"
+  },
+  "ar_rimebind_trail": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4881,
+    0.6078
+   ],
+   "cell": [
+    126,
+    76
+   ],
+   "cell_s": [
+    55,
+    33
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "under",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "ar_rimebind",
+   "spawn": "once"
+  },
+  "ar_squall_crown_cloud": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4967,
+    0.9821
+   ],
+   "cell": [
+    226,
+    252
+   ],
+   "cell_s": [
+    99,
+    110
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "ar_squall_crown",
+   "spawn": "once"
+  },
+  "ar_squall_crown_strike": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.8935
+   ],
+   "cell": [
+    93,
+    254
+   ],
+   "cell_s": [
+    40,
+    110
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "hit",
+   "skill": "ar_squall_crown",
+   "spawn": "scatter"
+  },
+  "ar_still_mind_motes": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9729
+   ],
+   "cell": [
+    75,
+    166
+   ],
+   "cell_s": [
+    33,
+    72
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 130,
+   "part": "aura",
+   "skill": "ar_still_mind",
+   "spawn": "once"
+  },
+  "ar_volt_thread_fall": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5152,
+    0.9795
+   ],
+   "cell": [
+    50,
+    219
+   ],
+   "cell_s": [
+    22,
+    95
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "ar_volt_thread",
+   "spawn": "per_target"
+  },
+  "ar_volt_thread_impact": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4524,
+    0.9694
+   ],
+   "cell": [
+    63,
+    147
+   ],
+   "cell_s": [
+    27,
+    64
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "arcanist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "ar_volt_thread",
+   "spawn": "per_target"
+  },
+  "ar_volt_thread_sigil": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5429,
+    0.9684
+   ],
+   "cell": [
+    105,
+    142
+   ],
+   "cell_s": [
+    46,
+    62
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "arcanist",
+   "layer": "under",
+   "loop": true,
+   "ms": 70,
+   "part": "cast",
+   "skill": "ar_volt_thread",
+   "spawn": "loop"
+  },
+  "as_bronze_lotus_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4141,
+    0.9573
+   ],
+   "cell": [
+    74,
+    176
+   ],
+   "cell_s": [
+    32,
+    76
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "as_bronze_lotus",
+   "spawn": "loop"
+  },
+  "as_bronze_lotus_buff": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4955,
+    0.9364
+   ],
+   "cell": [
+    168,
+    177
+   ],
+   "cell_s": [
+    73,
+    77
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "as_bronze_lotus",
+   "spawn": "once"
+  },
+  "as_cascading_fists_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.497,
+    0.8214
+   ],
+   "cell": [
+    127,
+    168
+   ],
+   "cell_s": [
+    55,
+    73
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "as_cascading_fists",
+   "spawn": "per_target"
+  },
+  "as_inner_inferno_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4954,
+    0.8858
+   ],
+   "cell": [
+    82,
+    164
+   ],
+   "cell_s": [
+    36,
+    72
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "under",
+   "loop": true,
+   "ms": 100,
+   "part": "aura",
+   "skill": "as_inner_inferno",
+   "spawn": "loop"
+  },
+  "as_inner_inferno_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4951,
+    0.8956
+   ],
+   "cell": [
+    153,
+    273
+   ],
+   "cell_s": [
+    67,
+    119
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "as_inner_inferno",
+   "spawn": "once"
+  },
+  "as_marrow_palm_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4976,
+    1.2047
+   ],
+   "cell": [
+    157,
+    128
+   ],
+   "cell_s": [
+    68,
+    56
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "as_marrow_palm",
+   "spawn": "per_target"
+  },
+  "as_palm_snare_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4949,
+    1.9747
+   ],
+   "cell": [
+    74,
+    59
+   ],
+   "cell_s": [
+    32,
+    26
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "cast",
+   "skill": "as_palm_snare",
+   "spawn": "loop"
+  },
+  "as_palm_snare_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4966,
+    1.4955
+   ],
+   "cell": [
+    112,
+    83
+   ],
+   "cell_s": [
+    49,
+    36
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "as_palm_snare",
+   "spawn": "per_target"
+  },
+  "as_pearl_communion_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4656,
+    1.4264
+   ],
+   "cell": [
+    98,
+    97
+   ],
+   "cell_s": [
+    43,
+    42
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "as_pearl_communion",
+   "spawn": "once"
+  },
+  "as_pearl_volley_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4881,
+    1.8696
+   ],
+   "cell": [
+    63,
+    52
+   ],
+   "cell_s": [
+    27,
+    23
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "as_pearl_volley",
+   "spawn": "per_target"
+  },
+  "as_pearl_volley_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4912,
+    1.3684
+   ],
+   "cell": [
+    86,
+    86
+   ],
+   "cell_s": [
+    37,
+    37
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "proj",
+   "skill": "as_pearl_volley",
+   "spawn": "once"
+  },
+  "as_pearlcall_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4931,
+    1.7536
+   ],
+   "cell": [
+    108,
+    52
+   ],
+   "cell_s": [
+    47,
+    23
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": true,
+   "ms": 90,
+   "part": "aura",
+   "skill": "as_pearlcall",
+   "spawn": "loop"
+  },
+  "as_pearlcall_summon": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.1236,
+    2.0135
+   ],
+   "cell": [
+    67,
+    56
+   ],
+   "cell_s": [
+    29,
+    24
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "summon",
+   "skill": "as_pearlcall",
+   "spawn": "once"
+  },
+  "as_shadowless_stride_release": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4968,
+    0.8399
+   ],
+   "cell": [
+    236,
+    267
+   ],
+   "cell_s": [
+    103,
+    116
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "as_shadowless_stride",
+   "spawn": "once"
+  },
+  "as_skyward_breaker_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4966,
+    0.8898
+   ],
+   "cell": [
+    112,
+    286
+   ],
+   "cell_s": [
+    49,
+    124
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "as_skyward_breaker",
+   "spawn": "per_target"
+  },
+  "as_skyward_breaker_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4961,
+    1.1158
+   ],
+   "cell": [
+    97,
+    194
+   ],
+   "cell_s": [
+    42,
+    85
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "as_skyward_breaker",
+   "spawn": "once"
+  },
+  "as_sundering_zenith_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4048,
+    0.9576
+   ],
+   "cell": [
+    94,
+    177
+   ],
+   "cell_s": [
+    41,
+    77
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "as_sundering_zenith",
+   "spawn": "once"
+  },
+  "as_sundering_zenith_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4967,
+    0.9048
+   ],
+   "cell": [
+    228,
+    378
+   ],
+   "cell_s": [
+    99,
+    165
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "as_sundering_zenith",
+   "spawn": "per_target"
+  },
+  "as_sundering_zenith_release": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4987,
+    0.8006
+   ],
+   "cell": [
+    284,
+    244
+   ],
+   "cell_s": [
+    124,
+    106
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "as_sundering_zenith",
+   "spawn": "once"
+  },
+  "as_tempest_trine_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4925,
+    1.3101
+   ],
+   "cell": [
+    100,
+    97
+   ],
+   "cell_s": [
+    44,
+    42
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "as_tempest_trine",
+   "spawn": "per_target"
+  },
+  "as_thunderclap_palm_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4983,
+    0.6845
+   ],
+   "cell": [
+    217,
+    154
+   ],
+   "cell_s": [
+    94,
+    67
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "ascetic",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "as_thunderclap_palm",
+   "spawn": "per_target"
+  },
+  "bm_bramble_clamp_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4865,
+    0.88
+   ],
+   "cell": [
+    56,
+    75
+   ],
+   "cell_s": [
+    24,
+    33
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "bm_bramble_clamp",
+   "spawn": "per_target"
+  },
+  "bm_bramble_clamp_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4857,
+    0.56
+   ],
+   "cell": [
+    52,
+    38
+   ],
+   "cell_s": [
+    23,
+    16
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 150,
+   "part": "trap",
+   "skill": "bm_bramble_clamp",
+   "spawn": "loop"
+  },
+  "bm_cinderburst_cache_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4967,
+    0.6891
+   ],
+   "cell": [
+    230,
+    178
+   ],
+   "cell_s": [
+    100,
+    78
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "bm_cinderburst_cache",
+   "spawn": "once"
+  },
+  "bm_cinderburst_cache_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4815,
+    0.7692
+   ],
+   "cell": [
+    40,
+    58
+   ],
+   "cell_s": [
+    18,
+    25
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 130,
+   "part": "trap",
+   "skill": "bm_cinderburst_cache",
+   "spawn": "loop"
+  },
+  "bm_circling_lookout_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4935,
+    0.8649
+   ],
+   "cell": [
+    116,
+    111
+   ],
+   "cell_s": [
+    50,
+    48
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "bm_circling_lookout",
+   "spawn": "per_target"
+  },
+  "bm_circling_lookout_summon": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4953,
+    0.8176
+   ],
+   "cell": [
+    160,
+    238
+   ],
+   "cell_s": [
+    70,
+    104
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "summon",
+   "skill": "bm_circling_lookout",
+   "spawn": "loop"
+  },
+  "bm_drowsedust_pod_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4965,
+    0.6333
+   ],
+   "cell": [
+    214,
+    135
+   ],
+   "cell_s": [
+    93,
+    59
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "bm_drowsedust_pod",
+   "spawn": "once"
+  },
+  "bm_drowsedust_pod_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4783,
+    0.814
+   ],
+   "cell": [
+    34,
+    64
+   ],
+   "cell_s": [
+    15,
+    28
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 160,
+   "part": "trap",
+   "skill": "bm_drowsedust_pod",
+   "spawn": "loop"
+  },
+  "bm_frostjaw_trap_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4953,
+    0.6494
+   ],
+   "cell": [
+    160,
+    116
+   ],
+   "cell_s": [
+    70,
+    50
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "bm_frostjaw_trap",
+   "spawn": "once"
+  },
+  "bm_frostjaw_trap_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4828,
+    0.7436
+   ],
+   "cell": [
+    44,
+    58
+   ],
+   "cell_s": [
+    19,
+    25
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 160,
+   "part": "trap",
+   "skill": "bm_frostjaw_trap",
+   "spawn": "loop"
+  },
+  "bm_slipcoil_trap_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4959,
+    0.5217
+   ],
+   "cell": [
+    182,
+    104
+   ],
+   "cell_s": [
+    79,
+    45
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "bm_slipcoil_trap",
+   "spawn": "per_target"
+  },
+  "bm_slipcoil_trap_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4828,
+    0.5769
+   ],
+   "cell": [
+    44,
+    39
+   ],
+   "cell_s": [
+    19,
+    17
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 140,
+   "part": "trap",
+   "skill": "bm_slipcoil_trap",
+   "spawn": "loop"
+  },
+  "bm_stonejolt_mine_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4954,
+    0.6875
+   ],
+   "cell": [
+    164,
+    144
+   ],
+   "cell_s": [
+    71,
+    63
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "bm_stonejolt_mine",
+   "spawn": "per_target"
+  },
+  "bm_stonejolt_mine_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.5652
+   ],
+   "cell": [
+    48,
+    34
+   ],
+   "cell_s": [
+    21,
+    15
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 160,
+   "part": "trap",
+   "skill": "bm_stonejolt_mine",
+   "spawn": "loop"
+  },
+  "bm_talon_cascade_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5192,
+    1.3208
+   ],
+   "cell": [
+    78,
+    80
+   ],
+   "cell_s": [
+    34,
+    35
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "bm_talon_cascade",
+   "spawn": "per_target"
+  },
+  "bm_talon_cascade_summon": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4964,
+    0.9007
+   ],
+   "cell": [
+    206,
+    226
+   ],
+   "cell_s": [
+    89,
+    99
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "summon",
+   "skill": "bm_talon_cascade",
+   "spawn": "once"
+  },
+  "bm_talon_pluck_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4878,
+    0.8298
+   ],
+   "cell": [
+    62,
+    70
+   ],
+   "cell_s": [
+    27,
+    31
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "bm_talon_pluck",
+   "spawn": "once"
+  },
+  "bm_talon_pluck_summon": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.52,
+    0.8271
+   ],
+   "cell": [
+    188,
+    200
+   ],
+   "cell_s": [
+    82,
+    87
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "summon",
+   "skill": "bm_talon_pluck",
+   "spawn": "once"
+  },
+  "bm_whirlgust_charge_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4962,
+    0.7162
+   ],
+   "cell": [
+    196,
+    111
+   ],
+   "cell_s": [
+    86,
+    48
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "bm_whirlgust_charge",
+   "spawn": "once"
+  },
+  "bm_whirlgust_charge_trap": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.48,
+    0.7632
+   ],
+   "cell": [
+    38,
+    57
+   ],
+   "cell_s": [
+    16,
+    25
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "beastmaster",
+   "layer": "under",
+   "loop": true,
+   "ms": 150,
+   "part": "trap",
+   "skill": "bm_whirlgust_charge",
+   "spawn": "loop"
+  },
+  "bm_wraithquill_shot_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4944,
+    1.1094
+   ],
+   "cell": [
+    134,
+    96
+   ],
+   "cell_s": [
+    58,
+    42
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "bm_wraithquill_shot",
+   "spawn": "per_target"
+  },
+  "bm_wraithquill_shot_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4945,
+    1.16
+   ],
+   "cell": [
+    136,
+    112
+   ],
+   "cell_s": [
+    59,
+    49
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "beastmaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "bm_wraithquill_shot",
+   "spawn": "once"
+  },
+  "el_comet_hail_crater": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4932,
+    0.6458
+   ],
+   "cell": [
+    222,
+    216
+   ],
+   "cell_s": [
+    97,
+    94
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "el_comet_hail",
+   "spawn": "scatter"
+  },
+  "el_comet_hail_rock": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.8743,
+    0.9623
+   ],
+   "cell": [
+    262,
+    398
+   ],
+   "cell_s": [
+    114,
+    173
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "el_comet_hail",
+   "spawn": "scatter"
+  },
+  "el_corona_burst_core": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9714
+   ],
+   "cell": [
+    117,
+    158
+   ],
+   "cell_s": [
+    51,
+    69
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "el_corona_burst",
+   "spawn": "once"
+  },
+  "el_corona_burst_rays": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.502,
+    0.781
+   ],
+   "cell": [
+    382,
+    206
+   ],
+   "cell_s": [
+    167,
+    89
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "el_corona_burst",
+   "spawn": "once"
+  },
+  "el_faultline_rupture_spikes": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.7802
+   ],
+   "cell": [
+    123,
+    136
+   ],
+   "cell_s": [
+    54,
+    59
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "el_faultline_rupture",
+   "spawn": "scatter"
+  },
+  "el_frost_bloom_petals": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.5566
+   ],
+   "cell": [
+    270,
+    159
+   ],
+   "cell_s": [
+    118,
+    69
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "under",
+   "loop": false,
+   "ms": 85,
+   "part": "release",
+   "skill": "el_frost_bloom",
+   "spawn": "once"
+  },
+  "el_frost_bloom_rime": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4727,
+    0.9121
+   ],
+   "cell": [
+    82,
+    136
+   ],
+   "cell_s": [
+    36,
+    59
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "el_frost_bloom",
+   "spawn": "per_target"
+  },
+  "el_glacier_rampart_blocks": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.8193
+   ],
+   "cell": [
+    105,
+    124
+   ],
+   "cell_s": [
+    46,
+    54
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "summon",
+   "skill": "el_glacier_rampart",
+   "spawn": "scatter"
+  },
+  "el_hoarfrost_tempest_gale": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.6606
+   ],
+   "cell": [
+    216,
+    164
+   ],
+   "cell_s": [
+    94,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": true,
+   "ms": 90,
+   "part": "zone",
+   "skill": "el_hoarfrost_tempest",
+   "spawn": "loop"
+  },
+  "el_hoarfrost_tempest_shards": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.625,
+    0.9298
+   ],
+   "cell": [
+    168,
+    86
+   ],
+   "cell_s": [
+    73,
+    37
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 65,
+   "part": "hit",
+   "skill": "el_hoarfrost_tempest",
+   "spawn": "scatter"
+  },
+  "el_pyre_glyph_mark": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.5
+   ],
+   "cell": [
+    66,
+    39
+   ],
+   "cell_s": [
+    29,
+    17
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "under",
+   "loop": true,
+   "ms": 120,
+   "part": "trap",
+   "skill": "el_pyre_glyph",
+   "spawn": "loop"
+  },
+  "el_pyre_glyph_pillar": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.931
+   ],
+   "cell": [
+    84,
+    218
+   ],
+   "cell_s": [
+    37,
+    95
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "release",
+   "skill": "el_pyre_glyph",
+   "spawn": "once"
+  },
+  "el_quake_fang_fang": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.8333
+   ],
+   "cell": [
+    126,
+    144
+   ],
+   "cell_s": [
+    55,
+    63
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "el_quake_fang",
+   "spawn": "per_target"
+  },
+  "el_scrying_eye_eye": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4674,
+    0.9717
+   ],
+   "cell": [
+    138,
+    159
+   ],
+   "cell_s": [
+    60,
+    69
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "el_scrying_eye",
+   "spawn": "once"
+  },
+  "el_sentinel_flame_orbit": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.962
+   ],
+   "cell": [
+    159,
+    118
+   ],
+   "cell_s": [
+    69,
+    52
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": true,
+   "ms": 90,
+   "part": "aura",
+   "skill": "el_sentinel_flame",
+   "spawn": "loop"
+  },
+  "el_sentinel_flame_pop": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7259
+   ],
+   "cell": [
+    210,
+    202
+   ],
+   "cell_s": [
+    91,
+    88
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "el_sentinel_flame",
+   "spawn": "once"
+  },
+  "el_sinking_bog_bubbles": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4444,
+    0.7727
+   ],
+   "cell": [
+    81,
+    66
+   ],
+   "cell_s": [
+    35,
+    29
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "under",
+   "loop": false,
+   "ms": 120,
+   "part": "zone",
+   "skill": "el_sinking_bog",
+   "spawn": "scatter"
+  },
+  "el_skyrend_orb_gather": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4792,
+    0.9739
+   ],
+   "cell": [
+    144,
+    172
+   ],
+   "cell_s": [
+    63,
+    75
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": true,
+   "ms": 80,
+   "part": "cast",
+   "skill": "el_skyrend_orb",
+   "spawn": "loop"
+  },
+  "el_skyrend_orb_orb": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.9659
+   ],
+   "cell": [
+    105,
+    132
+   ],
+   "cell_s": [
+    46,
+    57
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "el_skyrend_orb",
+   "spawn": "once"
+  },
+  "el_skyrend_orb_shock": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.8947
+   ],
+   "cell": [
+    96,
+    171
+   ],
+   "cell_s": [
+    42,
+    74
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "el_skyrend_orb",
+   "spawn": "per_target"
+  },
+  "el_tribunal_of_storms_sky": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.9851
+   ],
+   "cell": [
+    240,
+    303
+   ],
+   "cell_s": [
+    104,
+    132
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "el_tribunal_of_storms",
+   "spawn": "once"
+  },
+  "el_tribunal_of_storms_verdict": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.9171
+   ],
+   "cell": [
+    99,
+    290
+   ],
+   "cell_s": [
+    43,
+    126
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "hit",
+   "skill": "el_tribunal_of_storms",
+   "spawn": "scatter"
+  },
+  "el_undertow_spheres_ball": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.9691
+   ],
+   "cell": [
+    129,
+    146
+   ],
+   "cell_s": [
+    56,
+    63
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "el_undertow_spheres",
+   "spawn": "per_target"
+  },
+  "el_undertow_spheres_puddle": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7018
+   ],
+   "cell": [
+    93,
+    86
+   ],
+   "cell_s": [
+    40,
+    37
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "elementalist",
+   "layer": "under",
+   "loop": true,
+   "ms": 110,
+   "part": "cast",
+   "skill": "el_undertow_spheres",
+   "spawn": "loop"
+  },
+  "el_undertow_spheres_splash": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9605
+   ],
+   "cell": [
+    108,
+    114
+   ],
+   "cell_s": [
+    47,
+    50
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "elementalist",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "el_undertow_spheres",
+   "spawn": "per_target"
+  },
+  "fl_field_dressing_buff": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.8788
+   ],
+   "cell": [
+    120,
+    248
+   ],
+   "cell_s": [
+    52,
+    108
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "fledgling",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "fl_field_dressing",
+   "spawn": "once"
+  },
+  "fl_lie_still_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7333
+   ],
+   "cell": [
+    105,
+    112
+   ],
+   "cell_s": [
+    46,
+    49
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "fledgling",
+   "layer": "over",
+   "loop": true,
+   "ms": 180,
+   "part": "aura",
+   "skill": "fl_lie_still",
+   "spawn": "loop"
+  },
+  "fw_anvilfall_tremor_release": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.6098
+   ],
+   "cell": [
+    189,
+    123
+   ],
+   "cell_s": [
+    82,
+    54
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "release",
+   "skill": "fw_anvilfall_tremor",
+   "spawn": "once"
+  },
+  "fw_anvilfall_tremor_stun": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    3.32
+   ],
+   "cell": [
+    66,
+    38
+   ],
+   "cell_s": [
+    29,
+    16
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "fw_anvilfall_tremor",
+   "spawn": "per_target"
+  },
+  "fw_bellows_fury_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9297
+   ],
+   "cell": [
+    171,
+    278
+   ],
+   "cell_s": [
+    74,
+    121
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "aura",
+   "skill": "fw_bellows_fury",
+   "spawn": "once"
+  },
+  "fw_bellows_fury_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.8125,
+    1.8846
+   ],
+   "cell": [
+    48,
+    39
+   ],
+   "cell_s": [
+    21,
+    17
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "fw_bellows_fury",
+   "spawn": "per_target"
+  },
+  "fw_even_temper_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.0274
+   ],
+   "cell": [
+    120,
+    110
+   ],
+   "cell_s": [
+    52,
+    48
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "fw_even_temper",
+   "spawn": "per_target"
+  },
+  "fw_field_mending_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4844,
+    0.973
+   ],
+   "cell": [
+    96,
+    166
+   ],
+   "cell_s": [
+    42,
+    72
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "fw_field_mending",
+   "spawn": "once"
+  },
+  "fw_furnace_heart_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.7045
+   ],
+   "cell": [
+    48,
+    66
+   ],
+   "cell_s": [
+    21,
+    29
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "aura",
+   "skill": "fw_furnace_heart",
+   "spawn": "loop"
+  },
+  "fw_magpie_sweep_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7788
+   ],
+   "cell": [
+    177,
+    170
+   ],
+   "cell_s": [
+    77,
+    74
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 95,
+   "part": "release",
+   "skill": "fw_magpie_sweep",
+   "spawn": "once"
+  },
+  "fw_ore_smelting_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.8452
+   ],
+   "cell": [
+    72,
+    126
+   ],
+   "cell_s": [
+    31,
+    55
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "cast",
+   "skill": "fw_ore_smelting",
+   "spawn": "loop"
+  },
+  "fw_ore_smelting_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.825
+   ],
+   "cell": [
+    72,
+    120
+   ],
+   "cell_s": [
+    31,
+    52
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "fw_ore_smelting",
+   "spawn": "once"
+  },
+  "fw_redhot_edge_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.0784
+   ],
+   "cell": [
+    108,
+    153
+   ],
+   "cell_s": [
+    47,
+    67
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "forgewright",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "aura",
+   "skill": "fw_redhot_edge",
+   "spawn": "loop"
+  },
+  "lm_blank_page_sheet": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.5644
+   ],
+   "cell": [
+    255,
+    152
+   ],
+   "cell_s": [
+    111,
+    66
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "under",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "lm_blank_page",
+   "spawn": "once"
+  },
+  "lm_codex_field_motes": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5263,
+    0.9474
+   ],
+   "cell": [
+    57,
+    86
+   ],
+   "cell_s": [
+    25,
+    37
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 130,
+   "part": "zone",
+   "skill": "lm_codex_field",
+   "spawn": "scatter"
+  },
+  "lm_codex_field_page": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.7731
+   ],
+   "cell": [
+    234,
+    178
+   ],
+   "cell_s": [
+    102,
+    78
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "under",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "lm_codex_field",
+   "spawn": "once"
+  },
+  "lm_echo_quill_quill": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.0545,
+    0.9737
+   ],
+   "cell": [
+    82,
+    171
+   ],
+   "cell_s": [
+    36,
+    74
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "aura",
+   "skill": "lm_echo_quill",
+   "spawn": "loop"
+  },
+  "lm_echo_quill_scribble": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9773
+   ],
+   "cell": [
+    333,
+    198
+   ],
+   "cell_s": [
+    145,
+    86
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "lm_echo_quill",
+   "spawn": "once"
+  },
+  "lm_erasure_script_scroll": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9709
+   ],
+   "cell": [
+    123,
+    154
+   ],
+   "cell_s": [
+    54,
+    67
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "cast",
+   "skill": "lm_erasure_script",
+   "spawn": "loop"
+  },
+  "lm_erasure_script_wipe": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9592
+   ],
+   "cell": [
+    99,
+    220
+   ],
+   "cell_s": [
+    43,
+    96
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "lm_erasure_script",
+   "spawn": "once"
+  },
+  "lm_essence_rewrite_rewrite": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9545
+   ],
+   "cell": [
+    93,
+    198
+   ],
+   "cell_s": [
+    40,
+    86
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "lm_essence_rewrite",
+   "spawn": "once"
+  },
+  "lm_gale_inscription_glow": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4444,
+    0.9722
+   ],
+   "cell": [
+    108,
+    162
+   ],
+   "cell_s": [
+    47,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "lm_gale_inscription",
+   "spawn": "once"
+  },
+  "lm_gale_inscription_stroke": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4815,
+    0.9735
+   ],
+   "cell": [
+    122,
+    170
+   ],
+   "cell_s": [
+    53,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "lm_gale_inscription",
+   "spawn": "once"
+  },
+  "lm_inkwell_ward_drink": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9194
+   ],
+   "cell": [
+    204,
+    279
+   ],
+   "cell_s": [
+    89,
+    121
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "lm_inkwell_ward",
+   "spawn": "once"
+  },
+  "lm_inkwell_ward_well": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4865,
+    0.9799
+   ],
+   "cell": [
+    111,
+    224
+   ],
+   "cell_s": [
+    48,
+    97
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "lm_inkwell_ward",
+   "spawn": "once"
+  },
+  "lm_kindle_inscription_glow": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4267,
+    0.9722
+   ],
+   "cell": [
+    112,
+    162
+   ],
+   "cell_s": [
+    49,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "lm_kindle_inscription",
+   "spawn": "once"
+  },
+  "lm_kindle_inscription_stroke": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4815,
+    0.9735
+   ],
+   "cell": [
+    122,
+    170
+   ],
+   "cell_s": [
+    53,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "lm_kindle_inscription",
+   "spawn": "once"
+  },
+  "lm_loam_inscription_glow": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4571,
+    0.9722
+   ],
+   "cell": [
+    105,
+    162
+   ],
+   "cell_s": [
+    46,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "lm_loam_inscription",
+   "spawn": "once"
+  },
+  "lm_loam_inscription_stroke": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4815,
+    0.9735
+   ],
+   "cell": [
+    122,
+    170
+   ],
+   "cell_s": [
+    53,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "lm_loam_inscription",
+   "spawn": "once"
+  },
+  "lm_redacted_line_bar": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4828,
+    0.869
+   ],
+   "cell": [
+    130,
+    126
+   ],
+   "cell_s": [
+    57,
+    55
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "lm_redacted_line",
+   "spawn": "once"
+  },
+  "lm_redacted_line_siphon": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.9674
+   ],
+   "cell": [
+    117,
+    138
+   ],
+   "cell_s": [
+    51,
+    60
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "lm_redacted_line",
+   "spawn": "once"
+  },
+  "lm_tide_inscription_glow": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4638,
+    0.9722
+   ],
+   "cell": [
+    104,
+    162
+   ],
+   "cell_s": [
+    45,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "lm_tide_inscription",
+   "spawn": "once"
+  },
+  "lm_tide_inscription_stroke": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4815,
+    0.9735
+   ],
+   "cell": [
+    122,
+    170
+   ],
+   "cell_s": [
+    53,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "lm_tide_inscription",
+   "spawn": "once"
+  },
+  "lm_wandering_recital_pages": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7302
+   ],
+   "cell": [
+    102,
+    94
+   ],
+   "cell_s": [
+    44,
+    41
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "aura",
+   "skill": "lm_wandering_recital",
+   "spawn": "loop"
+  },
+  "lm_wild_footnote_flip": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.46,
+    0.9824
+   ],
+   "cell": [
+    75,
+    255
+   ],
+   "cell_s": [
+    33,
+    111
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "loremaster",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "lm_wild_footnote",
+   "spawn": "once"
+  },
+  "ol_ambush_bloom_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4948,
+    1.5258
+   ],
+   "cell": [
+    73,
+    73
+   ],
+   "cell_s": [
+    32,
+    32
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "ol_ambush_bloom",
+   "spawn": "per_target"
+  },
+  "ol_ambush_bloom_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5065,
+    0.6849
+   ],
+   "cell": [
+    231,
+    164
+   ],
+   "cell_s": [
+    101,
+    72
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "release",
+   "skill": "ol_ambush_bloom",
+   "spawn": "once"
+  },
+  "ol_blindside_gash_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.0986
+   ],
+   "cell": [
+    70,
+    106
+   ],
+   "cell_s": [
+    31,
+    46
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "ol_blindside_gash",
+   "spawn": "per_target"
+  },
+  "ol_blindside_gash_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4807,
+    1.0356
+   ],
+   "cell": [
+    136,
+    190
+   ],
+   "cell_s": [
+    59,
+    83
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "ol_blindside_gash",
+   "spawn": "once"
+  },
+  "ol_borrowed_craft_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4938,
+    1.6087
+   ],
+   "cell": [
+    61,
+    138
+   ],
+   "cell_s": [
+    26,
+    60
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "aura",
+   "skill": "ol_borrowed_craft",
+   "spawn": "once"
+  },
+  "ol_gutter_volley_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5128,
+    1.1949
+   ],
+   "cell": [
+    88,
+    88
+   ],
+   "cell_s": [
+    38,
+    39
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "ol_gutter_volley",
+   "spawn": "per_target"
+  },
+  "ol_gutter_volley_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4972,
+    1.4216
+   ],
+   "cell": [
+    136,
+    76
+   ],
+   "cell_s": [
+    59,
+    33
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 65,
+   "part": "proj",
+   "skill": "ol_gutter_volley",
+   "spawn": "once"
+  },
+  "ol_lockstep_duel_aura": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.8
+   ],
+   "cell": [
+    60,
+    22
+   ],
+   "cell_s": [
+    26,
+    10
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "outlaw",
+   "layer": "under",
+   "loop": true,
+   "ms": 140,
+   "part": "aura",
+   "skill": "ol_lockstep_duel",
+   "spawn": "loop"
+  },
+  "ol_peel_armor_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.439,
+    1.1077
+   ],
+   "cell": [
+    62,
+    98
+   ],
+   "cell_s": [
+    27,
+    42
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "ol_peel_armor",
+   "spawn": "per_target"
+  },
+  "ol_pry_shield_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5033,
+    1.0976
+   ],
+   "cell": [
+    113,
+    92
+   ],
+   "cell_s": [
+    49,
+    40
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "ol_pry_shield",
+   "spawn": "per_target"
+  },
+  "ol_purse_shake_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.3905,
+    1.8854
+   ],
+   "cell": [
+    79,
+    72
+   ],
+   "cell_s": [
+    34,
+    31
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "ol_purse_shake",
+   "spawn": "per_target"
+  },
+  "ol_quickhand_habit_hit": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4429,
+    2.1449
+   ],
+   "cell": [
+    52,
+    52
+   ],
+   "cell_s": [
+    23,
+    23
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "ol_quickhand_habit",
+   "spawn": "per_target"
+  },
+  "ol_slip_grip_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4983,
+    0.9401
+   ],
+   "cell": [
+    221,
+    163
+   ],
+   "cell_s": [
+    96,
+    71
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "ol_slip_grip",
+   "spawn": "per_target"
+  },
+  "ol_smugglers_exit_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4774,
+    0.9281
+   ],
+   "cell": [
+    232,
+    230
+   ],
+   "cell_s": [
+    101,
+    100
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "ol_smugglers_exit",
+   "spawn": "per_target"
+  },
+  "ol_smugglers_exit_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4984,
+    0.939
+   ],
+   "cell": [
+    232,
+    283
+   ],
+   "cell_s": [
+    101,
+    123
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "ol_smugglers_exit",
+   "spawn": "once"
+  },
+  "ol_unlace_helm_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.7888,
+    1.9915
+   ],
+   "cell": [
+    121,
+    88
+   ],
+   "cell_s": [
+    53,
+    38
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "outlaw",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "ol_unlace_helm",
+   "spawn": "per_target"
+  },
+  "or_aegis_of_mercy_aura": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4925,
+    0.9727
+   ],
+   "cell": [
+    100,
+    192
+   ],
+   "cell_s": [
+    44,
+    84
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "or_aegis_of_mercy",
+   "spawn": "loop"
+  },
+  "or_aegis_of_mercy_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4966,
+    0.9446
+   ],
+   "cell": [
+    112,
+    203
+   ],
+   "cell_s": [
+    49,
+    88
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "or_aegis_of_mercy",
+   "spawn": "per_target"
+  },
+  "or_bastion_bloom_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4966,
+    0.9573
+   ],
+   "cell": [
+    112,
+    211
+   ],
+   "cell_s": [
+    49,
+    92
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "zone",
+   "skill": "or_bastion_bloom",
+   "spawn": "loop"
+  },
+  "or_choir_of_plenty_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4773,
+    1.9386
+   ],
+   "cell": [
+    33,
+    86
+   ],
+   "cell_s": [
+    14,
+    37
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "or_choir_of_plenty",
+   "spawn": "per_target"
+  },
+  "or_choir_of_plenty_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5046,
+    2.1326
+   ],
+   "cell": [
+    162,
+    136
+   ],
+   "cell_s": [
+    71,
+    59
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "or_choir_of_plenty",
+   "spawn": "once"
+  },
+  "or_fontkissed_arms_aura": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4912,
+    1.5373
+   ],
+   "cell": [
+    86,
+    100
+   ],
+   "cell_s": [
+    37,
+    44
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "aura",
+   "skill": "or_fontkissed_arms",
+   "spawn": "loop"
+  },
+  "or_fontkissed_arms_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4966,
+    1.3439
+   ],
+   "cell": [
+    112,
+    142
+   ],
+   "cell_s": [
+    49,
+    62
+   ],
+   "dirs": 8,
+   "frames": 7,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "or_fontkissed_arms",
+   "spawn": "per_target"
+  },
+  "or_garden_of_solace_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5238,
+    0.8485
+   ],
+   "cell": [
+    63,
+    74
+   ],
+   "cell_s": [
+    27,
+    32
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 120,
+   "part": "zone",
+   "skill": "or_garden_of_solace",
+   "spawn": "scatter"
+  },
+  "or_hand_of_fervor_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.542,
+    1.3244
+   ],
+   "cell": [
+    98,
+    224
+   ],
+   "cell_s": [
+    43,
+    98
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "or_hand_of_fervor",
+   "spawn": "per_target"
+  },
+  "or_lattice_of_absolution_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4954,
+    2.7188
+   ],
+   "cell": [
+    82,
+    48
+   ],
+   "cell_s": [
+    36,
+    21
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "or_lattice_of_absolution",
+   "spawn": "once"
+  },
+  "or_lattice_of_absolution_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4954,
+    0.9357
+   ],
+   "cell": [
+    82,
+    233
+   ],
+   "cell_s": [
+    36,
+    102
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "zone",
+   "skill": "or_lattice_of_absolution",
+   "spawn": "scatter"
+  },
+  "or_martyrs_chorus_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4915,
+    1.0
+   ],
+   "cell": [
+    44,
+    104
+   ],
+   "cell_s": [
+    19,
+    45
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "or_martyrs_chorus",
+   "spawn": "per_target"
+  },
+  "or_martyrs_chorus_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4962,
+    0.7904
+   ],
+   "cell": [
+    198,
+    250
+   ],
+   "cell_s": [
+    86,
+    109
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "or_martyrs_chorus",
+   "spawn": "once"
+  },
+  "or_murmured_hastening_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4894,
+    3.6094
+   ],
+   "cell": [
+    70,
+    48
+   ],
+   "cell_s": [
+    31,
+    21
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "or_murmured_hastening",
+   "spawn": "per_target"
+  },
+  "or_requiem_of_rest_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4951,
+    0.9293
+   ],
+   "cell": [
+    153,
+    233
+   ],
+   "cell_s": [
+    67,
+    102
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "or_requiem_of_rest",
+   "spawn": "per_target"
+  },
+  "or_return_of_breath_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5809,
+    3.0217
+   ],
+   "cell": [
+    102,
+    34
+   ],
+   "cell_s": [
+    44,
+    15
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "or_return_of_breath",
+   "spawn": "once"
+  },
+  "or_return_of_breath_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4972,
+    0.9202
+   ],
+   "cell": [
+    134,
+    282
+   ],
+   "cell_s": [
+    58,
+    123
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "or_return_of_breath",
+   "spawn": "per_target"
+  },
+  "or_seal_of_hush_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4949,
+    1.9174
+   ],
+   "cell": [
+    74,
+    82
+   ],
+   "cell_s": [
+    32,
+    36
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "or_seal_of_hush",
+   "spawn": "per_target"
+  },
+  "or_thawing_psalm_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4955,
+    0.8137
+   ],
+   "cell": [
+    168,
+    230
+   ],
+   "cell_s": [
+    73,
+    100
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "or_thawing_psalm",
+   "spawn": "per_target"
+  },
+  "or_verdict_brand_aura": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4773,
+    6.0455
+   ],
+   "cell": [
+    33,
+    33
+   ],
+   "cell_s": [
+    14,
+    14
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "oracle",
+   "layer": "over",
+   "loop": true,
+   "ms": 140,
+   "part": "aura",
+   "skill": "or_verdict_brand",
+   "spawn": "loop"
+  },
+  "or_verdict_brand_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4904,
+    1.911
+   ],
+   "cell": [
+    78,
+    110
+   ],
+   "cell_s": [
+    34,
+    48
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "oracle",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "or_verdict_brand",
+   "spawn": "per_target"
+  },
+  "pd_barrow_bash_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9259
+   ],
+   "cell": [
+    144,
+    122
+   ],
+   "cell_s": [
+    63,
+    53
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "pd_barrow_bash",
+   "spawn": "per_target"
+  },
+  "pd_barrow_bash_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7143
+   ],
+   "cell": [
+    201,
+    158
+   ],
+   "cell_s": [
+    88,
+    69
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "pd_barrow_bash",
+   "spawn": "once"
+  },
+  "pd_cart_repaint_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.85
+   ],
+   "cell": [
+    162,
+    150
+   ],
+   "cell_s": [
+    71,
+    65
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "pd_cart_repaint",
+   "spawn": "once"
+  },
+  "pd_coinpurse_wallop_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.9234
+   ],
+   "cell": [
+    168,
+    166
+   ],
+   "cell_s": [
+    73,
+    72
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "hit",
+   "skill": "pd_coinpurse_wallop",
+   "spawn": "per_target"
+  },
+  "pd_coinpurse_wallop_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7255
+   ],
+   "cell": [
+    177,
+    153
+   ],
+   "cell_s": [
+    77,
+    67
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "pd_coinpurse_wallop",
+   "spawn": "once"
+  },
+  "pd_jewelers_squint_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.6364,
+    2.075
+   ],
+   "cell": [
+    50,
+    60
+   ],
+   "cell_s": [
+    22,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "cast",
+   "skill": "pd_jewelers_squint",
+   "spawn": "once"
+  },
+  "pd_market_holler_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9811
+   ],
+   "cell": [
+    198,
+    238
+   ],
+   "cell_s": [
+    86,
+    104
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "pd_market_holler",
+   "spawn": "once"
+  },
+  "pd_roadside_stall_summon": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    2.3134
+   ],
+   "cell": [
+    171,
+    100
+   ],
+   "cell_s": [
+    74,
+    44
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "peddler",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "summon",
+   "skill": "pd_roadside_stall",
+   "spawn": "once"
+  },
+  "pw_bitter_purge_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4828,
+    1.2591
+   ],
+   "cell": [
+    65,
+    165
+   ],
+   "cell_s": [
+    28,
+    72
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "pw_bitter_purge",
+   "spawn": "per_target"
+  },
+  "pw_dusk_burrow_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4944,
+    0.4898
+   ],
+   "cell": [
+    67,
+    37
+   ],
+   "cell_s": [
+    29,
+    16
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "prowler",
+   "layer": "under",
+   "loop": true,
+   "ms": 200,
+   "part": "aura",
+   "skill": "pw_dusk_burrow",
+   "spawn": "loop"
+  },
+  "pw_dusk_burrow_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.494,
+    0.8956
+   ],
+   "cell": [
+    124,
+    223
+   ],
+   "cell_s": [
+    54,
+    97
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "pw_dusk_burrow",
+   "spawn": "once"
+  },
+  "pw_flicker_edge_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4944,
+    1.5051
+   ],
+   "cell": [
+    67,
+    74
+   ],
+   "cell_s": [
+    29,
+    32
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "pw_flicker_edge",
+   "spawn": "per_target"
+  },
+  "pw_grit_spray_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4938,
+    2.0125
+   ],
+   "cell": [
+    61,
+    60
+   ],
+   "cell_s": [
+    26,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "pw_grit_spray",
+   "spawn": "per_target"
+  },
+  "pw_grit_spray_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4981,
+    0.8218
+   ],
+   "cell": [
+    193,
+    130
+   ],
+   "cell_s": [
+    84,
+    57
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "pw_grit_spray",
+   "spawn": "once"
+  },
+  "pw_gutter_feint_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4921,
+    2.0794
+   ],
+   "cell": [
+    47,
+    47
+   ],
+   "cell_s": [
+    21,
+    21
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 65,
+   "part": "hit",
+   "skill": "pw_gutter_feint",
+   "spawn": "per_target"
+  },
+  "pw_gutter_feint_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4977,
+    1.0769
+   ],
+   "cell": [
+    160,
+    127
+   ],
+   "cell_s": [
+    70,
+    55
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "release",
+   "skill": "pw_gutter_feint",
+   "spawn": "once"
+  },
+  "pw_lightfinger_lift_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.3895,
+    2.0886
+   ],
+   "cell": [
+    71,
+    59
+   ],
+   "cell_s": [
+    31,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 85,
+   "part": "hit",
+   "skill": "pw_lightfinger_lift",
+   "spawn": "per_target"
+  },
+  "pw_pebble_snap_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5104,
+    1.5493
+   ],
+   "cell": [
+    72,
+    53
+   ],
+   "cell_s": [
+    31,
+    23
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "pw_pebble_snap",
+   "spawn": "per_target"
+  },
+  "pw_pebble_snap_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4948,
+    2.3036
+   ],
+   "cell": [
+    73,
+    42
+   ],
+   "cell_s": [
+    32,
+    18
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "pw_pebble_snap",
+   "spawn": "once"
+  },
+  "pw_recoil_hop_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4985,
+    0.7811
+   ],
+   "cell": [
+    250,
+    223
+   ],
+   "cell_s": [
+    109,
+    97
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "under",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "pw_recoil_hop",
+   "spawn": "once"
+  },
+  "pw_viper_kiss_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.459,
+    1.8161
+   ],
+   "cell": [
+    46,
+    65
+   ],
+   "cell_s": [
+    20,
+    28
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "pw_viper_kiss",
+   "spawn": "per_target"
+  },
+  "pw_viper_kiss_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4978,
+    0.7308
+   ],
+   "cell": [
+    173,
+    156
+   ],
+   "cell_s": [
+    75,
+    68
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "prowler",
+   "layer": "over",
+   "loop": false,
+   "ms": 75,
+   "part": "release",
+   "skill": "pw_viper_kiss",
+   "spawn": "once"
+  },
+  "sh_asp_retort_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4286,
+    0.7581
+   ],
+   "cell": [
+    94,
+    93
+   ],
+   "cell_s": [
+    41,
+    40
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "shade",
+   "layer": "under",
+   "loop": true,
+   "ms": 140,
+   "part": "aura",
+   "skill": "sh_asp_retort",
+   "spawn": "loop"
+  },
+  "sh_asp_retort_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4969,
+    0.75
+   ],
+   "cell": [
+    244,
+    132
+   ],
+   "cell_s": [
+    106,
+    57
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "sh_asp_retort",
+   "spawn": "per_target"
+  },
+  "sh_hornet_needle_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4524,
+    2.7609
+   ],
+   "cell": [
+    32,
+    34
+   ],
+   "cell_s": [
+    14,
+    15
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "sh_hornet_needle",
+   "spawn": "per_target"
+  },
+  "sh_hornet_needle_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.496,
+    1.9851
+   ],
+   "cell": [
+    94,
+    50
+   ],
+   "cell_s": [
+    41,
+    22
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 55,
+   "part": "proj",
+   "skill": "sh_hornet_needle",
+   "spawn": "once"
+  },
+  "sh_miasma_patch_cast": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4286,
+    0.9873
+   ],
+   "cell": [
+    32,
+    59
+   ],
+   "cell_s": [
+    14,
+    26
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "cast",
+   "skill": "sh_miasma_patch",
+   "spawn": "scatter"
+  },
+  "sh_miasma_patch_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.6759
+   ],
+   "cell": [
+    144,
+    81
+   ],
+   "cell_s": [
+    63,
+    35
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "shade",
+   "layer": "over",
+   "loop": true,
+   "ms": 140,
+   "part": "zone",
+   "skill": "sh_miasma_patch",
+   "spawn": "loop"
+  },
+  "sh_nightshade_coating_aura": {
+   "anchor": "target",
+   "anchor_px": [
+    -0.5938,
+    0.9167
+   ],
+   "cell": [
+    24,
+    81
+   ],
+   "cell_s": [
+    10,
+    35
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "shade",
+   "layer": "over",
+   "loop": true,
+   "ms": 170,
+   "part": "aura",
+   "skill": "sh_nightshade_coating",
+   "spawn": "loop"
+  },
+  "sh_nightshade_coating_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    -0.2692,
+    1.5753
+   ],
+   "cell": [
+    39,
+    110
+   ],
+   "cell_s": [
+    17,
+    48
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "sh_nightshade_coating",
+   "spawn": "once"
+  },
+  "sh_plague_brand_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5093,
+    0.704
+   ],
+   "cell": [
+    202,
+    167
+   ],
+   "cell_s": [
+    88,
+    73
+   ],
+   "dirs": 1,
+   "frames": 9,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "sh_plague_brand",
+   "spawn": "once"
+  },
+  "sh_plague_brand_trap": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4945,
+    1.7595
+   ],
+   "cell": [
+    68,
+    59
+   ],
+   "cell_s": [
+    30,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "shade",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "trap",
+   "skill": "sh_plague_brand",
+   "spawn": "loop"
+  },
+  "sh_razorgale_flurry_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.469,
+    1.3451
+   ],
+   "cell": [
+    85,
+    85
+   ],
+   "cell_s": [
+    37,
+    37
+   ],
+   "dirs": 1,
+   "frames": 10,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 55,
+   "part": "hit",
+   "skill": "sh_razorgale_flurry",
+   "spawn": "per_target"
+  },
+  "sh_razorgale_flurry_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4977,
+    1.1104
+   ],
+   "cell": [
+    166,
+    122
+   ],
+   "cell_s": [
+    72,
+    53
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 55,
+   "part": "release",
+   "skill": "sh_razorgale_flurry",
+   "spawn": "once"
+  },
+  "sh_scissor_wraith_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4937,
+    1.6163
+   ],
+   "cell": [
+    59,
+    64
+   ],
+   "cell_s": [
+    26,
+    28
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "sh_scissor_wraith",
+   "spawn": "per_target"
+  },
+  "sh_scissor_wraith_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4977,
+    1.0195
+   ],
+   "cell": [
+    163,
+    116
+   ],
+   "cell_s": [
+    71,
+    50
+   ],
+   "dirs": 8,
+   "frames": 7,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "sh_scissor_wraith",
+   "spawn": "once"
+  },
+  "sh_umbral_veil_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.486,
+    0.9683
+   ],
+   "cell": [
+    80,
+    166
+   ],
+   "cell_s": [
+    35,
+    72
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "shade",
+   "layer": "over",
+   "loop": true,
+   "ms": 170,
+   "part": "aura",
+   "skill": "sh_umbral_veil",
+   "spawn": "loop"
+  },
+  "sh_umbral_veil_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5128,
+    0.9608
+   ],
+   "cell": [
+    88,
+    230
+   ],
+   "cell_s": [
+    38,
+    100
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "sh_umbral_veil",
+   "spawn": "once"
+  },
+  "sh_underfang_zone": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4895,
+    0.6835
+   ],
+   "cell": [
+    179,
+    164
+   ],
+   "cell_s": [
+    78,
+    71
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "shade",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "zone",
+   "skill": "sh_underfang",
+   "spawn": "once"
+  },
+  "st_fletchers_whittle_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4157,
+    1.0506
+   ],
+   "cell": [
+    134,
+    118
+   ],
+   "cell_s": [
+    58,
+    52
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "st_fletchers_whittle",
+   "spawn": "once"
+  },
+  "st_needlewind_pierce_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.496,
+    1.1596
+   ],
+   "cell": [
+    188,
+    141
+   ],
+   "cell_s": [
+    82,
+    61
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "strider",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "cast",
+   "skill": "st_needlewind_pierce",
+   "spawn": "loop"
+  },
+  "st_needlewind_pierce_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4923,
+    1.5
+   ],
+   "cell": [
+    98,
+    69
+   ],
+   "cell_s": [
+    42,
+    30
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "st_needlewind_pierce",
+   "spawn": "per_target"
+  },
+  "st_needlewind_pierce_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4943,
+    1.1111
+   ],
+   "cell": [
+    130,
+    122
+   ],
+   "cell_s": [
+    57,
+    53
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 50,
+   "part": "proj",
+   "skill": "st_needlewind_pierce",
+   "spawn": "once"
+  },
+  "st_rebuff_bolt_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4949,
+    0.8537
+   ],
+   "cell": [
+    148,
+    123
+   ],
+   "cell_s": [
+    65,
+    54
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "st_rebuff_bolt",
+   "spawn": "per_target"
+  },
+  "st_rebuff_bolt_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4932,
+    1.3115
+   ],
+   "cell": [
+    110,
+    92
+   ],
+   "cell_s": [
+    48,
+    40
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "proj",
+   "skill": "st_rebuff_bolt",
+   "spawn": "once"
+  },
+  "st_scatterhail_volley_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4074,
+    1.0727
+   ],
+   "cell": [
+    81,
+    82
+   ],
+   "cell_s": [
+    35,
+    36
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "st_scatterhail_volley",
+   "spawn": "per_target"
+  },
+  "st_scatterhail_volley_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.3984
+   ],
+   "cell": [
+    186,
+    192
+   ],
+   "cell_s": [
+    81,
+    84
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "st_scatterhail_volley",
+   "spawn": "once"
+  },
+  "st_scatterhail_volley_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5841,
+    0.8409
+   ],
+   "cell": [
+    170,
+    198
+   ],
+   "cell_s": [
+    74,
+    86
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "zone",
+   "skill": "st_scatterhail_volley",
+   "spawn": "scatter"
+  },
+  "st_tendon_pin_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.48,
+    0.5357
+   ],
+   "cell": [
+    75,
+    42
+   ],
+   "cell_s": [
+    33,
+    18
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "strider",
+   "layer": "under",
+   "loop": false,
+   "ms": 110,
+   "part": "hit",
+   "skill": "st_tendon_pin",
+   "spawn": "per_target"
+  },
+  "st_tendon_pin_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4937,
+    0.8333
+   ],
+   "cell": [
+    118,
+    99
+   ],
+   "cell_s": [
+    52,
+    43
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "st_tendon_pin",
+   "spawn": "once"
+  },
+  "st_twinfeather_shot_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4348,
+    1.069
+   ],
+   "cell": [
+    69,
+    87
+   ],
+   "cell_s": [
+    30,
+    38
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "st_twinfeather_shot",
+   "spawn": "per_target"
+  },
+  "st_twinfeather_shot_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4933,
+    1.2857
+   ],
+   "cell": [
+    112,
+    94
+   ],
+   "cell_s": [
+    49,
+    41
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "st_twinfeather_shot",
+   "spawn": "once"
+  },
+  "st_twinfeather_shot_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4959,
+    1.1828
+   ],
+   "cell": [
+    184,
+    140
+   ],
+   "cell_s": [
+    80,
+    61
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "st_twinfeather_shot",
+   "spawn": "once"
+  },
+  "st_windread_focus_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4925,
+    1.675
+   ],
+   "cell": [
+    100,
+    60
+   ],
+   "cell_s": [
+    44,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "strider",
+   "layer": "under",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "st_windread_focus",
+   "spawn": "loop"
+  },
+  "st_windread_focus_buff": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4928,
+    0.9202
+   ],
+   "cell": [
+    104,
+    244
+   ],
+   "cell_s": [
+    45,
+    106
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "strider",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "st_windread_focus",
+   "spawn": "once"
+  },
+  "tb_allegro_anthem_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4722,
+    1.1237
+   ],
+   "cell": [
+    108,
+    146
+   ],
+   "cell_s": [
+    47,
+    63
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 80,
+   "part": "aura",
+   "skill": "tb_allegro_anthem",
+   "spawn": "loop"
+  },
+  "tb_allegro_anthem_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4359,
+    3.4333
+   ],
+   "cell": [
+    58,
+    45
+   ],
+   "cell_s": [
+    25,
+    20
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "buff",
+   "skill": "tb_allegro_anthem",
+   "spawn": "per_target"
+  },
+  "tb_drainsway_rumba_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.7966,
+    1.5556
+   ],
+   "cell": [
+    88,
+    68
+   ],
+   "cell_s": [
+    39,
+    29
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "tb_drainsway_rumba",
+   "spawn": "per_target"
+  },
+  "tb_drainsway_rumba_zone": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4959,
+    0.5
+   ],
+   "cell": [
+    182,
+    99
+   ],
+   "cell_s": [
+    79,
+    43
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "under",
+   "loop": true,
+   "ms": 110,
+   "part": "zone",
+   "skill": "tb_drainsway_rumba",
+   "spawn": "loop"
+  },
+  "tb_echo_refrain_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4961,
+    1.0972
+   ],
+   "cell": [
+    190,
+    108
+   ],
+   "cell_s": [
+    83,
+    47
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "tb_echo_refrain",
+   "spawn": "once"
+  },
+  "tb_lashflung_arrow_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.1667
+   ],
+   "cell": [
+    81,
+    63
+   ],
+   "cell_s": [
+    35,
+    27
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tb_lashflung_arrow",
+   "spawn": "per_target"
+  },
+  "tb_lashflung_arrow_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.494,
+    1.2174
+   ],
+   "cell": [
+    124,
+    104
+   ],
+   "cell_s": [
+    54,
+    45
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 60,
+   "part": "proj",
+   "skill": "tb_lashflung_arrow",
+   "spawn": "once"
+  },
+  "tb_lashflung_arrow_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4967,
+    1.0325
+   ],
+   "cell": [
+    226,
+    184
+   ],
+   "cell_s": [
+    99,
+    80
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "tb_lashflung_arrow",
+   "spawn": "once"
+  },
+  "tb_molasses_waltz_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4921,
+    0.8154
+   ],
+   "cell": [
+    94,
+    98
+   ],
+   "cell_s": [
+    41,
+    42
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "tb_molasses_waltz",
+   "spawn": "loop"
+  },
+  "tb_molasses_waltz_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.6129
+   ],
+   "cell": [
+    54,
+    46
+   ],
+   "cell_s": [
+    24,
+    20
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "under",
+   "loop": false,
+   "ms": 140,
+   "part": "hit",
+   "skill": "tb_molasses_waltz",
+   "spawn": "per_target"
+  },
+  "tb_moonhush_duet_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4792,
+    1.0844
+   ],
+   "cell": [
+    144,
+    231
+   ],
+   "cell_s": [
+    63,
+    101
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "tb_moonhush_duet",
+   "spawn": "loop"
+  },
+  "tb_moonhush_duet_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.0417,
+    2.5769
+   ],
+   "cell": [
+    36,
+    39
+   ],
+   "cell_s": [
+    16,
+    17
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 140,
+   "part": "hit",
+   "skill": "tb_moonhush_duet",
+   "spawn": "per_target"
+  },
+  "tb_quillspell_nocturne_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4706,
+    1.283
+   ],
+   "cell": [
+    128,
+    159
+   ],
+   "cell_s": [
+    56,
+    69
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "tb_quillspell_nocturne",
+   "spawn": "loop"
+  },
+  "tb_quillspell_nocturne_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.0,
+    2.8182
+   ],
+   "cell": [
+    38,
+    33
+   ],
+   "cell_s": [
+    16,
+    14
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 120,
+   "part": "buff",
+   "skill": "tb_quillspell_nocturne",
+   "spawn": "per_target"
+  },
+  "tb_rattlewit_jeer_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    2.2647
+   ],
+   "cell": [
+    75,
+    51
+   ],
+   "cell_s": [
+    33,
+    22
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "tb_rattlewit_jeer",
+   "spawn": "per_target"
+  },
+  "tb_rattlewit_jeer_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4953,
+    1.9683
+   ],
+   "cell": [
+    160,
+    94
+   ],
+   "cell_s": [
+    70,
+    41
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "tb_rattlewit_jeer",
+   "spawn": "once"
+  },
+  "tb_resonant_twang_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4925,
+    1.1343
+   ],
+   "cell": [
+    100,
+    100
+   ],
+   "cell_s": [
+    44,
+    44
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tb_resonant_twang",
+   "spawn": "per_target"
+  },
+  "tb_resonant_twang_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4865,
+    2.0
+   ],
+   "cell": [
+    56,
+    50
+   ],
+   "cell_s": [
+    24,
+    22
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "tb_resonant_twang",
+   "spawn": "once"
+  },
+  "tb_resonant_twang_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4841,
+    1.1887
+   ],
+   "cell": [
+    189,
+    159
+   ],
+   "cell_s": [
+    82,
+    69
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "tb_resonant_twang",
+   "spawn": "once"
+  },
+  "tb_thrumming_dirge_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4918,
+    1.0526
+   ],
+   "cell": [
+    92,
+    86
+   ],
+   "cell_s": [
+    40,
+    37
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tb_thrumming_dirge",
+   "spawn": "per_target"
+  },
+  "tb_thrumming_dirge_zone": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4958,
+    0.4921
+   ],
+   "cell": [
+    178,
+    94
+   ],
+   "cell_s": [
+    78,
+    41
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "troubadour",
+   "layer": "under",
+   "loop": true,
+   "ms": 110,
+   "part": "zone",
+   "skill": "tb_thrumming_dirge",
+   "spawn": "loop"
+  },
+  "tb_twinflame_overture_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4889,
+    0.942
+   ],
+   "cell": [
+    68,
+    207
+   ],
+   "cell_s": [
+    29,
+    90
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "aura",
+   "skill": "tb_twinflame_overture",
+   "spawn": "loop"
+  },
+  "tb_twinflame_overture_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4878,
+    2.4194
+   ],
+   "cell": [
+    62,
+    46
+   ],
+   "cell_s": [
+    27,
+    20
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "tb_twinflame_overture",
+   "spawn": "per_target"
+  },
+  "tb_wellspring_reel_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5467,
+    1.0779
+   ],
+   "cell": [
+    112,
+    116
+   ],
+   "cell_s": [
+    49,
+    50
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "aura",
+   "skill": "tb_wellspring_reel",
+   "spawn": "loop"
+  },
+  "tb_wellspring_reel_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4571,
+    4.2188
+   ],
+   "cell": [
+    52,
+    48
+   ],
+   "cell_s": [
+    23,
+    21
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "troubadour",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "buff",
+   "skill": "tb_wellspring_reel",
+   "spawn": "per_target"
+  },
+  "tp_arrowbane_bastion_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.8639
+   ],
+   "cell": [
+    111,
+    220
+   ],
+   "cell_s": [
+    48,
+    96
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": true,
+   "ms": 150,
+   "part": "aura",
+   "skill": "tp_arrowbane_bastion",
+   "spawn": "loop"
+  },
+  "tp_arrowbane_bastion_deflect": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.768
+   ],
+   "cell": [
+    135,
+    188
+   ],
+   "cell_s": [
+    59,
+    82
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tp_arrowbane_bastion",
+   "spawn": "once"
+  },
+  "tp_bulwark_reflex_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.2297
+   ],
+   "cell": [
+    138,
+    111
+   ],
+   "cell_s": [
+    60,
+    48
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": true,
+   "ms": 140,
+   "part": "aura",
+   "skill": "tp_bulwark_reflex",
+   "spawn": "loop"
+  },
+  "tp_bulwark_reflex_block": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7682
+   ],
+   "cell": [
+    279,
+    226
+   ],
+   "cell_s": [
+    121,
+    99
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "tp_bulwark_reflex",
+   "spawn": "once"
+  },
+  "tp_hallowed_shelter_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.5
+   ],
+   "cell": [
+    108,
+    96
+   ],
+   "cell_s": [
+    47,
+    42
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "buff",
+   "skill": "tp_hallowed_shelter",
+   "spawn": "once"
+  },
+  "tp_mirrored_bulwark_reflect": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9737
+   ],
+   "cell": [
+    300,
+    171
+   ],
+   "cell_s": [
+    131,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "tp_mirrored_bulwark",
+   "spawn": "once"
+  },
+  "tp_mirrored_bulwark_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4259,
+    1.4182
+   ],
+   "cell": [
+    81,
+    82
+   ],
+   "cell_s": [
+    35,
+    36
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "tp_mirrored_bulwark",
+   "spawn": "once"
+  },
+  "tp_oathmenders_touch_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.929
+   ],
+   "cell": [
+    75,
+    254
+   ],
+   "cell_s": [
+    33,
+    110
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "tp_oathmenders_touch",
+   "spawn": "per_target"
+  },
+  "tp_oathmenders_touch_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.6667
+   ],
+   "cell": [
+    72,
+    72
+   ],
+   "cell_s": [
+    31,
+    31
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "tp_oathmenders_touch",
+   "spawn": "once"
+  },
+  "tp_orbiting_buckler_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.4583
+   ],
+   "cell": [
+    84,
+    72
+   ],
+   "cell_s": [
+    37,
+    31
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tp_orbiting_buckler",
+   "spawn": "per_target"
+  },
+  "tp_orbiting_buckler_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    1.0102
+   ],
+   "cell": [
+    156,
+    147
+   ],
+   "cell_s": [
+    68,
+    64
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "tp_orbiting_buckler",
+   "spawn": "once"
+  },
+  "tp_polearm_tempo_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.5
+   ],
+   "cell": [
+    93,
+    54
+   ],
+   "cell_s": [
+    40,
+    24
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "under",
+   "loop": true,
+   "ms": 90,
+   "part": "aura",
+   "skill": "tp_polearm_tempo",
+   "spawn": "loop"
+  },
+  "tp_polearm_tempo_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    2.2121
+   ],
+   "cell": [
+    186,
+    99
+   ],
+   "cell_s": [
+    81,
+    43
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "tp_polearm_tempo",
+   "spawn": "once"
+  },
+  "tp_radiant_crucible_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.5
+   ],
+   "cell": [
+    150,
+    90
+   ],
+   "cell_s": [
+    65,
+    39
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "templar",
+   "layer": "under",
+   "loop": true,
+   "ms": 140,
+   "part": "cast",
+   "skill": "tp_radiant_crucible",
+   "spawn": "loop"
+  },
+  "tp_radiant_crucible_pillars": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5,
+    0.907
+   ],
+   "cell": [
+    159,
+    194
+   ],
+   "cell_s": [
+    69,
+    84
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "zone",
+   "skill": "tp_radiant_crucible",
+   "spawn": "scatter"
+  },
+  "tp_radiant_crucible_self_burn": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9041
+   ],
+   "cell": [
+    132,
+    219
+   ],
+   "cell_s": [
+    57,
+    95
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "tp_radiant_crucible",
+   "spawn": "once"
+  },
+  "tp_rampart_slam_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.2333
+   ],
+   "cell": [
+    96,
+    90
+   ],
+   "cell_s": [
+    42,
+    39
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "tp_rampart_slam",
+   "spawn": "per_target"
+  },
+  "tp_rampart_slam_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.1235
+   ],
+   "cell": [
+    171,
+    122
+   ],
+   "cell_s": [
+    74,
+    53
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "tp_rampart_slam",
+   "spawn": "once"
+  },
+  "tp_repelling_guard_push": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.6195
+   ],
+   "cell": [
+    258,
+    170
+   ],
+   "cell_s": [
+    112,
+    74
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "tp_repelling_guard",
+   "spawn": "once"
+  },
+  "tp_twinbrand_sigil_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.8
+   ],
+   "cell": [
+    48,
+    60
+   ],
+   "cell_s": [
+    21,
+    26
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "tp_twinbrand_sigil",
+   "spawn": "per_target"
+  },
+  "tp_twinbrand_sigil_release": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5079,
+    1.3492
+   ],
+   "cell": [
+    94,
+    94
+   ],
+   "cell_s": [
+    41,
+    41
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "templar",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "tp_twinbrand_sigil",
+   "spawn": "once"
+  },
+  "tp_vigil_tether_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    2.0556
+   ],
+   "cell": [
+    51,
+    54
+   ],
+   "cell_s": [
+    22,
+    24
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "templar",
+   "layer": "over",
+   "loop": true,
+   "ms": 140,
+   "part": "cast",
+   "skill": "tp_vigil_tether",
+   "spawn": "loop"
+  },
+  "tp_vigil_tether_mark": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    4.9286
+   ],
+   "cell": [
+    42,
+    42
+   ],
+   "cell_s": [
+    18,
+    18
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "templar",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "buff",
+   "skill": "tp_vigil_tether",
+   "spawn": "loop"
+  },
+  "tp_vigil_tether_tether": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.1,
+    3.4762
+   ],
+   "cell": [
+    150,
+    32
+   ],
+   "cell_s": [
+    65,
+    14
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "templar",
+   "layer": "over",
+   "loop": true,
+   "ms": 110,
+   "part": "buff",
+   "skill": "tp_vigil_tether",
+   "spawn": "loop"
+  },
+  "vg_challengers_glare_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.3947,
+    2.1667
+   ],
+   "cell": [
+    57,
+    54
+   ],
+   "cell_s": [
+    25,
+    24
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "vg_challengers_glare",
+   "spawn": "per_target"
+  },
+  "vg_challengers_glare_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.1154
+   ],
+   "cell": [
+    213,
+    156
+   ],
+   "cell_s": [
+    93,
+    68
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "vg_challengers_glare",
+   "spawn": "once"
+  },
+  "vg_emberquake_buff": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.8947,
+    1.3881
+   ],
+   "cell": [
+    57,
+    100
+   ],
+   "cell_s": [
+    25,
+    44
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "buff",
+   "skill": "vg_emberquake",
+   "spawn": "loop"
+  },
+  "vg_emberquake_embers": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5091,
+    0.7049
+   ],
+   "cell": [
+    82,
+    92
+   ],
+   "cell_s": [
+    36,
+    40
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "vg_emberquake",
+   "spawn": "scatter"
+  },
+  "vg_emberquake_release": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.5021,
+    0.5839
+   ],
+   "cell": [
+    364,
+    224
+   ],
+   "cell_s": [
+    159,
+    97
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "vanguard",
+   "layer": "under",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "vg_emberquake",
+   "spawn": "once"
+  },
+  "vg_ironfall_strike_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.8532
+   ],
+   "cell": [
+    135,
+    164
+   ],
+   "cell_s": [
+    59,
+    71
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "vg_ironfall_strike",
+   "spawn": "per_target"
+  },
+  "vg_ironfall_strike_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.0556
+   ],
+   "cell": [
+    192,
+    162
+   ],
+   "cell_s": [
+    84,
+    71
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "vg_ironfall_strike",
+   "spawn": "once"
+  },
+  "vg_last_stand_fury_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.4875
+   ],
+   "cell": [
+    93,
+    120
+   ],
+   "cell_s": [
+    40,
+    52
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "aura",
+   "skill": "vg_last_stand_fury",
+   "spawn": "loop"
+  },
+  "vg_longhaft_lunge_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.1558
+   ],
+   "cell": [
+    141,
+    116
+   ],
+   "cell_s": [
+    61,
+    50
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "hit",
+   "skill": "vg_longhaft_lunge",
+   "spawn": "per_target"
+  },
+  "vg_longhaft_lunge_release": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.8514
+   ],
+   "cell": [
+    354,
+    222
+   ],
+   "cell_s": [
+    154,
+    97
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "vg_longhaft_lunge",
+   "spawn": "once"
+  },
+  "vg_unbowed_stance_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.525
+   ],
+   "cell": [
+    108,
+    60
+   ],
+   "cell_s": [
+    47,
+    26
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "under",
+   "loop": true,
+   "ms": 140,
+   "part": "aura",
+   "skill": "vg_unbowed_stance",
+   "spawn": "loop"
+  },
+  "vg_unbowed_stance_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.8889
+   ],
+   "cell": [
+    123,
+    202
+   ],
+   "cell_s": [
+    54,
+    88
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "vanguard",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "vg_unbowed_stance",
+   "spawn": "once"
+  },
+  "vo_clearwater_rite_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.526,
+    1.672
+   ],
+   "cell": [
+    116,
+    140
+   ],
+   "cell_s": [
+    50,
+    61
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "vo_clearwater_rite",
+   "spawn": "per_target"
+  },
+  "vo_dawnspark_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4881,
+    2.2738
+   ],
+   "cell": [
+    63,
+    63
+   ],
+   "cell_s": [
+    27,
+    27
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "cast",
+   "skill": "vo_dawnspark",
+   "spawn": "once"
+  },
+  "vo_dawnspark_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4925,
+    1.2388
+   ],
+   "cell": [
+    100,
+    100
+   ],
+   "cell_s": [
+    44,
+    44
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "vo_dawnspark",
+   "spawn": "per_target"
+  },
+  "vo_dawnspark_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.4935,
+    1.1429
+   ],
+   "cell": [
+    116,
+    116
+   ],
+   "cell_s": [
+    50,
+    50
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "proj",
+   "skill": "vo_dawnspark",
+   "spawn": "once"
+  },
+  "vo_kindleglow_touch_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4958,
+    0.4865
+   ],
+   "cell": [
+    89,
+    56
+   ],
+   "cell_s": [
+    39,
+    24
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "votary",
+   "layer": "under",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "vo_kindleglow_touch",
+   "spawn": "per_target"
+  },
+  "vo_kindleglow_touch_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4904,
+    0.9145
+   ],
+   "cell": [
+    78,
+    202
+   ],
+   "cell_s": [
+    34,
+    88
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "hit",
+   "skill": "vo_kindleglow_touch",
+   "spawn": "per_target"
+  },
+  "vo_leaden_shackle_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4964,
+    0.8997
+   ],
+   "cell": [
+    104,
+    262
+   ],
+   "cell_s": [
+    45,
+    114
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "hit",
+   "skill": "vo_leaden_shackle",
+   "spawn": "per_target"
+  },
+  "vo_pilgrims_leap_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4925,
+    0.9668
+   ],
+   "cell": [
+    100,
+    226
+   ],
+   "cell_s": [
+    44,
+    98
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 100,
+   "part": "release",
+   "skill": "vo_pilgrims_leap",
+   "spawn": "once"
+  },
+  "vo_quickstep_benison_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5025,
+    0.9713
+   ],
+   "cell": [
+    151,
+    130
+   ],
+   "cell_s": [
+    66,
+    57
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "buff",
+   "skill": "vo_quickstep_benison",
+   "spawn": "per_target"
+  },
+  "vo_quickstep_benison_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.4912,
+    2.6102
+   ],
+   "cell": [
+    86,
+    44
+   ],
+   "cell_s": [
+    37,
+    19
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "cast",
+   "skill": "vo_quickstep_benison",
+   "spawn": "once"
+  },
+  "vo_sanctum_gate_summon": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.4954,
+    0.9057
+   ],
+   "cell": [
+    82,
+    183
+   ],
+   "cell_s": [
+    36,
+    80
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "votary",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "summon",
+   "skill": "vo_sanctum_gate",
+   "spawn": "loop"
+  },
+  "vo_threefold_boon_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4949,
+    1.2222
+   ],
+   "cell": [
+    74,
+    176
+   ],
+   "cell_s": [
+    32,
+    76
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "buff",
+   "skill": "vo_threefold_boon",
+   "spawn": "per_target"
+  },
+  "vo_veil_of_gales_zone": {
+   "anchor": "ground",
+   "anchor_px": [
+    0.498,
+    0.7809
+   ],
+   "cell": [
+    187,
+    188
+   ],
+   "cell_s": [
+    81,
+    82
+   ],
+   "dirs": 1,
+   "frames": 8,
+   "job": "votary",
+   "layer": "over",
+   "loop": true,
+   "ms": 120,
+   "part": "zone",
+   "skill": "vo_veil_of_gales",
+   "spawn": "loop"
+  },
+  "vo_vesper_ward_buff": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4815,
+    8.4828
+   ],
+   "cell": [
+    40,
+    22
+   ],
+   "cell_s": [
+    18,
+    9
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 120,
+   "part": "buff",
+   "skill": "vo_vesper_ward",
+   "spawn": "per_target"
+  },
+  "vo_vesper_ward_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.497,
+    2.5821
+   ],
+   "cell": [
+    127,
+    100
+   ],
+   "cell_s": [
+    55,
+    44
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "votary",
+   "layer": "over",
+   "loop": false,
+   "ms": 110,
+   "part": "release",
+   "skill": "vo_vesper_ward",
+   "spawn": "once"
+  },
+  "wd_bladecatch_stance_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    1.0286
+   ],
+   "cell": [
+    156,
+    158
+   ],
+   "cell_s": [
+    68,
+    69
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "warden",
+   "layer": "over",
+   "loop": true,
+   "ms": 130,
+   "part": "aura",
+   "skill": "wd_bladecatch_stance",
+   "spawn": "loop"
+  },
+  "wd_bladecatch_stance_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4918,
+    1.3788
+   ],
+   "cell": [
+    92,
+    99
+   ],
+   "cell_s": [
+    40,
+    43
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_bladecatch_stance",
+   "spawn": "per_target"
+  },
+  "wd_breaker_lane_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.8125
+   ],
+   "cell": [
+    180,
+    168
+   ],
+   "cell_s": [
+    78,
+    73
+   ],
+   "dirs": 8,
+   "frames": 5,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_breaker_lane",
+   "spawn": "per_target"
+  },
+  "wd_breaker_lane_release": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.8023
+   ],
+   "cell": [
+    462,
+    258
+   ],
+   "cell_s": [
+    201,
+    112
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "wd_breaker_lane",
+   "spawn": "once"
+  },
+  "wd_closing_rush_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    0.7583
+   ],
+   "cell": [
+    162,
+    180
+   ],
+   "cell_s": [
+    71,
+    78
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_closing_rush",
+   "spawn": "per_target"
+  },
+  "wd_closing_rush_trail": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.7067
+   ],
+   "cell": [
+    273,
+    225
+   ],
+   "cell_s": [
+    119,
+    98
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "warden",
+   "layer": "under",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "wd_closing_rush",
+   "spawn": "once"
+  },
+  "wd_comet_lance_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.4638,
+    0.975
+   ],
+   "cell": [
+    104,
+    120
+   ],
+   "cell_s": [
+    45,
+    52
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_comet_lance",
+   "spawn": "per_target"
+  },
+  "wd_comet_lance_proj": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.9098
+   ],
+   "cell": [
+    183,
+    183
+   ],
+   "cell_s": [
+    80,
+    80
+   ],
+   "dirs": 8,
+   "frames": 8,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "proj",
+   "skill": "wd_comet_lance",
+   "spawn": "once"
+  },
+  "wd_crescent_reap_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9649
+   ],
+   "cell": [
+    138,
+    171
+   ],
+   "cell_s": [
+    60,
+    74
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "warden",
+   "layer": "under",
+   "loop": true,
+   "ms": 120,
+   "part": "cast",
+   "skill": "wd_crescent_reap",
+   "spawn": "loop"
+  },
+  "wd_crescent_reap_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.25
+   ],
+   "cell": [
+    84,
+    96
+   ],
+   "cell_s": [
+    37,
+    42
+   ],
+   "dirs": 1,
+   "frames": 5,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_crescent_reap",
+   "spawn": "per_target"
+  },
+  "wd_crescent_reap_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.7785
+   ],
+   "cell": [
+    390,
+    224
+   ],
+   "cell_s": [
+    170,
+    97
+   ],
+   "dirs": 8,
+   "frames": 7,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "wd_crescent_reap",
+   "spawn": "once"
+  },
+  "wd_gauging_lance_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.5,
+    1.5
+   ],
+   "cell": [
+    57,
+    72
+   ],
+   "cell_s": [
+    25,
+    31
+   ],
+   "dirs": 8,
+   "frames": 4,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_gauging_lance",
+   "spawn": "per_target"
+  },
+  "wd_gauging_lance_release": {
+   "anchor": "caster_to_target",
+   "anchor_px": [
+    0.5,
+    0.8828
+   ],
+   "cell": [
+    357,
+    218
+   ],
+   "cell_s": [
+    155,
+    95
+   ],
+   "dirs": 8,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 70,
+   "part": "release",
+   "skill": "wd_gauging_lance",
+   "spawn": "once"
+  },
+  "wd_greatblade_tempo_aura": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5476,
+    1.3973
+   ],
+   "cell": [
+    126,
+    110
+   ],
+   "cell_s": [
+    55,
+    48
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": true,
+   "ms": 100,
+   "part": "aura",
+   "skill": "wd_greatblade_tempo",
+   "spawn": "loop"
+  },
+  "wd_greatblade_tempo_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5588,
+    0.8994
+   ],
+   "cell": [
+    102,
+    238
+   ],
+   "cell_s": [
+    44,
+    104
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 90,
+   "part": "release",
+   "skill": "wd_greatblade_tempo",
+   "spawn": "once"
+  },
+  "wd_tumbling_ruin_cast": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5067,
+    0.5349
+   ],
+   "cell": [
+    112,
+    64
+   ],
+   "cell_s": [
+    49,
+    28
+   ],
+   "dirs": 1,
+   "frames": 4,
+   "job": "warden",
+   "layer": "under",
+   "loop": true,
+   "ms": 120,
+   "part": "cast",
+   "skill": "wd_tumbling_ruin",
+   "spawn": "loop"
+  },
+  "wd_tumbling_ruin_hit": {
+   "anchor": "target",
+   "anchor_px": [
+    0.3784,
+    0.9487
+   ],
+   "cell": [
+    111,
+    117
+   ],
+   "cell_s": [
+    48,
+    51
+   ],
+   "dirs": 1,
+   "frames": 6,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "hit",
+   "skill": "wd_tumbling_ruin",
+   "spawn": "per_target"
+  },
+  "wd_tumbling_ruin_release": {
+   "anchor": "caster",
+   "anchor_px": [
+    0.5,
+    0.9474
+   ],
+   "cell": [
+    207,
+    114
+   ],
+   "cell_s": [
+    90,
+    50
+   ],
+   "dirs": 1,
+   "frames": 7,
+   "job": "warden",
+   "layer": "over",
+   "loop": false,
+   "ms": 80,
+   "part": "release",
+   "skill": "wd_tumbling_ruin",
+   "spawn": "once"
+  }
+ },
+ "note": "One sheet per effect: {fx_id}.png (concept, 0.75 px/unit) and {fx_id}_s.png (sprite size). Rows: 1 row, or 8 rows S,SW,W,NW,N,NE,E,SE for dirs=8; columns = frames. anchor_px = anchor point (on the ground) in cell fractions: put it on the caster/target feet or the ground cell centre. layer over/under the body sprite. spawn: once, per_target (one per hit target), scatter (several at random cells of the area), loop (while the buff/zone lasts).",
+ "units": {
+  "cell_units": 80.0,
+  "ground_depth_scale": 0.5,
+  "px_per_unit": 0.75,
+  "px_per_unit_s": 0.32653
+ }
+}

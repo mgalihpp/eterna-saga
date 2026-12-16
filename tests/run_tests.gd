@@ -5,7 +5,8 @@ extends SceneTree
 
 const SCENE := "res://scenes/test/movement_test.tscn"
 const GRASSLAND := "res://scenes/test/grassland_test.tscn"
-const PS := "vg_power_strike"
+## Ironfall Strike (Vanguard) took the place of the old Power Strike.
+const PS := "vg_ironfall_strike"
 const TEST_SAVE := "user://test_save.json"
 
 var _fails := 0
@@ -41,6 +42,17 @@ func _run() -> void:
 	await _test_element_damage()
 	await _test_element_data()
 	await _test_ember_strike()
+	_test_skill_data()
+	_test_player_assets()
+	_test_aoe_cells()
+	await _test_job_change()
+	await _test_learn_rules()
+	await _test_skill_rules()
+	await _test_skill_damage()
+	await _test_skill_targeting()
+	await _test_fx_nodes()
+	await _test_hud_skills()
+	await _test_save_job_and_migration()
 	await _test_liora_placement()
 	await _test_liora_talk()
 	_test_liora_quest()
@@ -86,26 +98,32 @@ func _test_data_files() -> void:
 	check(typeof(hog.hp) == TYPE_INT and hog.atk == [11, 15] and hog.drops[0] == ["snarlhog_tusk", 50.0, 1], "monsters.json: ints and drops parsed")
 	var jelloo := MonsterDB.get_monster("jelloo")
 	check(not jelloo.aggressive and jelloo.leash == 0, "monsters.json: missing aggro fields default to passive")
-	check(SkillDB.get_skill(PS).max_level == 5 and SkillDB.at_level(PS, 3).sp == 11, "skills.json: power strike lv3 = 11 SP")
+	check(SkillDB.get_skill(PS).max_level == 10 and SkillDB.at_level(PS, 3).sp == 8 and SkillDB.at_level(PS, 6).sp == 15, "skills: Ironfall Strike lv3 = 8 SP, lv6 = 15 SP")
 
 
 func _test_job_and_skills() -> void:
-	check(player.job_level == 1 and player.skill_points == 0, "fresh player is job 1 with 0 skill points")
-	check(player.skill_cast(PS).is_empty(), "power strike is not learned at start")
+	check(player.job == "fledgling" and player.job_level == 1 and player.skill_points == 0, "fresh player is a Fledgling at job 1 with 0 skill points")
+	check(player.skill_cast(PS).is_empty(), "Ironfall Strike is not learned at start")
 	check(not player.learn_skill(PS), "cannot learn a skill without a skill point")
 	player.gain_exp(0, player.job_exp_to_next())
 	check(player.job_level == 2 and player.skill_points == 1, "job level up gives 1 skill point")
-	check(player.learn_skill(PS), "learn power strike with the point")
+	check(not player.learn_skill(PS) and player.skill_points == 1, "a Fledgling cannot learn a Vanguard skill")
+	player.job = "vanguard"  # The job change itself is tested in _test_job_change.
+	check(player.learn_skill(PS), "learn Ironfall Strike with the point")
 	var cast := player.skill_cast(PS)
-	check(cast.level == 1 and cast.sp == 8 and cast.atk_pct == 130, "power strike lv1 = 8 SP, 130%")
+	check(cast.level == 1 and cast.sp == 8 and cast.power == 130, "Ironfall Strike lv1 = 8 SP, 130%")
 	player.gain_exp(0, 100000)
 	check(player.job_level == Player.JOB_MAX_LEVEL and player.job_exp == 0, "job exp stops at job max")
 	check(player.skill_points == Player.JOB_MAX_LEVEL - 2, "one skill point per job level")
 	for i in 4:
 		player.learn_skill(PS)
-	check(player.skill_level(PS) == 5 and not player.learn_skill(PS), "power strike caps at lv5")
 	cast = player.skill_cast(PS)
-	check(cast.sp == 14 and cast.atk_pct == 250, "power strike lv5 = 14 SP, 250%")
+	check(player.skill_level(PS) == 5 and cast.sp == 8 and cast.power == 250, "Ironfall Strike lv5 = 8 SP, 250%")
+	for i in 4:
+		player.learn_skill(PS)
+	cast = player.skill_cast(PS)
+	check(player.skill_level(PS) == 9 and player.skill_points == 0 and not player.learn_skill(PS), "points run out at lv9")
+	check(cast.sp == 15 and cast.power == 370, "Ironfall Strike lv9 = 15 SP, 370%")
 
 
 func _test_death_penalty() -> void:
@@ -167,6 +185,7 @@ func _test_save_roundtrip() -> void:
 	player.stats["str"] = 20
 	player.stat_points = 5
 	player.skill_points = 1
+	player.job = "vanguard"
 	player.skill_levels[PS] = 2
 	player.inventory.clear()
 	player.inventory.add("jelloo_gel", 3)
@@ -189,12 +208,14 @@ func _test_save_roundtrip() -> void:
 func _test_save_rejects_bad_data() -> void:
 	var f := FileAccess.open(TEST_SAVE, FileAccess.WRITE)
 	f.store_string(JSON.stringify({"version": 1, "level": 3, "stats": {"str": 500},
+		"job": "vanguard", "skill_points": 1,
 		"skills": {"no_such_skill": 3, PS: 99}, "inventory": {"no_such_item": 2, "blue_potion": 4},
 		"cell": [12, 5]}))
 	f.close()
 	await _new_map()
 	check(player.level == 3 and player.stat("str") == Player.MAX_STAT, "load clamps stats to the cap")
-	check(player.skill_levels == {PS: 5}, "load drops unknown skills and clamps skill level")
+	check(player.skill_levels == {PS: 10}, "load drops unknown skills and clamps skill level")
+	check(player.skill_points == 4, "load refunds the points of the unknown skill (1 + 3)")
 	check(player.inventory.items == {"blue_potion": 4}, "load drops unknown items")
 	check(player.cell == MovementMap.START_CELL, "blocked saved position falls back to spawn")
 	f = FileAccess.open(TEST_SAVE, FileAccess.WRITE)
@@ -541,7 +562,8 @@ func _test_mossback_skills() -> void:
 	player.hp = player.max_hp
 
 
-const EMBER := "vg_ember_strike"
+## Cinder Lance (Arcanist, fire) is the elemental skill now; the data says "fire", the game says "ember".
+const EMBER := "ar_cinder_lance"
 
 
 ## Element table: exact factors, the level step, neutral and same-element hits.
@@ -618,22 +640,462 @@ func _test_element_data() -> void:
 	check(player.atk_element == ElementDB.NEUTRAL, "player: back to neutral with the starting blade")
 
 
-## Ember Strike is an elemental skill: element and numbers come from skills.json.
+## Cinder Lance is an elemental skill: element and numbers come from skills_all.json.
 func _test_ember_strike() -> void:
 	_delete_save()
 	await _new_map(GRASSLAND)
-	check(SkillDB.has_skill(EMBER) and SkillDB.get_skill(EMBER).element == "ember", "skill data: Ember Strike is an ember skill")
-	check(SkillDB.get_skill(PS).element == "", "skill data: Power Strike uses the weapon element")
+	check(SkillDB.has_skill(EMBER) and SkillDB.element_id(SkillDB.get_skill(EMBER).element) == "ember", "skill data: fire maps to the ember element")
+	check(SkillDB.at_level(PS, 1).element == "", "skill data: Ironfall Strike (element weapon) uses the weapon element")
+	check(SkillDB.element_id("water") == "arus" and SkillDB.element_id("wind") == "angin" and SkillDB.element_id("earth") == "batu" and SkillDB.element_id("poison") == "spora", "skill data: water/wind/earth/poison map to arus/angin/batu/spora")
+	check(SkillDB.element_id("neutral") == "netral" and SkillDB.element_id("holy") == "netral" and SkillDB.element_id("ghost") == "netral" and SkillDB.element_id(null) == "", "skill data: neutral, holy, ghost are neutral; null is the weapon's")
+	player.job = "arcanist"
 	player.gain_exp(0, player.job_exp_to_next())
-	check(player.learn_skill(EMBER), "learn Ember Strike with a skill point")
+	check(player.learn_skill(EMBER), "learn Cinder Lance with a skill point")
 	var cast := player.skill_cast(EMBER)
-	check(cast.element == "ember" and cast.sp == 7 and cast.atk_pct == 120, "Ember Strike lv1: 7 SP, 120%, ember")
+	check(cast.element == "ember" and cast.sp == 6 and cast.power == 30 and cast.hits == 1, "Cinder Lance lv1: 6 SP, 30% x1 hit, ember")
 	var m := _spawn("grubby", Vector2i(10, 10))
 	m.def_element = "spora"
 	m.def_element_level = 1
 	player.atk_element = ElementDB.NEUTRAL
 	check(Combat.elemental_damage(player, m, 24, cast.element) == 33, "Ember Strike on spora: 24 x1.4 = 33")
 	check(Combat.elemental_damage(player, m, 24, "") == 24, "a neutral player's plain skill keeps 24")
+
+
+# --- job sheets and the 237-skill system ----------------------------------------
+
+## skills_all.json / index.json / fx.json / decals as a whole: counts, links and classification.
+func _test_skill_data() -> void:
+	var ids := SkillDB.all_ids()
+	check(ids.size() == 237, "skills: 237 skills loaded (%d)" % ids.size())
+	check(SkillDB.job_ids().size() == 19 and SkillDB.job_ids()[0] == "fledgling", "skills: 19 jobs, Fledgling first")
+	check(SkillDB.job_chain("warden") == (["fledgling", "vanguard", "warden"] as Array[String]), "skills: warden grew out of fledgling > vanguard")
+	check(SkillDB.children_of("fledgling").size() == 6, "skills: Fledgling has 6 first jobs")
+	var handlers := {}
+	var bad_links := []
+	var bad_elem := []
+	var bad_level := []
+	for id: String in ids:
+		var s := SkillDB.get_skill(id)
+		handlers[s.handler] = true
+		if not SkillDB.has_job(s.job):
+			bad_links.append(id)
+		for q: Dictionary in s.requires + s.requires_any:
+			if not SkillDB.has_skill(q.skill) or q.level > SkillDB.get_skill(q.skill).max_level:
+				bad_links.append(id + "->" + q.skill)
+		if s.element != null and not SkillDB.ELEMENT_MAP.has(str(s.element)):
+			bad_elem.append(id)
+		var mapped := SkillDB.element_id(s.element)
+		if mapped != "" and not ElementDB.has(mapped):
+			bad_elem.append(id)
+		for lv in range(1, s.max_level + 1):
+			var c := SkillDB.at_level(id, lv)
+			if c.sp < 0 or c.hits < 1 or c.cast_ms < 0.0 or c.delay_ms < 0.0:
+				bad_level.append("%s lv%d" % [id, lv])
+	check(bad_links.is_empty(), "skills: every job and prerequisite exists %s" % [bad_links])
+	check(bad_elem.is_empty(), "skills: every element maps to a real ElementDB id %s" % [bad_elem])
+	check(bad_level.is_empty(), "skills: at_level works at every level of every skill %s" % [bad_level])
+	# Every handler in the data is either implemented, passive or on the unsupported list.
+	var listed := {}
+	for h in SkillCaster.IMPLEMENTED + SkillCaster.PASSIVE + SkillCaster.UNSUPPORTED:
+		listed[h] = listed.get(h, 0) + 1
+	var unclassified := []
+	for h: String in handlers:
+		if not listed.has(h):
+			unclassified.append(h)
+	var dead_names := []
+	var twice := []
+	for h: String in listed:
+		if not handlers.has(h):
+			dead_names.append(h)
+		if listed[h] > 1:
+			twice.append(h)
+	check(unclassified.is_empty(), "skills: every handler is classified %s" % [unclassified])
+	check(dead_names.is_empty() and twice.is_empty(), "skills: no handler listed twice or listed but unused %s %s" % [dead_names, twice])
+	check(SkillCaster.support_of("magic_hit") == "active" and SkillCaster.support_of("passive_stat") == "passive" and SkillCaster.support_of("trap") == "unsupported", "skills: support_of tells active, passive and unsupported apart")
+	# Effects and decals: every skill points at sheets that exist and have the size fx.json says.
+	check(SkillFx.all_ids().size() == 330, "fx: 330 effects in fx.json (%d)" % SkillFx.all_ids().size())
+	var missing := []
+	var wrong_size := []
+	for id: String in ids:
+		var s := SkillDB.get_skill(id)
+		for f: Dictionary in s.anim.fx:
+			if not SkillFx.has_fx(f.id):
+				missing.append(f.id)
+		var decal: Variant = s.anim.get("decal")
+		if decal is Dictionary and not ResourceLoader.exists("res://assets/skills/decals/%s_%s.png" % [decal.shape, decal.style]):
+			missing.append("decal " + str(decal.shape))
+	for fid: String in SkillFx.all_ids():
+		var m := SkillFx.meta(fid)
+		var tex := load(SkillFx.DIR + fid + ".png") as Texture2D
+		if tex == null:
+			missing.append(fid + ".png")
+			continue
+		var want := Vector2i(int(m.cell[0]) * int(m.frames), int(m.cell[1]) * int(m.dirs))
+		if Vector2i(tex.get_size()) != want:
+			wrong_size.append(fid)
+	check(missing.is_empty(), "fx: every effect and decal a skill names exists %s" % [missing.slice(0, 5)])
+	check(wrong_size.is_empty(), "fx: every sheet is frames x dirs cells of the size in fx.json %s" % [wrong_size.slice(0, 5)])
+	var decal_files := 0
+	for f in DirAccess.get_files_at("res://assets/skills/decals"):
+		if f.ends_with(".png"):
+			decal_files += 1
+	check(decal_files == 24, "decals: 24 textures (%d)" % decal_files)
+
+
+## The job sheets: all 19 jobs x 2 genders x 4 animations load and match the cell sizes of frames.json.
+func _test_player_assets() -> void:
+	var frames := DataFile.read("res://assets/sprites/player/frames.json")
+	var anims: Dictionary = frames.anims
+	var bad := []
+	var n := 0
+	for job in SkillDB.job_ids():
+		for g in ["m", "f"]:
+			for anim: String in Player.ANIMS:
+				var tex := load(Player.SPRITE_PATH % [job, job, g, anim]) as Texture2D
+				n += 1
+				var a: Dictionary = Player.ANIMS[anim]
+				if tex == null or Vector2(tex.get_size()) != Vector2(a.cell.x * a.frames, a.cell.y * 8):
+					bad.append("%s_%s_%s" % [job, g, anim])
+	check(n == 152 and bad.is_empty(), "sprites: all %d job sheets load at frames x 8 rows of the cell size %s" % [n, bad.slice(0, 5)])
+	var same := true
+	for anim: String in Player.ANIMS:
+		var a: Dictionary = Player.ANIMS[anim]
+		var f: Dictionary = anims[anim]
+		same = same and a.frames == f.frames and a.ms == f.ms and a.cell == Vector2(f.cell_s[0], f.cell_s[1]) and a.loop == f.loop
+	check(same, "sprites: Player.ANIMS matches frames.json (frames, ms, sprite cell, loop)")
+
+
+func _test_aoe_cells() -> void:
+	var c := Vector2i(10, 10)
+	var sq := SkillCaster.aoe_cells({"shape": "square", "size": 5}, c, c, Vector2i(1, 0))
+	check(sq.size() == 25 and c + Vector2i(2, 2) in sq and not c + Vector2i(3, 0) in sq, "aoe: square 5 is 5x5 around the center")
+	var ci := SkillCaster.aoe_cells({"shape": "circle", "size": 7}, c, c, Vector2i(1, 0))
+	check(c + Vector2i(3, 0) in ci and not c + Vector2i(4, 0) in ci and not c + Vector2i(3, 3) in ci, "aoe: circle 7 reaches 3 tiles straight, not the corner")
+	var ln := SkillCaster.aoe_cells({"shape": "line", "size": 4}, c, c, Vector2i(1, 0))
+	check(ln == ([c + Vector2i(1, 0), c + Vector2i(2, 0), c + Vector2i(3, 0), c + Vector2i(4, 0)] as Array[Vector2i]), "aoe: line 4 runs 4 tiles from the caster")
+	var cone := SkillCaster.aoe_cells({"shape": "cone", "size": 2}, c, c, Vector2i(1, 0))
+	check(not c in cone and c + Vector2i(1, 0) in cone and c + Vector2i(2, 0) in cone and not c + Vector2i(-1, 0) in cone, "aoe: cone 2 opens in front of the caster only")
+	var cross := SkillCaster.aoe_cells({"shape": "cross", "size": 5}, c, c, Vector2i(1, 0))
+	check(cross.size() == 9 and c + Vector2i(0, -2) in cross and not c + Vector2i(1, 1) in cross, "aoe: cross 5 is a plus with arms of 2")
+
+
+func _test_job_change() -> void:
+	_delete_save()
+	await _new_map()
+	check(not player.change_job("vanguard"), "job change: refused at job level 1")
+	player.job_level = Player.JOB_MAX_LEVEL
+	check(not player.change_job("vanguard") and player.job == "fledgling", "job change: refused without Basic Training 9")
+	player.skill_levels[SkillDB.BASIC_TRAINING] = 9
+	check(player.change_job_blocker("warden") != "" and player.change_job_blocker("nonsense") != "", "job change: only a direct child job is allowed")
+	check(player.change_job("vanguard"), "job change: Fledgling to Vanguard with job 10 and Basic Training 9")
+	check(player.job == "vanguard" and player.job_level == 1 and player.job_exp == 0, "job change: new job starts at job level 1")
+	check(player._sheets["idle"].resource_path.ends_with("/vanguard/vanguard_m_idle.png"), "job change: the Vanguard sprite sheets are loaded")
+	check(player.change_job_blocker("warden") != "", "job change: Warden needs job level 10 as a Vanguard")
+	player.job_level = Player.JOB_MAX_LEVEL
+	check(player.change_job("warden") and player.job == "warden", "job change: Vanguard to Warden (no Basic Training gate after the first job)")
+
+
+func _test_learn_rules() -> void:
+	_delete_save()
+	await _new_map()
+	player.job = "vanguard"
+	player.skill_points = 30
+	check(player.learn_blocker("vg_unbowed_stance").contains("Challenger"), "learn: Unbowed Stance needs Challenger's Glare first")
+	for i in 5:
+		player.learn_skill("vg_challengers_glare")
+	check(player.learn_skill("vg_unbowed_stance"), "learn: Unbowed Stance after Challenger's Glare Lv 5")
+	check(player.learn_blocker("ar_cinder_lance") != "", "learn: an Arcanist skill is blocked for a Vanguard")
+	check(player.learn_blocker("fl_basic_training") == "", "learn: the first job's skills stay learnable")
+	player.job = "troubadour"
+	player.skill_levels["tb_echo_refrain"] = 1
+	check(player.learn_blocker("tb_twinflame_overture") != "", "learn: either-or prerequisite blocks with neither training")
+	player.skill_levels["tb_whirlstep_training"] = 10
+	check(player.learn_blocker("tb_twinflame_overture") == "", "learn: either-or prerequisite passes with one of them")
+	# Passive mastery: Blade Discipline adds flat ATK only with a sword_1h or dagger.
+	player.job = "vanguard"
+	player.skill_levels.clear()
+	player.recalc()
+	var base_max := player.atk_max
+	player.skill_levels["vg_blade_discipline"] = 2
+	player.recalc()
+	check(player.atk_max == base_max + 8 and player.atk_min >= 8, "passive: Blade Discipline Lv2 adds 8 ATK with a dagger")
+	player.equip_weapon("spear")
+	player.recalc()
+	check(player.atk_max == base_max, "passive: no bonus with a spear")
+	check(not player.equip_weapon("laser") and player.weapon_type == "spear", "weapon: an unknown weapon type is refused")
+
+
+## Weapon rules, gear, SP, cast time, cooldown and global delay, all through the real caster.
+func _test_skill_rules() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	player.job = "vanguard"
+	player.skill_levels["vg_longhaft_lunge"] = 1
+	player.sp = player.max_sp
+	check(player.caster.blocker("vg_longhaft_lunge").contains("spear"), "rules: a spear skill refuses a dagger")
+	player.equip_weapon("spear")
+	check(player.caster.blocker("vg_longhaft_lunge") == "", "rules: the same skill is fine with a spear")
+	player.job = "prowler"
+	player.skill_levels["pw_viper_kiss"] = 1
+	player.equip_weapon("bow")
+	check(player.caster.blocker("pw_viper_kiss").contains("tidak bisa"), "rules: weapon_forbid blocks Viper Kiss with a bow")
+	player.equip_weapon("dagger")
+	check(player.caster.blocker("pw_viper_kiss") == "", "rules: Viper Kiss is fine with a dagger")
+	player.job = "templar"
+	player.skill_levels["tp_rampart_slam"] = 1
+	check(player.caster.blocker("tp_rampart_slam").contains("shield"), "rules: gear_req blocks Rampart Slam without a shield")
+	player.set_gear("shield", true)
+	check(player.caster.blocker("tp_rampart_slam") == "", "rules: Rampart Slam is fine with a shield")
+	player.set_gear("shield", false)
+	check(not player.has_gear("shield"), "rules: gear comes off")
+	check(player.caster.blocker("vg_blade_discipline").contains("belum dipelajari") and player.caster.blocker("fl_basic_training") != "", "rules: unlearned and passive skills cannot be cast")
+	player.skill_levels["vg_unbowed_stance"] = 1
+	var sp_before := player.sp
+	check(player.caster.blocker("vg_unbowed_stance").contains("belum didukung") and not player.caster.begin("vg_unbowed_stance") and player.sp == sp_before, "rules: an unsupported handler refuses and costs nothing")
+	player.set_gear("shield", true)
+	player.sp = 0
+	check(player.caster.blocker("tp_rampart_slam").contains("SP"), "rules: no SP, no cast")
+	player.set_gear("shield", false)
+	# Cast time, SP paid at the end, cooldown and global delay: Needlewind Pierce (cast 600, cd 3000).
+	const NW := "st_needlewind_pierce"
+	player.job = "strider"
+	player.skill_levels[NW] = 1
+	player.equip_weapon("bow")
+	player.set_gear("arrows", true)
+	var m := _spawn("grubby", player.cell + Vector2i(3, 0))
+	m.hp = 9999
+	m.aggressive = false
+	player.sp = player.max_sp
+	var cost: int = SkillDB.at_level(NW, 1).sp
+	var sp0 := player.sp
+	check(player.caster.begin(NW, m) and player.caster.is_casting(), "cast: Needlewind Pierce starts a cast")
+	check(player.sp == sp0 and player.caster.blocker(NW).contains("merapal"), "cast: SP is not paid while casting, no second cast")
+	var total: float = player.caster.casting.total_ms
+	check(is_equal_approx(total, 600.0 * (1.0 - player.stat("dex") / 150.0)), "cast: DEX shortens the cast (%.0f ms)" % total)
+	check(await _wait_until(func() -> bool: return not player.caster.is_casting(), 3.0), "cast: the cast ends")
+	check(player.sp == sp0 - cost, "cast: SP is paid when it ends (-%d)" % cost)
+	check(player.caster.cooldown_left(NW) > 2500.0 and player.caster.global_ms > 0.0, "cast: cooldown and global delay start")
+	player.sp = player.max_sp
+	check(player.caster.blocker(NW).contains("delay"), "global delay: no skill during it")
+	check(await _wait_until(func() -> bool: return player.caster.global_ms <= 0.0, 3.0), "global delay: it ends")
+	check(player.caster.blocker(NW).contains("cooldown"), "cooldown: the skill's own cooldown outlasts the global delay")
+	player.caster.cooldowns.clear()
+	check(player.caster.blocker(NW) == "", "cooldown: usable again once it is over")
+	# Interrupts: walking away or a hit cancels a cast, nothing is paid.
+	_delete_save()
+	await _new_map(GRASSLAND)
+	player.job = "arcanist"
+	player.skill_levels[EMBER] = 1
+	player.sp = player.max_sp
+	var foe := _spawn("grubby", player.cell + Vector2i(3, 0))
+	foe.aggressive = false
+	var sp1 := player.sp
+	check(player.caster.begin(EMBER, foe) and player.caster.is_casting(), "interrupt: Cinder Lance starts casting")
+	player.move_to(player.cell + Vector2i(0, 1))
+	check(not player.caster.is_casting() and player.sp == sp1, "interrupt: walking away cancels the cast for free")
+	check(player.caster.begin(EMBER, foe), "interrupt: it can start again")
+	player.take_hit(foe, 1, false, false)
+	check(not player.caster.is_casting() and player.sp == sp1, "interrupt: a hit cancels the cast for free")
+	player.stats["dex"] = 99
+	player.caster.begin(EMBER, foe)
+	check(is_equal_approx(float(player.caster.casting.total_ms), 400.0 * (1.0 - 99.0 / 150.0)), "cast: DEX 99 cuts a 400 ms cast to 136 ms")
+	player.caster.cancel()
+
+
+func _test_skill_damage() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	player.job = "arcanist"
+	player.max_sp = 200  # The level 1 pool is too small for a 25 SP skill.
+	player.sp = player.max_sp
+	# Magic with an area: Ember Comet hits everything within 2 tiles of the target and nothing farther.
+	player.skill_levels["ar_ember_comet"] = 1
+	var a := _spawn("grubby", Vector2i(10, 10))
+	var b := _spawn("grubby", Vector2i(11, 12))
+	var far := _spawn("grubby", Vector2i(15, 10))
+	for u in [a, b, far]:
+		u.hp = 500
+		u.aggressive = false
+	player.teleport_to(Vector2i(8, 10))
+	var sp0 := player.sp
+	check(player.caster.begin("ar_ember_comet", a), "damage: Ember Comet starts")
+	var warn_seen := false
+	for d in map.decals.get_children():
+		warn_seen = warn_seen or (d is SkillDecal and d.style == "warn")
+	check(warn_seen, "damage: the warning decal shows while it casts")
+	await _wait_until(func() -> bool: return not player.caster.is_casting(), 3.0)
+	check(a.hp < 500 and b.hp < 500 and far.hp == 500, "damage: the 5x5 blast hit the two near monsters, not the far one (%d %d %d)" % [a.hp, b.hp, far.hp])
+	check(player.sp == sp0 - 25, "damage: Ember Comet cost 25 SP")
+	await process_frame
+	var warn_left := false
+	for d in map.decals.get_children():
+		warn_left = warn_left or (d is SkillDecal and not d.is_queued_for_deletion())
+	check(not warn_left, "damage: the warning decal is gone after the cast")
+	var fx_count := 0
+	for u in map.units.get_children():
+		if u is SkillFx:
+			fx_count += 1
+	check(fx_count > 0, "damage: effect sprites played (%d)" % fx_count)
+	# Multi-hit: Cinder Lance Lv3 hits 3 times.
+	_delete_save()
+	await _new_map(GRASSLAND)
+	player.job = "arcanist"
+	player.sp = player.max_sp
+	player.skill_levels[EMBER] = 3
+	var m := _spawn("grubby", Vector2i(8, 8))
+	m.hp = 500
+	m.aggressive = false
+	var hits := [0]
+	m.hp_changed.connect(func(_u: Unit) -> void: hits[0] += 1)
+	player.caster.begin(EMBER, m)
+	await _wait_until(func() -> bool: return hits[0] >= 3, 4.0)
+	check(hits[0] == 3 and m.hp < 500, "damage: Cinder Lance Lv3 lands 3 hits (%d)" % hits[0])
+	# Physical: Ironfall Strike, retried a few times because a physical hit can miss.
+	player.job = "vanguard"
+	player.skill_levels[PS] = 1
+	player.hit = 999
+	m.flee = 0
+	m.hp = 500
+	var landed := false
+	for i in 6:
+		player.caster.global_ms = 0.0
+		player.caster.cooldowns.clear()
+		player.sp = player.max_sp
+		player.caster.begin(PS, m)
+		await process_frame
+		if m.hp < 500:
+			landed = true
+			break
+	check(landed, "damage: Ironfall Strike hurts an adjacent monster")
+	# Heal on self.
+	player.job = "fledgling"
+	player.skill_levels["fl_field_dressing"] = 1
+	player.caster.global_ms = 0.0
+	player.hp = 10
+	player.sp = player.max_sp
+	var sp1 := player.sp
+	check(player.caster.begin("fl_field_dressing") and player.hp == 18 and player.sp == sp1 - 3, "heal: Field Dressing heals 8 HP for 3 SP at once")
+
+
+## Targeting by skill type through the map: self at once, enemy needs a target, ground needs a click.
+func _test_skill_targeting() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	player.job = "vanguard"
+	player.skill_levels[PS] = 1
+	player.skill_levels["fl_field_dressing"] = 1
+	player.skill_levels["vg_unbowed_stance"] = 1
+	player.max_sp = 200
+	player.sp = player.max_sp
+	player.hp = 10
+	map.request_skill("fl_field_dressing")
+	check(player.hp > 10 and not map.skill_targeting, "targeting: a self skill casts at once")
+	player.caster.global_ms = 0.0
+	map.request_skill(PS)
+	check(map.skill_targeting and map.pending_skill().id == PS, "targeting: an enemy skill without a target waits for a click")
+	map.skill_targeting = false
+	var m := _spawn("grubby", player.cell + Vector2i(1, 0))
+	m.aggressive = false
+	player.attack(m)
+	map.request_skill(PS)
+	check(not map.skill_targeting and player.queued_skill.get("id", "") == PS, "targeting: with a target it queues at once")
+	player.queued_skill = {}
+	player.target = null
+	player.job = "arcanist"
+	player.skill_levels["ar_squall_crown"] = 1
+	map.request_skill("ar_squall_crown")
+	check(map.skill_targeting and map.pending_skill().target == "ground", "targeting: a ground skill waits for a ground click")
+	var spot := player.cell + Vector2i(2, 0)
+	check(player.use_skill(map.pending_skill(), spot) and player.queued_skill.cell == spot, "targeting: a ground click queues the skill on that cell")
+	map.skill_targeting = false
+	await _wait_until(func() -> bool: return player.queued_skill.is_empty(), 6.0)
+	check(player.queued_skill.is_empty() and (player.caster.is_casting() or player.caster.global_ms > 0.0), "targeting: the player walked into range and cast it")
+	player.caster.cancel()
+	var sp := player.sp
+	map.request_skill("vg_unbowed_stance")
+	check(player.sp == sp and not player.caster.is_casting(), "targeting: an unsupported skill does nothing")
+
+
+func _test_fx_nodes() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	var fx := map.add_skill_fx("vg_ironfall_strike_release", player.position, 3)
+	check(fx.get_parent() == map.units and fx.facing == 3 and fx.z_index == 1, "fx node: placed with the facing row, over the body")
+	check(SkillFx.meta("vg_ironfall_strike_release").dirs == 8 and SkillFx.facing_of(Vector2.DOWN) == 0 and SkillFx.facing_of(Vector2.LEFT) == 2 and SkillFx.facing_of(Vector2.UP) == 4, "fx node: 8-direction rows follow S, SW, W, NW, N")
+	var under := map.add_skill_fx("ar_cinder_lance_sigil", player.position, 0, 0.3)
+	check(under.z_index == -1 and under._info.loop, "fx node: a looping effect on the under layer")
+	var from := player.position
+	var to := player.position + Vector2(200, 100)
+	var proj := map.add_skill_fx("ar_ember_comet_ball", from, 0, 0.0, to)
+	check(proj.flies and proj.facing == SkillFx.facing_of(to - from), "fx node: a projectile faces the way it flies")
+	var ms := SkillFx.play_ms("vg_ironfall_strike_release")
+	# Holders, not captures: a lambda that captured a node errors once the node is freed.
+	var gone := func(h: Array) -> bool: return not is_instance_valid(h[0]) or h[0].is_queued_for_deletion()
+	var fx_h := [fx]
+	var under_h := [under]
+	var proj_h := [proj]
+	await _wait_until(gone.bind(fx_h), ms / 1000.0 + 1.0)
+	check(gone.call(fx_h), "fx node: a one-shot effect frees itself after %.0f ms" % ms)
+	check(await _wait_until(gone.bind(under_h), 2.0), "fx node: a looping effect ends after its life time")
+	await _wait_until(gone.bind(proj_h), 3.0)
+	check(gone.call(proj_h), "fx node: the projectile ends at its target")
+	# Decals.
+	var cone := map.add_skill_decal({"shape": "cone", "size": 3, "color": "#ff7a1a", "style": "warn"}, player.position, Vector2.DOWN, 0.3)
+	var zone := map.add_skill_decal({"shape": "circle", "size": 3, "color": "#9fe8ff", "style": "zone"}, player.position, Vector2.DOWN, 0.0)
+	check(cone.get_parent() == map.decals and SkillDecal.texture_for("cone", "warn") != null and is_equal_approx(cone.color.r, 1.0), "decal node: tinted with the skill color, under the units")
+	await create_timer(0.15).timeout
+	check(cone.progress() > 0.3 and cone.progress() < 1.0, "decal node: a warning fills while the cast runs (%.2f)" % cone.progress())
+	await create_timer(0.3).timeout
+	check(not is_instance_valid(cone) or cone.is_queued_for_deletion(), "decal node: a warning ends with the cast")
+	check(is_instance_valid(zone) and not zone.is_queued_for_deletion(), "decal node: a zone stays until removed")
+	zone.queue_free()
+
+
+func _test_hud_skills() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	var hud := map.hud
+	check(hud.hotbar[0].skill == "vg_ironfall_strike" and hud.hotbar[3].skill == "ar_cinder_lance" and hud.hotbar[1].item == "red_potion", "hud: the old hotbar slots carry the new skill ids")
+	check(hud.hotbar.size() == 9 and hud.hotbar[8].is_empty(), "hud: nine hotbar slots, the last empty")
+	check(hud.pin_skill("fl_field_dressing") == 4 and hud.hotbar[4].skill == "fl_field_dressing", "hud: pin puts a skill in the first free slot")
+	check(hud._skill_rows.has("fl_basic_training") and not hud._skill_rows.has(PS), "hud: a Fledgling's skill window lists only Fledgling skills")
+	player.job = "vanguard"
+	await process_frame
+	await process_frame
+	check(hud._skill_rows.has(PS) and hud._skill_rows.has("fl_basic_training") and not hud._skill_rows.has("ar_cinder_lance"), "hud: after a job change it lists the whole job line")
+	player.skill_levels["fl_field_dressing"] = 1
+	player.hp = 5
+	hud.hotbar_use(4)
+	check(player.hp > 5, "hud: key 5 casts the pinned skill")
+	check(hud._slot_text(0).contains("belum belajar") and hud._slot_text(8) == "9", "hud: unlearned and empty slots read right")
+
+
+func _test_save_job_and_migration() -> void:
+	_delete_save()
+	await _new_map()
+	player.job = "templar"
+	player.equip_weapon("sword_1h")
+	player.set_gear("shield", true)
+	player.skill_levels["tp_rampart_slam"] = 2
+	check(SaveGame.write(player), "save: writes job, weapon and gear")
+	await _new_map()
+	check(player.job == "templar" and player.weapon_type == "sword_1h" and player.has_gear("shield") and player.skill_level("tp_rampart_slam") == 2, "save: job, weapon, gear and skills round-trip")
+	check(player._sheets["idle"].resource_path.ends_with("/templar/templar_m_idle.png"), "save: the saved job's sprite sheets load")
+	# A save from before jobs: old skill ids give their points back, other-job skills too.
+	var f := FileAccess.open(TEST_SAVE, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "level": 5, "skill_points": 2,
+		"skills": {"vg_power_strike": 3, "vg_ember_strike": 2, "fl_basic_training": 4, "vg_ironfall_strike": 1}}))
+	f.close()
+	await _new_map()
+	check(player.job == "fledgling" and player.weapon_type == "dagger" and player.gear.is_empty(), "migrate: an old save is a Fledgling with a dagger and no gear")
+	check(player.skill_levels == {"fl_basic_training": 4}, "migrate: only skills of the Fledgling line stay (%s)" % [player.skill_levels])
+	check(player.skill_points == 2 + 3 + 2 + 1, "migrate: the points of the dropped skills come back (%d)" % player.skill_points)
+	f = FileAccess.open(TEST_SAVE, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": 1, "job": "nonsense", "weapon": "laser", "gear": ["shield", "jetpack"]}))
+	f.close()
+	await _new_map()
+	check(player.job == "fledgling" and player.weapon_type == "dagger" and player.has_gear("shield") and not player.has_gear("jetpack"), "migrate: unknown job, weapon and gear fall back or drop")
+	_delete_save()
 
 
 const QUEST := "bulbit_leaves"

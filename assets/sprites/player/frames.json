@@ -1,0 +1,74 @@
+{
+ "rows": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "note": "One sheet per job and gender: {job}_{m|f}_{anim}.png (concept size) and {job}_{m|f}_{anim}_s.png (sprite size). Rows are directions, columns are frames, left to right.",
+ "anims": {
+  "idle": {
+   "frames": 4,
+   "ms": 300,
+   "loop": true,
+   "cell": [
+    150,
+    220
+   ],
+   "cell_s": [
+    65,
+    96
+   ]
+  },
+  "atk": {
+   "frames": 6,
+   "ms": 120,
+   "loop": false,
+   "cell": [
+    240,
+    253
+   ],
+   "cell_s": [
+    104,
+    110
+   ]
+  },
+  "walk": {
+   "frames": 8,
+   "ms": 100,
+   "loop": true,
+   "cell": [
+    150,
+    220
+   ],
+   "cell_s": [
+    65,
+    96
+   ],
+   "note": "Knees bend: the lifted leg folds at the knee on the passing pose, the contact leg stays nearly straight. Robes and coat tails trail and swing. Ground point unchanged."
+  },
+  "die": {
+   "frames": 5,
+   "ms": 150,
+   "loop": false,
+   "cell": [
+    240,
+    220
+   ],
+   "cell_s": [
+    104,
+    96
+   ],
+   "hold_last": true
+  }
+ },
+ "feet": "Ground point (between the feet) in cell fractions: idle and walk x 0.5, y 0.952; atk x 0.5, y 0.917; die x 0.5, y 0.952 (the lying body rests on that line).",
+ "camera": "Top-down camera, about 45 degrees from above like classic RO: crown more visible, face lower on the head, torso and legs foreshortened. Ground points are the same as the old straight-on sheets.",
+ "changes": [
+  "2026-12-14: walk knee bend, robe sway on walk and a light sway on idle, east-facing tall staff drawn in front of the head so its tip shows. Cells, frame counts, timing and ground points unchanged."
+ ]
+}

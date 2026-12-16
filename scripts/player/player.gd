@@ -1,6 +1,6 @@
 class_name Player
 extends Unit
-## Player (Fledgling). Click ground to walk, click a monster to auto attack,
+## Player. Starts as a Fledgling and changes job later (change_job). Click ground to walk, click a monster to auto attack,
 ## click an item on the ground to pick it up.
 ## Six base stats (STR AGI VIT INT DEX LUK) drive every combat number through recalc(),
 ## using the RO classic style formulas from the GDD.
@@ -13,7 +13,7 @@ signal npc_reached(npc: Npc)
 ## Sprite sheets from the character design sheet: one per gender and animation,
 ## rows = the 8 facings in Unit.DIR_NAMES order, columns = frames.
 ## feet_y is the ground point (between the feet) as a fraction of the cell height.
-const SPRITE_PATH := "res://assets/sprites/player/fledgling/fledgling_%s_%s.png"
+const SPRITE_PATH := "res://assets/sprites/player/%s/%s_%s_%s.png"
 const ANIMS := {
 	"idle": {"frames": 4, "ms": 300.0, "loop": true, "cell": Vector2(65, 96), "feet_y": 0.952},
 	"walk": {"frames": 8, "ms": 100.0, "loop": true, "cell": Vector2(65, 96), "feet_y": 0.952},
@@ -31,6 +31,13 @@ const JOB_MAX_LEVEL := 10
 const DEATH_EXP_PENALTY := 0.01
 ## Keping (the currency) is capped so no save can overflow it.
 const MAX_KEPING := 999999999
+## Weapon types the skill data knows (weapon_req / weapon_forbid), plus "unarmed".
+const WEAPON_TYPES: Array[String] = [
+	"unarmed", "dagger", "sword_1h", "sword_2h", "spear", "axe", "mace", "staff", "book",
+	"bow", "knuckle", "katar", "whip", "instrument",
+]
+## Gear the skill data asks for (gear_req).
+const GEAR_TYPES: Array[String] = ["arrows", "shield", "falcon", "cart", "mount"]
 const QUEST_ACCEPTED := "accepted"
 const QUEST_DONE := "done"
 
@@ -43,6 +50,10 @@ const QUEST_DONE := "done"
 ## Element of the weapon's blows (ElementDB). The starting blade is neutral.
 @export var weapon_element := ElementDB.NEUTRAL
 @export_enum("m", "f") var gender := "m"
+## Current job (SkillDB job id). Decides the sprite sheets and which skills can be learned.
+@export var job := "fledgling"
+## What the player wields; skills with weapon_req/weapon_forbid check it. The starting blade is a dagger.
+@export var weapon_type := "dagger"
 
 var level := 1
 var exp_points := 0
@@ -60,6 +71,10 @@ var aspd := 0.0
 var inventory := Inventory.new()
 ## Skill waiting to fire as soon as the target is in range. Empty = none.
 var queued_skill: Dictionary = {}
+## Gear worn or carried (GEAR_TYPES): name -> true. Skills with gear_req check it.
+var gear: Dictionary[String, bool] = {}
+## Cast, cooldown and global delay of the skills.
+var caster := SkillCaster.new(self)
 var pickup_target: GroundItem
 ## NPC to walk up to and talk to. Any other command cancels it.
 var talk_target: Npc
@@ -76,8 +91,7 @@ var _anim_ms := 0.0
 
 func _ready() -> void:
 	head_y = -95.0
-	for anim: String in ANIMS:
-		_sheets[anim] = load(SPRITE_PATH % [gender, anim])
+	_load_sheets()
 	stats = start_stats.duplicate()
 	stat_points = start_stat_points
 	recalc()
@@ -85,6 +99,11 @@ func _ready() -> void:
 	sp = max_sp
 	inventory.add("red_potion", 5)
 	inventory.add("blue_potion", 2)
+
+
+func _load_sheets() -> void:
+	for anim: String in ANIMS:
+		_sheets[anim] = load(SPRITE_PATH % [job, job, gender, anim])
 
 
 func stat(stat_name: String) -> int:
@@ -116,9 +135,10 @@ func recalc() -> void:
 	var s_luk := stat("luk")
 	# ATK melee = STR + floor(STR/10)^2 + floor(DEX/5) + floor(LUK/5) + weapon ATK.
 	var status_atk := s_str + floori(s_str / 10.0) ** 2 + floori(s_dex / 5.0) + floori(s_luk / 5.0)
-	atk_max = status_atk + weapon_atk
+	var mastery := passive_atk_flat()
+	atk_max = status_atk + weapon_atk + mastery
 	# DEX raises the minimum roll of the weapon part.
-	atk_min = status_atk + int(weapon_atk * clampf(0.3 + s_dex / 100.0, 0.0, 1.0))
+	atk_min = status_atk + mastery + int(weapon_atk * clampf(0.3 + s_dex / 100.0, 0.0, 1.0))
 	hit = level + s_dex
 	flee = level + s_agi
 	crit = 1.0 + s_luk * 0.3
@@ -150,12 +170,33 @@ func skill_level(id: String) -> int:
 	return skill_levels.get(id, 0)
 
 
+## Why the skill cannot be raised by one level now, or "".
+func learn_blocker(id: String) -> String:
+	var s := SkillDB.get_skill(id)
+	if not s.job in SkillDB.job_chain(job):
+		return "%s milik job %s" % [s.name, SkillDB.job_info(s.job).name]
+	if skill_level(id) >= s.max_level:
+		return "%s sudah maksimal" % s.name
+	if skill_points < 1:
+		return "tidak ada skill point"
+	for q: Dictionary in s.requires:
+		if skill_level(q.skill) < q.level:
+			return "butuh %s Lv %d" % [SkillDB.get_skill(q.skill).name, q.level]
+	if not s.requires_any.is_empty():
+		var ok := false
+		for q: Dictionary in s.requires_any:
+			ok = ok or skill_level(q.skill) >= q.level
+		if not ok:
+			return "butuh salah satu: " + ", ".join(s.requires_any.map(func(q: Dictionary) -> String: return "%s Lv %d" % [SkillDB.get_skill(q.skill).name, q.level]))
+	return ""
+
+
 func learn_skill(id: String) -> bool:
-	if skill_points < 1 or skill_level(id) >= SkillDB.get_skill(id).max_level:
+	if learn_blocker(id) != "":
 		return false
 	skill_points -= 1
 	skill_levels[id] = skill_level(id) + 1
-	stats_changed.emit()
+	recalc()
 	return true
 
 
@@ -165,6 +206,77 @@ func skill_cast(id: String) -> Dictionary:
 	return {} if lv == 0 else SkillDB.at_level(id, lv)
 
 
+func has_gear(name: String) -> bool:
+	return gear.get(name, false)
+
+
+func set_gear(name: String, on: bool) -> void:
+	if on:
+		gear[name] = true
+	else:
+		gear.erase(name)
+
+
+func equip_weapon(type: String) -> bool:
+	if not type in WEAPON_TYPES:
+		return false
+	weapon_type = type
+	return true
+
+
+## Why the player cannot take `new_job` now, or "". Needs the job's parent as the current job,
+## job level at the cap and, leaving Fledgling, Basic Training at 9.
+func change_job_blocker(new_job: String) -> String:
+	if not SkillDB.has_job(new_job):
+		return "job tidak dikenal"
+	if SkillDB.job_info(new_job).parent != job:
+		return "%s bukan lanjutan dari %s" % [SkillDB.job_info(new_job).name, SkillDB.job_info(job).name]
+	if job_level < JOB_MAX_LEVEL:
+		return "butuh Job Lv %d" % JOB_MAX_LEVEL
+	if job == "fledgling" and skill_level(SkillDB.BASIC_TRAINING) < SkillDB.BASIC_TRAINING_NEEDED:
+		return "butuh Basic Training Lv %d" % SkillDB.BASIC_TRAINING_NEEDED
+	return ""
+
+
+## Changes job: job level restarts at 1, unspent skill points and learned skills stay.
+func change_job(new_job: String) -> bool:
+	var why := change_job_blocker(new_job)
+	if why != "":
+		message.emit("Belum bisa ganti job: " + why)
+		return false
+	job = new_job
+	job_level = 1
+	job_exp = 0
+	_load_sheets()
+	recalc()
+	message.emit("Sekarang kamu %s" % SkillDB.job_info(job).name)
+	return true
+
+
+## Flat ATK from learned passive masteries whose weapon rule fits the wielded weapon.
+func passive_atk_flat() -> int:
+	var total := 0
+	for id: String in skill_levels:
+		var s := SkillDB.get_skill(id)
+		if s.handler != "passive_mastery" or skill_levels[id] == 0:
+			continue
+		if not s.weapon_req.is_empty() and not weapon_type in s.weapon_req:
+			continue
+		var stats_block: Variant = s.buff.stats if s.buff is Dictionary else null
+		if stats_block is Dictionary and stats_block.has("atk_flat"):
+			var arr: Array = stats_block.atk_flat
+			total += int(arr[clampi(skill_levels[id] - 1, 0, arr.size() - 1)])
+	return total
+
+
+func matk_min() -> int:
+	return maxi(stat("int") + floori(stat("int") / 7.0) ** 2 + level, 1)
+
+
+func matk_max() -> int:
+	return maxi(stat("int") + floori(stat("int") / 7.0) ** 2 + level + floori(stat("int") / 2.0), 1)
+
+
 func move_to(goal: Vector2i) -> bool:
 	if dead:
 		return false
@@ -172,6 +284,7 @@ func move_to(goal: Vector2i) -> bool:
 	pickup_target = null
 	talk_target = null
 	queued_skill = {}
+	caster.cancel()
 	return walk_to(goal)
 
 
@@ -180,6 +293,7 @@ func attack(monster: Unit) -> void:
 		return
 	if monster != target:
 		queued_skill = {}
+		caster.cancel()
 	target = monster
 	pickup_target = null
 	talk_target = null
@@ -192,6 +306,7 @@ func pickup(item: GroundItem) -> void:
 	target = null
 	talk_target = null
 	queued_skill = {}
+	caster.cancel()
 	pickup_target = item
 	walk_to(item.cell)
 
@@ -203,6 +318,7 @@ func talk_to(npc: Npc) -> void:
 	target = null
 	pickup_target = null
 	queued_skill = {}
+	caster.cancel()
 	talk_target = npc
 	if _next_to(npc.cell):
 		_reach_npc()
@@ -326,17 +442,30 @@ func sell_item(item_id: String) -> bool:
 	return true
 
 
-## Queue Power Strike on the current target. Returns false if it cannot be used now.
-func use_skill(skill: Dictionary) -> bool:
-	if dead:
+## Uses a skill (SkillDB.at_level dict). Enemy skills queue on the current target and fire once
+## it is in range; ground skills need `cell`; self, area-around-self and party skills start now.
+## False, with a message, when a rule blocks it or an enemy skill has no target yet.
+func use_skill(skill: Dictionary, cell := MovementMap.NO_CELL) -> bool:
+	var why := caster.blocker(skill.id)
+	if why != "":
+		message.emit(why)
 		return false
-	if sp < skill.sp:
-		message.emit("SP tidak cukup buat %s (butuh %d)" % [skill.name, skill.sp])
-		return false
-	if not is_alive_target(target):
-		return false
-	queued_skill = skill
-	return true
+	match skill.target:
+		"enemy":
+			if not is_alive_target(target):
+				return false
+			queued_skill = skill
+			return true
+		"ground":
+			if cell == MovementMap.NO_CELL:
+				return false
+			queued_skill = skill.duplicate()
+			queued_skill["cell"] = cell
+			target = null
+			return true
+		_:
+			path.clear()
+			return caster.begin(skill.id)
 
 
 func use_item(id: String) -> void:
@@ -388,7 +517,9 @@ func _tick(delta: float) -> void:
 	if dead:
 		return
 	_regen(delta)
+	caster.tick(delta)
 	if is_stunned():
+		caster.cancel("Rapalan terputus")
 		return  # No attacks, skills or pickups; a walk resumes once the stun ends.
 	if talk_target != null:
 		_tick_talk()
@@ -401,10 +532,16 @@ func _tick(delta: float) -> void:
 	if target != null and not is_alive_target(target):
 		target = null
 		queued_skill = {}
-	if target != null:
+	if caster.is_casting():
+		return  # Standing still while the cast runs.
+	if not queued_skill.is_empty() and queued_skill.target == "ground":
+		_tick_ground_skill()
+	elif target != null:
 		if not queued_skill.is_empty() and in_range(target, queued_skill.range) and not _moving:
 			path.clear()
-			_cast(queued_skill, target)  # Skills skip the auto attack timer, like RO.
+			var q := queued_skill
+			queued_skill = {}
+			caster.begin(q.id, target)  # Skills skip the auto attack timer, like RO.
 		else:
 			update_attack(target)
 
@@ -418,18 +555,34 @@ func _take(item: GroundItem) -> void:
 		message.emit("Inventory penuh")
 
 
-func _cast(skill: Dictionary, other: Unit) -> void:
-	queued_skill = {}
-	if sp < skill.sp:
-		return
-	sp -= skill.sp
-	_face(other.cell - cell)
-	_lunge = (other.position - position).normalized() * 18.0
+func _tick_ground_skill() -> void:
+	var q := queued_skill
+	var at: Vector2i = q.cell
+	var d := (at - cell).abs()
+	if maxi(d.x, d.y) <= q.range and not _moving:
+		path.clear()
+		queued_skill = {}
+		caster.begin(q.id, null, at)
+	elif path.is_empty() and not _moving and not walk_to(at):
+		queued_skill = {}
+		message.emit("Tidak bisa sampai ke sasaran")
+
+
+## No attack or skill for this long after a skill (its global delay).
+func start_skill_delay(ms: float) -> void:
+	_attack_cd = maxf(_attack_cd, ms)
+
+
+## Skills with a body motion play the attack sheet (the body-motion atlases are not imported).
+func play_skill_anim() -> void:
+	_lunge = facing_vector() * 14.0
 	_play("atk")
-	map.spawn_text(position + Vector2(0, head_y - 20.0), skill.name + "!", Color(1, 0.6, 0.2), 1.2)
-	Combat.resolve(self, other, skill.atk_pct / 100.0, skill.hit_bonus, skill.element)
-	_attack_cd = maxf(_attack_cd, skill.after_delay_ms)
-	stats_changed.emit()
+
+
+func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
+	if not is_miss and amount > 0:
+		caster.on_hit()
+	super(attacker, amount, is_crit, is_miss, miss_text)
 
 
 func _regen(delta: float) -> void:
@@ -448,6 +601,7 @@ func _die(killer: Unit) -> void:
 	super(killer)
 	_play("die")
 	queued_skill = {}
+	caster.cancel()
 	pickup_target = null
 	talk_target = null
 	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)

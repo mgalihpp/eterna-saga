@@ -2,18 +2,21 @@ class_name Hud
 extends CanvasLayer
 ## Placeholder "kotak-kotak" UI, built in code so there is no scene to keep in sync:
 ## basic info (HP/SP/EXP/Job bars), Status window (A), Inventory window (E), Skill window (S),
-## hotbar (1 = Power Strike, 2 = Red Potion, 3 = Blue Potion, 4 = Ember Strike) and a message log.
+## hotbar (keys 1-9; the first four start as Ironfall Strike, Red Potion, Blue Potion, Cinder Lance)
+## and a message log. The Skill window lists the skills of the current job line, learns them, casts
+## them, pins them to the hotbar and offers the job change once the rules allow it.
 
 const BG := Color(0.08, 0.09, 0.12, 0.88)
 const BORDER := Color(0.5, 0.55, 0.65)
 const MAX_LOG := 6
 const STAT_LABELS := {"str": "STR", "agi": "AGI", "vit": "VIT", "int": "INT", "dex": "DEX", "luk": "LUK"}
-## What each hotbar slot does: a skill or an item id.
-const HOTBAR := [
-	{"key": "1", "skill": "vg_power_strike"},
-	{"key": "2", "item": "red_potion"},
-	{"key": "3", "item": "blue_potion"},
-	{"key": "4", "skill": "vg_ember_strike"},
+const SLOTS := 9
+## Slots a new game starts with; the rest are empty until a skill is pinned.
+const DEFAULT_HOTBAR := [
+	{"skill": "vg_ironfall_strike"},
+	{"item": "red_potion"},
+	{"item": "blue_potion"},
+	{"skill": "ar_cinder_lance"},
 ]
 
 var map: MovementMap
@@ -35,8 +38,15 @@ var _inv_footer: Label
 var _npc_dialog: NpcDialog
 var _skill_win: PanelContainer
 var _skill_points_label: Label
-## Skill id -> [name Label, learn Button]
+var _skill_list: VBoxContainer
+var _job_box: GridContainer
+var _shown_job := ""
+var _job_key := ""
+## Skill id -> [name Label, learn Button, use Button, pin Button]
 var _skill_rows := {}
+## What each hotbar slot does: {} (empty), {"skill": id} or {"item": id}.
+var hotbar: Array[Dictionary] = []
+var _cast_bar: ProgressBar
 var _hotbar_labels: Array[Label] = []
 var _log_label: Label
 var _hint_label: Label
@@ -46,6 +56,9 @@ var _log: Array[String] = []
 func setup(m: MovementMap) -> void:
 	map = m
 	player = m.player
+	hotbar.clear()
+	for i in SLOTS:
+		hotbar.append(DEFAULT_HOTBAR[i].duplicate() if i < DEFAULT_HOTBAR.size() else {})
 	_build()
 	_npc_dialog = NpcDialog.new()
 	add_child(_npc_dialog)
@@ -55,7 +68,7 @@ func setup(m: MovementMap) -> void:
 	player.message.connect(add_message)
 	_rebuild_inventory()
 	add_message("Selamat datang di Eterna Saga (preview)")
-	add_message("Klik monster: serang. Klik item: ambil. 1: Power Strike, 2/3: potion")
+	add_message("Klik monster: serang. Klik item: ambil. 1-9: hotbar (S: skill, Pin buat pasang skill)")
 
 
 func add_message(text: String) -> void:
@@ -92,7 +105,7 @@ func toggle_skills() -> void:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	_title.text = "Fledgling  Lv %d  /  Job %d" % [player.level, player.job_level]
+	_title.text = "%s  Lv %d  /  Job %d" % [SkillDB.job_info(player.job).name, player.level, player.job_level]
 	_set_bar(_hp, player.hp, player.max_hp, "HP")
 	_set_bar(_sp, player.sp, player.max_sp, "SP")
 	_set_bar(_exp, player.exp_points, player.exp_to_next(), "EXP")
@@ -100,12 +113,8 @@ func _process(_delta: float) -> void:
 		_set_bar(_job, 1, 1, "Job MAX")
 	else:
 		_set_bar(_job, player.job_exp, player.job_exp_to_next(), "Job")
-	_skill_points_label.text = "Skill point: %d" % player.skill_points
-	for id in _skill_rows:
-		var skill_def := SkillDB.get_skill(id)
-		var lv := player.skill_level(id)
-		_skill_rows[id][0].text = "%s  Lv %d/%d" % [skill_def.name, lv, skill_def.max_level]
-		(_skill_rows[id][1] as Button).disabled = player.skill_points < 1 or lv >= skill_def.max_level
+	_skill_points_label.text = "Skill point: %d   Senjata: %s" % [player.skill_points, player.weapon_type]
+	_sync_skill_window()
 	for s in Player.STAT_NAMES:
 		_stat_values[s].text = str(player.stat(s))
 		var b: Button = _stat_buttons[s]
@@ -116,25 +125,104 @@ func _process(_delta: float) -> void:
 		player.atk_min, player.atk_max, player.hit, player.flee, int(player.perfect_dodge),
 		player.crit, player.def, int(player.aspd), player.attack_delay_ms,
 		player.hp, player.max_hp, player.sp, player.max_sp]
-	for i in HOTBAR.size():
-		var slot: Dictionary = HOTBAR[i]
-		if slot.has("skill"):
-			var cast := player.skill_cast(slot.skill)
-			if cast.is_empty():
-				_hotbar_labels[i].text = "%s\n%s\nbelum belajar" % [slot.key, SkillDB.get_skill(slot.skill).name]
-			else:
-				_hotbar_labels[i].text = "%s\n%s Lv%d\n%d SP" % [slot.key, cast.name, cast.level, cast.sp]
-		else:
-			_hotbar_labels[i].text = "%s\n%s\nx%d" % [slot.key, ItemDB.get_item(slot.item).name, player.inventory.count(slot.item)]
+	for i in SLOTS:
+		_hotbar_labels[i].text = _slot_text(i)
 	_hint_label.visible = map.skill_targeting
+	if map.skill_targeting:
+		var pending := map.pending_skill()
+		_hint_label.text = "%s: klik %s (klik kanan / Esc batal)" % [pending.name, "tanah" if pending.target == "ground" else "monster target"]
+	_cast_bar.visible = player.caster.is_casting()
+	_cast_bar.value = player.caster.cast_progress()
 
 
 func hotbar_use(index: int) -> void:
-	var slot: Dictionary = HOTBAR[index]
+	var slot: Dictionary = hotbar[index]
 	if slot.has("skill"):
 		map.request_skill(slot.skill)
-	else:
+	elif slot.has("item"):
 		player.use_item(slot.item)
+
+
+## Pins a skill to the first empty slot after the four defaults, else to the last slot.
+## Returns the slot index.
+func pin_skill(id: String) -> int:
+	for i in range(DEFAULT_HOTBAR.size(), SLOTS):
+		if hotbar[i].is_empty():
+			hotbar[i] = {"skill": id}
+			return i
+	hotbar[SLOTS - 1] = {"skill": id}
+	return SLOTS - 1
+
+
+func _slot_text(i: int) -> String:
+	var slot: Dictionary = hotbar[i]
+	var key := str(i + 1)
+	if slot.has("skill"):
+		var cast := player.skill_cast(slot.skill)
+		if cast.is_empty():
+			return "%s\n%s\nbelum belajar" % [key, SkillDB.get_skill(slot.skill).name]
+		var third := "%d SP" % cast.sp
+		var cd := player.caster.cooldown_left(slot.skill)
+		if cd > 0.0:
+			third = "CD %.1f s" % (cd / 1000.0)
+		elif player.caster.global_ms > 0.0:
+			third = "delay"
+		return "%s\n%s Lv%d\n%s" % [key, cast.name, cast.level, third]
+	if slot.has("item"):
+		return "%s\n%s\nx%d" % [key, ItemDB.get_item(slot.item).name, player.inventory.count(slot.item)]
+	return key
+
+
+## Rows follow the job: rebuilt when the job changes, refreshed every frame otherwise.
+func _sync_skill_window() -> void:
+	if player.job != _shown_job:
+		_rebuild_skill_rows()
+	for id: String in _skill_rows:
+		var s := SkillDB.get_skill(id)
+		var lv := player.skill_level(id)
+		var row: Array = _skill_rows[id]
+		var tag := " (belum didukung)" if SkillCaster.support_of(s.handler) == "unsupported" else ""
+		row[0].text = "%s  Lv %d/%d%s" % [s.name, lv, s.max_level, tag]
+		row[0].tooltip_text = s.desc
+		var why := player.learn_blocker(id)
+		(row[1] as Button).disabled = why != ""
+		(row[1] as Button).tooltip_text = why
+		(row[2] as Button).disabled = lv == 0 or s.type != "active"
+	var key := "%s|%d|%d" % [player.job, player.job_level, player.skill_level(SkillDB.BASIC_TRAINING)]
+	if key != _job_key:
+		_job_key = key
+		_rebuild_job_buttons()
+
+
+func _rebuild_skill_rows() -> void:
+	_shown_job = player.job
+	_skill_rows.clear()
+	for c in _skill_list.get_children():
+		c.queue_free()
+	for j in SkillDB.job_chain(player.job):
+		_label(_skill_list, SkillDB.job_info(j).name, 12).add_theme_color_override("font_color", Color(0.7, 0.85, 1))
+		for id in SkillDB.ids_for_job(j):
+			var row := HBoxContainer.new()
+			_skill_list.add_child(row)
+			var name_label := _label(row, "", 12)
+			name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			name_label.mouse_filter = Control.MOUSE_FILTER_PASS
+			_skill_rows[id] = [
+				name_label,
+				_button(row, "+", player.learn_skill.bind(id)),
+				_button(row, "Pakai", map.request_skill.bind(id)),
+				_button(row, "Pin", pin_skill.bind(id)),
+			]
+
+
+func _rebuild_job_buttons() -> void:
+	for c in _job_box.get_children():
+		c.queue_free()
+	for j in SkillDB.children_of(player.job):
+		var b := _button(_job_box, "Ganti job: %s" % SkillDB.job_info(j).name, player.change_job.bind(j))
+		var why := player.change_job_blocker(j)
+		b.disabled = why != ""
+		b.tooltip_text = why
 
 
 # --- building the boxes -----------------------------------------------------
@@ -164,15 +252,19 @@ func _build() -> void:
 	# Skill window, under the basic info.
 	_skill_win = _window(root, "Skill")
 	_skill_win.position = Vector2(10, 190)
-	_skill_win.custom_minimum_size = Vector2(270, 0)
+	_skill_win.custom_minimum_size = Vector2(380, 0)
 	var kbox := _skill_win.get_child(0) as VBoxContainer
 	_skill_points_label = _label(kbox, "", 13)
-	for id in SkillDB.all_ids():
-		var row := HBoxContainer.new()
-		kbox.add_child(row)
-		var name_label := _label(row, "", 13)
-		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_skill_rows[id] = [name_label, _button(row, "+", player.learn_skill.bind(id))]
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0, 230)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	kbox.add_child(scroll)
+	_skill_list = VBoxContainer.new()
+	_skill_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_skill_list)
+	_job_box = GridContainer.new()
+	_job_box.columns = 2
+	kbox.add_child(_job_box)
 
 	# Status window, top right.
 	_status_win = _window(root, "Status")
@@ -209,16 +301,16 @@ func _build() -> void:
 	hot.anchor_right = 0.5
 	hot.anchor_top = 1.0
 	hot.anchor_bottom = 1.0
-	hot.offset_left = -130
-	hot.offset_right = 130
+	hot.offset_left = -370
+	hot.offset_right = 370
 	hot.offset_top = -78
 	hot.offset_bottom = -10
 	hot.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	root.add_child(hot)
 	var hrow := HBoxContainer.new()
 	hot.add_child(hrow)
-	for i in HOTBAR.size():
-		var b := _slot_button(hrow, Vector2(80, 56), _slot_color(HOTBAR[i]))
+	for i in SLOTS:
+		var b := _slot_button(hrow, Vector2(80, 56), _slot_color(hotbar[i]))
 		b.pressed.connect(hotbar_use.bind(i))
 		# Small item/skill box in the top-left corner so the text stays readable.
 		var icon := b.get_child(0) as ColorRect
@@ -231,14 +323,30 @@ func _build() -> void:
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_hotbar_labels.append(l)
 
+	# Cast bar, just above the hotbar.
+	_cast_bar = ProgressBar.new()
+	_cast_bar.anchor_left = 0.5
+	_cast_bar.anchor_right = 0.5
+	_cast_bar.anchor_top = 1.0
+	_cast_bar.anchor_bottom = 1.0
+	_cast_bar.offset_left = -100
+	_cast_bar.offset_right = 100
+	_cast_bar.offset_top = -102
+	_cast_bar.offset_bottom = -88
+	_cast_bar.show_percentage = false
+	_cast_bar.max_value = 1.0
+	_cast_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cast_bar.visible = false
+	root.add_child(_cast_bar)
+
 	# Message log, bottom left.
 	_log_label = Label.new()
 	_log_label.anchor_top = 1.0
 	_log_label.anchor_bottom = 1.0
 	_log_label.offset_left = 12
 	_log_label.offset_right = 440
-	_log_label.offset_top = -120
-	_log_label.offset_bottom = -12
+	_log_label.offset_top = -190  # Above the hotbar, which is wide with nine slots.
+	_log_label.offset_bottom = -84
 	_log_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_log_label.add_theme_font_size_override("font_size", 12)
 	_log_label.add_theme_constant_override("outline_size", 4)
@@ -248,7 +356,7 @@ func _build() -> void:
 
 	# Skill targeting hint, top center.
 	_hint_label = Label.new()
-	_hint_label.text = "Power Strike: klik monster target (klik kanan / Esc batal)"
+	_hint_label.text = "Skill: klik target (klik kanan / Esc batal)"
 	_hint_label.anchor_left = 0.5
 	_hint_label.anchor_right = 0.5
 	_hint_label.offset_left = -220
@@ -290,7 +398,9 @@ func _rebuild_inventory() -> void:
 func _slot_color(slot: Dictionary) -> Color:
 	if slot.has("skill"):
 		return Color(1, 0.55, 0.2)
-	return ItemDB.get_item(slot.item).color
+	if slot.has("item"):
+		return ItemDB.get_item(slot.item).color
+	return Color(0.35, 0.35, 0.4, 0.6)  # Empty slot.
 
 
 func _style(bg := BG) -> StyleBoxFlat:

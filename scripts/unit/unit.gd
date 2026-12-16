@@ -125,6 +125,20 @@ func update_attack(other: Unit) -> void:
 			walk(new_path)
 
 
+## Magic ATK range for magic skills. Monsters have no INT, so they use their plain ATK.
+func matk_min() -> int:
+	return atk_min
+
+
+func matk_max() -> int:
+	return atk_max
+
+
+## Turn toward a grid cell without moving.
+func face_cell(c: Vector2i) -> void:
+	_face(c - cell)
+
+
 func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_text := "Miss") -> void:
 	if dead:
 		return
