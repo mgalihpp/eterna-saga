@@ -25,6 +25,11 @@ func _run() -> void:
 	await _test_death_penalty()
 	await _test_aggressive_chase()
 	await _test_leash()
+	_test_new_monster_data()
+	await _test_sprite_monsters()
+	await _test_attack_lands_on_hit_frame()
+	await _test_monster_behaviors()
+	await _test_stun_and_slow()
 	await _test_save_roundtrip()
 	await _test_save_rejects_bad_data()
 	_delete_save()
@@ -63,7 +68,7 @@ func _test_data_files() -> void:
 	check(not ItemDB.is_usable("jelloo_gel") and potion.color is Color, "items.json: etc type and hex color parsed")
 	var hog := MonsterDB.get_monster("snarlhog")
 	check(hog.shape == Monster.Shape.BOAR and hog.aggressive and hog.leash == 10, "monsters.json: snarlhog shape, aggro, leash")
-	check(typeof(hog.hp) == TYPE_INT and hog.atk == [11, 15] and hog.drops[0] == ["snarlhog_tusk", 50.0], "monsters.json: ints and drops parsed")
+	check(typeof(hog.hp) == TYPE_INT and hog.atk == [11, 15] and hog.drops[0] == ["snarlhog_tusk", 50.0, 1], "monsters.json: ints and drops parsed")
 	var jelloo := MonsterDB.get_monster("jelloo")
 	check(not jelloo.aggressive and jelloo.leash == 0, "monsters.json: missing aggro fields default to passive")
 	check(SkillDB.get_skill(PS).max_level == 5 and SkillDB.at_level(PS, 3).sp == 11, "skills.json: power strike lv3 = 11 SP")
@@ -102,8 +107,7 @@ func _test_death_penalty() -> void:
 
 
 func _spawn(id: String, at: Vector2i) -> Monster:
-	var m := Monster.new()
-	m.setup(MonsterDB.get_monster(id))
+	var m := MonsterSpawner.make(id)
 	m.home = at
 	map.add_unit(m, at)
 	return m
@@ -183,3 +187,123 @@ func _test_save_rejects_bad_data() -> void:
 	f.close()
 	await _new_map()
 	check(player.level == 1 and player.inventory.count("red_potion") == 5, "corrupt save starts a fresh player")
+
+
+const NEW_MONSTERS := ["bulbit", "fluffle", "pebbloc", "chirpkin", "mossback"]
+
+
+func _floating_texts() -> int:
+	var n := 0
+	for c in map.get_children():
+		if c is FloatingText:
+			n += 1
+	return n
+
+
+func _test_new_monster_data() -> void:
+	for id: String in NEW_MONSTERS:
+		var anims := MonsterSprites.anims(id)
+		var ok := anims.has_all(["idle", "walk", "atk", "hit", "die"])
+		for anim: String in anims:
+			var a: Dictionary = anims[anim]
+			var want := Vector2(a.frames * a.cell.x, 8 * a.cell.y)
+			ok = ok and Vector2(a.texture.get_size()) == want
+		check(ok, "%s: 5 animations, every sheet is frames x 8 cells" % id)
+	var cast: Dictionary = MonsterSprites.anims("mossback").sk2_cast
+	check(cast.hit_frame == 2 and cast.frames == 6 and cast.cell == Vector2(157, 116), "frames.json: per-anim override merges with the shared anims")
+	check(MonsterSprites.anims("bulbit").atk.hit_frame == 3 and MonsterSprites.anims("bulbit").die.hold_last, "frames.json: shared atk hit_frame and die hold_last")
+	var boss := MonsterDB.get_monster("mossback")
+	check(boss.level == 15 and boss.hp == 2400 and boss.boss and boss.respawn_sec == 600.0, "monsters.json: Mossback lv15, 2400 HP, boss, 10 min respawn")
+	check(["red_tonic", 100.0, 3] in boss.drops, "monsters.json: Mossback drops 3 Tonik Merah")
+	check(MonsterDB.get_monster("chirpkin").aggro_range == 3 and MonsterDB.get_monster("chirpkin").aggressive, "monsters.json: Chirpkin aggro at 3 tiles")
+	var all_icons := true
+	for item: String in ["bulbit_leaf", "fluffle_puff", "pebbloc_shell", "chirpkin_feather", "mossback_tusk", "moss_shroom", "red_tonic"]:
+		all_icons = all_icons and ItemDB.get_item(item).icon is Texture2D
+	check(all_icons, "items.json: the 7 new items load their icons")
+	check(ItemDB.get_item("red_potion").icon == null, "items.json: old items still have no icon")
+	check(ItemDB.is_usable("red_tonic") and ItemDB.get_item("red_tonic").heal_hp == 25, "items.json: Tonik Merah heals 25")
+
+
+func _test_sprite_monsters() -> void:
+	var mobs: Array[Monster] = []
+	for i in NEW_MONSTERS.size():
+		mobs.append(_spawn(NEW_MONSTERS[i], player.cell + Vector2i(8, i * 2 - 4)))
+	await process_frame
+	await process_frame
+	var ok := true
+	for m in mobs:
+		ok = ok and m.has_sprite() and m.head_y < -20.0 and m._anim == "idle"
+	check(ok, "the 5 new monsters spawn with sprites and stand idle")
+	var boss := mobs[4]
+	check(map.monster_at(boss.position + Vector2(0, -60)) == boss, "a click on Mossback's body picks it")
+	var tonic := map.drop_item("red_tonic", player.cell + Vector2i(2, 0), 3)
+	check(tonic.amount == 3, "drop_item keeps the amount (3 Tonik Merah)")
+	tonic.free()
+	for m in mobs:
+		m.free()
+	player.hp = player.max_hp
+
+
+func _test_attack_lands_on_hit_frame() -> void:
+	var bulbit := _spawn("bulbit", player.cell + Vector2i(1, 0))
+	await process_frame
+	var before := _floating_texts()
+	bulbit._attack(player)
+	var hit_ms: float = bulbit.anims.atk.hit_frame * bulbit.anims.atk.ms
+	await create_timer(hit_ms / 1000.0 * 0.5).timeout
+	check(_floating_texts() == before and bulbit.pending_target == player and bulbit._anim == "atk", "monster blow has not landed during the wind-up")
+	await create_timer(hit_ms / 1000.0 * 0.5 + 0.1).timeout
+	check(_floating_texts() > before and bulbit.pending_target == null, "monster blow lands on the atk hit_frame (%d ms)" % hit_ms)
+	bulbit._attack(player)
+	bulbit.take_hit(player, 999999, false, false)
+	await create_timer(hit_ms / 1000.0 + 0.1).timeout
+	check(bulbit.dead and bulbit.pending_target == null and bulbit._anim == "die", "a monster that dies mid-swing deals no blow and plays die")
+	bulbit.free()
+	player.hp = player.max_hp
+
+
+func _test_monster_behaviors() -> void:
+	var fluffle := _spawn("fluffle", player.cell + Vector2i(1, 0))
+	fluffle.take_hit(player, 1, false, false)
+	# The shove sets the cell at once; after it the Fluffle walks back in to retaliate.
+	check(fluffle.cell == player.cell + Vector2i(2, 0) and fluffle.is_moving(), "Fluffle gets knocked back 1 tile when hit")
+	await create_timer(1.0).timeout
+	check(fluffle.target == player and _tiles(fluffle.cell, player.cell) <= 1, "knocked-back Fluffle comes back to fight")
+	fluffle.free()
+	var pebbloc := _spawn("pebbloc", player.cell + Vector2i(1, 0))
+	var base_def := pebbloc.def
+	pebbloc.take_hit(player, pebbloc.max_hp / 2, false, false)
+	pebbloc.take_hit(player, 1, false, false)
+	check(pebbloc.curled and pebbloc.def == base_def + 15, "Pebbloc curls up at half HP: DEF %d -> %d, once" % [base_def, pebbloc.def])
+	pebbloc.free()
+	var near := _spawn("chirpkin", player.cell + Vector2i(3, 0))
+	var far := _spawn("chirpkin", player.cell + Vector2i(0, 6))
+	await create_timer(0.3).timeout
+	check(near.target == player and far.target == null, "Chirpkin aggroes at 3 tiles, not at 6")
+	far.free()
+	await create_timer(1.0).timeout
+	near.hp = int(near.max_hp * 0.35)
+	near.take_hit(player, int(near.max_hp * 0.1), false, false)
+	check(near.target == null and near._calm > 0.0, "Chirpkin drops the fight at low HP")
+	await create_timer(1.5).timeout
+	check(_tiles(near.cell, player.cell) >= 3, "Chirpkin runs away (%d tiles)" % _tiles(near.cell, player.cell))
+	near.free()
+	player.hp = player.max_hp
+
+
+func _test_stun_and_slow() -> void:
+	var start := player.cell
+	player.apply_stun(0.6)
+	player.move_to(start + Vector2i(3, 0))
+	await create_timer(0.4).timeout
+	check(player.cell == start and player.is_stunned(), "a stunned player does not step")
+	await create_timer(1.2).timeout
+	check(player.cell == start + Vector2i(3, 0), "the walk resumes after the stun")
+	player.apply_slow(0.3, 4.0)
+	check(is_equal_approx(player.step_time_factor(), 1.0 / 0.7), "slow 30%% makes each step take 1/0.7 as long")
+	player._slow_t = 0.0
+	player.teleport_to(start)
+	var moved := player.knockback(Vector2i(-1, 0), 2)
+	await create_timer(0.3).timeout
+	check(moved == 2 and player.cell == start + Vector2i(-2, 0) and not player.is_moving(), "knockback slides 2 tiles")
+	player.teleport_to(start)

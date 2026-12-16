@@ -36,5 +36,55 @@
 		"type": "etc",
 		"color": "#f2f2e6",
 		"desc": "Bahan quest, bisa dijual"
+	},
+	"bulbit_leaf": {
+		"name": "Daun Bulbit",
+		"type": "etc",
+		"color": "#7cc35a",
+		"icon": "leaf",
+		"desc": "Bahan quest Liora"
+	},
+	"fluffle_puff": {
+		"name": "Kapas Fluffle",
+		"type": "etc",
+		"color": "#f2f0e6",
+		"icon": "puff",
+		"desc": "Bahan kerajinan, bisa dijual"
+	},
+	"pebbloc_shell": {
+		"name": "Keping Cangkang",
+		"type": "etc",
+		"color": "#a89a80",
+		"icon": "shell",
+		"desc": "Bahan zirah ringan"
+	},
+	"chirpkin_feather": {
+		"name": "Bulu Chirpkin",
+		"type": "etc",
+		"color": "#e8a040",
+		"icon": "feather",
+		"desc": "Bahan hiasan topi, bisa dijual"
+	},
+	"mossback_tusk": {
+		"name": "Taring Mossback",
+		"type": "etc",
+		"color": "#efe6cc",
+		"icon": "tusk",
+		"desc": "Bahan senjata, jarang"
+	},
+	"moss_shroom": {
+		"name": "Jamur Lumut",
+		"type": "etc",
+		"color": "#6f9a4a",
+		"icon": "shroom",
+		"desc": "Bahan ramuan"
+	},
+	"red_tonic": {
+		"name": "Tonik Merah",
+		"type": "usable",
+		"color": "#d9403a",
+		"icon": "tonic",
+		"heal_hp": 25,
+		"desc": "Pulihkan 25 HP"
 	}
 }

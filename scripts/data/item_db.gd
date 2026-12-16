@@ -1,8 +1,10 @@
 class_name ItemDB
 ## Item data, loaded once from res://data/items.json.
-## Every item is drawn as a colored box until real art exists.
+## Items with an "icon" field show res://assets/sprites/items/icon_{icon}.svg on the ground
+## and in the bag; the rest are still drawn as a colored box.
 
 const PATH := "res://data/items.json"
+const ICON_PATH := "res://assets/sprites/items/icon_%s.svg"
 
 enum Type { USABLE, ETC }
 
@@ -40,4 +42,9 @@ static func _parse(r: Dictionary) -> Dictionary:
 		item.heal_hp = int(r.heal_hp)
 	if r.has("heal_sp"):
 		item.heal_sp = int(r.heal_sp)
+	item.icon = null
+	if r.has("icon"):
+		item.icon = load(ICON_PATH % r.icon)
+		if item.icon == null:
+			push_error("ItemDB: %s has a missing icon '%s'" % [r.name, r.icon])
 	return item

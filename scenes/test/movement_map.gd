@@ -105,7 +105,7 @@ func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1
 
 
 ## Drops an item on the given tile, or a free tile next to it if that one already has loot.
-func drop_item(id: String, near: Vector2i) -> void:
+func drop_item(id: String, near: Vector2i, amount := 1) -> GroundItem:
 	var at := near
 	var taken := {}
 	for u in units.get_children():
@@ -119,9 +119,11 @@ func drop_item(id: String, near: Vector2i) -> void:
 	var item := GroundItem.new()
 	item.map = self
 	item.item_id = id
+	item.amount = amount
 	item.cell = at
 	item.position = cell_to_world(at)
 	units.add_child(item)
+	return item
 
 
 func item_at(world_pos: Vector2) -> GroundItem:
@@ -148,18 +150,19 @@ func request_skill(id: String) -> void:
 	skill_targeting = true
 
 
-## Monster under the cursor: closest body within PICK_RADIUS, or one standing on the clicked tile.
+## Monster under the cursor: the body the click lands closest to (relative to that body's
+## size, so a big boss is easy to click), or one standing on the clicked tile.
 func monster_at(world_pos: Vector2) -> Monster:
 	var best: Monster = null
-	var best_d := PICK_RADIUS
+	var best_d := 1.0
 	var clicked := world_to_cell(world_pos)
 	for u in units.get_children():
 		var m := u as Monster
 		if m == null or m.dead:
 			continue
-		var d := world_pos.distance_to(m.position + Vector2(0, -14))
+		var d := world_pos.distance_to(m.position + m.pick_offset()) / m.pick_radius()
 		if m.cell == clicked:
-			d = minf(d, PICK_RADIUS - 0.01)
+			d = minf(d, 0.999)
 		if d < best_d:
 			best_d = d
 			best = m

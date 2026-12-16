@@ -129,5 +129,159 @@
 				"chance": 10
 			}
 		]
+	},
+	"bulbit": {
+		"name": "Bulbit",
+		"level": 3,
+		"hp": 60,
+		"atk": [
+			6,
+			9
+		],
+		"def": 0,
+		"hit": 10,
+		"flee": 4,
+		"attack_delay_ms": 1500,
+		"ms_per_tile": 500,
+		"exp": 14,
+		"job_exp": 9,
+		"color": "#7cc35a",
+		"sprite": "bulbit",
+		"drops": [
+			{
+				"item": "bulbit_leaf",
+				"chance": 50
+			},
+			{
+				"item": "red_tonic",
+				"chance": 5
+			}
+		]
+	},
+	"fluffle": {
+		"name": "Fluffle",
+		"level": 4,
+		"hp": 70,
+		"atk": [
+			7,
+			10
+		],
+		"def": 1,
+		"hit": 12,
+		"flee": 18,
+		"attack_delay_ms": 1600,
+		"ms_per_tile": 420,
+		"exp": 17,
+		"job_exp": 11,
+		"color": "#f2f0e6",
+		"sprite": "fluffle",
+		"knockback_on_hit": 1,
+		"drops": [
+			{
+				"item": "fluffle_puff",
+				"chance": 45
+			},
+			{
+				"item": "red_tonic",
+				"chance": 5
+			}
+		]
+	},
+	"pebbloc": {
+		"name": "Pebbloc",
+		"level": 6,
+		"hp": 140,
+		"atk": [
+			9,
+			12
+		],
+		"def": 9,
+		"hit": 14,
+		"flee": 2,
+		"attack_delay_ms": 1800,
+		"ms_per_tile": 650,
+		"exp": 28,
+		"job_exp": 18,
+		"color": "#a89a80",
+		"sprite": "pebbloc",
+		"curl_at": 0.5,
+		"curl_def": 15,
+		"drops": [
+			{
+				"item": "pebbloc_shell",
+				"chance": 40
+			}
+		]
+	},
+	"chirpkin": {
+		"name": "Chirpkin",
+		"level": 5,
+		"hp": 90,
+		"atk": [
+			9,
+			13
+		],
+		"def": 2,
+		"hit": 18,
+		"flee": 15,
+		"attack_delay_ms": 1100,
+		"ms_per_tile": 200,
+		"exp": 22,
+		"job_exp": 15,
+		"color": "#e8a040",
+		"sprite": "chirpkin",
+		"aggressive": true,
+		"aggro_range": 3,
+		"leash": 8,
+		"flee_at": 0.3,
+		"drops": [
+			{
+				"item": "chirpkin_feather",
+				"chance": 45
+			},
+			{
+				"item": "red_tonic",
+				"chance": 8
+			}
+		]
+	},
+	"mossback": {
+		"name": "Mossback",
+		"level": 15,
+		"hp": 2400,
+		"atk": [
+			28,
+			36
+		],
+		"def": 12,
+		"hit": 40,
+		"flee": 10,
+		"attack_delay_ms": 2000,
+		"ms_per_tile": 380,
+		"exp": 600,
+		"job_exp": 400,
+		"color": "#5d7a3a",
+		"sprite": "mossback",
+		"aggressive": true,
+		"aggro_range": 6,
+		"leash": 9,
+		"wander": 2,
+		"respawn_sec": 600,
+		"boss": true,
+		"drops": [
+			{
+				"item": "mossback_tusk",
+				"chance": 30
+			},
+			{
+				"item": "moss_shroom",
+				"chance": 60
+			},
+			{
+				"item": "red_tonic",
+				"chance": 100,
+				"amount": 3
+			}
+		]
 	}
 }

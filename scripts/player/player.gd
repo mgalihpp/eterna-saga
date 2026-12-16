@@ -241,6 +241,8 @@ func _tick(delta: float) -> void:
 	if dead:
 		return
 	_regen(delta)
+	if is_stunned():
+		return  # No attacks, skills or pickups; a walk resumes once the stun ends.
 	if pickup_target != null:
 		if not is_instance_valid(pickup_target):
 			pickup_target = null
@@ -350,7 +352,16 @@ func _draw() -> void:
 	var src := Rect2(Vector2(frame, facing) * cell_size, cell_size)
 	var dst := Rect2(Vector2(-cell_size.x * 0.5, -cell_size.y * a.feet_y) + _lunge, cell_size)
 	var glow := 1.0 + 2.0 * _flash / 0.15
-	draw_texture_rect_region(_sheets[_anim], dst, src, Color(glow, glow, glow))
+	var tint := Color(glow, glow, glow)
+	if is_slowed():
+		tint *= Color(0.75, 1.0, 0.7)  # Spore green while slowed.
+	draw_texture_rect_region(_sheets[_anim], dst, src, tint)
+	if is_stunned():
+		# Three little stars circling over the head.
+		var t := Time.get_ticks_msec() / 1000.0 * 4.0
+		for i in 3:
+			var ang := t + i * TAU / 3.0
+			draw_circle(Vector2(cos(ang) * 14.0, head_y - 6.0 + sin(ang) * 4.0), 3.0, Color(1, 0.9, 0.3))
 	if not queued_skill.is_empty():
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
 		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 32, Color(1, 0.6, 0.2), 2.0)

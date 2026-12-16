@@ -1,6 +1,10 @@
 class_name MonsterDB
 ## Monster data, loaded once from res://data/monsters.json.
 ## Optional fields default to a passive monster: aggressive false, aggro_range 0, leash 0.
+## "sprite" names a sheet set in MonsterSprites; monsters without one are drawn as a
+## placeholder "shape". Drops may carry an "amount" (default 1). Optional behavior fields:
+## knockback_on_hit (tiles), curl_at (HP fraction) + curl_def, flee_at (HP fraction),
+## wander (tiles from home), respawn_sec, boss (orange name).
 
 const PATH := "res://data/monsters.json"
 const SHAPES := {
@@ -26,14 +30,18 @@ static func _all() -> Dictionary:
 
 
 static func _parse(id: String, r: Dictionary) -> Dictionary:
-	if not SHAPES.has(r.shape):
-		push_error("MonsterDB: %s has unknown shape '%s'" % [id, r.shape])
+	var sprite := str(r.get("sprite", ""))
+	if sprite != "" and not MonsterSprites.has_monster(sprite):
+		push_error("MonsterDB: %s has unknown sprite '%s'" % [id, sprite])
+	var shape := str(r.get("shape", "blob"))
+	if not SHAPES.has(shape):
+		push_error("MonsterDB: %s has unknown shape '%s'" % [id, shape])
 	var drops: Array = []
 	for d in r.get("drops", []):
 		if not ItemDB.has_item(d.item):
 			push_error("MonsterDB: %s drops unknown item '%s'" % [id, d.item])
 			continue
-		drops.append([str(d.item), float(d.chance)])
+		drops.append([str(d.item), float(d.chance), int(d.get("amount", 1))])
 	return {
 		"id": id,
 		"name": str(r.name),
@@ -48,9 +56,17 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"exp": int(r.exp),
 		"job_exp": int(r.job_exp),
 		"color": Color.html(r.color),
-		"shape": SHAPES.get(r.shape, Monster.Shape.BLOB),
+		"shape": SHAPES.get(shape, Monster.Shape.BLOB),
+		"sprite": sprite,
 		"aggressive": bool(r.get("aggressive", false)),
 		"aggro_range": int(r.get("aggro_range", 0)),
 		"leash": int(r.get("leash", 0)),
+		"knockback_on_hit": int(r.get("knockback_on_hit", 0)),
+		"curl_at": float(r.get("curl_at", 0.0)),
+		"curl_def": int(r.get("curl_def", 0)),
+		"flee_at": float(r.get("flee_at", 0.0)),
+		"wander": int(r.get("wander", Monster.WANDER_RADIUS)),
+		"respawn_sec": float(r.get("respawn_sec", 0.0)),
+		"boss": bool(r.get("boss", false)),
 		"drops": drops,
 	}

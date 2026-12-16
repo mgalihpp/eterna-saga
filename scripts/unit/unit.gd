@@ -51,6 +51,10 @@ var _chase_cell := Vector2i(-999, -999)
 ## Visual offsets: a short lunge on attack and a white flash when hit.
 var _lunge := Vector2.ZERO
 var _flash := 0.0
+## Status effects: stun blocks steps, attacks and skills; slow stretches every step.
+var _stun_t := 0.0
+var _slow_t := 0.0
+var _slow_pct := 0.0
 
 
 func _ready() -> void:
@@ -102,6 +106,8 @@ func in_range(other: Unit, tiles: int) -> bool:
 
 ## One frame of "go hit that unit": walk next to it, then swing every attack_delay_ms.
 func update_attack(other: Unit) -> void:
+	if is_stunned():
+		return
 	if in_attack_range(other):
 		path.clear()  # Finish the current step, then stand still and fight.
 		if not _moving and _attack_cd <= 0.0:
@@ -134,7 +140,66 @@ func _die(_killer: Unit) -> void:
 	dead = true
 	target = null
 	path.clear()
+	_stun_t = 0.0
+	_slow_t = 0.0
 	died.emit(self)
+
+
+func is_stunned() -> bool:
+	return _stun_t > 0.0
+
+
+func apply_stun(sec: float) -> void:
+	if dead:
+		return
+	_stun_t = maxf(_stun_t, sec)
+	map.spawn_text(position + Vector2(0, head_y - 12.0), "Pingsan!", Color(1, 0.9, 0.3))
+
+
+## Walk speed drops by pct (0.3 = 30% slower) for sec seconds.
+func apply_slow(pct: float, sec: float) -> void:
+	if dead:
+		return
+	_slow_pct = pct
+	_slow_t = maxf(_slow_t, sec)
+	map.spawn_text(position + Vector2(0, head_y - 12.0), "Lambat!", Color(0.6, 1, 0.5))
+
+
+func is_slowed() -> bool:
+	return _slow_t > 0.0
+
+
+## How much longer each step takes right now (1.0 = normal).
+func step_time_factor() -> float:
+	return 1.0 / (1.0 - _slow_pct) if is_slowed() else 1.0
+
+
+## Shoves the unit up to `tiles` cells along grid direction dir (each axis -1, 0 or 1),
+## stopping in front of the first blocked cell. Cancels its walk. Returns the cells moved.
+func knockback(dir: Vector2i, tiles: int) -> int:
+	if dead or dir == Vector2i.ZERO:
+		return 0
+	var dest := cell
+	for i in tiles:
+		if not map.is_walkable(dest + dir):
+			break
+		dest += dir
+	var moved := maxi(absi(dest.x - cell.x), absi(dest.y - cell.y))
+	if moved > 0:
+		slide_to(dest, 90.0 * moved)
+	return moved
+
+
+## Fast straight move to dest over ms milliseconds, ignoring the path finder (knockback, charge).
+## Safe mid-step: starts from wherever the unit is drawn right now.
+func slide_to(dest: Vector2i, ms: float) -> void:
+	path.clear()
+	_from = position
+	_to = map.cell_to_world(dest)
+	cell = dest
+	_duration = maxf(ms, 1.0)
+	_elapsed = 0.0
+	_moving = true
 
 
 func _attack(other: Unit) -> void:
@@ -153,6 +218,10 @@ func _process(delta: float) -> void:
 	_attack_cd -= delta * 1000.0
 	_lunge = _lunge.move_toward(Vector2.ZERO, 60.0 * delta)
 	_flash = maxf(_flash - delta, 0.0)
+	_stun_t = maxf(_stun_t - delta, 0.0)
+	_slow_t = maxf(_slow_t - delta, 0.0)
+	if not _moving and not path.is_empty() and not is_stunned():
+		_start_next_step(0.0)  # Resume a walk that a stun held back.
 	if _moving:
 		_elapsed += delta * 1000.0
 		position = _from.lerp(_to, minf(_elapsed / _duration, 1.0))
@@ -165,7 +234,7 @@ func _process(delta: float) -> void:
 
 
 func _start_next_step(carry_ms: float) -> void:
-	if path.is_empty():
+	if path.is_empty() or is_stunned():
 		return
 	var next: Vector2i = path.pop_front()
 	var step := next - cell
@@ -173,7 +242,7 @@ func _start_next_step(carry_ms: float) -> void:
 	_from = map.cell_to_world(cell)
 	_to = map.cell_to_world(next)
 	cell = next
-	_duration = ms_per_tile * (1.4 if step.x != 0 and step.y != 0 else 1.0)
+	_duration = ms_per_tile * (1.4 if step.x != 0 and step.y != 0 else 1.0) * step_time_factor()
 	_elapsed = carry_ms
 	_moving = true
 

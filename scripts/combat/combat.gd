@@ -23,3 +23,10 @@ static func resolve(attacker: Unit, defender: Unit, atk_mult := 1.0, hit_bonus :
 	else:
 		dmg -= defender.def
 	defender.take_hit(attacker, maxi(dmg, 1), is_crit, false)
+
+
+## Telegraphed area skill (boss skills): no hit roll, dodge it by leaving the marked area.
+## Random ATK min..max times atk_mult, minus DEF, at least 1. Never a crit.
+static func area(attacker: Unit, defender: Unit, atk_mult: float) -> void:
+	var dmg := int(randi_range(attacker.atk_min, attacker.atk_max) * atk_mult) - defender.def
+	defender.take_hit(attacker, maxi(dmg, 1), false, false)

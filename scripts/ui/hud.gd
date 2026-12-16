@@ -249,7 +249,7 @@ func _rebuild_inventory() -> void:
 		c.queue_free()
 	for id in player.inventory.items:
 		var data := ItemDB.get_item(id)
-		var b := _slot_button(_inv_grid, Vector2(44, 44), data.color)
+		var b := _slot_button(_inv_grid, Vector2(44, 44), data.color, data.icon)
 		b.tooltip_text = "%s\n%s" % [data.name, data.desc]
 		var count := _label(b, str(player.inventory.items[id]), 11)
 		count.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -319,7 +319,7 @@ func _button(parent: Node, text: String, on_press: Callable) -> Button:
 
 
 ## A square slot: dark box with a colored item box inside.
-func _slot_button(parent: Node, size: Vector2, color: Color) -> Button:
+func _slot_button(parent: Node, size: Vector2, color: Color, icon_tex: Texture2D = null) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = size
 	b.focus_mode = Control.FOCUS_NONE
@@ -328,7 +328,19 @@ func _slot_button(parent: Node, size: Vector2, color: Color) -> Button:
 	b.add_theme_stylebox_override("pressed", _style(Color(0.35, 0.37, 0.45, 0.95)))
 	b.add_theme_stylebox_override("disabled", _style(Color(0.1, 0.1, 0.13, 0.6)))
 	parent.add_child(b)
-	if color.a > 0.0:
+	if icon_tex != null:
+		var pic := TextureRect.new()
+		pic.texture = icon_tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.set_anchors_preset(Control.PRESET_CENTER)
+		pic.offset_left = -14
+		pic.offset_right = 14
+		pic.offset_top = -14
+		pic.offset_bottom = 14
+		b.add_child(pic)
+	elif color.a > 0.0:
 		var icon := ColorRect.new()
 		icon.color = color
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
