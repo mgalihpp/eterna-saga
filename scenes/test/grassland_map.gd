@@ -72,7 +72,7 @@ func _place_obstacles() -> void:
 
 ## Dirt road from the gate to the arena, flower patches scattered over the grass.
 func _lay_ground() -> void:
-	for x in CENTER.x - 2:
+	for x in CENTER.x - 1:
 		var y := CENTER.y + roundi(sin(x * 0.45) * 1.2)
 		ground[Vector2i(x, y)] = "dirt"
 		ground[Vector2i(x, y + 1)] = "dirt"

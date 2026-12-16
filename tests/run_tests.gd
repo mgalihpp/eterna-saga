@@ -35,6 +35,7 @@ func _run() -> void:
 	await _test_save_roundtrip()
 	await _test_save_rejects_bad_data()
 	await _test_grassland_map()
+	await _test_save_is_per_map()
 	await _test_grassland_spawns()
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
@@ -279,7 +280,7 @@ func _test_monster_behaviors() -> void:
 	var base_def := pebbloc.def
 	pebbloc.take_hit(player, pebbloc.max_hp / 2, false, false)
 	pebbloc.take_hit(player, 1, false, false)
-	check(pebbloc.curled and pebbloc.def == base_def + 15, "Pebbloc curls up at half HP: DEF %d -> %d, once" % [base_def, pebbloc.def])
+	check(pebbloc.curled and pebbloc.def == base_def + 6, "Pebbloc curls up at half HP: DEF %d -> %d, once" % [base_def, pebbloc.def])
 	pebbloc.free()
 	var near := _spawn("chirpkin", player.cell + Vector2i(3, 0))
 	var far := _spawn("chirpkin", player.cell + Vector2i(0, 6))
@@ -350,8 +351,32 @@ func _test_grassland_map() -> void:
 		footprint = footprint and not g.is_walkable(c)
 	check(footprint, "grassland: round tree blocks 2x2, pine 1x1, boulder 3x2")
 	check(g.is_walkable(Vector2i(3, 12)) and g.is_walkable(Vector2i(4, 14)), "grassland: bushes and small rocks are walkable")
-	check(g.ground.get(Vector2i(0, 15), "") == "dirt" and g.ground.get(GrasslandMap.CENTER, "") == "dirt", "grassland: the dirt road runs from the gate to the center")
+	# Follow the dirt tiles from the gate: the road must reach the clearing without a gap.
+	var road := {Vector2i(0, 15): true}
+	var walk: Array[Vector2i] = [Vector2i(0, 15)]
+	while not walk.is_empty():
+		var c: Vector2i = walk.pop_back()
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if g.ground.get(c + d, "") == "dirt" and not road.has(c + d):
+				road[c + d] = true
+				walk.append(c + d)
+	check(g.ground.get(Vector2i(0, 15), "") == "dirt" and road.has(GrasslandMap.CENTER), "grassland: the dirt road runs unbroken from the gate to the center")
 	check(g.texture_repeat == CanvasItem.TEXTURE_REPEAT_ENABLED, "grassland: ground textures repeat")
+
+
+## A save made on another map keeps progress but not the position.
+func _test_save_is_per_map() -> void:
+	_delete_save()
+	await _new_map()
+	player.level = 5
+	player.teleport_to(Vector2i(7, 6))
+	check(SaveGame.write(player), "save on the movement test map")
+	await _new_map(GRASSLAND)
+	check(player.level == 5 and player.cell == GrasslandMap.START, "grassland ignores a position saved on another map (at %s)" % player.cell)
+	player.teleport_to(Vector2i(5, 16))
+	SaveGame.write(player)
+	await _new_map(GRASSLAND)
+	check(player.cell == Vector2i(5, 16), "grassland restores its own saved position")
 
 
 func _test_grassland_spawns() -> void:

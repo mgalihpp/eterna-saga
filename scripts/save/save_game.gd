@@ -3,8 +3,12 @@ class_name SaveGame
 ## Writes go to a temp file first and then replace the save, so a crash mid-write
 ## never leaves a half-written save. Loading trusts nothing in the file: unknown ids
 ## are dropped, numbers are clamped, and a blocked position falls back to spawn.
+## The position only counts on the map it was saved on (the scene path in "map");
+## on any other map the player starts at that map's spawn.
 
 const VERSION := 1
+## Saves made before "map" was stored all come from this map.
+const FIRST_MAP := "res://scenes/test/movement_test.tscn"
 
 ## Tests point this somewhere else so they never touch the real save.
 static var path := "user://save.json"
@@ -27,6 +31,7 @@ static func write(player: Player) -> bool:
 		"skill_points": player.skill_points,
 		"skills": player.skill_levels,
 		"inventory": player.inventory.items,
+		"map": player.map.scene_file_path,
 		"cell": [at.x, at.y],
 		"hp": player.hp,
 		"sp": player.sp,
@@ -78,7 +83,8 @@ static func load_into(player: Player) -> bool:
 	player.sp = clampi(_int(d.get("sp"), player.max_sp), 0, player.max_sp)
 	var at := player.spawn_cell
 	var c: Variant = d.get("cell")
-	if c is Array and c.size() == 2:
+	var same_map: bool = str(d.get("map", FIRST_MAP)) == player.map.scene_file_path
+	if same_map and c is Array and c.size() == 2:
 		at = Vector2i(_int(c[0], -1), _int(c[1], -1))
 	if not player.map.is_walkable(at):
 		at = player.spawn_cell

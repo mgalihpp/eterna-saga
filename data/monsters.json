@@ -205,7 +205,7 @@
 		"color": "#a89a80",
 		"sprite": "pebbloc",
 		"curl_at": 0.5,
-		"curl_def": 15,
+		"curl_def": 6,
 		"drops": [
 			{
 				"item": "pebbloc_shell",
