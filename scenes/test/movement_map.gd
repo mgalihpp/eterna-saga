@@ -115,15 +115,15 @@ func add_npc(npc_id: String) -> Npc:
 	return npc
 
 
-## NPC under the cursor, the nearest one whose body the click lands on.
+## NPC under the cursor: one whose body or tile the click lands on, the nearest if several.
 func npc_at(world_pos: Vector2) -> Npc:
 	var best: Npc = null
-	var best_d := 1.0
+	var best_d := INF
 	for u in units.get_children():
 		var n := u as Npc
-		if n == null:
+		if n == null or not n.hit(world_pos, self):
 			continue
-		var d := world_pos.distance_to(n.position + n.pick_offset()) / n.pick_radius()
+		var d := world_pos.distance_to(n.position + n.pick_offset())
 		if d < best_d:
 			best_d = d
 			best = n

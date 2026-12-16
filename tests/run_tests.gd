@@ -44,7 +44,7 @@ func _run() -> void:
 	await _test_liora_placement()
 	await _test_liora_talk()
 	_test_liora_quest()
-	_test_liora_shop()
+	await _test_liora_shop()
 	await _test_keping_quest_save()
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
@@ -686,27 +686,58 @@ func _test_liora_placement() -> void:
 	check(ItemDB.get_item("bulbit_leaf").icon != null and ItemDB.get_item("red_tonic").icon != null, "liora: quest item and shop tonic show their icons")
 
 
-## A click on Liora walks the player next to her and opens her dialog; Esc and walking away close it.
-func _test_liora_talk() -> void:
-	var npc := _liora()
-	var d := map.hud.npc_dialog()
-	player.teleport_to(GrasslandMap.START)
+## HUD window that would catch a mouse click at this screen point, or null.
+func _hud_blocker(screen_pos: Vector2) -> Control:
+	for c: Control in map.hud.find_children("*", "Control", true, false):
+		if c.is_visible_in_tree() and c.mouse_filter != Control.MOUSE_FILTER_IGNORE and c.get_global_rect().has_point(screen_pos):
+			return c
+	return null
+
+
+## Clicks a point of the map like the player would. The HUD sees clicks first, so a click on
+## a spot a HUD window covers never reaches the map: that case is reported as blocked.
+## (Headless runs do not deliver pushed mouse events, so the map gets the event directly.)
+func _click_map(world: Vector2) -> String:
 	var ev := InputEventMouseButton.new()
 	ev.button_index = MOUSE_BUTTON_LEFT
 	ev.pressed = true
-	ev.position = map.get_global_transform_with_canvas() * (npc.position + npc.pick_offset())
+	ev.position = map.get_global_transform_with_canvas() * world
+	var blocker := _hud_blocker(ev.position)
+	if blocker != null:
+		return "blocked by %s" % blocker.get_path()
 	map._unhandled_input(ev)
-	check(player.talk_target == npc, "liora: clicking her starts the walk to her")
+	return "ok"
+
+
+## A click on Liora walks the player next to her and opens her dialog; Esc and walking away close it.
+## The window is the game's own size, so a HUD window covering her would fail this.
+func _test_liora_talk() -> void:
+	root.size = Vector2i(1152, 648)
+	await process_frame
+	await process_frame
+	var npc := _liora()
+	var d := map.hud.npc_dialog()
+	for spot in [["head", Vector2(0, -88)], ["body", npc.pick_offset()], ["feet", Vector2(0, -2)], ["tile", Vector2(0, 8)]]:
+		player.teleport_to(GrasslandMap.START)
+		map.get_viewport().get_camera_2d().reset_smoothing()  # Where the camera settles in play.
+		await process_frame
+		var result := _click_map(npc.position + spot[1])
+		check(result == "ok" and player.talk_target == npc, "liora: a click on her %s from the gate reaches her (%s)" % [spot[0], result])
 	var opened: bool = await _wait_until(func() -> bool: return d.is_open(), 5.0)
 	check(opened and d.npc == npc, "liora: the dialog opens when the player arrives")
 	check(_tiles(player.cell, npc.cell) <= 1 and not player.is_moving(), "liora: the player stops next to her")
+	var screen := Rect2(Vector2.ZERO, d.get_viewport_rect().size)
+	check(screen.encloses(d.get_global_rect()) and d.size.y > 100.0, "liora: the dialog sits fully on screen (%s)" % d.get_global_rect())
 	var esc := InputEventKey.new()
 	esc.keycode = KEY_ESCAPE
 	esc.pressed = true
 	map._unhandled_input(esc)
+	await process_frame
+	await process_frame
 	check(not d.is_open(), "liora: Esc closes the dialog")
 	map.hud.open_npc(npc)
-	player.teleport_to(GrasslandMap.START)
+	check(d.is_open(), "liora: the dialog stays open while the player is next to her")
+	player.teleport_to(npc.cell + Vector2i(5, 2))
 	# process_frame fires before nodes process, so give the dialog one full frame.
 	await process_frame
 	await process_frame
@@ -779,6 +810,9 @@ func _test_liora_shop() -> void:
 	_find_button(d, "Toko").pressed.emit()
 	var buy := _find_button(d, "Beli")
 	check(buy != null, "shop dialog: lists items to buy")
+	await process_frame
+	await process_frame
+	check(Rect2(Vector2.ZERO, d.get_viewport_rect().size).encloses(d.get_global_rect()), "shop dialog: the shop page sits fully on screen (%s)" % d.get_global_rect())
 	var c1 := player.inventory.count("red_tonic")
 	buy.pressed.emit()
 	check(player.keping == 24 and player.inventory.count("red_tonic") == c1 + 1, "shop dialog: the Beli button buys the first item")

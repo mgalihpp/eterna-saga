@@ -4,7 +4,7 @@
 		"title": "Penjaga Padang",
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sprite": "liora",
-		"cell": [6, 12],
+		"cell": [4, 13],
 		"lines": {
 			"greet": "Selamat datang di padang rumput. Hati-hati di luar sana, ya.",
 			"offer": "Aku butuh Daun Bulbit untuk ramuanku. Bawakan 5 helai, nanti aku beri Keping dan sedikit pengalaman.",

@@ -51,6 +51,8 @@ var ground: Dictionary[Vector2i, String] = {}
 func _ready() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	super()
+	if not NpcDB.ids_on(scene_file_path).is_empty():
+		hud.add_message("Liora (nama hijau, dekat gerbang): klik dia buat quest dan toko")
 
 
 func start_cell() -> Vector2i:

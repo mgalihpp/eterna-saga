@@ -8,7 +8,10 @@ const PX := 96.0 / 294.0
 ## Art units of the sprite and its feet point (bottom of the boots, centre), as in liora.svg.
 const ART_WIDTH := 200.0
 const GROUND := Vector2(100, 280)
-const PICK_RADIUS := 26.0
+## Clickable body in pixels relative to the feet: the 96 px tall sprite plus a little margin.
+const BODY_RECT := Rect2(-24, -96, 48, 102)
+const NAME_COLOR := Color(0.55, 1.0, 0.6)
+const TITLE_COLOR := Color(0.85, 0.95, 0.85)
 
 var id := ""
 var display_name := ""
@@ -44,10 +47,21 @@ func has_quest() -> bool:
 	return not quest.is_empty()
 
 
-## Click target: body centre relative to the feet, and how far from it a click still counts.
+## Body centre relative to the feet (where a "click on her" lands in tests and for sorting picks).
 func pick_offset() -> Vector2:
 	return Vector2(0, -44)
 
 
-func pick_radius() -> float:
-	return PICK_RADIUS
+## A click counts on the whole drawn body (head to boots) or on the tile she stands on.
+func hit(world_pos: Vector2, m: MovementMap) -> bool:
+	return BODY_RECT.has_point(world_pos - position) or m.world_to_cell(world_pos) == cell
+
+
+## Green name tag under the feet, like a monster's name but marking a friendly NPC.
+func _draw() -> void:
+	var font := ThemeDB.fallback_font
+	for row in [[display_name, 12, 16.0, NAME_COLOR], [title, 10, 29.0, TITLE_COLOR]]:
+		var w := font.get_string_size(row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, row[1]).x
+		var at := Vector2(-w / 2.0, row[2])
+		draw_string_outline(font, at, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, row[1], 3, Color(0, 0, 0, 0.8))
+		draw_string(font, at, row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, row[1], row[3])

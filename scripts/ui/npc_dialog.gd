@@ -7,6 +7,8 @@ extends PanelContainer
 const WIDTH := 380.0
 const ICON_SIZE := 28.0
 const CLOSE_DIST := 3
+## Distance from the top of the screen, in pixels.
+const TOP := 16.0
 const BG := Color(0.08, 0.09, 0.12, 0.94)
 const BORDER := Color(0.5, 0.55, 0.65)
 
@@ -23,9 +25,6 @@ func _init() -> void:
 
 func setup(p: Player) -> void:
 	_player = p
-	set_anchors_preset(Control.PRESET_CENTER)
-	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	grow_vertical = Control.GROW_DIRECTION_BOTH
 	custom_minimum_size = Vector2(WIDTH, 0)
 	add_theme_stylebox_override("panel", _style())
 	_player.inventory.changed.connect(_refresh)
@@ -52,6 +51,13 @@ func is_open() -> bool:
 func _process(_delta: float) -> void:
 	if is_open() and (_player.dead or _distance() > CLOSE_DIST):
 		close()
+	if visible:
+		_place()
+
+
+## Top centre of the screen, between the HUD panels on the left and right.
+func _place() -> void:
+	position = Vector2(roundf((get_viewport_rect().size.x - size.x) / 2.0), TOP)
 
 
 func _distance() -> int:
@@ -72,6 +78,8 @@ func _render() -> void:
 		_render_shop()
 	else:
 		_render_main()
+	reset_size()  # Shrink or grow to the new content.
+	_place()
 
 
 func _render_main() -> void:
