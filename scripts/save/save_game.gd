@@ -39,10 +39,13 @@ static func write(player: Player) -> bool:
 		"inventory": player.inventory.items,
 		"map": player.map.scene_file_path,
 		"cell": [at.x, at.y],
-		"hp": player.hp,
-		"sp": player.sp,
+		"hp": player.max_hp if player.dead else player.hp,
+		"sp": player.max_sp if player.dead else player.sp,
 		"keping": player.keping,
 		"quests": player.quests,
+		"equipment": player.equipment,
+		"bare_weapon": player._bare_weapon,
+		"hotbar": player.map.hud.hotbar_sets if player.map.hud != null else [],
 	}
 	var tmp := path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -103,6 +106,20 @@ static func load_into(player: Player) -> bool:
 		var amount := _int(items[id], 0)
 		if ItemDB.has_item(id) and amount > 0:
 			player.inventory.add(id, amount)
+	# Worn gear: an unknown item, or one that does not fit the slot, goes back to the bag.
+	player.equipment.clear()
+	player._bare_weapon = {}
+	var worn := _dict(d.get("equipment"))
+	for slot: String in worn:
+		var id := str(worn[slot])
+		if slot in Player.EQUIP_SLOTS and ItemDB.has_item(id) and ItemDB.is_equipment(id) and _slot_fits(slot, id):
+			player.equipment[slot] = id
+		elif ItemDB.has_item(id):
+			player.inventory.add(id)
+	var bare := _dict(d.get("bare_weapon"))
+	if str(bare.get("type", "")) in Player.WEAPON_TYPES:
+		player._bare_weapon = {"type": str(bare.type), "atk": _int(bare.get("atk"), 17), "delay": float(bare.get("delay", 50.0))}
+	player._apply_equipment()
 	# Saves from before NPCs have no keping or quests: both default to nothing.
 	player.keping = clampi(_int(d.get("keping"), 0), 0, Player.MAX_KEPING)
 	player.quests.clear()
@@ -125,6 +142,37 @@ static func load_into(player: Player) -> bool:
 	player.stats_changed.emit()
 	player.hp_changed.emit(player)
 	return true
+
+
+static func _slot_fits(slot: String, id: String) -> bool:
+	var want: String = ItemDB.get_item(id).slot
+	if want == "dua_tangan":
+		return slot == "tangan_kanan"
+	if want == "aksesori":
+		return slot.begins_with("aksesori")
+	return want == slot
+
+
+## The hotbar sets of the save: lists of 9 {} / {skill} / {item} slots (unknown ids dropped), or [] with no save.
+static func saved_hotbar() -> Array:
+	if not exists():
+		return []
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not d is Dictionary or not d.get("hotbar") is Array:
+		return []
+	var out: Array = []
+	for set_slots: Variant in d.hotbar:
+		var one: Array[Dictionary] = []
+		if set_slots is Array:
+			for slot: Variant in set_slots:
+				var s := {}
+				if slot is Dictionary and slot.get("skill") is String and SkillDB.has_skill(slot.skill):
+					s = {"skill": slot.skill}
+				elif slot is Dictionary and slot.get("item") is String and ItemDB.has_item(slot.item):
+					s = {"item": slot.item}
+				one.append(s)
+		out.append(one)
+	return out
 
 
 static func _int(v: Variant, fallback: int) -> int:

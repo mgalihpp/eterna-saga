@@ -56,7 +56,19 @@
 			{"item": "wood_branch", "price": 9},
 			{"item": "hardwood", "price": 24},
 			{"item": "ironwood", "price": 45},
-			{"item": "arrow", "price": 5}
+			{"item": "arrow", "price": 5},
+			{"item": "ramuan_hp_kecil", "price": 50},
+			{"item": "ramuan_hp_sedang", "price": 200},
+			{"item": "ramuan_hp_besar", "price": 600},
+			{"item": "ramuan_sp_kecil", "price": 150},
+			{"item": "ramuan_sp_sedang", "price": 500},
+			{"item": "ramuan_sp_besar", "price": 1500},
+			{"item": "penawar", "price": 60},
+			{"item": "belati_kuningan", "price": 300},
+			{"item": "buckler_kayu", "price": 180},
+			{"item": "topi_kelana", "price": 220},
+			{"item": "sepatu_kulit", "price": 150},
+			{"item": "zirah_ringan", "price": 700}
 		]
 	}
 }

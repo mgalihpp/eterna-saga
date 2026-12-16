@@ -4,14 +4,16 @@
 		"type": "usable",
 		"color": "#e63333",
 		"heal_hp": 45,
-		"desc": "Pulihkan 45 HP"
+		"desc": "Pulihkan 45 HP",
+		"ui_icon": "ramuan_merah"
 	},
 	"blue_potion": {
 		"name": "Blue Potion",
 		"type": "usable",
 		"color": "#4073ff",
 		"heal_sp": 15,
-		"desc": "Pulihkan 15 SP"
+		"desc": "Pulihkan 15 SP",
+		"ui_icon": "ramuan_biru"
 	},
 	"jelloo_gel": {
 		"name": "Lendir Jelloo",
@@ -45,56 +47,56 @@
 		"name": "Daun Bulbit",
 		"type": "etc",
 		"color": "#7cc35a",
-		"icon": "leaf",
-		"desc": "Bahan quest Liora"
+		"desc": "Bahan quest Liora",
+		"ui_icon": "icon_leaf"
 	},
 	"fluffle_puff": {
 		"name": "Kapas Fluffle",
 		"type": "etc",
 		"color": "#f2f0e6",
 		"sell": 5,
-		"icon": "puff",
-		"desc": "Bahan kerajinan, bisa dijual"
+		"desc": "Bahan kerajinan, bisa dijual",
+		"ui_icon": "icon_puff"
 	},
 	"pebbloc_shell": {
 		"name": "Keping Cangkang",
 		"type": "etc",
 		"color": "#a89a80",
 		"sell": 8,
-		"icon": "shell",
-		"desc": "Bahan zirah ringan"
+		"desc": "Bahan zirah ringan",
+		"ui_icon": "icon_shell"
 	},
 	"chirpkin_feather": {
 		"name": "Bulu Chirpkin",
 		"type": "etc",
 		"color": "#e8a040",
 		"sell": 7,
-		"icon": "feather",
-		"desc": "Bahan hiasan topi, bisa dijual"
+		"desc": "Bahan hiasan topi, bisa dijual",
+		"ui_icon": "icon_feather"
 	},
 	"mossback_tusk": {
 		"name": "Taring Mossback",
 		"type": "etc",
 		"color": "#efe6cc",
 		"sell": 60,
-		"icon": "tusk",
-		"desc": "Bahan senjata, jarang"
+		"desc": "Bahan senjata, jarang",
+		"ui_icon": "icon_tusk"
 	},
 	"moss_shroom": {
 		"name": "Jamur Lumut",
 		"type": "etc",
 		"color": "#6f9a4a",
 		"sell": 10,
-		"icon": "shroom",
-		"desc": "Bahan ramuan"
+		"desc": "Bahan ramuan",
+		"ui_icon": "icon_shroom"
 	},
 	"red_tonic": {
 		"name": "Tonik Merah",
 		"type": "usable",
 		"color": "#d9403a",
-		"icon": "tonic",
 		"heal_hp": 25,
-		"desc": "Pulihkan 25 HP"
+		"desc": "Pulihkan 25 HP",
+		"ui_icon": "icon_tonic"
 	},
 	"ember_shard": {
 		"name": "Ember Shard",
@@ -269,7 +271,9 @@
 		"type": "etc",
 		"color": "#d8c8a0",
 		"sell": 1,
-		"desc": "Peluru busur."
+		"desc": "Peluru busur.",
+		"ui_icon": "panah_kayu",
+		"tab": "item"
 	},
 	"mystery_stone": {
 		"name": "Batu Misterius",
@@ -312,5 +316,583 @@
 		"color": "#a8a090",
 		"sell": 1,
 		"desc": "Ternyata cuma kerikil."
+	},
+	"ramuan_hp_kecil": {
+		"name": "Ramuan HP Kecil",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_hp_kecil",
+		"rarity": 0,
+		"weight": 5,
+		"desc": "Pulihkan 50 HP.",
+		"sell": 25,
+		"heal_hp": 50
+	},
+	"ramuan_hp_sedang": {
+		"name": "Ramuan HP Sedang",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_hp_sedang",
+		"rarity": 0,
+		"weight": 10,
+		"desc": "Pulihkan 150 HP.",
+		"sell": 100,
+		"heal_hp": 150
+	},
+	"ramuan_hp_besar": {
+		"name": "Ramuan HP Besar",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_hp_besar",
+		"rarity": 1,
+		"weight": 15,
+		"desc": "Pulihkan 400 HP.",
+		"sell": 300,
+		"heal_hp": 400
+	},
+	"ramuan_sp_kecil": {
+		"name": "Ramuan SP Kecil",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_sp_kecil",
+		"rarity": 0,
+		"weight": 5,
+		"desc": "Pulihkan 30 SP.",
+		"sell": 75,
+		"heal_sp": 30
+	},
+	"ramuan_sp_sedang": {
+		"name": "Ramuan SP Sedang",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_sp_sedang",
+		"rarity": 0,
+		"weight": 10,
+		"desc": "Pulihkan 80 SP.",
+		"sell": 250,
+		"heal_sp": 80
+	},
+	"ramuan_sp_besar": {
+		"name": "Ramuan SP Besar",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_sp_besar",
+		"rarity": 1,
+		"weight": 15,
+		"desc": "Pulihkan 200 SP.",
+		"sell": 750,
+		"heal_sp": 200
+	},
+	"ramuan_oranye": {
+		"name": "Ramuan Oranye",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_oranye",
+		"rarity": 0,
+		"weight": 10,
+		"desc": "Pulihkan 100 HP.",
+		"heal_hp": 100,
+		"sell": 20
+	},
+	"ramuan_kuning": {
+		"name": "Ramuan Kuning",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_kuning",
+		"rarity": 0,
+		"weight": 13,
+		"desc": "Pulihkan 200 HP.",
+		"heal_hp": 200,
+		"sell": 26
+	},
+	"ramuan_putih": {
+		"name": "Ramuan Putih",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_putih",
+		"rarity": 1,
+		"weight": 15,
+		"desc": "Pulihkan 325 HP.",
+		"heal_hp": 325,
+		"sell": 30
+	},
+	"ramuan_kecepatan": {
+		"name": "Ramuan Kecepatan",
+		"type": "etc",
+		"color": "#d86a5a",
+		"ui_icon": "ramuan_kecepatan",
+		"rarity": 1,
+		"weight": 10,
+		"desc": "Belum ada efeknya di preview.",
+		"tab": "item"
+	},
+	"penawar": {
+		"name": "Penawar",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "penawar",
+		"rarity": 0,
+		"weight": 3,
+		"desc": "Hilangkan racun, pusing, buta dan status buruk lain.",
+		"cure": true,
+		"sell": 6
+	},
+	"air_suci": {
+		"name": "Air Suci",
+		"type": "etc",
+		"color": "#d86a5a",
+		"ui_icon": "air_suci",
+		"rarity": 0,
+		"weight": 5,
+		"desc": "Belum ada efeknya di preview.",
+		"tab": "item"
+	},
+	"sayap_kupu_jiwa": {
+		"name": "Sayap Kupu Jiwa",
+		"type": "etc",
+		"color": "#d86a5a",
+		"ui_icon": "sayap_kupu_jiwa",
+		"rarity": 0,
+		"weight": 5,
+		"desc": "Belum ada efeknya di preview.",
+		"tab": "item"
+	},
+	"sayap_lalat_kabut": {
+		"name": "Sayap Lalat Kabut",
+		"type": "etc",
+		"color": "#d86a5a",
+		"ui_icon": "sayap_lalat_kabut",
+		"rarity": 0,
+		"weight": 5,
+		"desc": "Belum ada efeknya di preview.",
+		"tab": "item"
+	},
+	"roti_madu": {
+		"name": "Roti Madu",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "roti_madu",
+		"rarity": 0,
+		"weight": 3,
+		"desc": "Pulihkan 60 HP dan 10 SP.",
+		"heal_hp": 60,
+		"heal_sp": 10,
+		"sell": 6
+	},
+	"daun_obat": {
+		"name": "Daun Obat",
+		"type": "usable",
+		"color": "#d86a5a",
+		"ui_icon": "daun_obat",
+		"rarity": 0,
+		"weight": 1,
+		"desc": "Pulihkan 20 HP.",
+		"heal_hp": 20,
+		"sell": 3
+	},
+	"panah_api": {
+		"name": "Panah Api",
+		"type": "etc",
+		"color": "#d86a5a",
+		"ui_icon": "panah_api",
+		"rarity": 0,
+		"weight": 0,
+		"desc": "Peluru panah api (belum dipakai skill).",
+		"tab": "item"
+	},
+	"belati_kuningan": {
+		"name": "Belati Kuningan",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "belati_kuningan",
+		"rarity": 0,
+		"weight": 40,
+		"desc": "Senjata (dagger), ATK 20.",
+		"slot": "tangan_kanan",
+		"weapon_type": "dagger",
+		"atk": 20,
+		"delay": 50,
+		"sell": 10
+	},
+	"pedang_pejuang": {
+		"name": "Pedang Pejuang",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "pedang_pejuang",
+		"rarity": 0,
+		"weight": 80,
+		"desc": "Senjata (sword_1h), ATK 28.",
+		"slot": "tangan_kanan",
+		"weapon_type": "sword_1h",
+		"atk": 28,
+		"delay": 60,
+		"sell": 20
+	},
+	"pedang_besar": {
+		"name": "Pedang Besar Baja",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "pedang_besar",
+		"rarity": 1,
+		"weight": 160,
+		"desc": "Senjata (sword_2h), ATK 46.",
+		"slot": "dua_tangan",
+		"weapon_type": "sword_2h",
+		"atk": 46,
+		"delay": 75,
+		"sell": 40
+	},
+	"tombak_daun": {
+		"name": "Tombak Daun",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "tombak_daun",
+		"rarity": 0,
+		"weight": 100,
+		"desc": "Senjata (spear), ATK 32.",
+		"slot": "tangan_kanan",
+		"weapon_type": "spear",
+		"atk": 32,
+		"delay": 65,
+		"sell": 25
+	},
+	"lance_ksatria": {
+		"name": "Lance Ksatria",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "lance_ksatria",
+		"rarity": 1,
+		"weight": 180,
+		"desc": "Senjata (spear), ATK 50.",
+		"slot": "dua_tangan",
+		"weapon_type": "spear",
+		"atk": 50,
+		"delay": 80,
+		"sell": 45
+	},
+	"kapak_tukang": {
+		"name": "Kapak Tukang",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "kapak_tukang",
+		"rarity": 0,
+		"weight": 120,
+		"desc": "Senjata (axe), ATK 36.",
+		"slot": "tangan_kanan",
+		"weapon_type": "axe",
+		"atk": 36,
+		"delay": 70,
+		"sell": 30
+	},
+	"gada_besi": {
+		"name": "Gada Besi",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "gada_besi",
+		"rarity": 0,
+		"weight": 110,
+		"desc": "Senjata (mace), ATK 30.",
+		"slot": "tangan_kanan",
+		"weapon_type": "mace",
+		"atk": 30,
+		"delay": 60,
+		"sell": 27
+	},
+	"palu_tempa": {
+		"name": "Palu Tempa",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "palu_tempa",
+		"rarity": 1,
+		"weight": 150,
+		"desc": "Senjata (mace), ATK 54.",
+		"slot": "dua_tangan",
+		"weapon_type": "mace",
+		"atk": 54,
+		"delay": 85,
+		"sell": 37
+	},
+	"tongkat_embun": {
+		"name": "Tongkat Embun",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "tongkat_embun",
+		"rarity": 0,
+		"weight": 50,
+		"desc": "Senjata (staff), ATK 14.",
+		"slot": "dua_tangan",
+		"weapon_type": "staff",
+		"atk": 14,
+		"delay": 60,
+		"sell": 12
+	},
+	"busur_pemburu": {
+		"name": "Busur Pemburu",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "busur_pemburu",
+		"rarity": 0,
+		"weight": 60,
+		"desc": "Senjata (bow), ATK 26.",
+		"slot": "dua_tangan",
+		"weapon_type": "bow",
+		"atk": 26,
+		"delay": 55,
+		"sell": 15
+	},
+	"kecapi_kelana": {
+		"name": "Kecapi Kelana",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "kecapi_kelana",
+		"rarity": 1,
+		"weight": 60,
+		"desc": "Senjata (instrument), ATK 20.",
+		"slot": "dua_tangan",
+		"weapon_type": "instrument",
+		"atk": 20,
+		"delay": 60,
+		"sell": 15
+	},
+	"cambuk_sutra": {
+		"name": "Cambuk Sutra",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "cambuk_sutra",
+		"rarity": 1,
+		"weight": 40,
+		"desc": "Senjata (whip), ATK 22.",
+		"slot": "tangan_kanan",
+		"weapon_type": "whip",
+		"atk": 22,
+		"delay": 55,
+		"sell": 10
+	},
+	"sarung_tinju": {
+		"name": "Sarung Tinju Kulit",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "sarung_tinju",
+		"rarity": 0,
+		"weight": 40,
+		"desc": "Senjata (knuckle), ATK 24.",
+		"slot": "tangan_kanan",
+		"weapon_type": "knuckle",
+		"atk": 24,
+		"delay": 45,
+		"sell": 10
+	},
+	"katar_taring": {
+		"name": "Katar Taring",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "katar_taring",
+		"rarity": 1,
+		"weight": 120,
+		"desc": "Senjata (katar), ATK 36.",
+		"slot": "dua_tangan",
+		"weapon_type": "katar",
+		"atk": 36,
+		"delay": 55,
+		"sell": 30
+	},
+	"kitab_tua": {
+		"name": "Kitab Tua",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "kitab_tua",
+		"rarity": 0,
+		"weight": 70,
+		"desc": "Senjata (book), ATK 15.",
+		"slot": "tangan_kanan",
+		"weapon_type": "book",
+		"atk": 15,
+		"delay": 60,
+		"sell": 17
+	},
+	"topi_kelana": {
+		"name": "Helm Prajurit",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "topi_kelana",
+		"rarity": 0,
+		"weight": 60,
+		"desc": "Perlengkapan: kepala atas.",
+		"slot": "kepala_atas",
+		"def": 3,
+		"sell": 15
+	},
+	"kacamata_bundar": {
+		"name": "Kacamata Bundar",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "kacamata_bundar",
+		"rarity": 0,
+		"weight": 10,
+		"desc": "Perlengkapan: kepala tengah.",
+		"slot": "kepala_tengah",
+		"mdef": 2,
+		"sell": 5
+	},
+	"masker_kain": {
+		"name": "Masker Kain",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "masker_kain",
+		"rarity": 0,
+		"weight": 10,
+		"desc": "Perlengkapan: kepala bawah.",
+		"slot": "kepala_bawah",
+		"def": 1,
+		"mdef": 1,
+		"sell": 5
+	},
+	"zirah_ringan": {
+		"name": "Zirah Ringan",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "zirah_ringan",
+		"rarity": 0,
+		"weight": 160,
+		"desc": "Perlengkapan: badan.",
+		"slot": "badan",
+		"def": 8,
+		"sell": 40
+	},
+	"jubah_penyihir": {
+		"name": "Jubah Penyihir",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "jubah_penyihir",
+		"rarity": 1,
+		"weight": 60,
+		"desc": "Perlengkapan: badan.",
+		"slot": "badan",
+		"def": 3,
+		"mdef": 6,
+		"bonus": {
+			"int": 1
+		},
+		"sell": 15
+	},
+	"perisai_matahari": {
+		"name": "Perisai Matahari",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "perisai_matahari",
+		"rarity": 1,
+		"weight": 130,
+		"desc": "Perlengkapan: tangan kiri.",
+		"slot": "tangan_kiri",
+		"def": 6,
+		"gear": "shield",
+		"sell": 32
+	},
+	"buckler_kayu": {
+		"name": "Buckler Kayu",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "buckler_kayu",
+		"rarity": 0,
+		"weight": 60,
+		"desc": "Perlengkapan: tangan kiri.",
+		"slot": "tangan_kiri",
+		"def": 3,
+		"gear": "shield",
+		"sell": 15
+	},
+	"mantel_merah": {
+		"name": "Mantel Merah",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "mantel_merah",
+		"rarity": 0,
+		"weight": 20,
+		"desc": "Perlengkapan: jubah.",
+		"slot": "jubah",
+		"def": 2,
+		"mdef": 1,
+		"sell": 5
+	},
+	"sepatu_kulit": {
+		"name": "Sepatu Kulit",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "sepatu_kulit",
+		"rarity": 0,
+		"weight": 40,
+		"desc": "Perlengkapan: sepatu.",
+		"slot": "sepatu",
+		"def": 2,
+		"sell": 10
+	},
+	"cincin_rubi": {
+		"name": "Cincin Rubi",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "cincin_rubi",
+		"rarity": 1,
+		"weight": 10,
+		"desc": "Perlengkapan: aksesori.",
+		"slot": "aksesori",
+		"bonus": {
+			"str": 2
+		},
+		"sell": 5
+	},
+	"kalung_perlindungan": {
+		"name": "Kalung Perlindungan",
+		"type": "equip",
+		"color": "#b8a070",
+		"ui_icon": "kalung_perlindungan",
+		"rarity": 2,
+		"weight": 10,
+		"desc": "Perlengkapan: aksesori.",
+		"slot": "aksesori",
+		"def": 2,
+		"bonus": {
+			"vit": 2
+		},
+		"sell": 5
+	},
+	"batu_asa": {
+		"name": "Batu Asa",
+		"type": "etc",
+		"color": "#c8b498",
+		"ui_icon": "batu_asa",
+		"rarity": 1,
+		"weight": 10,
+		"desc": "Bahan langka.",
+		"sell": 50
+	},
+	"bijih_bintang": {
+		"name": "Bijih Bintang",
+		"type": "etc",
+		"color": "#c8b498",
+		"ui_icon": "bijih_bintang",
+		"rarity": 2,
+		"weight": 10,
+		"desc": "Bahan langka.",
+		"sell": 50
+	},
+	"permata_hijau": {
+		"name": "Permata Hijau",
+		"type": "etc",
+		"color": "#c8b498",
+		"ui_icon": "permata_hijau",
+		"rarity": 1,
+		"weight": 1,
+		"desc": "Bahan langka.",
+		"sell": 5
+	},
+	"kartu_jiwa": {
+		"name": "Kartu Jiwa",
+		"type": "etc",
+		"color": "#c8b498",
+		"ui_icon": "kartu_jiwa",
+		"rarity": 3,
+		"weight": 1,
+		"desc": "Bahan langka.",
+		"sell": 5
 	}
 }

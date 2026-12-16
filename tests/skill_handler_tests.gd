@@ -1363,7 +1363,7 @@ func _test_debug_panel() -> void:
 
 	# The panel itself.
 	check(_m().debug_panel() == null, "debug: the panel is not built until it is opened")
-	check(OS.is_debug_build() and _m().toggle_debug_panel(), "debug: F1 opens the panel in a debug build")
+	check(OS.is_debug_build() and _m().toggle_debug_panel(), "debug: backtick opens the panel in a debug build")
 	var panel := _m().debug_panel()
 	check(panel != null and panel.visible and panel.get_parent() == _m().hud, "debug: the panel sits in the HUD and shows")
 	await r.process_frame
@@ -1380,7 +1380,7 @@ func _test_debug_panel() -> void:
 			b.pressed.emit()
 	check(p.skill_level("tp_polearm_tempo") > 0, "debug: the panel's own button works")
 	_m().toggle_debug_panel()
-	check(not panel.visible, "debug: F1 again hides it")
+	check(not panel.visible, "debug: backtick again hides it")
 
 	# Not in the release build.
 	var shipped: Array[String] = []

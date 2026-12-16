@@ -1,0 +1,2176 @@
+{
+ "version": 1,
+ "name": "Eterna Saga UI",
+ "base_resolution": [
+  1280,
+  720
+ ],
+ "scale_note": "Design at 1280x720. Use stretch mode canvas_items + aspect expand; every PNG also has an @2x copy.",
+ "fonts": {
+  "title": {
+   "file": "res://ui/fonts/FredokaOne-Regular.ttf",
+   "use": "window titles, numbers, damage numbers, key labels"
+  },
+  "body": {
+   "files": [
+    "res://ui/fonts/Inter-Regular.otf",
+    "res://ui/fonts/Inter-SemiBold.otf",
+    "res://ui/fonts/Inter-Bold.otf"
+   ],
+   "use": "body text, labels, tooltips, chat"
+  },
+  "sizes": {
+   "window_title": 13,
+   "body": 12,
+   "small": 10.5,
+   "tooltip_title": 14,
+   "tooltip_body": 11,
+   "chat": 11,
+   "overhead_name": 11.5,
+   "damage": 19,
+   "damage_crit": 24,
+   "key_label": 9.5,
+   "qty": 11
+  }
+ },
+ "colors": {
+  "panel": "#f6ecd6",
+  "panel_hi": "#fffaf0",
+  "inset": "#e6d6b6",
+  "inset_dk": "#d6c29c",
+  "line": "#5a3a2c",
+  "line2": "#a07c5a",
+  "header": "#5e3a48",
+  "header2": "#7a4e5e",
+  "title": "#fff4dc",
+  "gold": "#f2c14e",
+  "gold_dk": "#c8902a",
+  "text": "#3e2a22",
+  "muted": "#8a6e58",
+  "good": "#3f8a2e",
+  "bad": "#b8402a",
+  "link": "#2e5a9a",
+  "hp": "#5cb84a",
+  "hp_mid": "#e8b83a",
+  "hp_low": "#d8452e",
+  "sp": "#3a7ad8",
+  "base_exp": "#e8b84a",
+  "job_exp": "#3aa89a",
+  "cast": "#f2c14e",
+  "bar_bg": "#2e2024",
+  "tip_bg": "#2e2030",
+  "tip_text": "#f4e8d4",
+  "tip_muted": "#b8a490"
+ },
+ "text_outline": {
+  "note": "Text over the map gets a dark outline (Godot: outline_size 3, outline_color #1e1216).",
+  "size": 3,
+  "color": "#1e1216"
+ },
+ "hp_color_rule": {
+  "green_at_or_above": 0.5,
+  "yellow_at_or_above": 0.25,
+  "red_below": 0.25
+ },
+ "frames": {
+  "window": {
+   "size": [
+    48,
+    48
+   ],
+   "margins": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "note": "Body of every window. Header is drawn on top."
+  },
+  "window_header": {
+   "size": [
+    48,
+    27
+   ],
+   "margins": [
+    10,
+    8,
+    10,
+    4
+   ],
+   "note": "Plum title bar, stretch horizontally only. Title text Fredoka One 13 #fff4dc at x=24, baseline 17.6."
+  },
+  "inset": {
+   "size": [
+    24,
+    24
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Inner panel (lists, stat block, preview)."
+  },
+  "slot": {
+   "size": [
+    40,
+    40
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Empty slot. Icon 34x34 at (3,3)."
+  },
+  "slot_hover": {
+   "size": [
+    46,
+    46
+   ],
+   "margins": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "note": "Slot hover state. Place 3px outside the slot."
+  },
+  "slot_selected": {
+   "size": [
+    46,
+    46
+   ],
+   "margins": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "note": "Slot selected state. Place 3px outside the slot."
+  },
+  "slot_casting": {
+   "size": [
+    46,
+    46
+   ],
+   "margins": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "note": "Slot casting state. Place 3px outside the slot."
+  },
+  "rarity_good": {
+   "size": [
+    40,
+    40
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Rarity border over a slot."
+  },
+  "rarity_rare": {
+   "size": [
+    40,
+    40
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Rarity border over a slot."
+  },
+  "rarity_card": {
+   "size": [
+    40,
+    40
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Rarity border over a slot."
+  },
+  "button_normal": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button normal."
+  },
+  "button_hover": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button hover."
+  },
+  "button_pressed": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button pressed."
+  },
+  "button_primary": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button primary."
+  },
+  "button_gold": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button gold."
+  },
+  "button_disabled": {
+   "size": [
+    48,
+    32
+   ],
+   "margins": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "Button disabled."
+  },
+  "tab_active": {
+   "size": [
+    40,
+    24
+   ],
+   "margins": [
+    7,
+    7,
+    7,
+    3
+   ],
+   "note": "Active tab."
+  },
+  "tab_inactive": {
+   "size": [
+    40,
+    24
+   ],
+   "margins": [
+    7,
+    7,
+    7,
+    3
+   ],
+   "note": "Inactive tab."
+  },
+  "tooltip": {
+   "size": [
+    32,
+    32
+   ],
+   "margins": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "note": "Tooltip body, text #f4e8d4."
+  },
+  "chat_bg": {
+   "size": [
+    24,
+    24
+   ],
+   "margins": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "note": "Chat and quest tracker background."
+  },
+  "bar_frame": {
+   "size": [
+    24,
+    13
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Bar background. Fill sits 1.5px inside."
+  },
+  "bar_fill_hp": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill hp."
+  },
+  "bar_fill_hp_mid": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill hp_mid."
+  },
+  "bar_fill_hp_low": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill hp_low."
+  },
+  "bar_fill_sp": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill sp."
+  },
+  "bar_fill_base_exp": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill base_exp."
+  },
+  "bar_fill_job_exp": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill job_exp."
+  },
+  "bar_fill_cast": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill cast."
+  },
+  "bar_fill_weight": {
+   "size": [
+    20,
+    10
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Bar fill weight."
+  },
+  "scroll_track": {
+   "size": [
+    8,
+    24
+   ],
+   "margins": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "note": "Scrollbar track."
+  },
+  "scroll_thumb": {
+   "size": [
+    6,
+    18
+   ],
+   "margins": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "note": "Scrollbar thumb."
+  },
+  "btn_plus": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Stat + / skill + button."
+  },
+  "btn_plus_off": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Disabled + button."
+  },
+  "btn_close": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Window close."
+  },
+  "btn_mini": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Window minimize."
+  },
+  "sun_title": {
+   "size": [
+    16,
+    16
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Sun emblem left of window titles."
+  },
+  "stud": {
+   "size": [
+    8,
+    8
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Corner stud (bottom corners)."
+  },
+  "skill_lock": {
+   "size": [
+    14,
+    14
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Skill tree: locked badge, bottom-left of the node at (-4, 29)."
+  },
+  "skill_quest": {
+   "size": [
+    14,
+    14
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Skill tree: quest badge, bottom-left of the node at (-4, 29)."
+  },
+  "skill_pending": {
+   "size": [
+    24,
+    13
+   ],
+   "margins": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "Skill tree: pending points pill (+N, Fredoka 9.5 white), top-right of the node at (28, -7). Stretch to text."
+  },
+  "skill_max_ring": {
+   "size": [
+    50,
+    50
+   ],
+   "margins": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "note": "Skill tree: gold ring around a maxed node, place at (-5, -5)."
+  },
+  "skill_parent_chip": {
+   "size": [
+    18,
+    18
+   ],
+   "margins": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "note": "Skill tree: frame for the 14px icon of a requirement from an earlier job tab, at (-7, -7). Stroke #b8402a when not met."
+  },
+  "btn_minus": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Skill tree: remove one pending point."
+  },
+  "btn_minus_off": {
+   "size": [
+    15,
+    15
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Skill tree: disabled minus."
+  },
+  "skill_arrow_down": {
+   "size": [
+    10,
+    7
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Line end into a node from above (tint like the line)."
+  },
+  "skill_arrow_right": {
+   "size": [
+    7,
+    10
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Line end into a node from the left (tint like the line)."
+  },
+  "skill_tree_dot": {
+   "size": [
+    62,
+    54
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Background tile of one grid cell (repeat as texture)."
+  },
+  "ground_ring": {
+   "size": [
+    80,
+    32
+   ],
+   "margins": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "note": "Target ring under the selected monster."
+  }
+ },
+ "frame_path": "res://ui/frames/{name}.png",
+ "window": {
+  "header_height": 24,
+  "padding": 12,
+  "title_x": 24,
+  "close_button": [
+   -21,
+   5,
+   15,
+   15
+  ],
+  "mini_button": [
+   -39,
+   5,
+   15,
+   15
+  ],
+  "shadow": {
+   "offset": [
+    3,
+    4
+   ],
+   "color": "#28140a",
+   "alpha": 0.28,
+   "radius": 8
+  }
+ },
+ "slot": {
+  "size": 40,
+  "gap": 5,
+  "icon": 34,
+  "icon_offset": [
+   3,
+   3
+  ],
+  "key_label": [
+   3.5,
+   11
+  ],
+  "qty_anchor": "bottom_right",
+  "qty_offset": [
+   -3,
+   -4
+  ],
+  "refine_label": "top_left +N gold #ffe08a",
+  "equipped_label": "bottom_left E green",
+  "states": {
+   "normal": "slot.png",
+   "hover": "slot_hover.png overlay",
+   "selected": "slot_selected.png overlay",
+   "casting": "slot_casting.png overlay",
+   "disabled": "icon greyscale (brightness .82) + #3a2a2a at 35% alpha",
+   "nosp": "#1e3c8a at 45% alpha + text SP",
+   "cooldown": "radial sweep #140c14 at 62% alpha, clockwise from 12 o'clock, remaining fraction; seconds left centred, Fredoka 14, 1 decimal under 10s"
+  }
+ },
+ "layout": {
+  "basic_info": {
+   "anchor": "top_left",
+   "x": 8,
+   "y": 8,
+   "w": 244,
+   "h": 130
+  },
+  "menu_bar": {
+   "anchor": "top_left",
+   "x": 8,
+   "y": 142,
+   "w": 244,
+   "h": 28
+  },
+  "party": {
+   "anchor": "top_left",
+   "x": 8,
+   "y": 178,
+   "w": 190,
+   "h": 118
+  },
+  "minimap": {
+   "anchor": "top_right",
+   "x": 8,
+   "y": 8,
+   "w": 176,
+   "h": 212
+  },
+  "buffs": {
+   "anchor": "top_right",
+   "x": 8,
+   "y": 228,
+   "w": 176,
+   "h": 40
+  },
+  "quest_tracker": {
+   "anchor": "top_right",
+   "x": 8,
+   "y": 284,
+   "w": 200,
+   "h": 74
+  },
+  "target_frame": {
+   "anchor": "top_center",
+   "x": 0,
+   "y": 8,
+   "w": 280,
+   "h": 50
+  },
+  "chat": {
+   "anchor": "bottom_left",
+   "x": 8,
+   "y": 8,
+   "w": 420,
+   "h": 178
+  },
+  "hotbar": {
+   "anchor": "bottom_center",
+   "x": 0,
+   "y": 8,
+   "w": 452,
+   "h": 62
+  },
+  "cast_bar": {
+   "anchor": "over_head",
+   "x": 0,
+   "y": -14,
+   "w": 72,
+   "h": 9
+  }
+ },
+ "hotbar": {
+  "slots": 9,
+  "sets": 4,
+  "keys": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9"
+  ],
+  "next_set": "F12",
+  "set_selector": [
+   8,
+   9,
+   26,
+   44
+  ],
+  "first_slot_x": 42,
+  "slot_step": 45
+ },
+ "menu_bar": {
+  "Status": {
+   "icon": "res://ui/icons/menu/muscle.png",
+   "hotkey": "Alt+A"
+  },
+  "Tas": {
+   "icon": "res://ui/icons/menu/bag.png",
+   "hotkey": "Alt+E"
+  },
+  "Perlengkapan": {
+   "icon": "res://ui/icons/menu/armor.png",
+   "hotkey": "Alt+Q"
+  },
+  "Skill": {
+   "icon": "res://ui/icons/menu/book.png",
+   "hotkey": "Alt+S"
+  },
+  "Quest": {
+   "icon": "res://ui/icons/menu/scroll.png",
+   "hotkey": "Alt+U"
+  },
+  "Party": {
+   "icon": "res://ui/icons/menu/heart.png",
+   "hotkey": "Alt+Z"
+  },
+  "Peta": {
+   "icon": "res://ui/icons/menu/footprints.png",
+   "hotkey": "Ctrl+`"
+  },
+  "Opsi": {
+   "icon": "res://ui/icons/menu/gear.png",
+   "hotkey": "Esc"
+  }
+ },
+ "rarity_colors": {
+  "common": "#c8b498",
+  "good": "#6aaa4a",
+  "rare": "#4a8ad8",
+  "card": "#a86ad8"
+ },
+ "damage_numbers": {
+  "normal": {
+   "size": 19,
+   "color": "#ffffff",
+   "outline": "#2a1a1a"
+  },
+  "crit": {
+   "size": 24,
+   "color": "#ffd23a",
+   "outline": "#6a1e10",
+   "burst": "#ffefa0"
+  },
+  "heal": {
+   "size": 18,
+   "color": "#8ff07a",
+   "outline": "#14400e"
+  },
+  "miss": {
+   "size": 16,
+   "color": "#d8d0c8",
+   "outline": "#3a3030",
+   "text": "Miss"
+  },
+  "sp": {
+   "size": 17,
+   "color": "#8ac4ff",
+   "outline": "#102a5a"
+  },
+  "taken": {
+   "size": 18,
+   "color": "#ff7a5a",
+   "outline": "#4a0e0a"
+  },
+  "exp": {
+   "size": 13,
+   "color": "#ffe08a",
+   "outline": "#4a3010"
+  },
+  "motion": "rise 40px over 0.8s, fade last 0.3s; crit pops to 1.3x then settles"
+ },
+ "overhead": {
+  "order": "under the feet: HP bar 60x6, SP bar 60x5 (party only), name Inter Bold 11.5; monsters show HP bar only after being hit",
+  "cast_bar": {
+   "size": [
+    76,
+    9
+   ],
+   "above_head": 4,
+   "label": "skill name above bar"
+  }
+ },
+ "chat_colors": {
+  "Umum": "#ffffff",
+  "Party": "#9fe07a",
+  "Guild": "#8ac4ff",
+  "Bisik": "#ffb0d8",
+  "Sistem": "#ffe08a",
+  "Bahaya": "#ff8a6a"
+ },
+ "skill_icons": "res://ui/skill_icons.json",
+ "items": {
+  "ramuan_hp_kecil": {
+   "name": "Ramuan HP Kecil",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 5,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_hp_kecil.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_hp_kecil.png",
+   "restores": "HP",
+   "amount": 50,
+   "buy_price": 50,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    0,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_hp_sedang": {
+   "name": "Ramuan HP Sedang",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_hp_sedang.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_hp_sedang.png",
+   "restores": "HP",
+   "amount": 150,
+   "buy_price": 200,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    64,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_hp_besar": {
+   "name": "Ramuan HP Besar",
+   "tab": "item",
+   "rarity": 1,
+   "weight": 15,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_hp_besar.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_hp_besar.png",
+   "restores": "HP",
+   "amount": 400,
+   "buy_price": 600,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    128,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_sp_kecil": {
+   "name": "Ramuan SP Kecil",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 5,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_sp_kecil.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_sp_kecil.png",
+   "restores": "SP",
+   "amount": 30,
+   "buy_price": 150,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    192,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_sp_sedang": {
+   "name": "Ramuan SP Sedang",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_sp_sedang.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_sp_sedang.png",
+   "restores": "SP",
+   "amount": 80,
+   "buy_price": 500,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    256,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_sp_besar": {
+   "name": "Ramuan SP Besar",
+   "tab": "item",
+   "rarity": 1,
+   "weight": 15,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_sp_besar.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_sp_besar.png",
+   "restores": "SP",
+   "amount": 200,
+   "buy_price": 1500,
+   "note": "suggested numbers, tune in item data",
+   "atlas_64": [
+    320,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_merah": {
+   "name": "Ramuan Merah",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 7,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_merah.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_merah.png",
+   "atlas_64": [
+    384,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_oranye": {
+   "name": "Ramuan Oranye",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_oranye.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_oranye.png",
+   "atlas_64": [
+    448,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_kuning": {
+   "name": "Ramuan Kuning",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 13,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_kuning.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_kuning.png",
+   "atlas_64": [
+    512,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_putih": {
+   "name": "Ramuan Putih",
+   "tab": "item",
+   "rarity": 1,
+   "weight": 15,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_putih.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_putih.png",
+   "atlas_64": [
+    576,
+    0,
+    64,
+    64
+   ]
+  },
+  "ramuan_biru": {
+   "name": "Ramuan Biru",
+   "tab": "item",
+   "rarity": 1,
+   "weight": 15,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_biru.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_biru.png",
+   "atlas_64": [
+    0,
+    64,
+    64,
+    64
+   ]
+  },
+  "ramuan_kecepatan": {
+   "name": "Ramuan Kecepatan",
+   "tab": "item",
+   "rarity": 1,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/ramuan_kecepatan.png",
+   "icon_32": "res://ui/icons/items/32/ramuan_kecepatan.png",
+   "atlas_64": [
+    64,
+    64,
+    64,
+    64
+   ]
+  },
+  "penawar": {
+   "name": "Penawar",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 3,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/penawar.png",
+   "icon_32": "res://ui/icons/items/32/penawar.png",
+   "atlas_64": [
+    128,
+    64,
+    64,
+    64
+   ]
+  },
+  "air_suci": {
+   "name": "Air Suci",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 5,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/air_suci.png",
+   "icon_32": "res://ui/icons/items/32/air_suci.png",
+   "atlas_64": [
+    192,
+    64,
+    64,
+    64
+   ]
+  },
+  "sayap_kupu_jiwa": {
+   "name": "Sayap Kupu Jiwa",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 5,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/sayap_kupu_jiwa.png",
+   "icon_32": "res://ui/icons/items/32/sayap_kupu_jiwa.png",
+   "atlas_64": [
+    256,
+    64,
+    64,
+    64
+   ]
+  },
+  "sayap_lalat_kabut": {
+   "name": "Sayap Lalat Kabut",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 5,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/sayap_lalat_kabut.png",
+   "icon_32": "res://ui/icons/items/32/sayap_lalat_kabut.png",
+   "atlas_64": [
+    320,
+    64,
+    64,
+    64
+   ]
+  },
+  "roti_madu": {
+   "name": "Roti Madu",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 3,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/roti_madu.png",
+   "icon_32": "res://ui/icons/items/32/roti_madu.png",
+   "atlas_64": [
+    384,
+    64,
+    64,
+    64
+   ]
+  },
+  "daun_obat": {
+   "name": "Daun Obat",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 1,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/daun_obat.png",
+   "icon_32": "res://ui/icons/items/32/daun_obat.png",
+   "atlas_64": [
+    448,
+    64,
+    64,
+    64
+   ]
+  },
+  "panah_kayu": {
+   "name": "Panah Kayu",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 0,
+   "equip_slot": "ammo",
+   "icon_64": "res://ui/icons/items/64/panah_kayu.png",
+   "icon_32": "res://ui/icons/items/32/panah_kayu.png",
+   "atlas_64": [
+    512,
+    64,
+    64,
+    64
+   ]
+  },
+  "panah_api": {
+   "name": "Panah Api",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 0,
+   "equip_slot": "ammo",
+   "icon_64": "res://ui/icons/items/64/panah_api.png",
+   "icon_32": "res://ui/icons/items/32/panah_api.png",
+   "atlas_64": [
+    576,
+    64,
+    64,
+    64
+   ]
+  },
+  "belati_kuningan": {
+   "name": "Belati Kuningan",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 40,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/belati_kuningan.png",
+   "icon_32": "res://ui/icons/items/32/belati_kuningan.png",
+   "atlas_64": [
+    0,
+    128,
+    64,
+    64
+   ]
+  },
+  "pedang_pejuang": {
+   "name": "Pedang Pejuang",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 80,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/pedang_pejuang.png",
+   "icon_32": "res://ui/icons/items/32/pedang_pejuang.png",
+   "atlas_64": [
+    64,
+    128,
+    64,
+    64
+   ]
+  },
+  "pedang_besar": {
+   "name": "Pedang Besar Baja",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 160,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/pedang_besar.png",
+   "icon_32": "res://ui/icons/items/32/pedang_besar.png",
+   "atlas_64": [
+    128,
+    128,
+    64,
+    64
+   ]
+  },
+  "tombak_daun": {
+   "name": "Tombak Daun",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 100,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/tombak_daun.png",
+   "icon_32": "res://ui/icons/items/32/tombak_daun.png",
+   "atlas_64": [
+    192,
+    128,
+    64,
+    64
+   ]
+  },
+  "lance_ksatria": {
+   "name": "Lance Ksatria",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 180,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/lance_ksatria.png",
+   "icon_32": "res://ui/icons/items/32/lance_ksatria.png",
+   "atlas_64": [
+    256,
+    128,
+    64,
+    64
+   ]
+  },
+  "kapak_tukang": {
+   "name": "Kapak Tukang",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 120,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/kapak_tukang.png",
+   "icon_32": "res://ui/icons/items/32/kapak_tukang.png",
+   "atlas_64": [
+    320,
+    128,
+    64,
+    64
+   ]
+  },
+  "gada_besi": {
+   "name": "Gada Besi",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 110,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/gada_besi.png",
+   "icon_32": "res://ui/icons/items/32/gada_besi.png",
+   "atlas_64": [
+    384,
+    128,
+    64,
+    64
+   ]
+  },
+  "palu_tempa": {
+   "name": "Palu Tempa",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 150,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/palu_tempa.png",
+   "icon_32": "res://ui/icons/items/32/palu_tempa.png",
+   "atlas_64": [
+    448,
+    128,
+    64,
+    64
+   ]
+  },
+  "tongkat_embun": {
+   "name": "Tongkat Embun",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 50,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/tongkat_embun.png",
+   "icon_32": "res://ui/icons/items/32/tongkat_embun.png",
+   "atlas_64": [
+    512,
+    128,
+    64,
+    64
+   ]
+  },
+  "busur_pemburu": {
+   "name": "Busur Pemburu",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 60,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/busur_pemburu.png",
+   "icon_32": "res://ui/icons/items/32/busur_pemburu.png",
+   "atlas_64": [
+    576,
+    128,
+    64,
+    64
+   ]
+  },
+  "kecapi_kelana": {
+   "name": "Kecapi Kelana",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 60,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/kecapi_kelana.png",
+   "icon_32": "res://ui/icons/items/32/kecapi_kelana.png",
+   "atlas_64": [
+    0,
+    192,
+    64,
+    64
+   ]
+  },
+  "cambuk_sutra": {
+   "name": "Cambuk Sutra",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 40,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/cambuk_sutra.png",
+   "icon_32": "res://ui/icons/items/32/cambuk_sutra.png",
+   "atlas_64": [
+    64,
+    192,
+    64,
+    64
+   ]
+  },
+  "sarung_tinju": {
+   "name": "Sarung Tinju Kulit",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 40,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/sarung_tinju.png",
+   "icon_32": "res://ui/icons/items/32/sarung_tinju.png",
+   "atlas_64": [
+    128,
+    192,
+    64,
+    64
+   ]
+  },
+  "katar_taring": {
+   "name": "Katar Taring",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 120,
+   "equip_slot": "dua_tangan",
+   "icon_64": "res://ui/icons/items/64/katar_taring.png",
+   "icon_32": "res://ui/icons/items/32/katar_taring.png",
+   "atlas_64": [
+    192,
+    192,
+    64,
+    64
+   ]
+  },
+  "kitab_tua": {
+   "name": "Kitab Tua",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 70,
+   "equip_slot": "tangan_kanan",
+   "icon_64": "res://ui/icons/items/64/kitab_tua.png",
+   "icon_32": "res://ui/icons/items/32/kitab_tua.png",
+   "atlas_64": [
+    256,
+    192,
+    64,
+    64
+   ]
+  },
+  "topi_kelana": {
+   "name": "Helm Prajurit",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 60,
+   "equip_slot": "kepala_atas",
+   "icon_64": "res://ui/icons/items/64/topi_kelana.png",
+   "icon_32": "res://ui/icons/items/32/topi_kelana.png",
+   "atlas_64": [
+    320,
+    192,
+    64,
+    64
+   ]
+  },
+  "kacamata_bundar": {
+   "name": "Kacamata Bundar",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 10,
+   "equip_slot": "kepala_tengah",
+   "icon_64": "res://ui/icons/items/64/kacamata_bundar.png",
+   "icon_32": "res://ui/icons/items/32/kacamata_bundar.png",
+   "atlas_64": [
+    384,
+    192,
+    64,
+    64
+   ]
+  },
+  "masker_kain": {
+   "name": "Masker Kain",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 10,
+   "equip_slot": "kepala_bawah",
+   "icon_64": "res://ui/icons/items/64/masker_kain.png",
+   "icon_32": "res://ui/icons/items/32/masker_kain.png",
+   "atlas_64": [
+    448,
+    192,
+    64,
+    64
+   ]
+  },
+  "zirah_ringan": {
+   "name": "Zirah Ringan",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 160,
+   "equip_slot": "badan",
+   "icon_64": "res://ui/icons/items/64/zirah_ringan.png",
+   "icon_32": "res://ui/icons/items/32/zirah_ringan.png",
+   "atlas_64": [
+    512,
+    192,
+    64,
+    64
+   ]
+  },
+  "jubah_penyihir": {
+   "name": "Jubah Penyihir",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 60,
+   "equip_slot": "badan",
+   "icon_64": "res://ui/icons/items/64/jubah_penyihir.png",
+   "icon_32": "res://ui/icons/items/32/jubah_penyihir.png",
+   "atlas_64": [
+    576,
+    192,
+    64,
+    64
+   ]
+  },
+  "perisai_matahari": {
+   "name": "Perisai Matahari",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 130,
+   "equip_slot": "tangan_kiri",
+   "icon_64": "res://ui/icons/items/64/perisai_matahari.png",
+   "icon_32": "res://ui/icons/items/32/perisai_matahari.png",
+   "atlas_64": [
+    0,
+    256,
+    64,
+    64
+   ]
+  },
+  "buckler_kayu": {
+   "name": "Buckler Kayu",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 60,
+   "equip_slot": "tangan_kiri",
+   "icon_64": "res://ui/icons/items/64/buckler_kayu.png",
+   "icon_32": "res://ui/icons/items/32/buckler_kayu.png",
+   "atlas_64": [
+    64,
+    256,
+    64,
+    64
+   ]
+  },
+  "mantel_merah": {
+   "name": "Mantel Merah",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 20,
+   "equip_slot": "jubah",
+   "icon_64": "res://ui/icons/items/64/mantel_merah.png",
+   "icon_32": "res://ui/icons/items/32/mantel_merah.png",
+   "atlas_64": [
+    128,
+    256,
+    64,
+    64
+   ]
+  },
+  "sepatu_kulit": {
+   "name": "Sepatu Kulit",
+   "tab": "equip",
+   "rarity": 0,
+   "weight": 40,
+   "equip_slot": "sepatu",
+   "icon_64": "res://ui/icons/items/64/sepatu_kulit.png",
+   "icon_32": "res://ui/icons/items/32/sepatu_kulit.png",
+   "atlas_64": [
+    192,
+    256,
+    64,
+    64
+   ]
+  },
+  "cincin_rubi": {
+   "name": "Cincin Rubi",
+   "tab": "equip",
+   "rarity": 1,
+   "weight": 10,
+   "equip_slot": "aksesori",
+   "icon_64": "res://ui/icons/items/64/cincin_rubi.png",
+   "icon_32": "res://ui/icons/items/32/cincin_rubi.png",
+   "atlas_64": [
+    256,
+    256,
+    64,
+    64
+   ]
+  },
+  "kalung_perlindungan": {
+   "name": "Kalung Perlindungan",
+   "tab": "equip",
+   "rarity": 2,
+   "weight": 10,
+   "equip_slot": "aksesori",
+   "icon_64": "res://ui/icons/items/64/kalung_perlindungan.png",
+   "icon_32": "res://ui/icons/items/32/kalung_perlindungan.png",
+   "atlas_64": [
+    320,
+    256,
+    64,
+    64
+   ]
+  },
+  "batu_asa": {
+   "name": "Batu Asa",
+   "tab": "etc",
+   "rarity": 1,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/batu_asa.png",
+   "icon_32": "res://ui/icons/items/32/batu_asa.png",
+   "atlas_64": [
+    384,
+    256,
+    64,
+    64
+   ]
+  },
+  "bijih_bintang": {
+   "name": "Bijih Bintang",
+   "tab": "etc",
+   "rarity": 2,
+   "weight": 10,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/bijih_bintang.png",
+   "icon_32": "res://ui/icons/items/32/bijih_bintang.png",
+   "atlas_64": [
+    448,
+    256,
+    64,
+    64
+   ]
+  },
+  "permata_hijau": {
+   "name": "Permata Hijau",
+   "tab": "etc",
+   "rarity": 1,
+   "weight": 1,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/permata_hijau.png",
+   "icon_32": "res://ui/icons/items/32/permata_hijau.png",
+   "atlas_64": [
+    512,
+    256,
+    64,
+    64
+   ]
+  },
+  "kartu_jiwa": {
+   "name": "Kartu Jiwa",
+   "tab": "etc",
+   "rarity": 3,
+   "weight": 1,
+   "equip_slot": null,
+   "icon_64": "res://ui/icons/items/64/kartu_jiwa.png",
+   "icon_32": "res://ui/icons/items/32/kartu_jiwa.png",
+   "atlas_64": [
+    576,
+    256,
+    64,
+    64
+   ]
+  },
+  "icon_tonic": {
+   "name": "Tonik Merah",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_tonic.png",
+   "icon_32": "res://ui/icons/items/32/icon_tonic.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_tonic.svg",
+   "atlas_64": [
+    0,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_tusk": {
+   "name": "Taring Mossback",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_tusk.png",
+   "icon_32": "res://ui/icons/items/32/icon_tusk.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_tusk.svg",
+   "atlas_64": [
+    64,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_feather": {
+   "name": "Bulu Chirpkin",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_feather.png",
+   "icon_32": "res://ui/icons/items/32/icon_feather.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_feather.svg",
+   "atlas_64": [
+    128,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_leaf": {
+   "name": "Daun Bulbit",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_leaf.png",
+   "icon_32": "res://ui/icons/items/32/icon_leaf.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_leaf.svg",
+   "atlas_64": [
+    192,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_puff": {
+   "name": "Bulu Fluffle",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_puff.png",
+   "icon_32": "res://ui/icons/items/32/icon_puff.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_puff.svg",
+   "atlas_64": [
+    256,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_shell": {
+   "name": "Cangkang Pebbloc",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_shell.png",
+   "icon_32": "res://ui/icons/items/32/icon_shell.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_shell.svg",
+   "atlas_64": [
+    320,
+    320,
+    64,
+    64
+   ]
+  },
+  "icon_shroom": {
+   "name": "Jamur Lumut",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/icon_shroom.png",
+   "icon_32": "res://ui/icons/items/32/icon_shroom.png",
+   "note": "Drop icon from the test map, same file as map_assets/site/svg/icon_shroom.svg",
+   "atlas_64": [
+    384,
+    320,
+    64,
+    64
+   ]
+  }
+ },
+ "status_icons": {
+  "poison": {
+   "name": "Racun",
+   "color": "#4e6a22",
+   "icon_48": "res://ui/icons/status/48/poison.png",
+   "icon_24": "res://ui/icons/status/24/poison.png",
+   "atlas_48": [
+    0,
+    0,
+    48,
+    48
+   ]
+  },
+  "stun": {
+   "name": "Pusing",
+   "color": "#8a6a2a",
+   "icon_48": "res://ui/icons/status/48/stun.png",
+   "icon_24": "res://ui/icons/status/24/stun.png",
+   "atlas_48": [
+    48,
+    0,
+    48,
+    48
+   ]
+  },
+  "freeze": {
+   "name": "Beku",
+   "color": "#2a6aa4",
+   "icon_48": "res://ui/icons/status/48/freeze.png",
+   "icon_24": "res://ui/icons/status/24/freeze.png",
+   "atlas_48": [
+    96,
+    0,
+    48,
+    48
+   ]
+  },
+  "stone": {
+   "name": "Membatu",
+   "color": "#6a5a48",
+   "icon_48": "res://ui/icons/status/48/stone.png",
+   "icon_24": "res://ui/icons/status/24/stone.png",
+   "atlas_48": [
+    144,
+    0,
+    48,
+    48
+   ]
+  },
+  "sleep": {
+   "name": "Tidur",
+   "color": "#3e4a8a",
+   "icon_48": "res://ui/icons/status/48/sleep.png",
+   "icon_24": "res://ui/icons/status/24/sleep.png",
+   "atlas_48": [
+    192,
+    0,
+    48,
+    48
+   ]
+  },
+  "curse": {
+   "name": "Kutukan",
+   "color": "#4a2e5a",
+   "icon_48": "res://ui/icons/status/48/curse.png",
+   "icon_24": "res://ui/icons/status/24/curse.png",
+   "atlas_48": [
+    240,
+    0,
+    48,
+    48
+   ]
+  },
+  "silence": {
+   "name": "Bisu",
+   "color": "#7a3a3a",
+   "icon_48": "res://ui/icons/status/48/silence.png",
+   "icon_24": "res://ui/icons/status/24/silence.png",
+   "atlas_48": [
+    288,
+    0,
+    48,
+    48
+   ]
+  },
+  "blind": {
+   "name": "Buta",
+   "color": "#3a3440",
+   "icon_48": "res://ui/icons/status/48/blind.png",
+   "icon_24": "res://ui/icons/status/24/blind.png",
+   "atlas_48": [
+    336,
+    0,
+    48,
+    48
+   ]
+  },
+  "confuse": {
+   "name": "Bingung",
+   "color": "#7a3a6a",
+   "icon_48": "res://ui/icons/status/48/confuse.png",
+   "icon_24": "res://ui/icons/status/24/confuse.png",
+   "atlas_48": [
+    384,
+    0,
+    48,
+    48
+   ]
+  },
+  "bleed": {
+   "name": "Berdarah",
+   "color": "#8a2a2a",
+   "icon_48": "res://ui/icons/status/48/bleed.png",
+   "icon_24": "res://ui/icons/status/24/bleed.png",
+   "atlas_48": [
+    432,
+    0,
+    48,
+    48
+   ]
+  }
+ },
+ "items_atlas_64": "res://ui/icons/items/items_atlas_64.png",
+ "status_atlas_48": "res://ui/icons/status/status_atlas_48.png",
+ "windows": {
+  "status": {
+   "size": [
+    262,
+    330
+   ],
+   "rows": [
+    "STR",
+    "AGI",
+    "VIT",
+    "INT",
+    "DEX",
+    "LUK"
+   ],
+   "derived": [
+    "ATK",
+    "MATK",
+    "HIT",
+    "FLEE",
+    "CRIT",
+    "DEF",
+    "MDEF",
+    "ASPD"
+   ]
+  },
+  "equipment": {
+   "size": [
+    350,
+    330
+   ],
+   "left": [
+    "Kepala atas",
+    "Kepala tengah",
+    "Kepala bawah",
+    "Badan",
+    "Jubah"
+   ],
+   "right": [
+    "Tangan kanan",
+    "Tangan kiri",
+    "Sepatu",
+    "Aksesori",
+    "Aksesori"
+   ],
+   "preview": "idle S, full-size sheet, scale .95"
+  },
+  "inventory": {
+   "size": [
+    486,
+    330
+   ],
+   "tabs": [
+    "Pakai",
+    "Perlengkapan",
+    "Lain-lain"
+   ],
+   "grid": [
+    10,
+    5
+   ],
+   "slots_total": 100,
+   "footer": [
+    "Berat",
+    "Zel"
+   ]
+  },
+  "skill": {
+   "size": [
+    660,
+    438
+   ],
+   "data": "res://ui/skill_tree.json (copy of skills/site/data/skill_tree.json, rebuilt by skills/tree/build_tree.py)",
+   "mockup": "mockups/skills.png",
+   "sheet": "sheets/skill_tree_states.png, sheets/skill_tree_warden.png",
+   "tabs": {
+    "pos": [
+     12,
+     30
+    ],
+    "height": 22,
+    "rule": "One tab per job in the line: Fledgling, first job, second job. Later jobs of the line show a chain glyph and cannot be opened. All open tabs can take points from the one shared pool."
+   },
+   "points_label": {
+    "text": "Poin skill N",
+    "right": 14,
+    "job_lv_left_of_it": "Job Lv N"
+   },
+   "grid": {
+    "inset": [
+     10,
+     60,
+     442,
+     332
+    ],
+    "origin": [
+     14,
+     64
+    ],
+    "cell": [
+     62,
+     54
+    ],
+    "cols": 7,
+    "rows": 6,
+    "node_offset": [
+     11,
+     7
+    ],
+    "node": "slot 40 (frames/slot.png) + skill icon 34 at (3,3) + level a/b bottom-right Fredoka 9.5 #fff2c0 outline #2a1810",
+    "background": "frames/skill_tree_dot.png tiled, inset fill #efe3c8",
+    "quest_strip": "row skill_tree.jobs[job].quest_row: 1px line #a07c5a at the row top and label \"Skill quest (0 poin)\" on the right"
+   },
+   "node_states": {
+    "locked": "greyscale icon + #3a2a2a 35% + skill_lock badge; no plus",
+    "learnable": "full icon + panel colour #f6ecd6 at 42% over it + btn_plus at (31,-6) size 14 when points left",
+    "learned": "full icon, level a/b, btn_plus while lv < max and points left",
+    "maxed": "full icon + skill_max_ring, no plus",
+    "quest": "skill_quest badge; level hidden until learned; never a plus",
+    "pending": "skill_pending pill +N instead of the plus; level shows learned+pending",
+    "selected": "frames/slot_selected.png; its same-job requirement chain gets a gold glow (#f2c14e 28%) behind the nodes",
+    "hover": "frames/slot_hover.png + requirement tooltip",
+    "from_parent": "skill_parent_chip with the 14px icon of the first from_parent skill at (-7,-7)"
+   },
+   "lines": {
+    "source": "skill_tree.json jobs[job].lines[].points, in cell units from the grid origin (x*62, y*54)",
+    "met": {
+     "color": "#c8902a",
+     "width": 2.6,
+     "inner": {
+      "color": "#ffe9a8",
+      "width": 1,
+      "alpha": 0.8
+     }
+    },
+    "unmet": {
+     "color": "#a07c5a",
+     "width": 2.0,
+     "dash": [
+      4.5,
+      3
+     ]
+    },
+    "any": {
+     "dash": [
+      1.5,
+      3.2
+     ],
+     "round_caps": true,
+     "note": "kind == any (requires_any): dotted; met colour if any one of them is met"
+    },
+    "chain": {
+     "glow": "#f2c14e",
+     "glow_width": 6,
+     "glow_alpha": 0.35,
+     "unmet_color": "#b8402a",
+     "note": "lines inside the selected skill chain"
+    },
+    "arrow": "skill_arrow_down / skill_arrow_right at the last point, tinted like the line",
+    "draw_order": "unmet, met, chain, then nodes"
+   },
+   "detail_panel": {
+    "rect": [
+     460,
+     60,
+     190,
+     332
+    ],
+    "parts": [
+     "icon 34 in 40 frame + name Fredoka 13.5 #5e3a48 + type · element",
+     "Level a/b + pips (gold learned, green pending, #d6c29c empty)",
+     "Syarat: ✓ green / ✗ #b8402a per requirement, parent job name in brackets",
+     "Membuka: skills in required_by",
+     "description, cut with …",
+     "btn_minus + btn_plus 18px bottom-left, \"+N belum diterapkan\" bottom-right"
+    ]
+   },
+   "tooltip": "hover: tooltip frame, icon title, description, then each requirement ✓/✗ (red heading \"Masih kekunci. Butuh:\" when locked)",
+   "footer": {
+    "buttons": [
+     "Pin ke hotbar",
+     "Batal",
+     "Terapkan"
+    ],
+    "hint": "Seret ikon ke F1 sampai F9",
+    "rule": "Batal and Terapkan are disabled while nothing is pending. Terapkan sends the pending points to the server in one request."
+   },
+   "input": {
+    "click": "select",
+    "double_click_or_plus": "add one pending point",
+    "right_click_or_minus": "remove one pending point",
+    "drag": "drag a learned active skill to the hotbar",
+    "hotkey": "Alt+S toggles the window"
+   }
+  },
+  "shop": {
+   "size": [
+    330,
+    "auto"
+   ],
+   "tabs": [
+    "Beli",
+    "Jual"
+   ],
+   "rows_visible": 4
+  },
+  "npc_dialog": {
+   "size": [
+    500,
+    214
+   ],
+   "options": "numbered 1..n, highlighted row = gold 60%",
+   "cut_in": "NPC illustration bottom-right, ~1.45x the map svg"
+  },
+  "death": {
+   "size": [
+    420,
+    220
+   ],
+   "buttons": [
+    "Kembali ke titik simpan",
+    "Tunggu bantuan"
+   ],
+   "background": "desaturate 25%, brightness 55%, vignette"
+  }
+ }
+}

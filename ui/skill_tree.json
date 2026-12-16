@@ -1,0 +1,10331 @@
+{
+ "version": 1,
+ "what": "Skill tree layout and rules for the skill window. Same skill ids as skills_all.json.",
+ "rules": {
+  "points": "1 skill point per job level: Fledgling 9 (job lv 10), first job 49, second job 49 (job lv 50).",
+  "pool": "One shared pool. Points you did not spend carry over when you change job, and you can still spend them in an earlier job tab (like RO).",
+  "change_job": "Fledgling -> first job: Basic Training lv 9 and job lv 10. First -> second job: job lv 40 or more; unspent points carry over.",
+  "learn": "A skill can take a point when every entry in requires is met (skill at that level or higher) and, if requires_any exists, at least one of those is met. Skills from parent jobs count.",
+  "quest": "quest: true skills cost 0 points. They show in the quest strip under the tree and are learned from an NPC quest at quest_job_lv (null = any job level). They never take points.",
+  "apply": "Points you click in are pending (green +N) until the player presses Terapkan. Batal drops the pending points. Lowering a skill is only allowed for pending points.",
+  "reset": "Reset all skills is an item or NPC service (not the window button). It refunds every point of the current line.",
+  "states": "locked = a requirement is not met (greyscale icon, lock badge, dashed brown lines in). learnable = requirements met, lv 0 (icon full colour at 55%, plus button). learned = lv >= 1 (full colour, level a/b). maxed = lv == max_lv (gold ring). quest = Q badge, no plus button.",
+  "lines": "Lines go from the needed skill to the skill that needs it. Gold when that requirement is met, dashed brown when not. Hovering a skill lights up its whole requirement chain. requires_any lines are drawn dotted and the tooltip says \"salah satu\".",
+  "from_parent": "Requirements on a skill from an earlier job tab are not drawn as lines. The node gets a mini icon of that skill on its top-left corner and the tooltip lists it with the job name."
+ },
+ "grid": {
+  "cols": 7,
+  "max_rows": 6,
+  "cell": [
+   62,
+   54
+  ],
+  "icon_slot": 40,
+  "note": "Node top-left = grid origin + (col*62 + 11, row*54 + 7). Line points are in cell units: x*62, y*54 from the grid origin. The quest strip is the row after the last tree row, under a thin divider labelled Skill quest (0 poin)."
+ },
+ "jobs": {
+  "fledgling": {
+   "name": "Fledgling",
+   "tier": 0,
+   "parent": null,
+   "chain": [
+    "fledgling"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    }
+   ],
+   "points": 9,
+   "cols": 2,
+   "rows": 1,
+   "quest_row": 1,
+   "layout_score": 2.1,
+   "nodes": [
+    {
+     "id": "fl_basic_training",
+     "col": 0,
+     "row": 0,
+     "max_lv": 9,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "fledgling": 1
+     }
+    },
+    {
+     "id": "fl_field_dressing",
+     "col": 0,
+     "row": 1,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "fledgling": 0
+     }
+    },
+    {
+     "id": "fl_lie_still",
+     "col": 1,
+     "row": 1,
+     "max_lv": 1,
+     "type": "toggle",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "fledgling": 0
+     }
+    }
+   ],
+   "lines": []
+  },
+  "vanguard": {
+   "name": "Vanguard",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "vanguard"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "vanguard",
+     "name": "Vanguard",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 10.6,
+   "nodes": [
+    {
+     "id": "vg_blade_discipline",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vg_greatblade_drill"
+     ],
+     "min_points": {
+      "vanguard": 1
+     }
+    },
+    {
+     "id": "vg_greatblade_drill",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_blade_discipline",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 2
+     }
+    },
+    {
+     "id": "vg_steady_breath",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 1
+     }
+    },
+    {
+     "id": "vg_ironfall_strike",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vg_emberquake",
+      "vg_longhaft_lunge"
+     ],
+     "min_points": {
+      "vanguard": 1
+     }
+    },
+    {
+     "id": "vg_challengers_glare",
+     "col": 4,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vg_unbowed_stance"
+     ],
+     "min_points": {
+      "vanguard": 1
+     }
+    },
+    {
+     "id": "vg_emberquake",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_ironfall_strike",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 6
+     }
+    },
+    {
+     "id": "vg_unbowed_stance",
+     "col": 4,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_challengers_glare",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 6
+     }
+    },
+    {
+     "id": "vg_longhaft_lunge",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_ironfall_strike",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 4
+     }
+    },
+    {
+     "id": "vg_last_stand_fury",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 0
+     }
+    },
+    {
+     "id": "vg_concussive_edge",
+     "col": 1,
+     "row": 2,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 0
+     }
+    },
+    {
+     "id": "vg_marching_mend",
+     "col": 2,
+     "row": 2,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "vg_blade_discipline",
+     "to": "vg_greatblade_drill",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "vg_ironfall_strike",
+     "to": "vg_emberquake",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vg_challengers_glare",
+     "to": "vg_unbowed_stance",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vg_ironfall_strike",
+     "to": "vg_longhaft_lunge",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "arcanist": {
+   "name": "Arcanist",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "arcanist"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "arcanist",
+     "name": "Arcanist",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 3,
+   "quest_row": 3,
+   "layout_score": 12.9,
+   "nodes": [
+    {
+     "id": "ar_cinder_lance",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ar_ember_comet"
+     ],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_rime_needles",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ar_rimebind"
+     ],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_volt_thread",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ar_squall_crown"
+     ],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_lantern_wisps",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ar_glass_sanctum"
+     ],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_ember_comet",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_cinder_lance",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ar_blazing_curtain"
+     ],
+     "min_points": {
+      "arcanist": 5
+     }
+    },
+    {
+     "id": "ar_squall_crown",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_volt_thread",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 5
+     }
+    },
+    {
+     "id": "ar_rimebind",
+     "col": 1,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rime_needles",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 6
+     }
+    },
+    {
+     "id": "ar_granite_hex",
+     "col": 1,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_blazing_curtain",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_ember_comet",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 8
+     }
+    },
+    {
+     "id": "ar_glass_sanctum",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_lantern_wisps",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 4
+     }
+    },
+    {
+     "id": "ar_still_mind",
+     "col": 4,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 1
+     }
+    },
+    {
+     "id": "ar_mana_veil",
+     "col": 0,
+     "row": 3,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "ar_cinder_lance",
+     "to": "ar_ember_comet",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ar_volt_thread",
+     "to": "ar_squall_crown",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ar_rime_needles",
+     "to": "ar_rimebind",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ar_ember_comet",
+     "to": "ar_blazing_curtain",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ar_lantern_wisps",
+     "to": "ar_glass_sanctum",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    }
+   ]
+  },
+  "strider": {
+   "name": "Strider",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "strider"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "strider",
+     "name": "Strider",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 13.1,
+   "nodes": [
+    {
+     "id": "st_keen_gaze",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "st_farreach_draw",
+      "st_needlewind_pierce"
+     ],
+     "min_points": {
+      "strider": 1
+     }
+    },
+    {
+     "id": "st_farreach_draw",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_keen_gaze",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "st_windread_focus",
+      "st_thrifty_quiver"
+     ],
+     "min_points": {
+      "strider": 4
+     }
+    },
+    {
+     "id": "st_windread_focus",
+     "col": 3,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_farreach_draw",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 5
+     }
+    },
+    {
+     "id": "st_thrifty_quiver",
+     "col": 4,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_farreach_draw",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 7
+     }
+    },
+    {
+     "id": "st_twinfeather_shot",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "st_scatterhail_volley",
+      "st_tendon_pin"
+     ],
+     "min_points": {
+      "strider": 1
+     }
+    },
+    {
+     "id": "st_scatterhail_volley",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_twinfeather_shot",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "st_needlewind_pierce"
+     ],
+     "min_points": {
+      "strider": 6
+     }
+    },
+    {
+     "id": "st_tendon_pin",
+     "col": 1,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_twinfeather_shot",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 4
+     }
+    },
+    {
+     "id": "st_needlewind_pierce",
+     "col": 1,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "st_scatterhail_volley",
+       "level": 3
+      },
+      {
+       "skill": "st_keen_gaze",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 14
+     }
+    },
+    {
+     "id": "st_fletchers_whittle",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 0
+     }
+    },
+    {
+     "id": "st_rebuff_bolt",
+     "col": 1,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "strider": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "st_keen_gaze",
+     "to": "st_farreach_draw",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "st_farreach_draw",
+     "to": "st_windread_focus",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "st_farreach_draw",
+     "to": "st_thrifty_quiver",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       4.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "st_twinfeather_shot",
+     "to": "st_scatterhail_volley",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "st_twinfeather_shot",
+     "to": "st_tendon_pin",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "st_scatterhail_volley",
+     "to": "st_needlewind_pierce",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "st_keen_gaze",
+     "to": "st_needlewind_pierce",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    }
+   ]
+  },
+  "votary": {
+   "name": "Votary",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "votary"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "votary",
+     "name": "Votary",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 7,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 17.3,
+   "nodes": [
+    {
+     "id": "vo_votive_carapace",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vo_hollowbane_oath",
+      "vo_threefold_boon",
+      "vo_vesper_ward"
+     ],
+     "min_points": {
+      "votary": 1
+     }
+    },
+    {
+     "id": "vo_hollowbane_oath",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_votive_carapace",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 4
+     }
+    },
+    {
+     "id": "vo_kindleglow_touch",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vo_quickstep_benison",
+      "vo_clearwater_rite"
+     ],
+     "min_points": {
+      "votary": 1
+     }
+    },
+    {
+     "id": "vo_quickstep_benison",
+     "col": 4,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_kindleglow_touch",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vo_leaden_shackle"
+     ],
+     "min_points": {
+      "votary": 4
+     }
+    },
+    {
+     "id": "vo_leaden_shackle",
+     "col": 5,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_quickstep_benison",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 5
+     }
+    },
+    {
+     "id": "vo_threefold_boon",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_votive_carapace",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 6
+     }
+    },
+    {
+     "id": "vo_vesper_ward",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_votive_carapace",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 4
+     }
+    },
+    {
+     "id": "vo_clearwater_rite",
+     "col": 3,
+     "row": 1,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_kindleglow_touch",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 3
+     }
+    },
+    {
+     "id": "vo_pilgrims_leap",
+     "col": 4,
+     "row": 0,
+     "max_lv": 2,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vo_sanctum_gate"
+     ],
+     "min_points": {
+      "votary": 1
+     }
+    },
+    {
+     "id": "vo_sanctum_gate",
+     "col": 5,
+     "row": 0,
+     "max_lv": 4,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_pilgrims_leap",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "vo_veil_of_gales"
+     ],
+     "min_points": {
+      "votary": 3
+     }
+    },
+    {
+     "id": "vo_veil_of_gales",
+     "col": 6,
+     "row": 0,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_sanctum_gate",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 7
+     }
+    },
+    {
+     "id": "vo_dawnspark",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "vo_votive_carapace",
+     "to": "vo_hollowbane_oath",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       0.5
+      ],
+      [
+       2.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "vo_kindleglow_touch",
+     "to": "vo_quickstep_benison",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vo_quickstep_benison",
+     "to": "vo_leaden_shackle",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       1.5
+      ],
+      [
+       5.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "vo_votive_carapace",
+     "to": "vo_threefold_boon",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vo_votive_carapace",
+     "to": "vo_vesper_ward",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vo_kindleglow_touch",
+     "to": "vo_clearwater_rite",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "vo_pilgrims_leap",
+     "to": "vo_sanctum_gate",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "vo_sanctum_gate",
+     "to": "vo_veil_of_gales",
+     "level": 4,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       5.84,
+       0.5
+      ],
+      [
+       6.16,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "peddler": {
+   "name": "Peddler",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "peddler"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "peddler",
+     "name": "Peddler",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 4,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 8.4,
+   "nodes": [
+    {
+     "id": "pd_packmule_shoulders",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pd_hard_bargain",
+      "pd_trusty_handcart"
+     ],
+     "min_points": {
+      "peddler": 1
+     }
+    },
+    {
+     "id": "pd_hard_bargain",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pd_packmule_shoulders",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pd_honeyed_pitch"
+     ],
+     "min_points": {
+      "peddler": 4
+     }
+    },
+    {
+     "id": "pd_honeyed_pitch",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pd_hard_bargain",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 7
+     }
+    },
+    {
+     "id": "pd_trusty_handcart",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pd_packmule_shoulders",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pd_roadside_stall"
+     ],
+     "min_points": {
+      "peddler": 6
+     }
+    },
+    {
+     "id": "pd_roadside_stall",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pd_trusty_handcart",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 9
+     }
+    },
+    {
+     "id": "pd_jewelers_squint",
+     "col": 2,
+     "row": 1,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 1
+     }
+    },
+    {
+     "id": "pd_coinpurse_wallop",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 1
+     }
+    },
+    {
+     "id": "pd_market_holler",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 15,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 0
+     }
+    },
+    {
+     "id": "pd_cart_repaint",
+     "col": 1,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 0
+     }
+    },
+    {
+     "id": "pd_barrow_bash",
+     "col": 2,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "peddler": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "pd_packmule_shoulders",
+     "to": "pd_hard_bargain",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "pd_hard_bargain",
+     "to": "pd_honeyed_pitch",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       0.5
+      ],
+      [
+       2.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "pd_packmule_shoulders",
+     "to": "pd_trusty_handcart",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "pd_trusty_handcart",
+     "to": "pd_roadside_stall",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  "prowler": {
+   "name": "Prowler",
+   "tier": 1,
+   "parent": "fledgling",
+   "chain": [
+    "fledgling",
+    "prowler"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "prowler",
+     "name": "Prowler",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 4,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 9.2,
+   "nodes": [
+    {
+     "id": "pw_flicker_edge",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pw_gutter_feint"
+     ],
+     "min_points": {
+      "prowler": 1
+     }
+    },
+    {
+     "id": "pw_gutter_feint",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_flicker_edge",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 4
+     }
+    },
+    {
+     "id": "pw_viper_kiss",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pw_bitter_purge"
+     ],
+     "min_points": {
+      "prowler": 1
+     }
+    },
+    {
+     "id": "pw_bitter_purge",
+     "col": 2,
+     "row": 1,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_viper_kiss",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 4
+     }
+    },
+    {
+     "id": "pw_lightfinger_lift",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "pw_dusk_burrow"
+     ],
+     "min_points": {
+      "prowler": 1
+     }
+    },
+    {
+     "id": "pw_dusk_burrow",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "toggle",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_lightfinger_lift",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 6
+     }
+    },
+    {
+     "id": "pw_wisp_footing",
+     "col": 3,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 1
+     }
+    },
+    {
+     "id": "pw_recoil_hop",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 0
+     }
+    },
+    {
+     "id": "pw_grit_spray",
+     "col": 1,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 25,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 0
+     }
+    },
+    {
+     "id": "pw_pebble_snap",
+     "col": 2,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 15,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "pw_flicker_edge",
+     "to": "pw_gutter_feint",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "pw_viper_kiss",
+     "to": "pw_bitter_purge",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "pw_lightfinger_lift",
+     "to": "pw_dusk_burrow",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  "warden": {
+   "name": "Warden",
+   "tier": 2,
+   "parent": "vanguard",
+   "chain": [
+    "fledgling",
+    "vanguard",
+    "warden"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "vanguard",
+     "name": "Vanguard",
+     "points": 49
+    },
+    {
+     "job": "warden",
+     "name": "Warden",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 4,
+   "rows": 3,
+   "quest_row": 3,
+   "layout_score": 15.0,
+   "nodes": [
+    {
+     "id": "wd_lance_discipline",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "wd_gauging_lance"
+     ],
+     "min_points": {
+      "warden": 1
+     }
+    },
+    {
+     "id": "wd_gauging_lance",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "wd_lance_discipline",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "wd_breaker_lane",
+      "wd_comet_lance"
+     ],
+     "min_points": {
+      "warden": 2
+     }
+    },
+    {
+     "id": "wd_breaker_lane",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "wd_gauging_lance",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "wd_crescent_reap"
+     ],
+     "min_points": {
+      "warden": 7
+     }
+    },
+    {
+     "id": "wd_comet_lance",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "wd_gauging_lance",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "warden": 5
+     }
+    },
+    {
+     "id": "wd_steed_bond",
+     "col": 2,
+     "row": 0,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_unbowed_stance",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vg_unbowed_stance",
+       "level": 1,
+       "job": "vanguard"
+      }
+     ],
+     "required_by": [
+      "wd_saddle_poise",
+      "wd_crescent_reap"
+     ],
+     "min_points": {
+      "vanguard": 6,
+      "warden": 1
+     }
+    },
+    {
+     "id": "wd_saddle_poise",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "wd_steed_bond",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 6,
+      "warden": 2
+     }
+    },
+    {
+     "id": "wd_crescent_reap",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "wd_breaker_lane",
+       "level": 3
+      },
+      {
+       "skill": "wd_steed_bond",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 6,
+      "warden": 11
+     }
+    },
+    {
+     "id": "wd_greatblade_tempo",
+     "col": 3,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 1,
+       "job": "vanguard"
+      }
+     ],
+     "required_by": [
+      "wd_tumbling_ruin"
+     ],
+     "min_points": {
+      "vanguard": 2,
+      "warden": 1
+     }
+    },
+    {
+     "id": "wd_bladecatch_stance",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 1,
+       "job": "vanguard"
+      }
+     ],
+     "required_by": [
+      "wd_tumbling_ruin"
+     ],
+     "min_points": {
+      "vanguard": 2,
+      "warden": 1
+     }
+    },
+    {
+     "id": "wd_tumbling_ruin",
+     "col": 3,
+     "row": 2,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vg_ironfall_strike",
+       "level": 10
+      },
+      {
+       "skill": "vg_emberquake",
+       "level": 3
+      },
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 5
+      },
+      {
+       "skill": "wd_greatblade_tempo",
+       "level": 10
+      },
+      {
+       "skill": "wd_bladecatch_stance",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vg_ironfall_strike",
+       "level": 10,
+       "job": "vanguard"
+      },
+      {
+       "skill": "vg_emberquake",
+       "level": 3,
+       "job": "vanguard"
+      },
+      {
+       "skill": "vg_greatblade_drill",
+       "level": 5,
+       "job": "vanguard"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "vanguard": 19,
+      "warden": 16
+     }
+    },
+    {
+     "id": "wd_closing_rush",
+     "col": 0,
+     "row": 3,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "warden": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "wd_lance_discipline",
+     "to": "wd_gauging_lance",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "wd_gauging_lance",
+     "to": "wd_breaker_lane",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "wd_gauging_lance",
+     "to": "wd_comet_lance",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "wd_steed_bond",
+     "to": "wd_saddle_poise",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "wd_breaker_lane",
+     "to": "wd_crescent_reap",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       1.5
+      ],
+      [
+       2.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "wd_steed_bond",
+     "to": "wd_crescent_reap",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "wd_greatblade_tempo",
+     "to": "wd_tumbling_ruin",
+     "level": 10,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "wd_bladecatch_stance",
+     "to": "wd_tumbling_ruin",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       2.5
+      ],
+      [
+       3.16,
+       2.5
+      ]
+     ]
+    }
+   ]
+  },
+  "templar": {
+   "name": "Templar",
+   "tier": 2,
+   "parent": "vanguard",
+   "chain": [
+    "fledgling",
+    "vanguard",
+    "templar"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "vanguard",
+     "name": "Vanguard",
+     "points": 49
+    },
+    {
+     "job": "templar",
+     "name": "Templar",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 47.1,
+   "nodes": [
+    {
+     "id": "tp_oathbound_vigor",
+     "col": 1,
+     "row": 1,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_twinbrand_sigil",
+      "tp_radiant_crucible",
+      "tp_oathmenders_touch",
+      "tp_hallowed_shelter"
+     ],
+     "min_points": {
+      "templar": 1
+     }
+    },
+    {
+     "id": "tp_twinbrand_sigil",
+     "col": 1,
+     "row": 2,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_oathbound_vigor",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_radiant_crucible"
+     ],
+     "min_points": {
+      "templar": 4
+     }
+    },
+    {
+     "id": "tp_radiant_crucible",
+     "col": 2,
+     "row": 2,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_oathbound_vigor",
+       "level": 5
+      },
+      {
+       "skill": "tp_twinbrand_sigil",
+       "level": 6
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_vigil_tether"
+     ],
+     "min_points": {
+      "templar": 12
+     }
+    },
+    {
+     "id": "tp_fiendhunters_creed",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_oathmenders_touch"
+     ],
+     "min_points": {
+      "templar": 1
+     }
+    },
+    {
+     "id": "tp_oathmenders_touch",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_fiendhunters_creed",
+       "level": 3
+      },
+      {
+       "skill": "tp_oathbound_vigor",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 9
+     }
+    },
+    {
+     "id": "tp_bulwark_reflex",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "toggle",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_rampart_slam",
+      "tp_mirrored_bulwark",
+      "tp_arrowbane_bastion",
+      "tp_hallowed_shelter"
+     ],
+     "min_points": {
+      "templar": 1
+     }
+    },
+    {
+     "id": "tp_rampart_slam",
+     "col": 4,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_bulwark_reflex",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_orbiting_buckler",
+      "tp_mirrored_bulwark",
+      "tp_arrowbane_bastion"
+     ],
+     "min_points": {
+      "templar": 6
+     }
+    },
+    {
+     "id": "tp_orbiting_buckler",
+     "col": 5,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_rampart_slam",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_mirrored_bulwark",
+      "tp_arrowbane_bastion"
+     ],
+     "min_points": {
+      "templar": 9
+     }
+    },
+    {
+     "id": "tp_mirrored_bulwark",
+     "col": 3,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_bulwark_reflex",
+       "level": 5
+      },
+      {
+       "skill": "tp_rampart_slam",
+       "level": 3
+      },
+      {
+       "skill": "tp_orbiting_buckler",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_vigil_tether"
+     ],
+     "min_points": {
+      "templar": 12
+     }
+    },
+    {
+     "id": "tp_arrowbane_bastion",
+     "col": 4,
+     "row": 1,
+     "max_lv": 5,
+     "type": "toggle",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_bulwark_reflex",
+       "level": 5
+      },
+      {
+       "skill": "tp_rampart_slam",
+       "level": 3
+      },
+      {
+       "skill": "tp_orbiting_buckler",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 10
+     }
+    },
+    {
+     "id": "tp_vigil_tether",
+     "col": 2,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_radiant_crucible",
+       "level": 4
+      },
+      {
+       "skill": "tp_mirrored_bulwark",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 30
+     }
+    },
+    {
+     "id": "tp_hallowed_shelter",
+     "col": 2,
+     "row": 1,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_oathbound_vigor",
+       "level": 3
+      },
+      {
+       "skill": "tp_bulwark_reflex",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 7
+     }
+    },
+    {
+     "id": "tp_pike_drill",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tp_polearm_tempo"
+     ],
+     "min_points": {
+      "templar": 1
+     }
+    },
+    {
+     "id": "tp_polearm_tempo",
+     "col": 5,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tp_pike_drill",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 6
+     }
+    },
+    {
+     "id": "tp_repelling_guard",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "toggle",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "templar": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "tp_oathbound_vigor",
+     "to": "tp_twinbrand_sigil",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_oathbound_vigor",
+     "to": "tp_radiant_crucible",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_twinbrand_sigil",
+     "to": "tp_radiant_crucible",
+     "level": 6,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       2.5
+      ],
+      [
+       2.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "tp_fiendhunters_creed",
+     "to": "tp_oathmenders_touch",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_oathbound_vigor",
+     "to": "tp_oathmenders_touch",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_bulwark_reflex",
+     "to": "tp_rampart_slam",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       4.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "tp_rampart_slam",
+     "to": "tp_orbiting_buckler",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "tp_bulwark_reflex",
+     "to": "tp_mirrored_bulwark",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_rampart_slam",
+     "to": "tp_mirrored_bulwark",
+     "level": 3,
+     "kind": "all",
+     "route": "B",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_orbiting_buckler",
+     "to": "tp_mirrored_bulwark",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       5.5,
+       0.84
+      ],
+      [
+       5.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_bulwark_reflex",
+     "to": "tp_arrowbane_bastion",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_rampart_slam",
+     "to": "tp_arrowbane_bastion",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_orbiting_buckler",
+     "to": "tp_arrowbane_bastion",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       5.5,
+       0.84
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_radiant_crucible",
+     "to": "tp_vigil_tether",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       2.84
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       2.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_mirrored_bulwark",
+     "to": "tp_vigil_tether",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       2.84
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       2.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_oathbound_vigor",
+     "to": "tp_hallowed_shelter",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       1.5
+      ],
+      [
+       2.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "tp_bulwark_reflex",
+     "to": "tp_hallowed_shelter",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tp_pike_drill",
+     "to": "tp_polearm_tempo",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       2.5
+      ],
+      [
+       5.16,
+       2.5
+      ]
+     ]
+    }
+   ]
+  },
+  "elementalist": {
+   "name": "Elementalist",
+   "tier": 2,
+   "parent": "arcanist",
+   "chain": [
+    "fledgling",
+    "arcanist",
+    "elementalist"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "arcanist",
+     "name": "Arcanist",
+     "points": 49
+    },
+    {
+     "job": "elementalist",
+     "name": "Elementalist",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 7,
+   "rows": 2,
+   "quest_row": 2,
+   "layout_score": 15.4,
+   "nodes": [
+    {
+     "id": "el_quake_fang",
+     "col": 0,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_granite_hex",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_granite_hex",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "el_faultline_rupture"
+     ],
+     "min_points": {
+      "arcanist": 1,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_faultline_rupture",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "el_quake_fang",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "el_sinking_bog"
+     ],
+     "min_points": {
+      "arcanist": 1,
+      "elementalist": 4
+     }
+    },
+    {
+     "id": "el_sinking_bog",
+     "col": 1,
+     "row": 1,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "el_faultline_rupture",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 1,
+      "elementalist": 5
+     }
+    },
+    {
+     "id": "el_glacier_rampart",
+     "col": 6,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1
+      },
+      {
+       "skill": "ar_granite_hex",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1,
+       "job": "arcanist"
+      },
+      {
+       "skill": "ar_granite_hex",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "el_frost_bloom"
+     ],
+     "min_points": {
+      "arcanist": 7,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_frost_bloom",
+     "col": 6,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1
+      },
+      {
+       "skill": "el_glacier_rampart",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 7,
+      "elementalist": 2
+     }
+    },
+    {
+     "id": "el_skyrend_orb",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_lantern_wisps",
+       "level": 1
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_lantern_wisps",
+       "level": 1,
+       "job": "arcanist"
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "el_hoarfrost_tempest",
+      "el_tribunal_of_storms"
+     ],
+     "min_points": {
+      "arcanist": 2,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_hoarfrost_tempest",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1
+      },
+      {
+       "skill": "el_skyrend_orb",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_rimebind",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 8,
+      "elementalist": 4
+     }
+    },
+    {
+     "id": "el_tribunal_of_storms",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_squall_crown",
+       "level": 1
+      },
+      {
+       "skill": "el_skyrend_orb",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_squall_crown",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 6,
+      "elementalist": 6
+     }
+    },
+    {
+     "id": "el_comet_hail",
+     "col": 4,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_squall_crown",
+       "level": 1
+      },
+      {
+       "skill": "el_corona_burst",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_squall_crown",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 10,
+      "elementalist": 3
+     }
+    },
+    {
+     "id": "el_corona_burst",
+     "col": 4,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_ember_comet",
+       "level": 1
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_ember_comet",
+       "level": 1,
+       "job": "arcanist"
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "el_comet_hail"
+     ],
+     "min_points": {
+      "arcanist": 6,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_pyre_glyph",
+     "col": 1,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_blazing_curtain",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_blazing_curtain",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 8,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_undertow_spheres",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rime_needles",
+       "level": 1
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_rime_needles",
+       "level": 1,
+       "job": "arcanist"
+      },
+      {
+       "skill": "ar_volt_thread",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 2,
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_scrying_eye",
+     "col": 5,
+     "row": 0,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "elementalist": 1
+     }
+    },
+    {
+     "id": "el_sentinel_flame",
+     "col": 0,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 30,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "elementalist": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "el_quake_fang",
+     "to": "el_faultline_rupture",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "el_faultline_rupture",
+     "to": "el_sinking_bog",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "el_glacier_rampart",
+     "to": "el_frost_bloom",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       6.5,
+       0.84
+      ],
+      [
+       6.5,
+       1
+      ],
+      [
+       6.5,
+       1
+      ],
+      [
+       6.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "el_skyrend_orb",
+     "to": "el_hoarfrost_tempest",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "el_skyrend_orb",
+     "to": "el_tribunal_of_storms",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "el_corona_burst",
+     "to": "el_comet_hail",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    }
+   ]
+  },
+  "loremaster": {
+   "name": "Loremaster",
+   "tier": 2,
+   "parent": "arcanist",
+   "chain": [
+    "fledgling",
+    "arcanist",
+    "loremaster"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "arcanist",
+     "name": "Arcanist",
+     "points": 49
+    },
+    {
+     "job": "loremaster",
+     "name": "Loremaster",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 41.7,
+   "nodes": [
+    {
+     "id": "lm_marginalia",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_wandering_recital",
+      "lm_inkwell_ward",
+      "lm_kindle_inscription",
+      "lm_tide_inscription",
+      "lm_gale_inscription",
+      "lm_loam_inscription",
+      "lm_wyrm_bestiary"
+     ],
+     "min_points": {
+      "loremaster": 1
+     }
+    },
+    {
+     "id": "lm_wandering_recital",
+     "col": 4,
+     "row": 1,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_marginalia",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_echo_quill"
+     ],
+     "min_points": {
+      "loremaster": 3
+     }
+    },
+    {
+     "id": "lm_echo_quill",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_wandering_recital",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_wild_footnote"
+     ],
+     "min_points": {
+      "loremaster": 6
+     }
+    },
+    {
+     "id": "lm_inkwell_ward",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_marginalia",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_redacted_line"
+     ],
+     "min_points": {
+      "loremaster": 5
+     }
+    },
+    {
+     "id": "lm_redacted_line",
+     "col": 0,
+     "row": 2,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_inkwell_ward",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_erasure_script"
+     ],
+     "min_points": {
+      "loremaster": 6
+     }
+    },
+    {
+     "id": "lm_erasure_script",
+     "col": 1,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_redacted_line",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_wild_footnote"
+     ],
+     "min_points": {
+      "loremaster": 8
+     }
+    },
+    {
+     "id": "lm_kindle_inscription",
+     "col": 2,
+     "row": 1,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_cinder_lance",
+       "level": 1
+      },
+      {
+       "skill": "lm_marginalia",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_cinder_lance",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "lm_codex_field"
+     ],
+     "min_points": {
+      "arcanist": 1,
+      "loremaster": 4
+     }
+    },
+    {
+     "id": "lm_tide_inscription",
+     "col": 3,
+     "row": 1,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_rime_needles",
+       "level": 1
+      },
+      {
+       "skill": "lm_marginalia",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_rime_needles",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "lm_codex_field"
+     ],
+     "min_points": {
+      "arcanist": 1,
+      "loremaster": 4
+     }
+    },
+    {
+     "id": "lm_gale_inscription",
+     "col": 1,
+     "row": 1,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_volt_thread",
+       "level": 1
+      },
+      {
+       "skill": "lm_marginalia",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_volt_thread",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [
+      "lm_codex_field"
+     ],
+     "min_points": {
+      "arcanist": 1,
+      "loremaster": 4
+     }
+    },
+    {
+     "id": "lm_loam_inscription",
+     "col": 5,
+     "row": 0,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ar_granite_hex",
+       "level": 1
+      },
+      {
+       "skill": "lm_marginalia",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "ar_granite_hex",
+       "level": 1,
+       "job": "arcanist"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 1,
+      "loremaster": 4
+     }
+    },
+    {
+     "id": "lm_codex_field",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_kindle_inscription",
+       "level": 2
+      },
+      {
+       "skill": "lm_tide_inscription",
+       "level": 2
+      },
+      {
+       "skill": "lm_gale_inscription",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_blank_page"
+     ],
+     "min_points": {
+      "arcanist": 3,
+      "loremaster": 10
+     }
+    },
+    {
+     "id": "lm_blank_page",
+     "col": 3,
+     "row": 2,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_codex_field",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "lm_wild_footnote"
+     ],
+     "min_points": {
+      "arcanist": 3,
+      "loremaster": 13
+     }
+    },
+    {
+     "id": "lm_wyrm_bestiary",
+     "col": 5,
+     "row": 1,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_marginalia",
+       "level": 7
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "loremaster": 8
+     }
+    },
+    {
+     "id": "lm_wild_footnote",
+     "col": 3,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "lm_echo_quill",
+       "level": 3
+      },
+      {
+       "skill": "lm_erasure_script",
+       "level": 1
+      },
+      {
+       "skill": "lm_blank_page",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "arcanist": 3,
+      "loremaster": 25
+     }
+    },
+    {
+     "id": "lm_essence_rewrite",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 40,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "loremaster": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "lm_marginalia",
+     "to": "lm_wandering_recital",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_wandering_recital",
+     "to": "lm_echo_quill",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       1.84
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_inkwell_ward",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_inkwell_ward",
+     "to": "lm_redacted_line",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_redacted_line",
+     "to": "lm_erasure_script",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       2.5
+      ],
+      [
+       1.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_kindle_inscription",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_tide_inscription",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_gale_inscription",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_loam_inscription",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "lm_kindle_inscription",
+     "to": "lm_codex_field",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_tide_inscription",
+     "to": "lm_codex_field",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_gale_inscription",
+     "to": "lm_codex_field",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_codex_field",
+     "to": "lm_blank_page",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       2.5
+      ],
+      [
+       3.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "lm_marginalia",
+     "to": "lm_wyrm_bestiary",
+     "level": 7,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_echo_quill",
+     "to": "lm_wild_footnote",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       2.84
+      ],
+      [
+       4.5,
+       3
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_erasure_script",
+     "to": "lm_wild_footnote",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       2.84
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "lm_blank_page",
+     "to": "lm_wild_footnote",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       2.84
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3.16
+      ]
+     ]
+    }
+   ]
+  },
+  "beastmaster": {
+   "name": "Beastmaster",
+   "tier": 2,
+   "parent": "strider",
+   "chain": [
+    "fledgling",
+    "strider",
+    "beastmaster"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "strider",
+     "name": "Strider",
+     "points": 49
+    },
+    {
+     "job": "beastmaster",
+     "name": "Beastmaster",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 23.8,
+   "nodes": [
+    {
+     "id": "bm_wildkin_lore",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_skybond_pact"
+     ],
+     "min_points": {
+      "beastmaster": 1
+     }
+    },
+    {
+     "id": "bm_skybond_pact",
+     "col": 0,
+     "row": 1,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_wildkin_lore",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_talon_cascade",
+      "bm_circling_lookout",
+      "bm_talon_pluck"
+     ],
+     "min_points": {
+      "beastmaster": 2
+     }
+    },
+    {
+     "id": "bm_talon_cascade",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_skybond_pact",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_ironfeather_drill"
+     ],
+     "min_points": {
+      "beastmaster": 3
+     }
+    },
+    {
+     "id": "bm_ironfeather_drill",
+     "col": 0,
+     "row": 3,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_talon_cascade",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "beastmaster": 8
+     }
+    },
+    {
+     "id": "bm_circling_lookout",
+     "col": 1,
+     "row": 2,
+     "max_lv": 4,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_skybond_pact",
+       "level": 1
+      },
+      {
+       "skill": "st_windread_focus",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "st_windread_focus",
+       "level": 1,
+       "job": "strider"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "strider": 5,
+      "beastmaster": 3
+     }
+    },
+    {
+     "id": "bm_talon_pluck",
+     "col": 1,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_skybond_pact",
+       "level": 1
+      },
+      {
+       "skill": "bm_slipcoil_trap",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "beastmaster": 4
+     }
+    },
+    {
+     "id": "bm_slipcoil_trap",
+     "col": 2,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_talon_pluck",
+      "bm_bramble_clamp",
+      "bm_whirlgust_charge"
+     ],
+     "min_points": {
+      "beastmaster": 1
+     }
+    },
+    {
+     "id": "bm_bramble_clamp",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_slipcoil_trap",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_frostjaw_trap"
+     ],
+     "min_points": {
+      "beastmaster": 2
+     }
+    },
+    {
+     "id": "bm_stonejolt_mine",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_whirlgust_charge"
+     ],
+     "min_points": {
+      "beastmaster": 1
+     }
+    },
+    {
+     "id": "bm_whirlgust_charge",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_stonejolt_mine",
+       "level": 1
+      },
+      {
+       "skill": "bm_slipcoil_trap",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_cinderburst_cache"
+     ],
+     "min_points": {
+      "beastmaster": 3
+     }
+    },
+    {
+     "id": "bm_frostjaw_trap",
+     "col": 4,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_bramble_clamp",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "bm_drowsedust_pod",
+      "bm_cinderburst_cache"
+     ],
+     "min_points": {
+      "beastmaster": 3
+     }
+    },
+    {
+     "id": "bm_drowsedust_pod",
+     "col": 5,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_frostjaw_trap",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "beastmaster": 4
+     }
+    },
+    {
+     "id": "bm_cinderburst_cache",
+     "col": 4,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "bm_whirlgust_charge",
+       "level": 1
+      },
+      {
+       "skill": "bm_frostjaw_trap",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "beastmaster": 6
+     }
+    },
+    {
+     "id": "bm_wraithquill_shot",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 40,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "beastmaster": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "bm_wildkin_lore",
+     "to": "bm_skybond_pact",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_skybond_pact",
+     "to": "bm_talon_cascade",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_talon_cascade",
+     "to": "bm_ironfeather_drill",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       2.84
+      ],
+      [
+       0.5,
+       3
+      ],
+      [
+       0.5,
+       3
+      ],
+      [
+       0.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_skybond_pact",
+     "to": "bm_circling_lookout",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_skybond_pact",
+     "to": "bm_talon_pluck",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_slipcoil_trap",
+     "to": "bm_talon_pluck",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_slipcoil_trap",
+     "to": "bm_bramble_clamp",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_stonejolt_mine",
+     "to": "bm_whirlgust_charge",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       1.5
+      ],
+      [
+       3.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_slipcoil_trap",
+     "to": "bm_whirlgust_charge",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "bm_bramble_clamp",
+     "to": "bm_frostjaw_trap",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       4.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_frostjaw_trap",
+     "to": "bm_drowsedust_pod",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_whirlgust_charge",
+     "to": "bm_cinderburst_cache",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       1.5
+      ],
+      [
+       4.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "bm_frostjaw_trap",
+     "to": "bm_cinderburst_cache",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    }
+   ]
+  },
+  "troubadour": {
+   "name": "Troubadour",
+   "tier": 2,
+   "parent": "strider",
+   "chain": [
+    "fledgling",
+    "strider",
+    "troubadour"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "strider",
+     "name": "Strider",
+     "points": 49
+    },
+    {
+     "job": "troubadour",
+     "name": "Troubadour",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 34.5,
+   "nodes": [
+    {
+     "id": "tb_echo_refrain",
+     "col": 2,
+     "row": 0,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tb_twinflame_overture"
+     ],
+     "min_points": {
+      "troubadour": 1
+     }
+    },
+    {
+     "id": "tb_chordwright_training",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tb_resonant_twang",
+      "tb_allegro_anthem",
+      "tb_thrumming_dirge",
+      "tb_twinflame_overture",
+      "tb_moonhush_duet"
+     ],
+     "min_points": {
+      "troubadour": 1
+     }
+    },
+    {
+     "id": "tb_resonant_twang",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_chordwright_training",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 4
+     }
+    },
+    {
+     "id": "tb_allegro_anthem",
+     "col": 1,
+     "row": 2,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_chordwright_training",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tb_quillspell_nocturne"
+     ],
+     "min_points": {
+      "troubadour": 4
+     }
+    },
+    {
+     "id": "tb_quillspell_nocturne",
+     "col": 1,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_allegro_anthem",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 7
+     }
+    },
+    {
+     "id": "tb_thrumming_dirge",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_chordwright_training",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 2
+     }
+    },
+    {
+     "id": "tb_whirlstep_training",
+     "col": 3,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tb_lashflung_arrow",
+      "tb_molasses_waltz",
+      "tb_drainsway_rumba",
+      "tb_twinflame_overture",
+      "tb_moonhush_duet"
+     ],
+     "min_points": {
+      "troubadour": 1
+     }
+    },
+    {
+     "id": "tb_lashflung_arrow",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_whirlstep_training",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 4
+     }
+    },
+    {
+     "id": "tb_molasses_waltz",
+     "col": 4,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_whirlstep_training",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "tb_wellspring_reel"
+     ],
+     "min_points": {
+      "troubadour": 4
+     }
+    },
+    {
+     "id": "tb_wellspring_reel",
+     "col": 5,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_molasses_waltz",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 7
+     }
+    },
+    {
+     "id": "tb_drainsway_rumba",
+     "col": 5,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_whirlstep_training",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 2
+     }
+    },
+    {
+     "id": "tb_twinflame_overture",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_echo_refrain",
+       "level": 1
+      }
+     ],
+     "requires_any": [
+      {
+       "skill": "tb_chordwright_training",
+       "level": 10
+      },
+      {
+       "skill": "tb_whirlstep_training",
+       "level": 10
+      }
+     ],
+     "from_parent": [],
+     "required_by": [
+      "tb_moonhush_duet"
+     ],
+     "min_points": {
+      "troubadour": 2
+     }
+    },
+    {
+     "id": "tb_moonhush_duet",
+     "col": 3,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "tb_twinflame_overture",
+       "level": 3
+      }
+     ],
+     "requires_any": [
+      {
+       "skill": "tb_chordwright_training",
+       "level": 10
+      },
+      {
+       "skill": "tb_whirlstep_training",
+       "level": 10
+      }
+     ],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 5
+     }
+    },
+    {
+     "id": "tb_rattlewit_jeer",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 40,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "troubadour": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "tb_chordwright_training",
+     "to": "tb_resonant_twang",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_chordwright_training",
+     "to": "tb_allegro_anthem",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_allegro_anthem",
+     "to": "tb_quillspell_nocturne",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       2.84
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       1.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_chordwright_training",
+     "to": "tb_thrumming_dirge",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_whirlstep_training",
+     "to": "tb_lashflung_arrow",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_whirlstep_training",
+     "to": "tb_molasses_waltz",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       4.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "tb_molasses_waltz",
+     "to": "tb_wellspring_reel",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "tb_whirlstep_training",
+     "to": "tb_drainsway_rumba",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_echo_refrain",
+     "to": "tb_twinflame_overture",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_chordwright_training",
+     "to": "tb_twinflame_overture",
+     "level": 10,
+     "kind": "any",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       1.5
+      ],
+      [
+       2.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "tb_whirlstep_training",
+     "to": "tb_twinflame_overture",
+     "level": 10,
+     "kind": "any",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_twinflame_overture",
+     "to": "tb_moonhush_duet",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_chordwright_training",
+     "to": "tb_moonhush_duet",
+     "level": 10,
+     "kind": "any",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "tb_whirlstep_training",
+     "to": "tb_moonhush_duet",
+     "level": 10,
+     "kind": "any",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    }
+   ]
+  },
+  "oracle": {
+   "name": "Oracle",
+   "tier": 2,
+   "parent": "votary",
+   "chain": [
+    "fledgling",
+    "votary",
+    "oracle"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "votary",
+     "name": "Votary",
+     "points": 49
+    },
+    {
+     "job": "oracle",
+     "name": "Oracle",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 3,
+   "quest_row": 3,
+   "layout_score": 21.1,
+   "nodes": [
+    {
+     "id": "or_censer_swing",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_hand_of_fervor"
+     ],
+     "min_points": {
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_hand_of_fervor",
+     "col": 1,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_censer_swing",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_murmured_hastening",
+      "or_fontkissed_arms"
+     ],
+     "min_points": {
+      "oracle": 3
+     }
+    },
+    {
+     "id": "or_murmured_hastening",
+     "col": 2,
+     "row": 0,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_hand_of_fervor",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "oracle": 5
+     }
+    },
+    {
+     "id": "or_fontkissed_arms",
+     "col": 1,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_hand_of_fervor",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "oracle": 6
+     }
+    },
+    {
+     "id": "or_aegis_of_mercy",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_vesper_ward",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vo_vesper_ward",
+       "level": 2,
+       "job": "votary"
+      }
+     ],
+     "required_by": [],
+     "min_points": {
+      "votary": 5,
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_choir_of_plenty",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_garden_of_solace",
+     "col": 5,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_kindleglow_touch",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vo_kindleglow_touch",
+       "level": 1,
+       "job": "votary"
+      }
+     ],
+     "required_by": [
+      "or_bastion_bloom"
+     ],
+     "min_points": {
+      "votary": 1,
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_bastion_bloom",
+     "col": 5,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_garden_of_solace",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_lattice_of_absolution"
+     ],
+     "min_points": {
+      "votary": 1,
+      "oracle": 4
+     }
+    },
+    {
+     "id": "or_thawing_psalm",
+     "col": 3,
+     "row": 0,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_return_of_breath"
+     ],
+     "min_points": {
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_return_of_breath",
+     "col": 4,
+     "row": 0,
+     "max_lv": 4,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_thawing_psalm",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_requiem_of_rest"
+     ],
+     "min_points": {
+      "oracle": 2
+     }
+    },
+    {
+     "id": "or_seal_of_hush",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_leaden_shackle",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vo_leaden_shackle",
+       "level": 1,
+       "job": "votary"
+      }
+     ],
+     "required_by": [
+      "or_verdict_brand",
+      "or_requiem_of_rest"
+     ],
+     "min_points": {
+      "votary": 5,
+      "oracle": 1
+     }
+    },
+    {
+     "id": "or_verdict_brand",
+     "col": 3,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_seal_of_hush",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_lattice_of_absolution"
+     ],
+     "min_points": {
+      "votary": 5,
+      "oracle": 4
+     }
+    },
+    {
+     "id": "or_requiem_of_rest",
+     "col": 4,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_return_of_breath",
+       "level": 1
+      },
+      {
+       "skill": "or_seal_of_hush",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "or_lattice_of_absolution"
+     ],
+     "min_points": {
+      "votary": 5,
+      "oracle": 6
+     }
+    },
+    {
+     "id": "or_lattice_of_absolution",
+     "col": 4,
+     "row": 2,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "or_bastion_bloom",
+       "level": 1
+      },
+      {
+       "skill": "or_verdict_brand",
+       "level": 1
+      },
+      {
+       "skill": "or_requiem_of_rest",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 5,
+      "oracle": 14
+     }
+    },
+    {
+     "id": "or_martyrs_chorus",
+     "col": 0,
+     "row": 3,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "oracle": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "or_censer_swing",
+     "to": "or_hand_of_fervor",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "or_hand_of_fervor",
+     "to": "or_murmured_hastening",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       0.5
+      ],
+      [
+       2.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "or_hand_of_fervor",
+     "to": "or_fontkissed_arms",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "or_garden_of_solace",
+     "to": "or_bastion_bloom",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       5.5,
+       0.84
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "or_thawing_psalm",
+     "to": "or_return_of_breath",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       0.5
+      ],
+      [
+       4.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "or_seal_of_hush",
+     "to": "or_verdict_brand",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "or_return_of_breath",
+     "to": "or_requiem_of_rest",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "or_seal_of_hush",
+     "to": "or_requiem_of_rest",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       1.5
+      ],
+      [
+       4.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "or_bastion_bloom",
+     "to": "or_lattice_of_absolution",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       5.5,
+       1.84
+      ],
+      [
+       5.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "or_verdict_brand",
+     "to": "or_lattice_of_absolution",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       2.5
+      ],
+      [
+       4.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "or_requiem_of_rest",
+     "to": "or_lattice_of_absolution",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       1.84
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    }
+   ]
+  },
+  "ascetic": {
+   "name": "Ascetic",
+   "tier": 2,
+   "parent": "votary",
+   "chain": [
+    "fledgling",
+    "votary",
+    "ascetic"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "votary",
+     "name": "Votary",
+     "points": 49
+    },
+    {
+     "job": "ascetic",
+     "name": "Ascetic",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 5,
+   "quest_row": 5,
+   "layout_score": 33.9,
+   "nodes": [
+    {
+     "id": "as_callused_knuckles",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "vo_votive_carapace",
+       "level": 10
+      },
+      {
+       "skill": "vo_hollowbane_oath",
+       "level": 10
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "vo_votive_carapace",
+       "level": 10,
+       "job": "votary"
+      },
+      {
+       "skill": "vo_hollowbane_oath",
+       "level": 10,
+       "job": "votary"
+      }
+     ],
+     "required_by": [
+      "as_pearlcall",
+      "as_willow_sway"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 1
+     }
+    },
+    {
+     "id": "as_pearlcall",
+     "col": 2,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_callused_knuckles",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_pearl_communion",
+      "as_pearl_volley",
+      "as_marrow_palm",
+      "as_willow_sway"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 3
+     }
+    },
+    {
+     "id": "as_pearl_communion",
+     "col": 3,
+     "row": 1,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_pearlcall",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_inner_inferno"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 8
+     }
+    },
+    {
+     "id": "as_pearl_volley",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_pearlcall",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 8
+     }
+    },
+    {
+     "id": "as_marrow_palm",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_pearlcall",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 8
+     }
+    },
+    {
+     "id": "as_willow_sway",
+     "col": 0,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_callused_knuckles",
+       "level": 5
+      },
+      {
+       "skill": "as_pearlcall",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_tempest_trine",
+      "as_palm_snare"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 11
+     }
+    },
+    {
+     "id": "as_tempest_trine",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_willow_sway",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_cascading_fists"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 16
+     }
+    },
+    {
+     "id": "as_cascading_fists",
+     "col": 1,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_tempest_trine",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_skyward_breaker"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 21
+     }
+    },
+    {
+     "id": "as_skyward_breaker",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_cascading_fists",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_sundering_zenith",
+      "as_bronze_lotus"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 24
+     }
+    },
+    {
+     "id": "as_inner_inferno",
+     "col": 3,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_pearl_communion",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_sundering_zenith",
+      "as_shadowless_stride"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 9
+     }
+    },
+    {
+     "id": "as_sundering_zenith",
+     "col": 4,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_inner_inferno",
+       "level": 3
+      },
+      {
+       "skill": "as_skyward_breaker",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 31
+     }
+    },
+    {
+     "id": "as_bronze_lotus",
+     "col": 2,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_skyward_breaker",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "as_shadowless_stride"
+     ],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 27
+     }
+    },
+    {
+     "id": "as_palm_snare",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_willow_sway",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 16
+     }
+    },
+    {
+     "id": "as_shadowless_stride",
+     "col": 2,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "as_inner_inferno",
+       "level": 3
+      },
+      {
+       "skill": "as_bronze_lotus",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "votary": 20,
+      "ascetic": 34
+     }
+    },
+    {
+     "id": "as_thunderclap_palm",
+     "col": 0,
+     "row": 5,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "ascetic": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "as_callused_knuckles",
+     "to": "as_pearlcall",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       0.5
+      ],
+      [
+       2.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "as_pearlcall",
+     "to": "as_pearl_communion",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "as_pearlcall",
+     "to": "as_pearl_volley",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "as_pearlcall",
+     "to": "as_marrow_palm",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "as_callused_knuckles",
+     "to": "as_willow_sway",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "as_pearlcall",
+     "to": "as_willow_sway",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "as_willow_sway",
+     "to": "as_tempest_trine",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "as_tempest_trine",
+     "to": "as_cascading_fists",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       1.84
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "as_cascading_fists",
+     "to": "as_skyward_breaker",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       2.5
+      ],
+      [
+       2.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "as_pearl_communion",
+     "to": "as_inner_inferno",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "as_inner_inferno",
+     "to": "as_sundering_zenith",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       3.5
+      ],
+      [
+       4.16,
+       3.5
+      ]
+     ]
+    },
+    {
+     "from": "as_skyward_breaker",
+     "to": "as_sundering_zenith",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       2.84
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       4.5,
+       3
+      ],
+      [
+       4.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "as_skyward_breaker",
+     "to": "as_bronze_lotus",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       2.84
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       2.5,
+       3
+      ],
+      [
+       2.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "as_willow_sway",
+     "to": "as_palm_snare",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "as_inner_inferno",
+     "to": "as_shadowless_stride",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       3.84
+      ],
+      [
+       3.5,
+       4
+      ],
+      [
+       2.5,
+       4
+      ],
+      [
+       2.5,
+       4.16
+      ]
+     ]
+    },
+    {
+     "from": "as_bronze_lotus",
+     "to": "as_shadowless_stride",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       3.84
+      ],
+      [
+       2.5,
+       4
+      ],
+      [
+       2.5,
+       4
+      ],
+      [
+       2.5,
+       4.16
+      ]
+     ]
+    }
+   ]
+  },
+  "forgewright": {
+   "name": "Forgewright",
+   "tier": 2,
+   "parent": "peddler",
+   "chain": [
+    "fledgling",
+    "peddler",
+    "forgewright"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "peddler",
+     "name": "Peddler",
+     "points": 49
+    },
+    {
+     "job": "forgewright",
+     "name": "Forgewright",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 27.8,
+   "nodes": [
+    {
+     "id": "fw_anvilfall_tremor",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_bellows_fury"
+     ],
+     "min_points": {
+      "forgewright": 1
+     }
+    },
+    {
+     "id": "fw_bellows_fury",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_anvilfall_tremor",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_even_temper",
+      "fw_redhot_edge"
+     ],
+     "min_points": {
+      "forgewright": 3
+     }
+    },
+    {
+     "id": "fw_hilt_lashing",
+     "col": 2,
+     "row": 0,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_anvil_wisdom",
+      "fw_prospectors_eye"
+     ],
+     "min_points": {
+      "forgewright": 1
+     }
+    },
+    {
+     "id": "fw_anvil_wisdom",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_hilt_lashing",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_even_temper",
+      "fw_field_mending"
+     ],
+     "min_points": {
+      "forgewright": 2
+     }
+    },
+    {
+     "id": "fw_even_temper",
+     "col": 1,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_bellows_fury",
+       "level": 2
+      },
+      {
+       "skill": "fw_anvil_wisdom",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_furnace_heart"
+     ],
+     "min_points": {
+      "forgewright": 8
+     }
+    },
+    {
+     "id": "fw_redhot_edge",
+     "col": 0,
+     "row": 3,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_bellows_fury",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_furnace_heart"
+     ],
+     "min_points": {
+      "forgewright": 6
+     }
+    },
+    {
+     "id": "fw_furnace_heart",
+     "col": 1,
+     "row": 3,
+     "max_lv": 5,
+     "type": "toggle",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_redhot_edge",
+       "level": 2
+      },
+      {
+       "skill": "fw_even_temper",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 14
+     }
+    },
+    {
+     "id": "fw_heat_hardened_hide",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 1
+     }
+    },
+    {
+     "id": "fw_ore_smelting",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_edgecraft",
+      "fw_starmetal_study",
+      "fw_prospectors_eye"
+     ],
+     "min_points": {
+      "forgewright": 1
+     }
+    },
+    {
+     "id": "fw_edgecraft",
+     "col": 3,
+     "row": 2,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_ore_smelting",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "fw_heavycraft"
+     ],
+     "min_points": {
+      "forgewright": 2
+     }
+    },
+    {
+     "id": "fw_heavycraft",
+     "col": 3,
+     "row": 3,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_edgecraft",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 3
+     }
+    },
+    {
+     "id": "fw_starmetal_study",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_ore_smelting",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 2
+     }
+    },
+    {
+     "id": "fw_prospectors_eye",
+     "col": 4,
+     "row": 1,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_hilt_lashing",
+       "level": 1
+      },
+      {
+       "skill": "fw_ore_smelting",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 3
+     }
+    },
+    {
+     "id": "fw_field_mending",
+     "col": 2,
+     "row": 2,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "fw_anvil_wisdom",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 3
+     }
+    },
+    {
+     "id": "fw_magpie_sweep",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "forgewright": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "fw_anvilfall_tremor",
+     "to": "fw_bellows_fury",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       1.84
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_hilt_lashing",
+     "to": "fw_anvil_wisdom",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_bellows_fury",
+     "to": "fw_even_temper",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       2.5
+      ],
+      [
+       1.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "fw_anvil_wisdom",
+     "to": "fw_even_temper",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_bellows_fury",
+     "to": "fw_redhot_edge",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       2.84
+      ],
+      [
+       0.5,
+       3
+      ],
+      [
+       0.5,
+       3
+      ],
+      [
+       0.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_redhot_edge",
+     "to": "fw_furnace_heart",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       3.5
+      ],
+      [
+       1.16,
+       3.5
+      ]
+     ]
+    },
+    {
+     "from": "fw_even_temper",
+     "to": "fw_furnace_heart",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       2.84
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       1.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_ore_smelting",
+     "to": "fw_edgecraft",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_edgecraft",
+     "to": "fw_heavycraft",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       2.84
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3
+      ],
+      [
+       3.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_ore_smelting",
+     "to": "fw_starmetal_study",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_hilt_lashing",
+     "to": "fw_prospectors_eye",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "fw_ore_smelting",
+     "to": "fw_prospectors_eye",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       1.5
+      ],
+      [
+       4.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "fw_anvil_wisdom",
+     "to": "fw_field_mending",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    }
+   ]
+  },
+  "apothecary": {
+   "name": "Apothecary",
+   "tier": 2,
+   "parent": "peddler",
+   "chain": [
+    "fledgling",
+    "peddler",
+    "apothecary"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "peddler",
+     "name": "Peddler",
+     "points": 49
+    },
+    {
+     "job": "apothecary",
+     "name": "Apothecary",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 3,
+   "quest_row": null,
+   "layout_score": 26.4,
+   "nodes": [
+    {
+     "id": "ap_hatchet_practice",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 1
+     }
+    },
+    {
+     "id": "ap_tincture_lore",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ap_alembic_brewing"
+     ],
+     "min_points": {
+      "apothecary": 1
+     }
+    },
+    {
+     "id": "ap_alembic_brewing",
+     "col": 2,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_tincture_lore",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ap_tonic_lob",
+      "ap_blisterbloat_orb",
+      "ap_gleamcoat_mail",
+      "ap_cinderpot_toss",
+      "ap_corrosive_flask",
+      "ap_sprout_sentries"
+     ],
+     "min_points": {
+      "apothecary": 6
+     }
+    },
+    {
+     "id": "ap_tonic_lob",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 9
+     }
+    },
+    {
+     "id": "ap_blisterbloat_orb",
+     "col": 0,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 8
+     }
+    },
+    {
+     "id": "ap_gleamcoat_mail",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ap_gleamcoat_blade"
+     ],
+     "min_points": {
+      "apothecary": 8
+     }
+    },
+    {
+     "id": "ap_gleamcoat_blade",
+     "col": 5,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_gleamcoat_mail",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 11
+     }
+    },
+    {
+     "id": "ap_cinderpot_toss",
+     "col": 3,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 10
+     }
+    },
+    {
+     "id": "ap_corrosive_flask",
+     "col": 1,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 11
+     }
+    },
+    {
+     "id": "ap_sprout_sentries",
+     "col": 3,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_alembic_brewing",
+       "level": 6
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 12
+     }
+    },
+    {
+     "id": "ap_kinship_charter",
+     "col": 4,
+     "row": 0,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ap_vial_familiar"
+     ],
+     "min_points": {
+      "apothecary": 0
+     }
+    },
+    {
+     "id": "ap_vial_familiar",
+     "col": 5,
+     "row": 0,
+     "max_lv": 1,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_kinship_charter",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ap_familiar_rekindle"
+     ],
+     "min_points": {
+      "apothecary": 2
+     }
+    },
+    {
+     "id": "ap_familiar_rekindle",
+     "col": 5,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ap_vial_familiar",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "apothecary": 3
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "ap_tincture_lore",
+     "to": "ap_alembic_brewing",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_tonic_lob",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       2.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_blisterbloat_orb",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_gleamcoat_mail",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_gleamcoat_mail",
+     "to": "ap_gleamcoat_blade",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       2.5
+      ],
+      [
+       5.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_cinderpot_toss",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       3.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_corrosive_flask",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ap_alembic_brewing",
+     "to": "ap_sprout_sentries",
+     "level": 6,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       1.5
+      ],
+      [
+       3.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "ap_kinship_charter",
+     "to": "ap_vial_familiar",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       0.5
+      ],
+      [
+       5.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "ap_vial_familiar",
+     "to": "ap_familiar_rekindle",
+     "level": 1,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       5.5,
+       0.84
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1
+      ],
+      [
+       5.5,
+       1.16
+      ]
+     ]
+    }
+   ]
+  },
+  "shade": {
+   "name": "Shade",
+   "tier": 2,
+   "parent": "prowler",
+   "chain": [
+    "fledgling",
+    "prowler",
+    "shade"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "prowler",
+     "name": "Prowler",
+     "points": 49
+    },
+    {
+     "job": "shade",
+     "name": "Shade",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 6,
+   "rows": 3,
+   "quest_row": 3,
+   "layout_score": 21.0,
+   "nodes": [
+    {
+     "id": "sh_talon_discipline",
+     "col": 4,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_razorgale_flurry"
+     ],
+     "min_points": {
+      "shade": 1
+     }
+    },
+    {
+     "id": "sh_razorgale_flurry",
+     "col": 4,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_talon_discipline",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_underfang",
+      "sh_gale_rhythm"
+     ],
+     "min_points": {
+      "shade": 5
+     }
+    },
+    {
+     "id": "sh_umbral_veil",
+     "col": 3,
+     "row": 2,
+     "max_lv": 5,
+     "type": "toggle",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_dusk_burrow",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "pw_dusk_burrow",
+       "level": 2,
+       "job": "prowler"
+      }
+     ],
+     "required_by": [
+      "sh_underfang"
+     ],
+     "min_points": {
+      "prowler": 7,
+      "shade": 1
+     }
+    },
+    {
+     "id": "sh_underfang",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_umbral_veil",
+       "level": 2
+      },
+      {
+       "skill": "sh_razorgale_flurry",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 7,
+      "shade": 12
+     }
+    },
+    {
+     "id": "sh_dominant_edge",
+     "col": 2,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_shadow_hand",
+      "sh_scissor_wraith"
+     ],
+     "min_points": {
+      "shade": 1
+     }
+    },
+    {
+     "id": "sh_shadow_hand",
+     "col": 3,
+     "row": 0,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_dominant_edge",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_scissor_wraith"
+     ],
+     "min_points": {
+      "shade": 3
+     }
+    },
+    {
+     "id": "sh_scissor_wraith",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_dominant_edge",
+       "level": 3
+      },
+      {
+       "skill": "sh_shadow_hand",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "shade": 7
+     }
+    },
+    {
+     "id": "sh_nightshade_coating",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_viper_kiss",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "pw_viper_kiss",
+       "level": 1,
+       "job": "prowler"
+      }
+     ],
+     "required_by": [
+      "sh_asp_retort",
+      "sh_miasma_patch"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "shade": 1
+     }
+    },
+    {
+     "id": "sh_asp_retort",
+     "col": 1,
+     "row": 0,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_nightshade_coating",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_plague_brand"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "shade": 4
+     }
+    },
+    {
+     "id": "sh_miasma_patch",
+     "col": 0,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_nightshade_coating",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "sh_plague_brand"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "shade": 6
+     }
+    },
+    {
+     "id": "sh_plague_brand",
+     "col": 1,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_asp_retort",
+       "level": 5
+      },
+      {
+       "skill": "sh_miasma_patch",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 1,
+      "shade": 14
+     }
+    },
+    {
+     "id": "sh_hornet_needle",
+     "col": 0,
+     "row": 3,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": null,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "shade": 0
+     }
+    },
+    {
+     "id": "sh_gale_rhythm",
+     "col": 5,
+     "row": 1,
+     "max_lv": 1,
+     "type": "passive",
+     "quest": true,
+     "quest_job_lv": 40,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "sh_razorgale_flurry",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "shade": 5
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "sh_talon_discipline",
+     "to": "sh_razorgale_flurry",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_umbral_veil",
+     "to": "sh_underfang",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       2.5
+      ],
+      [
+       4.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "sh_razorgale_flurry",
+     "to": "sh_underfang",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       1.84
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_dominant_edge",
+     "to": "sh_shadow_hand",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       0.5
+      ],
+      [
+       3.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "sh_dominant_edge",
+     "to": "sh_scissor_wraith",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_shadow_hand",
+     "to": "sh_scissor_wraith",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       0.84
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_nightshade_coating",
+     "to": "sh_asp_retort",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       0.5
+      ],
+      [
+       1.16,
+       0.5
+      ]
+     ]
+    },
+    {
+     "from": "sh_nightshade_coating",
+     "to": "sh_miasma_patch",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       0.5,
+       0.84
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_asp_retort",
+     "to": "sh_plague_brand",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       0.84
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "sh_miasma_patch",
+     "to": "sh_plague_brand",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       1.5
+      ],
+      [
+       1.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "sh_razorgale_flurry",
+     "to": "sh_gale_rhythm",
+     "level": 1,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       4.84,
+       1.5
+      ],
+      [
+       5.16,
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  "outlaw": {
+   "name": "Outlaw",
+   "tier": 2,
+   "parent": "prowler",
+   "chain": [
+    "fledgling",
+    "prowler",
+    "outlaw"
+   ],
+   "tabs": [
+    {
+     "job": "fledgling",
+     "name": "Fledgling",
+     "points": 9
+    },
+    {
+     "job": "prowler",
+     "name": "Prowler",
+     "points": 49
+    },
+    {
+     "job": "outlaw",
+     "name": "Outlaw",
+     "points": 49
+    }
+   ],
+   "points": 49,
+   "cols": 5,
+   "rows": 4,
+   "quest_row": 4,
+   "layout_score": 32.1,
+   "nodes": [
+    {
+     "id": "ol_alley_bladecraft",
+     "col": 0,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "outlaw": 1
+     }
+    },
+    {
+     "id": "ol_crows_reach",
+     "col": 2,
+     "row": 2,
+     "max_lv": 5,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_gutter_volley"
+     ],
+     "min_points": {
+      "outlaw": 1
+     }
+    },
+    {
+     "id": "ol_gutter_volley",
+     "col": 3,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_crows_reach",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "outlaw": 6
+     }
+    },
+    {
+     "id": "ol_quickhand_habit",
+     "col": 2,
+     "row": 0,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_lightfinger_lift",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "pw_lightfinger_lift",
+       "level": 1,
+       "job": "prowler"
+      }
+     ],
+     "required_by": [
+      "ol_purse_shake",
+      "ol_blindside_gash",
+      "ol_unlace_helm"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 1
+     }
+    },
+    {
+     "id": "ol_purse_shake",
+     "col": 2,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_quickhand_habit",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_blindside_gash",
+      "ol_unlace_helm"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 5
+     }
+    },
+    {
+     "id": "ol_blindside_gash",
+     "col": 3,
+     "row": 1,
+     "max_lv": 10,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_quickhand_habit",
+       "level": 4
+      },
+      {
+       "skill": "ol_purse_shake",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_ambush_bloom",
+      "ol_smugglers_exit"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 8
+     }
+    },
+    {
+     "id": "ol_prowl_crawl",
+     "col": 4,
+     "row": 0,
+     "max_lv": 3,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "pw_dusk_burrow",
+       "level": 1
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [
+      {
+       "skill": "pw_dusk_burrow",
+       "level": 1,
+       "job": "prowler"
+      }
+     ],
+     "required_by": [
+      "ol_ambush_bloom"
+     ],
+     "min_points": {
+      "prowler": 6,
+      "outlaw": 1
+     }
+    },
+    {
+     "id": "ol_ambush_bloom",
+     "col": 4,
+     "row": 1,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_blindside_gash",
+       "level": 2
+      },
+      {
+       "skill": "ol_prowl_crawl",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_smugglers_exit"
+     ],
+     "min_points": {
+      "prowler": 6,
+      "outlaw": 12
+     }
+    },
+    {
+     "id": "ol_smugglers_exit",
+     "col": 4,
+     "row": 2,
+     "max_lv": 5,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_ambush_bloom",
+       "level": 5
+      },
+      {
+       "skill": "ol_blindside_gash",
+       "level": 4
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_borrowed_craft"
+     ],
+     "min_points": {
+      "prowler": 6,
+      "outlaw": 19
+     }
+    },
+    {
+     "id": "ol_borrowed_craft",
+     "col": 4,
+     "row": 3,
+     "max_lv": 10,
+     "type": "passive",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_smugglers_exit",
+       "level": 5
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 6,
+      "outlaw": 24
+     }
+    },
+    {
+     "id": "ol_unlace_helm",
+     "col": 1,
+     "row": 2,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_quickhand_habit",
+       "level": 4
+      },
+      {
+       "skill": "ol_purse_shake",
+       "level": 2
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_pry_shield"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 7
+     }
+    },
+    {
+     "id": "ol_pry_shield",
+     "col": 0,
+     "row": 3,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_unlace_helm",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_peel_armor"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 10
+     }
+    },
+    {
+     "id": "ol_peel_armor",
+     "col": 1,
+     "row": 3,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_pry_shield",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [
+      "ol_slip_grip"
+     ],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 13
+     }
+    },
+    {
+     "id": "ol_slip_grip",
+     "col": 2,
+     "row": 3,
+     "max_lv": 3,
+     "type": "active",
+     "quest": false,
+     "quest_job_lv": null,
+     "quest_strip": false,
+     "requires": [
+      {
+       "skill": "ol_peel_armor",
+       "level": 3
+      }
+     ],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "prowler": 1,
+      "outlaw": 16
+     }
+    },
+    {
+     "id": "ol_lockstep_duel",
+     "col": 0,
+     "row": 4,
+     "max_lv": 1,
+     "type": "active",
+     "quest": true,
+     "quest_job_lv": 35,
+     "quest_strip": true,
+     "requires": [],
+     "requires_any": [],
+     "from_parent": [],
+     "required_by": [],
+     "min_points": {
+      "outlaw": 0
+     }
+    }
+   ],
+   "lines": [
+    {
+     "from": "ol_crows_reach",
+     "to": "ol_gutter_volley",
+     "level": 5,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       2.5
+      ],
+      [
+       3.16,
+       2.5
+      ]
+     ]
+    },
+    {
+     "from": "ol_quickhand_habit",
+     "to": "ol_purse_shake",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       2.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_quickhand_habit",
+     "to": "ol_blindside_gash",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_purse_shake",
+     "to": "ol_blindside_gash",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       2.84,
+       1.5
+      ],
+      [
+       3.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "ol_blindside_gash",
+     "to": "ol_ambush_bloom",
+     "level": 2,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       3.84,
+       1.5
+      ],
+      [
+       4.16,
+       1.5
+      ]
+     ]
+    },
+    {
+     "from": "ol_prowl_crawl",
+     "to": "ol_ambush_bloom",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       0.84
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1
+      ],
+      [
+       4.5,
+       1.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_ambush_bloom",
+     "to": "ol_smugglers_exit",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       1.84
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_blindside_gash",
+     "to": "ol_smugglers_exit",
+     "level": 4,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       3.5,
+       1.84
+      ],
+      [
+       3.5,
+       2
+      ],
+      [
+       4.5,
+       2
+      ],
+      [
+       4.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_smugglers_exit",
+     "to": "ol_borrowed_craft",
+     "level": 5,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       4.5,
+       2.84
+      ],
+      [
+       4.5,
+       3
+      ],
+      [
+       4.5,
+       3
+      ],
+      [
+       4.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_quickhand_habit",
+     "to": "ol_unlace_helm",
+     "level": 4,
+     "kind": "all",
+     "route": "B",
+     "points": [
+      [
+       2.5,
+       0.84
+      ],
+      [
+       2.5,
+       1
+      ],
+      [
+       1.5,
+       1
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_purse_shake",
+     "to": "ol_unlace_helm",
+     "level": 2,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       2.5,
+       1.84
+      ],
+      [
+       2.5,
+       2
+      ],
+      [
+       1.5,
+       2
+      ],
+      [
+       1.5,
+       2.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_unlace_helm",
+     "to": "ol_pry_shield",
+     "level": 3,
+     "kind": "all",
+     "route": "A",
+     "points": [
+      [
+       1.5,
+       2.84
+      ],
+      [
+       1.5,
+       3
+      ],
+      [
+       0.5,
+       3
+      ],
+      [
+       0.5,
+       3.16
+      ]
+     ]
+    },
+    {
+     "from": "ol_pry_shield",
+     "to": "ol_peel_armor",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       0.84,
+       3.5
+      ],
+      [
+       1.16,
+       3.5
+      ]
+     ]
+    },
+    {
+     "from": "ol_peel_armor",
+     "to": "ol_slip_grip",
+     "level": 3,
+     "kind": "all",
+     "route": "H",
+     "points": [
+      [
+       1.84,
+       3.5
+      ],
+      [
+       2.16,
+       3.5
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "validation": {
+  "skills": 237,
+  "errors": [],
+  "warnings": [],
+  "checked": [
+   "every requirement exists",
+   "requirements only from the same job or its parent jobs",
+   "required level within max_lv",
+   "no cycles",
+   "every skill reachable inside the point budget of each job",
+   "no two skills on one cell, all inside 7 columns",
+   "no line passes under another icon or runs upward"
+  ]
+ }
+}

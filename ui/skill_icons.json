@@ -1,0 +1,5459 @@
+{
+ "version": 1,
+ "count": 237,
+ "atlas_64": "res://ui/icons/skills/skills_atlas_64.png",
+ "atlas_32": "res://ui/icons/skills/skills_atlas_32.png",
+ "icons": {
+  "fl_basic_training": {
+   "name": "Basic Training",
+   "job": "fledgling",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 0,
+   "recipe": "star",
+   "icon_64": "res://ui/icons/skills/64/fl_basic_training.png",
+   "icon_32": "res://ui/icons/skills/32/fl_basic_training.png",
+   "atlas_64": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    0,
+    32,
+    32
+   ]
+  },
+  "fl_field_dressing": {
+   "name": "Field Dressing",
+   "job": "fledgling",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 0,
+   "recipe": "bandage",
+   "icon_64": "res://ui/icons/skills/64/fl_field_dressing.png",
+   "icon_32": "res://ui/icons/skills/32/fl_field_dressing.png",
+   "atlas_64": [
+    64,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    0,
+    32,
+    32
+   ]
+  },
+  "fl_lie_still": {
+   "name": "Lie Still",
+   "job": "fledgling",
+   "type": "toggle",
+   "element": null,
+   "quest": true,
+   "tier": 0,
+   "recipe": "zzz",
+   "icon_64": "res://ui/icons/skills/64/fl_lie_still.png",
+   "icon_32": "res://ui/icons/skills/32/fl_lie_still.png",
+   "atlas_64": [
+    128,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_blade_discipline": {
+   "name": "Blade Discipline",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "sword",
+   "icon_64": "res://ui/icons/skills/64/vg_blade_discipline.png",
+   "icon_32": "res://ui/icons/skills/32/vg_blade_discipline.png",
+   "atlas_64": [
+    192,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_greatblade_drill": {
+   "name": "Greatblade Drill",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "greatsword",
+   "icon_64": "res://ui/icons/skills/64/vg_greatblade_drill.png",
+   "icon_32": "res://ui/icons/skills/32/vg_greatblade_drill.png",
+   "atlas_64": [
+    256,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_ironfall_strike": {
+   "name": "Ironfall Strike",
+   "job": "vanguard",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "sword + star",
+   "icon_64": "res://ui/icons/skills/64/vg_ironfall_strike.png",
+   "icon_32": "res://ui/icons/skills/32/vg_ironfall_strike.png",
+   "atlas_64": [
+    320,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_longhaft_lunge": {
+   "name": "Longhaft Lunge",
+   "job": "vanguard",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "spear",
+   "icon_64": "res://ui/icons/skills/64/vg_longhaft_lunge.png",
+   "icon_32": "res://ui/icons/skills/32/vg_longhaft_lunge.png",
+   "atlas_64": [
+    384,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_challengers_glare": {
+   "name": "Challenger's Glare",
+   "job": "vanguard",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "eye:red",
+   "icon_64": "res://ui/icons/skills/64/vg_challengers_glare.png",
+   "icon_32": "res://ui/icons/skills/32/vg_challengers_glare.png",
+   "atlas_64": [
+    448,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_steady_breath": {
+   "name": "Steady Breath",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "heart + gust",
+   "icon_64": "res://ui/icons/skills/64/vg_steady_breath.png",
+   "icon_32": "res://ui/icons/skills/32/vg_steady_breath.png",
+   "atlas_64": [
+    512,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_emberquake": {
+   "name": "Emberquake",
+   "job": "vanguard",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 1,
+   "recipe": "flame + crack",
+   "icon_64": "res://ui/icons/skills/64/vg_emberquake.png",
+   "icon_32": "res://ui/icons/skills/32/vg_emberquake.png",
+   "atlas_64": [
+    576,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_unbowed_stance": {
+   "name": "Unbowed Stance",
+   "job": "vanguard",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "muscle",
+   "icon_64": "res://ui/icons/skills/64/vg_unbowed_stance.png",
+   "icon_32": "res://ui/icons/skills/32/vg_unbowed_stance.png",
+   "atlas_64": [
+    640,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_last_stand_fury": {
+   "name": "Last Stand Fury",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "heart + flame",
+   "icon_64": "res://ui/icons/skills/64/vg_last_stand_fury.png",
+   "icon_32": "res://ui/icons/skills/32/vg_last_stand_fury.png",
+   "atlas_64": [
+    704,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_concussive_edge": {
+   "name": "Concussive Edge",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "sword + bolt",
+   "icon_64": "res://ui/icons/skills/64/vg_concussive_edge.png",
+   "icon_32": "res://ui/icons/skills/32/vg_concussive_edge.png",
+   "atlas_64": [
+    768,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    0,
+    32,
+    32
+   ]
+  },
+  "vg_marching_mend": {
+   "name": "Marching Mend",
+   "job": "vanguard",
+   "type": "passive",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "footprints + heart",
+   "icon_64": "res://ui/icons/skills/64/vg_marching_mend.png",
+   "icon_32": "res://ui/icons/skills/32/vg_marching_mend.png",
+   "atlas_64": [
+    832,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    0,
+    32,
+    32
+   ]
+  },
+  "wd_lance_discipline": {
+   "name": "Lance Discipline",
+   "job": "warden",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "lance",
+   "icon_64": "res://ui/icons/skills/64/wd_lance_discipline.png",
+   "icon_32": "res://ui/icons/skills/32/wd_lance_discipline.png",
+   "atlas_64": [
+    896,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    0,
+    32,
+    32
+   ]
+  },
+  "wd_steed_bond": {
+   "name": "Steed Bond",
+   "job": "warden",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "horse",
+   "icon_64": "res://ui/icons/skills/64/wd_steed_bond.png",
+   "icon_32": "res://ui/icons/skills/32/wd_steed_bond.png",
+   "atlas_64": [
+    960,
+    0,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    0,
+    32,
+    32
+   ]
+  },
+  "wd_saddle_poise": {
+   "name": "Saddle Poise",
+   "job": "warden",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "horse + gust",
+   "icon_64": "res://ui/icons/skills/64/wd_saddle_poise.png",
+   "icon_32": "res://ui/icons/skills/32/wd_saddle_poise.png",
+   "atlas_64": [
+    0,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_gauging_lance": {
+   "name": "Gauging Lance",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "lance + star",
+   "icon_64": "res://ui/icons/skills/64/wd_gauging_lance.png",
+   "icon_32": "res://ui/icons/skills/32/wd_gauging_lance.png",
+   "atlas_64": [
+    64,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_breaker_lane": {
+   "name": "Breaker Lane",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "spear + ring",
+   "icon_64": "res://ui/icons/skills/64/wd_breaker_lane.png",
+   "icon_32": "res://ui/icons/skills/32/wd_breaker_lane.png",
+   "atlas_64": [
+    128,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_crescent_reap": {
+   "name": "Crescent Reap",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "crescent",
+   "icon_64": "res://ui/icons/skills/64/wd_crescent_reap.png",
+   "icon_32": "res://ui/icons/skills/32/wd_crescent_reap.png",
+   "atlas_64": [
+    192,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_greatblade_tempo": {
+   "name": "Greatblade Tempo",
+   "job": "warden",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "greatsword + gust",
+   "icon_64": "res://ui/icons/skills/64/wd_greatblade_tempo.png",
+   "icon_32": "res://ui/icons/skills/32/wd_greatblade_tempo.png",
+   "atlas_64": [
+    256,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_comet_lance": {
+   "name": "Comet Lance",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "lance + bolt",
+   "icon_64": "res://ui/icons/skills/64/wd_comet_lance.png",
+   "icon_32": "res://ui/icons/skills/32/wd_comet_lance.png",
+   "atlas_64": [
+    320,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_bladecatch_stance": {
+   "name": "Bladecatch Stance",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "greatsword + shield",
+   "icon_64": "res://ui/icons/skills/64/wd_bladecatch_stance.png",
+   "icon_32": "res://ui/icons/skills/32/wd_bladecatch_stance.png",
+   "atlas_64": [
+    384,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_tumbling_ruin": {
+   "name": "Tumbling Ruin",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + crack",
+   "icon_64": "res://ui/icons/skills/64/wd_tumbling_ruin.png",
+   "icon_32": "res://ui/icons/skills/32/wd_tumbling_ruin.png",
+   "atlas_64": [
+    448,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    32,
+    32,
+    32
+   ]
+  },
+  "wd_closing_rush": {
+   "name": "Closing Rush",
+   "job": "warden",
+   "type": "active",
+   "element": "weapon",
+   "quest": true,
+   "tier": 2,
+   "recipe": "horse + star",
+   "icon_64": "res://ui/icons/skills/64/wd_closing_rush.png",
+   "icon_32": "res://ui/icons/skills/32/wd_closing_rush.png",
+   "atlas_64": [
+    512,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_bulwark_reflex": {
+   "name": "Bulwark Reflex",
+   "job": "templar",
+   "type": "toggle",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "shield",
+   "icon_64": "res://ui/icons/skills/64/tp_bulwark_reflex.png",
+   "icon_32": "res://ui/icons/skills/32/tp_bulwark_reflex.png",
+   "atlas_64": [
+    576,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_rampart_slam": {
+   "name": "Rampart Slam",
+   "job": "templar",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "shield + star",
+   "icon_64": "res://ui/icons/skills/64/tp_rampart_slam.png",
+   "icon_32": "res://ui/icons/skills/32/tp_rampart_slam.png",
+   "atlas_64": [
+    640,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_orbiting_buckler": {
+   "name": "Orbiting Buckler",
+   "job": "templar",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "buckler",
+   "icon_64": "res://ui/icons/skills/64/tp_orbiting_buckler.png",
+   "icon_32": "res://ui/icons/skills/32/tp_orbiting_buckler.png",
+   "atlas_64": [
+    704,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_fiendhunters_creed": {
+   "name": "Fiendhunter's Creed",
+   "job": "templar",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + skull",
+   "icon_64": "res://ui/icons/skills/64/tp_fiendhunters_creed.png",
+   "icon_32": "res://ui/icons/skills/32/tp_fiendhunters_creed.png",
+   "atlas_64": [
+    768,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_oathbound_vigor": {
+   "name": "Oathbound Vigor",
+   "job": "templar",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "muscle + sunburst",
+   "icon_64": "res://ui/icons/skills/64/tp_oathbound_vigor.png",
+   "icon_32": "res://ui/icons/skills/32/tp_oathbound_vigor.png",
+   "atlas_64": [
+    832,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_hallowed_shelter": {
+   "name": "Hallowed Shelter",
+   "job": "templar",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dome:holy + shield",
+   "icon_64": "res://ui/icons/skills/64/tp_hallowed_shelter.png",
+   "icon_32": "res://ui/icons/skills/32/tp_hallowed_shelter.png",
+   "atlas_64": [
+    896,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_arrowbane_bastion": {
+   "name": "Arrowbane Bastion",
+   "job": "templar",
+   "type": "toggle",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "shield + arrow",
+   "icon_64": "res://ui/icons/skills/64/tp_arrowbane_bastion.png",
+   "icon_32": "res://ui/icons/skills/32/tp_arrowbane_bastion.png",
+   "atlas_64": [
+    960,
+    64,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    32,
+    32,
+    32
+   ]
+  },
+  "tp_oathmenders_touch": {
+   "name": "Oathmender's Touch",
+   "job": "templar",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "cross_heal",
+   "icon_64": "res://ui/icons/skills/64/tp_oathmenders_touch.png",
+   "icon_32": "res://ui/icons/skills/32/tp_oathmenders_touch.png",
+   "atlas_64": [
+    0,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_twinbrand_sigil": {
+   "name": "Twinbrand Sigil",
+   "job": "templar",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst + sword",
+   "icon_64": "res://ui/icons/skills/64/tp_twinbrand_sigil.png",
+   "icon_32": "res://ui/icons/skills/32/tp_twinbrand_sigil.png",
+   "atlas_64": [
+    64,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_radiant_crucible": {
+   "name": "Radiant Crucible",
+   "job": "templar",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst + flame:holy",
+   "icon_64": "res://ui/icons/skills/64/tp_radiant_crucible.png",
+   "icon_32": "res://ui/icons/skills/32/tp_radiant_crucible.png",
+   "atlas_64": [
+    128,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_mirrored_bulwark": {
+   "name": "Mirrored Bulwark",
+   "job": "templar",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "mirror_g + shield",
+   "icon_64": "res://ui/icons/skills/64/tp_mirrored_bulwark.png",
+   "icon_32": "res://ui/icons/skills/32/tp_mirrored_bulwark.png",
+   "atlas_64": [
+    192,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_pike_drill": {
+   "name": "Pike Drill",
+   "job": "templar",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "spear",
+   "icon_64": "res://ui/icons/skills/64/tp_pike_drill.png",
+   "icon_32": "res://ui/icons/skills/32/tp_pike_drill.png",
+   "atlas_64": [
+    256,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_polearm_tempo": {
+   "name": "Polearm Tempo",
+   "job": "templar",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "spear + gust",
+   "icon_64": "res://ui/icons/skills/64/tp_polearm_tempo.png",
+   "icon_32": "res://ui/icons/skills/32/tp_polearm_tempo.png",
+   "atlas_64": [
+    320,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_vigil_tether": {
+   "name": "Vigil Tether",
+   "job": "templar",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "rope",
+   "icon_64": "res://ui/icons/skills/64/tp_vigil_tether.png",
+   "icon_32": "res://ui/icons/skills/32/tp_vigil_tether.png",
+   "atlas_64": [
+    384,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    64,
+    32,
+    32
+   ]
+  },
+  "tp_repelling_guard": {
+   "name": "Repelling Guard",
+   "job": "templar",
+   "type": "toggle",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "buckler + gust",
+   "icon_64": "res://ui/icons/skills/64/tp_repelling_guard.png",
+   "icon_32": "res://ui/icons/skills/32/tp_repelling_guard.png",
+   "atlas_64": [
+    448,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_cinder_lance": {
+   "name": "Cinder Lance",
+   "job": "arcanist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 1,
+   "recipe": "lance:#ffd36a",
+   "icon_64": "res://ui/icons/skills/64/ar_cinder_lance.png",
+   "icon_32": "res://ui/icons/skills/32/ar_cinder_lance.png",
+   "atlas_64": [
+    512,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_rime_needles": {
+   "name": "Rime Needles",
+   "job": "arcanist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 1,
+   "recipe": "needles",
+   "icon_64": "res://ui/icons/skills/64/ar_rime_needles.png",
+   "icon_32": "res://ui/icons/skills/32/ar_rime_needles.png",
+   "atlas_64": [
+    576,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_volt_thread": {
+   "name": "Volt Thread",
+   "job": "arcanist",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 1,
+   "recipe": "bolt",
+   "icon_64": "res://ui/icons/skills/64/ar_volt_thread.png",
+   "icon_32": "res://ui/icons/skills/32/ar_volt_thread.png",
+   "atlas_64": [
+    640,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_lantern_wisps": {
+   "name": "Lantern Wisps",
+   "job": "arcanist",
+   "type": "active",
+   "element": "ghost",
+   "quest": false,
+   "tier": 1,
+   "recipe": "wisps",
+   "icon_64": "res://ui/icons/skills/64/ar_lantern_wisps.png",
+   "icon_32": "res://ui/icons/skills/32/ar_lantern_wisps.png",
+   "atlas_64": [
+    704,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_still_mind": {
+   "name": "Still Mind",
+   "job": "arcanist",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "mind",
+   "icon_64": "res://ui/icons/skills/64/ar_still_mind.png",
+   "icon_32": "res://ui/icons/skills/32/ar_still_mind.png",
+   "atlas_64": [
+    768,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_ember_comet": {
+   "name": "Ember Comet",
+   "job": "arcanist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 1,
+   "recipe": "comet",
+   "icon_64": "res://ui/icons/skills/64/ar_ember_comet.png",
+   "icon_32": "res://ui/icons/skills/32/ar_ember_comet.png",
+   "atlas_64": [
+    832,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_rimebind": {
+   "name": "Rimebind",
+   "job": "arcanist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 1,
+   "recipe": "snowflake",
+   "icon_64": "res://ui/icons/skills/64/ar_rimebind.png",
+   "icon_32": "res://ui/icons/skills/32/ar_rimebind.png",
+   "atlas_64": [
+    896,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_squall_crown": {
+   "name": "Squall Crown",
+   "job": "arcanist",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 1,
+   "recipe": "gust + bolt",
+   "icon_64": "res://ui/icons/skills/64/ar_squall_crown.png",
+   "icon_32": "res://ui/icons/skills/32/ar_squall_crown.png",
+   "atlas_64": [
+    960,
+    128,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    64,
+    32,
+    32
+   ]
+  },
+  "ar_glass_sanctum": {
+   "name": "Glass Sanctum",
+   "job": "arcanist",
+   "type": "active",
+   "element": "ghost",
+   "quest": false,
+   "tier": 1,
+   "recipe": "dome",
+   "icon_64": "res://ui/icons/skills/64/ar_glass_sanctum.png",
+   "icon_32": "res://ui/icons/skills/32/ar_glass_sanctum.png",
+   "atlas_64": [
+    0,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    96,
+    32,
+    32
+   ]
+  },
+  "ar_blazing_curtain": {
+   "name": "Blazing Curtain",
+   "job": "arcanist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 1,
+   "recipe": "wall:fire",
+   "icon_64": "res://ui/icons/skills/64/ar_blazing_curtain.png",
+   "icon_32": "res://ui/icons/skills/32/ar_blazing_curtain.png",
+   "atlas_64": [
+    64,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    96,
+    32,
+    32
+   ]
+  },
+  "ar_granite_hex": {
+   "name": "Granite Hex",
+   "job": "arcanist",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "rock + chain",
+   "icon_64": "res://ui/icons/skills/64/ar_granite_hex.png",
+   "icon_32": "res://ui/icons/skills/32/ar_granite_hex.png",
+   "atlas_64": [
+    128,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    96,
+    32,
+    32
+   ]
+  },
+  "ar_mana_veil": {
+   "name": "Mana Veil",
+   "job": "arcanist",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "orb + shield",
+   "icon_64": "res://ui/icons/skills/64/ar_mana_veil.png",
+   "icon_32": "res://ui/icons/skills/32/ar_mana_veil.png",
+   "atlas_64": [
+    192,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_quake_fang": {
+   "name": "Quake Fang",
+   "job": "elementalist",
+   "type": "active",
+   "element": "earth",
+   "quest": false,
+   "tier": 2,
+   "recipe": "crack",
+   "icon_64": "res://ui/icons/skills/64/el_quake_fang.png",
+   "icon_32": "res://ui/icons/skills/32/el_quake_fang.png",
+   "atlas_64": [
+    256,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_pyre_glyph": {
+   "name": "Pyre Glyph",
+   "job": "elementalist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "flame + ring",
+   "icon_64": "res://ui/icons/skills/64/el_pyre_glyph.png",
+   "icon_32": "res://ui/icons/skills/32/el_pyre_glyph.png",
+   "atlas_64": [
+    320,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_skyrend_orb": {
+   "name": "Skyrend Orb",
+   "job": "elementalist",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 2,
+   "recipe": "orb:wind + bolt",
+   "icon_64": "res://ui/icons/skills/64/el_skyrend_orb.png",
+   "icon_32": "res://ui/icons/skills/32/el_skyrend_orb.png",
+   "atlas_64": [
+    384,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_tribunal_of_storms": {
+   "name": "Tribunal of Storms",
+   "job": "elementalist",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 2,
+   "recipe": "bolt + gavel",
+   "icon_64": "res://ui/icons/skills/64/el_tribunal_of_storms.png",
+   "icon_32": "res://ui/icons/skills/32/el_tribunal_of_storms.png",
+   "atlas_64": [
+    448,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_corona_burst": {
+   "name": "Corona Burst",
+   "job": "elementalist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst:fire",
+   "icon_64": "res://ui/icons/skills/64/el_corona_burst.png",
+   "icon_32": "res://ui/icons/skills/32/el_corona_burst.png",
+   "atlas_64": [
+    512,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_scrying_eye": {
+   "name": "Scrying Eye",
+   "job": "elementalist",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "eye",
+   "icon_64": "res://ui/icons/skills/64/el_scrying_eye.png",
+   "icon_32": "res://ui/icons/skills/32/el_scrying_eye.png",
+   "atlas_64": [
+    576,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_glacier_rampart": {
+   "name": "Glacier Rampart",
+   "job": "elementalist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "wall",
+   "icon_64": "res://ui/icons/skills/64/el_glacier_rampart.png",
+   "icon_32": "res://ui/icons/skills/32/el_glacier_rampart.png",
+   "atlas_64": [
+    640,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_faultline_rupture": {
+   "name": "Faultline Rupture",
+   "job": "elementalist",
+   "type": "active",
+   "element": "earth",
+   "quest": false,
+   "tier": 2,
+   "recipe": "rock + crack",
+   "icon_64": "res://ui/icons/skills/64/el_faultline_rupture.png",
+   "icon_32": "res://ui/icons/skills/32/el_faultline_rupture.png",
+   "atlas_64": [
+    704,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_sinking_bog": {
+   "name": "Sinking Bog",
+   "job": "elementalist",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "bog",
+   "icon_64": "res://ui/icons/skills/64/el_sinking_bog.png",
+   "icon_32": "res://ui/icons/skills/32/el_sinking_bog.png",
+   "atlas_64": [
+    768,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_hoarfrost_tempest": {
+   "name": "Hoarfrost Tempest",
+   "job": "elementalist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "snowflake + tornado",
+   "icon_64": "res://ui/icons/skills/64/el_hoarfrost_tempest.png",
+   "icon_32": "res://ui/icons/skills/32/el_hoarfrost_tempest.png",
+   "atlas_64": [
+    832,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_undertow_spheres": {
+   "name": "Undertow Spheres",
+   "job": "elementalist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "orb:water + swirl",
+   "icon_64": "res://ui/icons/skills/64/el_undertow_spheres.png",
+   "icon_32": "res://ui/icons/skills/32/el_undertow_spheres.png",
+   "atlas_64": [
+    896,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_comet_hail": {
+   "name": "Comet Hail",
+   "job": "elementalist",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "comet + star",
+   "icon_64": "res://ui/icons/skills/64/el_comet_hail.png",
+   "icon_32": "res://ui/icons/skills/32/el_comet_hail.png",
+   "atlas_64": [
+    960,
+    192,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    96,
+    32,
+    32
+   ]
+  },
+  "el_frost_bloom": {
+   "name": "Frost Bloom",
+   "job": "elementalist",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "frost_bloom",
+   "icon_64": "res://ui/icons/skills/64/el_frost_bloom.png",
+   "icon_32": "res://ui/icons/skills/32/el_frost_bloom.png",
+   "atlas_64": [
+    0,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    128,
+    32,
+    32
+   ]
+  },
+  "el_sentinel_flame": {
+   "name": "Sentinel Flame",
+   "job": "elementalist",
+   "type": "active",
+   "element": "fire",
+   "quest": true,
+   "tier": 2,
+   "recipe": "flame + eye",
+   "icon_64": "res://ui/icons/skills/64/el_sentinel_flame.png",
+   "icon_32": "res://ui/icons/skills/32/el_sentinel_flame.png",
+   "atlas_64": [
+    64,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_marginalia": {
+   "name": "Marginalia",
+   "job": "loremaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "book + quill",
+   "icon_64": "res://ui/icons/skills/64/lm_marginalia.png",
+   "icon_32": "res://ui/icons/skills/32/lm_marginalia.png",
+   "atlas_64": [
+    128,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_loam_inscription": {
+   "name": "Loam Inscription",
+   "job": "loremaster",
+   "type": "active",
+   "element": "earth",
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill + rock",
+   "icon_64": "res://ui/icons/skills/64/lm_loam_inscription.png",
+   "icon_32": "res://ui/icons/skills/32/lm_loam_inscription.png",
+   "atlas_64": [
+    192,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_inkwell_ward": {
+   "name": "Inkwell Ward",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "inkpot + shield",
+   "icon_64": "res://ui/icons/skills/64/lm_inkwell_ward.png",
+   "icon_32": "res://ui/icons/skills/32/lm_inkwell_ward.png",
+   "atlas_64": [
+    256,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_gale_inscription": {
+   "name": "Gale Inscription",
+   "job": "loremaster",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill + gust",
+   "icon_64": "res://ui/icons/skills/64/lm_gale_inscription.png",
+   "icon_32": "res://ui/icons/skills/32/lm_gale_inscription.png",
+   "atlas_64": [
+    320,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_kindle_inscription": {
+   "name": "Kindle Inscription",
+   "job": "loremaster",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill + flame",
+   "icon_64": "res://ui/icons/skills/64/lm_kindle_inscription.png",
+   "icon_32": "res://ui/icons/skills/32/lm_kindle_inscription.png",
+   "atlas_64": [
+    384,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_tide_inscription": {
+   "name": "Tide Inscription",
+   "job": "loremaster",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill + drop:water",
+   "icon_64": "res://ui/icons/skills/64/lm_tide_inscription.png",
+   "icon_32": "res://ui/icons/skills/32/lm_tide_inscription.png",
+   "atlas_64": [
+    448,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_wandering_recital": {
+   "name": "Wandering Recital",
+   "job": "loremaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "book + footprints",
+   "icon_64": "res://ui/icons/skills/64/lm_wandering_recital.png",
+   "icon_32": "res://ui/icons/skills/32/lm_wandering_recital.png",
+   "atlas_64": [
+    512,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_wyrm_bestiary": {
+   "name": "Wyrm Bestiary",
+   "job": "loremaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dragon + book",
+   "icon_64": "res://ui/icons/skills/64/lm_wyrm_bestiary.png",
+   "icon_32": "res://ui/icons/skills/32/lm_wyrm_bestiary.png",
+   "atlas_64": [
+    576,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_redacted_line": {
+   "name": "Redacted Line",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "scroll + chain",
+   "icon_64": "res://ui/icons/skills/64/lm_redacted_line.png",
+   "icon_32": "res://ui/icons/skills/32/lm_redacted_line.png",
+   "atlas_64": [
+    640,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_erasure_script": {
+   "name": "Erasure Script",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "page + swirl",
+   "icon_64": "res://ui/icons/skills/64/lm_erasure_script.png",
+   "icon_32": "res://ui/icons/skills/32/lm_erasure_script.png",
+   "atlas_64": [
+    704,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_codex_field": {
+   "name": "Codex Field",
+   "job": "loremaster",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "book + ring",
+   "icon_64": "res://ui/icons/skills/64/lm_codex_field.png",
+   "icon_32": "res://ui/icons/skills/32/lm_codex_field.png",
+   "atlas_64": [
+    768,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_blank_page": {
+   "name": "Blank Page",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "page + ring",
+   "icon_64": "res://ui/icons/skills/64/lm_blank_page.png",
+   "icon_32": "res://ui/icons/skills/32/lm_blank_page.png",
+   "atlas_64": [
+    832,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_echo_quill": {
+   "name": "Echo Quill",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill + note",
+   "icon_64": "res://ui/icons/skills/64/lm_echo_quill.png",
+   "icon_32": "res://ui/icons/skills/32/lm_echo_quill.png",
+   "atlas_64": [
+    896,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_wild_footnote": {
+   "name": "Wild Footnote",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dice",
+   "icon_64": "res://ui/icons/skills/64/lm_wild_footnote.png",
+   "icon_32": "res://ui/icons/skills/32/lm_wild_footnote.png",
+   "atlas_64": [
+    960,
+    256,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    128,
+    32,
+    32
+   ]
+  },
+  "lm_essence_rewrite": {
+   "name": "Essence Rewrite",
+   "job": "loremaster",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "swirl:ghost + quill",
+   "icon_64": "res://ui/icons/skills/64/lm_essence_rewrite.png",
+   "icon_32": "res://ui/icons/skills/32/lm_essence_rewrite.png",
+   "atlas_64": [
+    0,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_twinfeather_shot": {
+   "name": "Twinfeather Shot",
+   "job": "strider",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "arrows3",
+   "icon_64": "res://ui/icons/skills/64/st_twinfeather_shot.png",
+   "icon_32": "res://ui/icons/skills/32/st_twinfeather_shot.png",
+   "atlas_64": [
+    64,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_tendon_pin": {
+   "name": "Tendon Pin",
+   "job": "strider",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "arrow + chain",
+   "icon_64": "res://ui/icons/skills/64/st_tendon_pin.png",
+   "icon_32": "res://ui/icons/skills/32/st_tendon_pin.png",
+   "atlas_64": [
+    128,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_keen_gaze": {
+   "name": "Keen Gaze",
+   "job": "strider",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "eye",
+   "icon_64": "res://ui/icons/skills/64/st_keen_gaze.png",
+   "icon_32": "res://ui/icons/skills/32/st_keen_gaze.png",
+   "atlas_64": [
+    192,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_farreach_draw": {
+   "name": "Farreach Draw",
+   "job": "strider",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "bow + target",
+   "icon_64": "res://ui/icons/skills/64/st_farreach_draw.png",
+   "icon_32": "res://ui/icons/skills/32/st_farreach_draw.png",
+   "atlas_64": [
+    256,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_thrifty_quiver": {
+   "name": "Thrifty Quiver",
+   "job": "strider",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "arrows3 + star",
+   "icon_64": "res://ui/icons/skills/64/st_thrifty_quiver.png",
+   "icon_32": "res://ui/icons/skills/32/st_thrifty_quiver.png",
+   "atlas_64": [
+    320,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_scatterhail_volley": {
+   "name": "Scatterhail Volley",
+   "job": "strider",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "arrows3 + ring",
+   "icon_64": "res://ui/icons/skills/64/st_scatterhail_volley.png",
+   "icon_32": "res://ui/icons/skills/32/st_scatterhail_volley.png",
+   "atlas_64": [
+    384,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_needlewind_pierce": {
+   "name": "Needlewind Pierce",
+   "job": "strider",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "arrow + gust",
+   "icon_64": "res://ui/icons/skills/64/st_needlewind_pierce.png",
+   "icon_32": "res://ui/icons/skills/32/st_needlewind_pierce.png",
+   "atlas_64": [
+    448,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_windread_focus": {
+   "name": "Windread Focus",
+   "job": "strider",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "target",
+   "icon_64": "res://ui/icons/skills/64/st_windread_focus.png",
+   "icon_32": "res://ui/icons/skills/32/st_windread_focus.png",
+   "atlas_64": [
+    512,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_fletchers_whittle": {
+   "name": "Fletcher's Whittle",
+   "job": "strider",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "arrow + gear",
+   "icon_64": "res://ui/icons/skills/64/st_fletchers_whittle.png",
+   "icon_32": "res://ui/icons/skills/32/st_fletchers_whittle.png",
+   "atlas_64": [
+    576,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    160,
+    32,
+    32
+   ]
+  },
+  "st_rebuff_bolt": {
+   "name": "Rebuff Bolt",
+   "job": "strider",
+   "type": "active",
+   "element": "weapon",
+   "quest": true,
+   "tier": 1,
+   "recipe": "arrow + star",
+   "icon_64": "res://ui/icons/skills/64/st_rebuff_bolt.png",
+   "icon_32": "res://ui/icons/skills/32/st_rebuff_bolt.png",
+   "atlas_64": [
+    640,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_wildkin_lore": {
+   "name": "Wildkin Lore",
+   "job": "beastmaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "paw + book",
+   "icon_64": "res://ui/icons/skills/64/bm_wildkin_lore.png",
+   "icon_32": "res://ui/icons/skills/32/bm_wildkin_lore.png",
+   "atlas_64": [
+    704,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_slipcoil_trap": {
+   "name": "Slipcoil Trap",
+   "job": "beastmaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "coil",
+   "icon_64": "res://ui/icons/skills/64/bm_slipcoil_trap.png",
+   "icon_32": "res://ui/icons/skills/32/bm_slipcoil_trap.png",
+   "atlas_64": [
+    768,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_bramble_clamp": {
+   "name": "Bramble Clamp",
+   "job": "beastmaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "trap_jaw + leaf",
+   "icon_64": "res://ui/icons/skills/64/bm_bramble_clamp.png",
+   "icon_32": "res://ui/icons/skills/32/bm_bramble_clamp.png",
+   "atlas_64": [
+    832,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_frostjaw_trap": {
+   "name": "Frostjaw Trap",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "water",
+   "quest": false,
+   "tier": 2,
+   "recipe": "trap_jaw + snowflake",
+   "icon_64": "res://ui/icons/skills/64/bm_frostjaw_trap.png",
+   "icon_32": "res://ui/icons/skills/32/bm_frostjaw_trap.png",
+   "atlas_64": [
+    896,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_drowsedust_pod": {
+   "name": "Drowsedust Pod",
+   "job": "beastmaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "mine + zzz",
+   "icon_64": "res://ui/icons/skills/64/bm_drowsedust_pod.png",
+   "icon_32": "res://ui/icons/skills/32/bm_drowsedust_pod.png",
+   "atlas_64": [
+    960,
+    320,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    160,
+    32,
+    32
+   ]
+  },
+  "bm_skybond_pact": {
+   "name": "Skybond Pact",
+   "job": "beastmaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "hawk",
+   "icon_64": "res://ui/icons/skills/64/bm_skybond_pact.png",
+   "icon_32": "res://ui/icons/skills/32/bm_skybond_pact.png",
+   "atlas_64": [
+    0,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_talon_pluck": {
+   "name": "Talon Pluck",
+   "job": "beastmaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "trap_jaw + grab",
+   "icon_64": "res://ui/icons/skills/64/bm_talon_pluck.png",
+   "icon_32": "res://ui/icons/skills/32/bm_talon_pluck.png",
+   "atlas_64": [
+    64,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_stonejolt_mine": {
+   "name": "Stonejolt Mine",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "earth",
+   "quest": false,
+   "tier": 2,
+   "recipe": "mine",
+   "icon_64": "res://ui/icons/skills/64/bm_stonejolt_mine.png",
+   "icon_32": "res://ui/icons/skills/32/bm_stonejolt_mine.png",
+   "atlas_64": [
+    128,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_whirlgust_charge": {
+   "name": "Whirlgust Charge",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "wind",
+   "quest": false,
+   "tier": 2,
+   "recipe": "mine + gust",
+   "icon_64": "res://ui/icons/skills/64/bm_whirlgust_charge.png",
+   "icon_32": "res://ui/icons/skills/32/bm_whirlgust_charge.png",
+   "atlas_64": [
+    192,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_cinderburst_cache": {
+   "name": "Cinderburst Cache",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "mine + flame",
+   "icon_64": "res://ui/icons/skills/64/bm_cinderburst_cache.png",
+   "icon_32": "res://ui/icons/skills/32/bm_cinderburst_cache.png",
+   "atlas_64": [
+    256,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_talon_cascade": {
+   "name": "Talon Cascade",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "hawk + talon",
+   "icon_64": "res://ui/icons/skills/64/bm_talon_cascade.png",
+   "icon_32": "res://ui/icons/skills/32/bm_talon_cascade.png",
+   "atlas_64": [
+    320,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_circling_lookout": {
+   "name": "Circling Lookout",
+   "job": "beastmaster",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "eye + hawk",
+   "icon_64": "res://ui/icons/skills/64/bm_circling_lookout.png",
+   "icon_32": "res://ui/icons/skills/32/bm_circling_lookout.png",
+   "atlas_64": [
+    384,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_ironfeather_drill": {
+   "name": "Ironfeather Drill",
+   "job": "beastmaster",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "quill:#c8d0e0 + star",
+   "icon_64": "res://ui/icons/skills/64/bm_ironfeather_drill.png",
+   "icon_32": "res://ui/icons/skills/32/bm_ironfeather_drill.png",
+   "atlas_64": [
+    448,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    192,
+    32,
+    32
+   ]
+  },
+  "bm_wraithquill_shot": {
+   "name": "Wraithquill Shot",
+   "job": "beastmaster",
+   "type": "active",
+   "element": "neutral",
+   "quest": true,
+   "tier": 2,
+   "recipe": "arrow:ghost + wisp",
+   "icon_64": "res://ui/icons/skills/64/bm_wraithquill_shot.png",
+   "icon_32": "res://ui/icons/skills/32/bm_wraithquill_shot.png",
+   "atlas_64": [
+    512,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_echo_refrain": {
+   "name": "Echo Refrain",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "note + swirl",
+   "icon_64": "res://ui/icons/skills/64/tb_echo_refrain.png",
+   "icon_32": "res://ui/icons/skills/32/tb_echo_refrain.png",
+   "atlas_64": [
+    576,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_whirlstep_training": {
+   "name": "Whirlstep Training",
+   "job": "troubadour",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "twirl + book",
+   "icon_64": "res://ui/icons/skills/64/tb_whirlstep_training.png",
+   "icon_32": "res://ui/icons/skills/32/tb_whirlstep_training.png",
+   "atlas_64": [
+    640,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_molasses_waltz": {
+   "name": "Molasses Waltz",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "twirl + hourglass",
+   "icon_64": "res://ui/icons/skills/64/tb_molasses_waltz.png",
+   "icon_32": "res://ui/icons/skills/32/tb_molasses_waltz.png",
+   "atlas_64": [
+    704,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_wellspring_reel": {
+   "name": "Wellspring Reel",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "twirl + drop:blue",
+   "icon_64": "res://ui/icons/skills/64/tb_wellspring_reel.png",
+   "icon_32": "res://ui/icons/skills/32/tb_wellspring_reel.png",
+   "atlas_64": [
+    768,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_chordwright_training": {
+   "name": "Chordwright Training",
+   "job": "troubadour",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "lute + book",
+   "icon_64": "res://ui/icons/skills/64/tb_chordwright_training.png",
+   "icon_32": "res://ui/icons/skills/32/tb_chordwright_training.png",
+   "atlas_64": [
+    832,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_twinflame_overture": {
+   "name": "Twinflame Overture",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "flame + note",
+   "icon_64": "res://ui/icons/skills/64/tb_twinflame_overture.png",
+   "icon_32": "res://ui/icons/skills/32/tb_twinflame_overture.png",
+   "atlas_64": [
+    896,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_drainsway_rumba": {
+   "name": "Drainsway Rumba",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "twirl + skull",
+   "icon_64": "res://ui/icons/skills/64/tb_drainsway_rumba.png",
+   "icon_32": "res://ui/icons/skills/32/tb_drainsway_rumba.png",
+   "atlas_64": [
+    960,
+    384,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    192,
+    32,
+    32
+   ]
+  },
+  "tb_resonant_twang": {
+   "name": "Resonant Twang",
+   "job": "troubadour",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "lute + star",
+   "icon_64": "res://ui/icons/skills/64/tb_resonant_twang.png",
+   "icon_32": "res://ui/icons/skills/32/tb_resonant_twang.png",
+   "atlas_64": [
+    0,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_allegro_anthem": {
+   "name": "Allegro Anthem",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "note:#f0c040 + gust",
+   "icon_64": "res://ui/icons/skills/64/tb_allegro_anthem.png",
+   "icon_32": "res://ui/icons/skills/32/tb_allegro_anthem.png",
+   "atlas_64": [
+    64,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_thrumming_dirge": {
+   "name": "Thrumming Dirge",
+   "job": "troubadour",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "note + bolt",
+   "icon_64": "res://ui/icons/skills/64/tb_thrumming_dirge.png",
+   "icon_32": "res://ui/icons/skills/32/tb_thrumming_dirge.png",
+   "atlas_64": [
+    128,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_moonhush_duet": {
+   "name": "Moonhush Duet",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "moon + note",
+   "icon_64": "res://ui/icons/skills/64/tb_moonhush_duet.png",
+   "icon_32": "res://ui/icons/skills/32/tb_moonhush_duet.png",
+   "atlas_64": [
+    192,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_lashflung_arrow": {
+   "name": "Lashflung Arrow",
+   "job": "troubadour",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "whip + arrow",
+   "icon_64": "res://ui/icons/skills/64/tb_lashflung_arrow.png",
+   "icon_32": "res://ui/icons/skills/32/tb_lashflung_arrow.png",
+   "atlas_64": [
+    256,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_quillspell_nocturne": {
+   "name": "Quillspell Nocturne",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "note + orb",
+   "icon_64": "res://ui/icons/skills/64/tb_quillspell_nocturne.png",
+   "icon_32": "res://ui/icons/skills/32/tb_quillspell_nocturne.png",
+   "atlas_64": [
+    320,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    224,
+    32,
+    32
+   ]
+  },
+  "tb_rattlewit_jeer": {
+   "name": "Rattlewit Jeer",
+   "job": "troubadour",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "mask + note",
+   "icon_64": "res://ui/icons/skills/64/tb_rattlewit_jeer.png",
+   "icon_32": "res://ui/icons/skills/32/tb_rattlewit_jeer.png",
+   "atlas_64": [
+    384,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_votive_carapace": {
+   "name": "Votive Carapace",
+   "job": "votary",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "armor + sunburst",
+   "icon_64": "res://ui/icons/skills/64/vo_votive_carapace.png",
+   "icon_32": "res://ui/icons/skills/32/vo_votive_carapace.png",
+   "atlas_64": [
+    448,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_hollowbane_oath": {
+   "name": "Hollowbane Oath",
+   "job": "votary",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "skull + shield",
+   "icon_64": "res://ui/icons/skills/64/vo_hollowbane_oath.png",
+   "icon_32": "res://ui/icons/skills/32/vo_hollowbane_oath.png",
+   "atlas_64": [
+    512,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_kindleglow_touch": {
+   "name": "Kindleglow Touch",
+   "job": "votary",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 1,
+   "recipe": "palm + heart",
+   "icon_64": "res://ui/icons/skills/64/vo_kindleglow_touch.png",
+   "icon_32": "res://ui/icons/skills/32/vo_kindleglow_touch.png",
+   "atlas_64": [
+    576,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_pilgrims_leap": {
+   "name": "Pilgrim's Leap",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "swirl",
+   "icon_64": "res://ui/icons/skills/64/vo_pilgrims_leap.png",
+   "icon_32": "res://ui/icons/skills/32/vo_pilgrims_leap.png",
+   "atlas_64": [
+    640,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_sanctum_gate": {
+   "name": "Sanctum Gate",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "portal",
+   "icon_64": "res://ui/icons/skills/64/vo_sanctum_gate.png",
+   "icon_32": "res://ui/icons/skills/32/vo_sanctum_gate.png",
+   "atlas_64": [
+    704,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_veil_of_gales": {
+   "name": "Veil of Gales",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "gust:holy + ring",
+   "icon_64": "res://ui/icons/skills/64/vo_veil_of_gales.png",
+   "icon_32": "res://ui/icons/skills/32/vo_veil_of_gales.png",
+   "atlas_64": [
+    768,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_threefold_boon": {
+   "name": "Threefold Boon",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "sunburst",
+   "icon_64": "res://ui/icons/skills/64/vo_threefold_boon.png",
+   "icon_32": "res://ui/icons/skills/32/vo_threefold_boon.png",
+   "atlas_64": [
+    832,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_vesper_ward": {
+   "name": "Vesper Ward",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "wing + shield",
+   "icon_64": "res://ui/icons/skills/64/vo_vesper_ward.png",
+   "icon_32": "res://ui/icons/skills/32/vo_vesper_ward.png",
+   "atlas_64": [
+    896,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_clearwater_rite": {
+   "name": "Clearwater Rite",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "flask:water + drop:water",
+   "icon_64": "res://ui/icons/skills/64/vo_clearwater_rite.png",
+   "icon_32": "res://ui/icons/skills/32/vo_clearwater_rite.png",
+   "atlas_64": [
+    960,
+    448,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    224,
+    32,
+    32
+   ]
+  },
+  "vo_quickstep_benison": {
+   "name": "Quickstep Benison",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "boot + wing",
+   "icon_64": "res://ui/icons/skills/64/vo_quickstep_benison.png",
+   "icon_32": "res://ui/icons/skills/32/vo_quickstep_benison.png",
+   "atlas_64": [
+    0,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    256,
+    32,
+    32
+   ]
+  },
+  "vo_leaden_shackle": {
+   "name": "Leaden Shackle",
+   "job": "votary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "weight",
+   "icon_64": "res://ui/icons/skills/64/vo_leaden_shackle.png",
+   "icon_32": "res://ui/icons/skills/32/vo_leaden_shackle.png",
+   "atlas_64": [
+    64,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    256,
+    32,
+    32
+   ]
+  },
+  "vo_dawnspark": {
+   "name": "Dawnspark",
+   "job": "votary",
+   "type": "active",
+   "element": "holy",
+   "quest": true,
+   "tier": 1,
+   "recipe": "sunburst + star",
+   "icon_64": "res://ui/icons/skills/64/vo_dawnspark.png",
+   "icon_32": "res://ui/icons/skills/32/vo_dawnspark.png",
+   "atlas_64": [
+    128,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_censer_swing": {
+   "name": "Censer Swing",
+   "job": "oracle",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "censer",
+   "icon_64": "res://ui/icons/skills/64/or_censer_swing.png",
+   "icon_32": "res://ui/icons/skills/32/or_censer_swing.png",
+   "atlas_64": [
+    192,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_hand_of_fervor": {
+   "name": "Hand of Fervor",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "palm + sunburst",
+   "icon_64": "res://ui/icons/skills/64/or_hand_of_fervor.png",
+   "icon_32": "res://ui/icons/skills/32/or_hand_of_fervor.png",
+   "atlas_64": [
+    256,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_murmured_hastening": {
+   "name": "Murmured Hastening",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "hourglass",
+   "icon_64": "res://ui/icons/skills/64/or_murmured_hastening.png",
+   "icon_32": "res://ui/icons/skills/32/or_murmured_hastening.png",
+   "atlas_64": [
+    320,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_thawing_psalm": {
+   "name": "Thawing Psalm",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "pray + snowflake",
+   "icon_64": "res://ui/icons/skills/64/or_thawing_psalm.png",
+   "icon_32": "res://ui/icons/skills/32/or_thawing_psalm.png",
+   "atlas_64": [
+    384,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_return_of_breath": {
+   "name": "Return of Breath",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "wing:holy + heart",
+   "icon_64": "res://ui/icons/skills/64/or_return_of_breath.png",
+   "icon_32": "res://ui/icons/skills/32/or_return_of_breath.png",
+   "atlas_64": [
+    448,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_garden_of_solace": {
+   "name": "Garden of Solace",
+   "job": "oracle",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "leaf_herb + ring",
+   "icon_64": "res://ui/icons/skills/64/or_garden_of_solace.png",
+   "icon_32": "res://ui/icons/skills/32/or_garden_of_solace.png",
+   "atlas_64": [
+    512,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_fontkissed_arms": {
+   "name": "Font-Kissed Arms",
+   "job": "oracle",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "drop:holy + sword",
+   "icon_64": "res://ui/icons/skills/64/or_fontkissed_arms.png",
+   "icon_32": "res://ui/icons/skills/32/or_fontkissed_arms.png",
+   "atlas_64": [
+    576,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_aegis_of_mercy": {
+   "name": "Aegis of Mercy",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "shield:holy + heart",
+   "icon_64": "res://ui/icons/skills/64/or_aegis_of_mercy.png",
+   "icon_32": "res://ui/icons/skills/32/or_aegis_of_mercy.png",
+   "atlas_64": [
+    640,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_seal_of_hush": {
+   "name": "Seal of Hush",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "seal",
+   "icon_64": "res://ui/icons/skills/64/or_seal_of_hush.png",
+   "icon_32": "res://ui/icons/skills/32/or_seal_of_hush.png",
+   "atlas_64": [
+    704,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_requiem_of_rest": {
+   "name": "Requiem of Rest",
+   "job": "oracle",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst + skull",
+   "icon_64": "res://ui/icons/skills/64/or_requiem_of_rest.png",
+   "icon_32": "res://ui/icons/skills/32/or_requiem_of_rest.png",
+   "atlas_64": [
+    768,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_bastion_bloom": {
+   "name": "Bastion Bloom",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dome:holy + arrow",
+   "icon_64": "res://ui/icons/skills/64/or_bastion_bloom.png",
+   "icon_32": "res://ui/icons/skills/32/or_bastion_bloom.png",
+   "atlas_64": [
+    832,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_choir_of_plenty": {
+   "name": "Choir of Plenty",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "note + orb",
+   "icon_64": "res://ui/icons/skills/64/or_choir_of_plenty.png",
+   "icon_32": "res://ui/icons/skills/32/or_choir_of_plenty.png",
+   "atlas_64": [
+    896,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_verdict_brand": {
+   "name": "Verdict Brand",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "gavel",
+   "icon_64": "res://ui/icons/skills/64/or_verdict_brand.png",
+   "icon_32": "res://ui/icons/skills/32/or_verdict_brand.png",
+   "atlas_64": [
+    960,
+    512,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    256,
+    32,
+    32
+   ]
+  },
+  "or_lattice_of_absolution": {
+   "name": "Lattice of Absolution",
+   "job": "oracle",
+   "type": "active",
+   "element": "holy",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst + ring",
+   "icon_64": "res://ui/icons/skills/64/or_lattice_of_absolution.png",
+   "icon_32": "res://ui/icons/skills/32/or_lattice_of_absolution.png",
+   "atlas_64": [
+    0,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    288,
+    32,
+    32
+   ]
+  },
+  "or_martyrs_chorus": {
+   "name": "Martyr's Chorus",
+   "job": "oracle",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "pray + heart",
+   "icon_64": "res://ui/icons/skills/64/or_martyrs_chorus.png",
+   "icon_32": "res://ui/icons/skills/32/or_martyrs_chorus.png",
+   "atlas_64": [
+    64,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_callused_knuckles": {
+   "name": "Callused Knuckles",
+   "job": "ascetic",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "fist",
+   "icon_64": "res://ui/icons/skills/64/as_callused_knuckles.png",
+   "icon_32": "res://ui/icons/skills/32/as_callused_knuckles.png",
+   "atlas_64": [
+    128,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_pearlcall": {
+   "name": "Pearlcall",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "pearls",
+   "icon_64": "res://ui/icons/skills/64/as_pearlcall.png",
+   "icon_32": "res://ui/icons/skills/32/as_pearlcall.png",
+   "atlas_64": [
+    192,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_marrow_palm": {
+   "name": "Marrow Palm",
+   "job": "ascetic",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "palm",
+   "icon_64": "res://ui/icons/skills/64/as_marrow_palm.png",
+   "icon_32": "res://ui/icons/skills/32/as_marrow_palm.png",
+   "atlas_64": [
+    256,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_willow_sway": {
+   "name": "Willow Sway",
+   "job": "ascetic",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "leaf",
+   "icon_64": "res://ui/icons/skills/64/as_willow_sway.png",
+   "icon_32": "res://ui/icons/skills/32/as_willow_sway.png",
+   "atlas_64": [
+    320,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_tempest_trine": {
+   "name": "Tempest Trine",
+   "job": "ascetic",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "fist + gust",
+   "icon_64": "res://ui/icons/skills/64/as_tempest_trine.png",
+   "icon_32": "res://ui/icons/skills/32/as_tempest_trine.png",
+   "atlas_64": [
+    384,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_pearl_volley": {
+   "name": "Pearl Volley",
+   "job": "ascetic",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "palm + pearls",
+   "icon_64": "res://ui/icons/skills/64/as_pearl_volley.png",
+   "icon_32": "res://ui/icons/skills/32/as_pearl_volley.png",
+   "atlas_64": [
+    448,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_pearl_communion": {
+   "name": "Pearl Communion",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "pearls:holy + heart",
+   "icon_64": "res://ui/icons/skills/64/as_pearl_communion.png",
+   "icon_32": "res://ui/icons/skills/32/as_pearl_communion.png",
+   "atlas_64": [
+    512,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_palm_snare": {
+   "name": "Palm Snare",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "palm + chain",
+   "icon_64": "res://ui/icons/skills/64/as_palm_snare.png",
+   "icon_32": "res://ui/icons/skills/32/as_palm_snare.png",
+   "atlas_64": [
+    576,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_cascading_fists": {
+   "name": "Cascading Fists",
+   "job": "ascetic",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "fist + star",
+   "icon_64": "res://ui/icons/skills/64/as_cascading_fists.png",
+   "icon_32": "res://ui/icons/skills/32/as_cascading_fists.png",
+   "atlas_64": [
+    640,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_skyward_breaker": {
+   "name": "Skyward Breaker",
+   "job": "ascetic",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "fist + bolt",
+   "icon_64": "res://ui/icons/skills/64/as_skyward_breaker.png",
+   "icon_32": "res://ui/icons/skills/32/as_skyward_breaker.png",
+   "atlas_64": [
+    704,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_bronze_lotus": {
+   "name": "Bronze Lotus Stance",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "lotus",
+   "icon_64": "res://ui/icons/skills/64/as_bronze_lotus.png",
+   "icon_32": "res://ui/icons/skills/32/as_bronze_lotus.png",
+   "atlas_64": [
+    768,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_inner_inferno": {
+   "name": "Inner Inferno",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "muscle + flame",
+   "icon_64": "res://ui/icons/skills/64/as_inner_inferno.png",
+   "icon_32": "res://ui/icons/skills/32/as_inner_inferno.png",
+   "atlas_64": [
+    832,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_sundering_zenith": {
+   "name": "Sundering Zenith",
+   "job": "ascetic",
+   "type": "active",
+   "element": "neutral",
+   "quest": false,
+   "tier": 2,
+   "recipe": "sunburst:red + fist",
+   "icon_64": "res://ui/icons/skills/64/as_sundering_zenith.png",
+   "icon_32": "res://ui/icons/skills/32/as_sundering_zenith.png",
+   "atlas_64": [
+    896,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_shadowless_stride": {
+   "name": "Shadowless Stride",
+   "job": "ascetic",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "footprints + gust",
+   "icon_64": "res://ui/icons/skills/64/as_shadowless_stride.png",
+   "icon_32": "res://ui/icons/skills/32/as_shadowless_stride.png",
+   "atlas_64": [
+    960,
+    576,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    288,
+    32,
+    32
+   ]
+  },
+  "as_thunderclap_palm": {
+   "name": "Thunderclap Palm",
+   "job": "ascetic",
+   "type": "active",
+   "element": "neutral",
+   "quest": true,
+   "tier": 2,
+   "recipe": "palm + bolt",
+   "icon_64": "res://ui/icons/skills/64/as_thunderclap_palm.png",
+   "icon_32": "res://ui/icons/skills/32/as_thunderclap_palm.png",
+   "atlas_64": [
+    0,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_packmule_shoulders": {
+   "name": "Packmule Shoulders",
+   "job": "peddler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "muscle + bag",
+   "icon_64": "res://ui/icons/skills/64/pd_packmule_shoulders.png",
+   "icon_32": "res://ui/icons/skills/32/pd_packmule_shoulders.png",
+   "atlas_64": [
+    64,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_hard_bargain": {
+   "name": "Hard Bargain",
+   "job": "peddler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "coins",
+   "icon_64": "res://ui/icons/skills/64/pd_hard_bargain.png",
+   "icon_32": "res://ui/icons/skills/32/pd_hard_bargain.png",
+   "atlas_64": [
+    128,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_honeyed_pitch": {
+   "name": "Honeyed Pitch",
+   "job": "peddler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "purse + heart",
+   "icon_64": "res://ui/icons/skills/64/pd_honeyed_pitch.png",
+   "icon_32": "res://ui/icons/skills/32/pd_honeyed_pitch.png",
+   "atlas_64": [
+    192,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_coinpurse_wallop": {
+   "name": "Coinpurse Wallop",
+   "job": "peddler",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 1,
+   "recipe": "axe + coins",
+   "icon_64": "res://ui/icons/skills/64/pd_coinpurse_wallop.png",
+   "icon_32": "res://ui/icons/skills/32/pd_coinpurse_wallop.png",
+   "atlas_64": [
+    256,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_trusty_handcart": {
+   "name": "Trusty Handcart",
+   "job": "peddler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "cart",
+   "icon_64": "res://ui/icons/skills/64/pd_trusty_handcart.png",
+   "icon_32": "res://ui/icons/skills/32/pd_trusty_handcart.png",
+   "atlas_64": [
+    320,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_roadside_stall": {
+   "name": "Roadside Stall",
+   "job": "peddler",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "cart + coins",
+   "icon_64": "res://ui/icons/skills/64/pd_roadside_stall.png",
+   "icon_32": "res://ui/icons/skills/32/pd_roadside_stall.png",
+   "atlas_64": [
+    384,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_jewelers_squint": {
+   "name": "Jeweler's Squint",
+   "job": "peddler",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "gem + glasses",
+   "icon_64": "res://ui/icons/skills/64/pd_jewelers_squint.png",
+   "icon_32": "res://ui/icons/skills/32/pd_jewelers_squint.png",
+   "atlas_64": [
+    448,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_market_holler": {
+   "name": "Market Holler",
+   "job": "peddler",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "horn",
+   "icon_64": "res://ui/icons/skills/64/pd_market_holler.png",
+   "icon_32": "res://ui/icons/skills/32/pd_market_holler.png",
+   "atlas_64": [
+    512,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_cart_repaint": {
+   "name": "Cart Repaint",
+   "job": "peddler",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "brush",
+   "icon_64": "res://ui/icons/skills/64/pd_cart_repaint.png",
+   "icon_32": "res://ui/icons/skills/32/pd_cart_repaint.png",
+   "atlas_64": [
+    576,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    320,
+    32,
+    32
+   ]
+  },
+  "pd_barrow_bash": {
+   "name": "Barrow Bash",
+   "job": "peddler",
+   "type": "active",
+   "element": "neutral",
+   "quest": true,
+   "tier": 1,
+   "recipe": "cart + star",
+   "icon_64": "res://ui/icons/skills/64/pd_barrow_bash.png",
+   "icon_32": "res://ui/icons/skills/32/pd_barrow_bash.png",
+   "atlas_64": [
+    640,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_hilt_lashing": {
+   "name": "Hilt Lashing",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + gear",
+   "icon_64": "res://ui/icons/skills/64/fw_hilt_lashing.png",
+   "icon_32": "res://ui/icons/skills/32/fw_hilt_lashing.png",
+   "atlas_64": [
+    704,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_heat_hardened_hide": {
+   "name": "Heat-Hardened Hide",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "armor:#d08a5a + flame",
+   "icon_64": "res://ui/icons/skills/64/fw_heat_hardened_hide.png",
+   "icon_32": "res://ui/icons/skills/32/fw_heat_hardened_hide.png",
+   "atlas_64": [
+    768,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_anvilfall_tremor": {
+   "name": "Anvilfall Tremor",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "hammer + crack",
+   "icon_64": "res://ui/icons/skills/64/fw_anvilfall_tremor.png",
+   "icon_32": "res://ui/icons/skills/32/fw_anvilfall_tremor.png",
+   "atlas_64": [
+    832,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_anvil_wisdom": {
+   "name": "Anvil Wisdom",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "anvil + book",
+   "icon_64": "res://ui/icons/skills/64/fw_anvil_wisdom.png",
+   "icon_32": "res://ui/icons/skills/32/fw_anvil_wisdom.png",
+   "atlas_64": [
+    896,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_ore_smelting": {
+   "name": "Ore Smelting",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "ingot + flame",
+   "icon_64": "res://ui/icons/skills/64/fw_ore_smelting.png",
+   "icon_32": "res://ui/icons/skills/32/fw_ore_smelting.png",
+   "atlas_64": [
+    960,
+    640,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    320,
+    32,
+    32
+   ]
+  },
+  "fw_prospectors_eye": {
+   "name": "Prospector's Eye",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "pickaxe + eye",
+   "icon_64": "res://ui/icons/skills/64/fw_prospectors_eye.png",
+   "icon_32": "res://ui/icons/skills/32/fw_prospectors_eye.png",
+   "atlas_64": [
+    0,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_bellows_fury": {
+   "name": "Bellows Fury",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "hammer:red + flame",
+   "icon_64": "res://ui/icons/skills/64/fw_bellows_fury.png",
+   "icon_32": "res://ui/icons/skills/32/fw_bellows_fury.png",
+   "atlas_64": [
+    64,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_even_temper": {
+   "name": "Even Temper",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "mind:#f0c060 + hammer",
+   "icon_64": "res://ui/icons/skills/64/fw_even_temper.png",
+   "icon_32": "res://ui/icons/skills/32/fw_even_temper.png",
+   "atlas_64": [
+    128,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_field_mending": {
+   "name": "Field Mending",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "gear + hammer",
+   "icon_64": "res://ui/icons/skills/64/fw_field_mending.png",
+   "icon_32": "res://ui/icons/skills/32/fw_field_mending.png",
+   "atlas_64": [
+    192,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_edgecraft": {
+   "name": "Edgecraft",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + anvil",
+   "icon_64": "res://ui/icons/skills/64/fw_edgecraft.png",
+   "icon_32": "res://ui/icons/skills/32/fw_edgecraft.png",
+   "atlas_64": [
+    256,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_starmetal_study": {
+   "name": "Starmetal Study",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "gem:#c8d0e0 + book",
+   "icon_64": "res://ui/icons/skills/64/fw_starmetal_study.png",
+   "icon_32": "res://ui/icons/skills/32/fw_starmetal_study.png",
+   "atlas_64": [
+    320,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_redhot_edge": {
+   "name": "Red-Hot Edge",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + flame",
+   "icon_64": "res://ui/icons/skills/64/fw_redhot_edge.png",
+   "icon_32": "res://ui/icons/skills/32/fw_redhot_edge.png",
+   "atlas_64": [
+    384,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_furnace_heart": {
+   "name": "Furnace Heart",
+   "job": "forgewright",
+   "type": "toggle",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "heart:fire + flame",
+   "icon_64": "res://ui/icons/skills/64/fw_furnace_heart.png",
+   "icon_32": "res://ui/icons/skills/32/fw_furnace_heart.png",
+   "atlas_64": [
+    448,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_heavycraft": {
+   "name": "Heavycraft",
+   "job": "forgewright",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "axe + anvil",
+   "icon_64": "res://ui/icons/skills/64/fw_heavycraft.png",
+   "icon_32": "res://ui/icons/skills/32/fw_heavycraft.png",
+   "atlas_64": [
+    512,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    352,
+    32,
+    32
+   ]
+  },
+  "fw_magpie_sweep": {
+   "name": "Magpie Sweep",
+   "job": "forgewright",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "bag",
+   "icon_64": "res://ui/icons/skills/64/fw_magpie_sweep.png",
+   "icon_32": "res://ui/icons/skills/32/fw_magpie_sweep.png",
+   "atlas_64": [
+    576,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_hatchet_practice": {
+   "name": "Hatchet Practice",
+   "job": "apothecary",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "axe",
+   "icon_64": "res://ui/icons/skills/64/ap_hatchet_practice.png",
+   "icon_32": "res://ui/icons/skills/32/ap_hatchet_practice.png",
+   "atlas_64": [
+    640,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_tincture_lore": {
+   "name": "Tincture Lore",
+   "job": "apothecary",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "vial + book",
+   "icon_64": "res://ui/icons/skills/64/ap_tincture_lore.png",
+   "icon_32": "res://ui/icons/skills/32/ap_tincture_lore.png",
+   "atlas_64": [
+    704,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_kinship_charter": {
+   "name": "Kinship Charter",
+   "job": "apothecary",
+   "type": "passive",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "scroll + heart",
+   "icon_64": "res://ui/icons/skills/64/ap_kinship_charter.png",
+   "icon_32": "res://ui/icons/skills/32/ap_kinship_charter.png",
+   "atlas_64": [
+    768,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_vial_familiar": {
+   "name": "Vial Familiar",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "wisp:teal + vial",
+   "icon_64": "res://ui/icons/skills/64/ap_vial_familiar.png",
+   "icon_32": "res://ui/icons/skills/32/ap_vial_familiar.png",
+   "atlas_64": [
+    832,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_alembic_brewing": {
+   "name": "Alembic Brewing",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "cauldron",
+   "icon_64": "res://ui/icons/skills/64/ap_alembic_brewing.png",
+   "icon_32": "res://ui/icons/skills/32/ap_alembic_brewing.png",
+   "atlas_64": [
+    896,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_sprout_sentries": {
+   "name": "Sprout Sentries",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sprout",
+   "icon_64": "res://ui/icons/skills/64/ap_sprout_sentries.png",
+   "icon_32": "res://ui/icons/skills/32/ap_sprout_sentries.png",
+   "atlas_64": [
+    960,
+    704,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    352,
+    32,
+    32
+   ]
+  },
+  "ap_familiar_rekindle": {
+   "name": "Familiar Rekindle",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "wisp:teal + cross_heal",
+   "icon_64": "res://ui/icons/skills/64/ap_familiar_rekindle.png",
+   "icon_32": "res://ui/icons/skills/32/ap_familiar_rekindle.png",
+   "atlas_64": [
+    0,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_blisterbloat_orb": {
+   "name": "Blisterbloat Orb",
+   "job": "apothecary",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "bomb",
+   "icon_64": "res://ui/icons/skills/64/ap_blisterbloat_orb.png",
+   "icon_32": "res://ui/icons/skills/32/ap_blisterbloat_orb.png",
+   "atlas_64": [
+    64,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_corrosive_flask": {
+   "name": "Corrosive Flask",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "flask:poison + drop",
+   "icon_64": "res://ui/icons/skills/64/ap_corrosive_flask.png",
+   "icon_32": "res://ui/icons/skills/32/ap_corrosive_flask.png",
+   "atlas_64": [
+    128,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_tonic_lob": {
+   "name": "Tonic Lob",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "flask:heal + heart",
+   "icon_64": "res://ui/icons/skills/64/ap_tonic_lob.png",
+   "icon_32": "res://ui/icons/skills/32/ap_tonic_lob.png",
+   "atlas_64": [
+    192,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_cinderpot_toss": {
+   "name": "Cinderpot Toss",
+   "job": "apothecary",
+   "type": "active",
+   "element": "fire",
+   "quest": false,
+   "tier": 2,
+   "recipe": "flask:fire + flame",
+   "icon_64": "res://ui/icons/skills/64/ap_cinderpot_toss.png",
+   "icon_32": "res://ui/icons/skills/32/ap_cinderpot_toss.png",
+   "atlas_64": [
+    256,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_gleamcoat_mail": {
+   "name": "Gleamcoat Mail",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "armor + vial",
+   "icon_64": "res://ui/icons/skills/64/ap_gleamcoat_mail.png",
+   "icon_32": "res://ui/icons/skills/32/ap_gleamcoat_mail.png",
+   "atlas_64": [
+    320,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    384,
+    32,
+    32
+   ]
+  },
+  "ap_gleamcoat_blade": {
+   "name": "Gleamcoat Blade",
+   "job": "apothecary",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "sword + vial",
+   "icon_64": "res://ui/icons/skills/64/ap_gleamcoat_blade.png",
+   "icon_32": "res://ui/icons/skills/32/ap_gleamcoat_blade.png",
+   "atlas_64": [
+    384,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_flicker_edge": {
+   "name": "Flicker Edge",
+   "job": "prowler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "twin_daggers",
+   "icon_64": "res://ui/icons/skills/64/pw_flicker_edge.png",
+   "icon_32": "res://ui/icons/skills/32/pw_flicker_edge.png",
+   "atlas_64": [
+    448,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_gutter_feint": {
+   "name": "Gutter Feint",
+   "job": "prowler",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "dagger",
+   "icon_64": "res://ui/icons/skills/64/pw_gutter_feint.png",
+   "icon_32": "res://ui/icons/skills/32/pw_gutter_feint.png",
+   "atlas_64": [
+    512,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_viper_kiss": {
+   "name": "Viper Kiss",
+   "job": "prowler",
+   "type": "active",
+   "element": "poison",
+   "quest": false,
+   "tier": 1,
+   "recipe": "snake",
+   "icon_64": "res://ui/icons/skills/64/pw_viper_kiss.png",
+   "icon_32": "res://ui/icons/skills/32/pw_viper_kiss.png",
+   "atlas_64": [
+    576,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_lightfinger_lift": {
+   "name": "Lightfinger Lift",
+   "job": "prowler",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "grab",
+   "icon_64": "res://ui/icons/skills/64/pw_lightfinger_lift.png",
+   "icon_32": "res://ui/icons/skills/32/pw_lightfinger_lift.png",
+   "atlas_64": [
+    640,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_dusk_burrow": {
+   "name": "Dusk Burrow",
+   "job": "prowler",
+   "type": "toggle",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "hood",
+   "icon_64": "res://ui/icons/skills/64/pw_dusk_burrow.png",
+   "icon_32": "res://ui/icons/skills/32/pw_dusk_burrow.png",
+   "atlas_64": [
+    704,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_bitter_purge": {
+   "name": "Bitter Purge",
+   "job": "prowler",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "cross_heal + drop",
+   "icon_64": "res://ui/icons/skills/64/pw_bitter_purge.png",
+   "icon_32": "res://ui/icons/skills/32/pw_bitter_purge.png",
+   "atlas_64": [
+    768,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_wisp_footing": {
+   "name": "Wisp Footing",
+   "job": "prowler",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 1,
+   "recipe": "footprints",
+   "icon_64": "res://ui/icons/skills/64/pw_wisp_footing.png",
+   "icon_32": "res://ui/icons/skills/32/pw_wisp_footing.png",
+   "atlas_64": [
+    832,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_recoil_hop": {
+   "name": "Recoil Hop",
+   "job": "prowler",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 1,
+   "recipe": "boot",
+   "icon_64": "res://ui/icons/skills/64/pw_recoil_hop.png",
+   "icon_32": "res://ui/icons/skills/32/pw_recoil_hop.png",
+   "atlas_64": [
+    896,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_grit_spray": {
+   "name": "Grit Spray",
+   "job": "prowler",
+   "type": "active",
+   "element": "earth",
+   "quest": true,
+   "tier": 1,
+   "recipe": "gust:earth",
+   "icon_64": "res://ui/icons/skills/64/pw_grit_spray.png",
+   "icon_32": "res://ui/icons/skills/32/pw_grit_spray.png",
+   "atlas_64": [
+    960,
+    768,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    384,
+    32,
+    32
+   ]
+  },
+  "pw_pebble_snap": {
+   "name": "Pebble Snap",
+   "job": "prowler",
+   "type": "active",
+   "element": "neutral",
+   "quest": true,
+   "tier": 1,
+   "recipe": "rock",
+   "icon_64": "res://ui/icons/skills/64/pw_pebble_snap.png",
+   "icon_32": "res://ui/icons/skills/32/pw_pebble_snap.png",
+   "atlas_64": [
+    0,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_nightshade_coating": {
+   "name": "Nightshade Coating",
+   "job": "shade",
+   "type": "active",
+   "element": "poison",
+   "quest": false,
+   "tier": 2,
+   "recipe": "katar + drop",
+   "icon_64": "res://ui/icons/skills/64/sh_nightshade_coating.png",
+   "icon_32": "res://ui/icons/skills/32/sh_nightshade_coating.png",
+   "atlas_64": [
+    64,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_asp_retort": {
+   "name": "Asp Retort",
+   "job": "shade",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "snake + shield",
+   "icon_64": "res://ui/icons/skills/64/sh_asp_retort.png",
+   "icon_32": "res://ui/icons/skills/32/sh_asp_retort.png",
+   "atlas_64": [
+    128,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_dominant_edge": {
+   "name": "Dominant Edge",
+   "job": "shade",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dagger + star",
+   "icon_64": "res://ui/icons/skills/64/sh_dominant_edge.png",
+   "icon_32": "res://ui/icons/skills/32/sh_dominant_edge.png",
+   "atlas_64": [
+    192,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_shadow_hand": {
+   "name": "Shadow Hand",
+   "job": "shade",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dagger:#a8a0c0 + moon",
+   "icon_64": "res://ui/icons/skills/64/sh_shadow_hand.png",
+   "icon_32": "res://ui/icons/skills/32/sh_shadow_hand.png",
+   "atlas_64": [
+    256,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_talon_discipline": {
+   "name": "Talon Discipline",
+   "job": "shade",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "katar",
+   "icon_64": "res://ui/icons/skills/64/sh_talon_discipline.png",
+   "icon_32": "res://ui/icons/skills/32/sh_talon_discipline.png",
+   "atlas_64": [
+    320,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_miasma_patch": {
+   "name": "Miasma Patch",
+   "job": "shade",
+   "type": "active",
+   "element": "poison",
+   "quest": false,
+   "tier": 2,
+   "recipe": "skull:#c8e070 + ring",
+   "icon_64": "res://ui/icons/skills/64/sh_miasma_patch.png",
+   "icon_32": "res://ui/icons/skills/32/sh_miasma_patch.png",
+   "atlas_64": [
+    384,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_plague_brand": {
+   "name": "Plague Brand",
+   "job": "shade",
+   "type": "active",
+   "element": "poison",
+   "quest": false,
+   "tier": 2,
+   "recipe": "bomb:#5a7a3a + skull",
+   "icon_64": "res://ui/icons/skills/64/sh_plague_brand.png",
+   "icon_32": "res://ui/icons/skills/32/sh_plague_brand.png",
+   "atlas_64": [
+    448,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_scissor_wraith": {
+   "name": "Scissor Wraith",
+   "job": "shade",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "twin_daggers + wisp",
+   "icon_64": "res://ui/icons/skills/64/sh_scissor_wraith.png",
+   "icon_32": "res://ui/icons/skills/32/sh_scissor_wraith.png",
+   "atlas_64": [
+    512,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_razorgale_flurry": {
+   "name": "Razorgale Flurry",
+   "job": "shade",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "katar + star",
+   "icon_64": "res://ui/icons/skills/64/sh_razorgale_flurry.png",
+   "icon_32": "res://ui/icons/skills/32/sh_razorgale_flurry.png",
+   "atlas_64": [
+    576,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_gale_rhythm": {
+   "name": "Gale Rhythm",
+   "job": "shade",
+   "type": "passive",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "gust + katar",
+   "icon_64": "res://ui/icons/skills/64/sh_gale_rhythm.png",
+   "icon_32": "res://ui/icons/skills/32/sh_gale_rhythm.png",
+   "atlas_64": [
+    640,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_umbral_veil": {
+   "name": "Umbral Veil",
+   "job": "shade",
+   "type": "toggle",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "hood:#3a3a5a + footprints",
+   "icon_64": "res://ui/icons/skills/64/sh_umbral_veil.png",
+   "icon_32": "res://ui/icons/skills/32/sh_umbral_veil.png",
+   "atlas_64": [
+    704,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_underfang": {
+   "name": "Underfang",
+   "job": "shade",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "katar + crescent",
+   "icon_64": "res://ui/icons/skills/64/sh_underfang.png",
+   "icon_32": "res://ui/icons/skills/32/sh_underfang.png",
+   "atlas_64": [
+    768,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    416,
+    32,
+    32
+   ]
+  },
+  "sh_hornet_needle": {
+   "name": "Hornet Needle",
+   "job": "shade",
+   "type": "active",
+   "element": "poison",
+   "quest": true,
+   "tier": 2,
+   "recipe": "shard:poison",
+   "icon_64": "res://ui/icons/skills/64/sh_hornet_needle.png",
+   "icon_32": "res://ui/icons/skills/32/sh_hornet_needle.png",
+   "atlas_64": [
+    832,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    416,
+    416,
+    32,
+    32
+   ]
+  },
+  "ol_alley_bladecraft": {
+   "name": "Alley Bladecraft",
+   "job": "outlaw",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "dagger + gear",
+   "icon_64": "res://ui/icons/skills/64/ol_alley_bladecraft.png",
+   "icon_32": "res://ui/icons/skills/32/ol_alley_bladecraft.png",
+   "atlas_64": [
+    896,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    448,
+    416,
+    32,
+    32
+   ]
+  },
+  "ol_quickhand_habit": {
+   "name": "Quickhand Habit",
+   "job": "outlaw",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "grab + star",
+   "icon_64": "res://ui/icons/skills/64/ol_quickhand_habit.png",
+   "icon_32": "res://ui/icons/skills/32/ol_quickhand_habit.png",
+   "atlas_64": [
+    960,
+    832,
+    64,
+    64
+   ],
+   "atlas_32": [
+    480,
+    416,
+    32,
+    32
+   ]
+  },
+  "ol_prowl_crawl": {
+   "name": "Prowl Crawl",
+   "job": "outlaw",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "footprints + hood",
+   "icon_64": "res://ui/icons/skills/64/ol_prowl_crawl.png",
+   "icon_32": "res://ui/icons/skills/32/ol_prowl_crawl.png",
+   "atlas_64": [
+    0,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    0,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_purse_shake": {
+   "name": "Purse Shake",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "purse",
+   "icon_64": "res://ui/icons/skills/64/ol_purse_shake.png",
+   "icon_32": "res://ui/icons/skills/32/ol_purse_shake.png",
+   "atlas_64": [
+    64,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    32,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_blindside_gash": {
+   "name": "Blindside Gash",
+   "job": "outlaw",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "dagger + hood",
+   "icon_64": "res://ui/icons/skills/64/ol_blindside_gash.png",
+   "icon_32": "res://ui/icons/skills/32/ol_blindside_gash.png",
+   "atlas_64": [
+    128,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    64,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_ambush_bloom": {
+   "name": "Ambush Bloom",
+   "job": "outlaw",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "hood + star",
+   "icon_64": "res://ui/icons/skills/64/ol_ambush_bloom.png",
+   "icon_32": "res://ui/icons/skills/32/ol_ambush_bloom.png",
+   "atlas_64": [
+    192,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    96,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_unlace_helm": {
+   "name": "Unlace Helm",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "!helm",
+   "icon_64": "res://ui/icons/skills/64/ol_unlace_helm.png",
+   "icon_32": "res://ui/icons/skills/32/ol_unlace_helm.png",
+   "atlas_64": [
+    256,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    128,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_crows_reach": {
+   "name": "Crow's Reach",
+   "job": "outlaw",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "bow + eye",
+   "icon_64": "res://ui/icons/skills/64/ol_crows_reach.png",
+   "icon_32": "res://ui/icons/skills/32/ol_crows_reach.png",
+   "atlas_64": [
+    320,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    160,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_gutter_volley": {
+   "name": "Gutter Volley",
+   "job": "outlaw",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "arrows3",
+   "icon_64": "res://ui/icons/skills/64/ol_gutter_volley.png",
+   "icon_32": "res://ui/icons/skills/32/ol_gutter_volley.png",
+   "atlas_64": [
+    384,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    192,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_smugglers_exit": {
+   "name": "Smuggler's Exit",
+   "job": "outlaw",
+   "type": "active",
+   "element": "weapon",
+   "quest": false,
+   "tier": 2,
+   "recipe": "swirl + grab",
+   "icon_64": "res://ui/icons/skills/64/ol_smugglers_exit.png",
+   "icon_32": "res://ui/icons/skills/32/ol_smugglers_exit.png",
+   "atlas_64": [
+    448,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    224,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_pry_shield": {
+   "name": "Pry Shield",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "!shield",
+   "icon_64": "res://ui/icons/skills/64/ol_pry_shield.png",
+   "icon_32": "res://ui/icons/skills/32/ol_pry_shield.png",
+   "atlas_64": [
+    512,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    256,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_peel_armor": {
+   "name": "Peel Armor",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "!armor",
+   "icon_64": "res://ui/icons/skills/64/ol_peel_armor.png",
+   "icon_32": "res://ui/icons/skills/32/ol_peel_armor.png",
+   "atlas_64": [
+    576,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    288,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_slip_grip": {
+   "name": "Slip Grip",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "!sword",
+   "icon_64": "res://ui/icons/skills/64/ol_slip_grip.png",
+   "icon_32": "res://ui/icons/skills/32/ol_slip_grip.png",
+   "atlas_64": [
+    640,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    320,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_borrowed_craft": {
+   "name": "Borrowed Craft",
+   "job": "outlaw",
+   "type": "passive",
+   "element": null,
+   "quest": false,
+   "tier": 2,
+   "recipe": "scroll + grab",
+   "icon_64": "res://ui/icons/skills/64/ol_borrowed_craft.png",
+   "icon_32": "res://ui/icons/skills/32/ol_borrowed_craft.png",
+   "atlas_64": [
+    704,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    352,
+    448,
+    32,
+    32
+   ]
+  },
+  "ol_lockstep_duel": {
+   "name": "Lockstep Duel",
+   "job": "outlaw",
+   "type": "active",
+   "element": null,
+   "quest": true,
+   "tier": 2,
+   "recipe": "chain + sword",
+   "icon_64": "res://ui/icons/skills/64/ol_lockstep_duel.png",
+   "icon_32": "res://ui/icons/skills/32/ol_lockstep_duel.png",
+   "atlas_64": [
+    768,
+    896,
+    64,
+    64
+   ],
+   "atlas_32": [
+    384,
+    448,
+    32,
+    32
+   ]
+  }
+ }
+}

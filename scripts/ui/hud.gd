@@ -1,17 +1,16 @@
 class_name Hud
 extends CanvasLayer
-## Placeholder "kotak-kotak" UI, built in code so there is no scene to keep in sync:
-## basic info (HP/SP/EXP/Job bars), Status window (A), Inventory window (E), Skill window (S),
-## hotbar (keys 1-9; the first four start as Ironfall Strike, Red Potion, Blue Potion, Cinder Lance)
-## and a message log. The Skill window lists the skills of the current job line, learns them, casts
-## them, pins them to the hotbar and offers the job change once the rules allow it.
+## The game UI of the design page (res://ui/), built in code so there is no scene to keep in sync.
+## Always on screen: basic info (name, HP/SP/EXP bars, weight, keping), the menu bar, the minimap,
+## the buff row, the quest tracker, the chat box, the hotbar (F1-F9, also 1-9; F12 = next set) and the
+## cast bar. Windows you open and drag: Status (Alt+A), Tas (Alt+E), Perlengkapan (Alt+Q), Skill (Alt+S),
+## plus the NPC dialog and shop. The death screen shows while the player is down.
 
-const BG := Color(0.08, 0.09, 0.12, 0.88)
-const BORDER := Color(0.5, 0.55, 0.65)
-const MAX_LOG := 6
-const STAT_LABELS := {"str": "STR", "agi": "AGI", "vit": "VIT", "int": "INT", "dex": "DEX", "luk": "LUK"}
+const MAX_LOG := 40
 const SLOTS := 9
-## Slots a new game starts with; the rest are empty until a skill is pinned.
+const SETS := 4
+const KEYS := ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
+## Slots a new game starts with; the rest are empty until a skill or item is dropped on them.
 const DEFAULT_HOTBAR := [
 	{"skill": "vg_ironfall_strike"},
 	{"item": "red_potion"},
@@ -21,73 +20,112 @@ const DEFAULT_HOTBAR := [
 
 var map: MovementMap
 var player: Player
-
-var _title: Label
-var _hp: Array  # [ProgressBar, Label]
-var _sp: Array
-var _exp: Array
-var _job: Array
-var _status_win: PanelContainer
-var _stat_values := {}
-var _stat_buttons := {}
-var _points_label: Label
-var _derived_label: Label
-var _inv_win: PanelContainer
-var _inv_grid: GridContainer
-var _inv_footer: Label
-var _npc_dialog: NpcDialog
-var _skill_win: PanelContainer
-var _skill_points_label: Label
-var _skill_list: VBoxContainer
-var _job_box: GridContainer
-var _shown_job := ""
-var _job_key := ""
-## Skill id -> [name Label, learn Button, use Button, pin Button]
-var _skill_rows := {}
-## What each hotbar slot does: {} (empty), {"skill": id} or {"item": id}.
+## Four sets of nine slots; `hotbar` is the set in use. A slot is {} (empty), {"skill": id} or {"item": id}.
+var hotbar_sets: Array = []
 var hotbar: Array[Dictionary] = []
-var _cast_bar: ProgressBar
-var _hotbar_labels: Array[Label] = []
-var _log_label: Label
-var _info_win: PanelContainer
-var _quest_win: PanelContainer
+var set_index := 0
+var tip := UiTip.new()
+var status_win: StatusWindow
+var inventory_win: InventoryWindow
+var equipment_win: EquipmentWindow
+var skill_win: SkillWindow
+
+var _root := Control.new()
+var _npc_dialog: NpcDialog
+var _info_panel: Control
+var _title_label: Label
+var _level_label: Label
+var _hp_bar: UiBar
+var _sp_bar: UiBar
+var _base_bar: UiBar
+var _job_bar: UiBar
+var _weight_label: Label
+var _keping_label: Label
+var _menu: Control
+var _minimap: Minimap
+var _minimap_panel: Control
+var _coord_label: Label
+var _buff_row: Control
+var _buff_key := ""
+var _quest_win: Control
 var _quest_label: Label
+var _quest_hidden := false
+var _chat_panel: Control
+var _chat_log: RichTextLabel
+var _chat_input: LineEdit
+var _target_panel: Control
+var _target_name: Label
+var _target_info: Label
+var _target_bar: UiBar
+var _target_icon: TextureRect
+var _target_id := ""
+var _hotbar_panel: Control
+var _hotbar_slots: Array[UiSlot] = []
+var _set_label: Label
+var _cast_bar: UiBar
 var _hint_label: Label
-## Window a skill uses to ask something (choose a model, a destination, an item to appraise).
-var _choice_win: PanelContainer
+var _choice_win: UiWindow
 var _choice_box: VBoxContainer
-## The vending stall window and what it shows now.
-var _stall_win: PanelContainer
+var _stall_win: UiWindow
 var _stall_box: VBoxContainer
 var _stall_key := ""
-var _buff_label: Label
+var _death_layer: Control
+var _dim_layer: CanvasLayer
+var _death_info: Label
 var _log: Array[String] = []
+var _tip_owner: Object
+
+
+## Skill id -> its row controls of the skill window (kept for the tests and the job-line check).
+var _skill_rows: Dictionary:
+	get:
+		return skill_win.rows
 
 
 func setup(m: MovementMap) -> void:
 	map = m
 	player = m.player
-	hotbar.clear()
-	for i in SLOTS:
-		hotbar.append(DEFAULT_HOTBAR[i].duplicate() if i < DEFAULT_HOTBAR.size() else {})
+	hotbar_sets.clear()
+	var saved := SaveGame.saved_hotbar()
+	for s in SETS:
+		var set_slots: Array[Dictionary] = []
+		for i in SLOTS:
+			var slot := {}
+			if s < saved.size() and saved[s] is Array and i < saved[s].size():
+				slot = saved[s][i]
+			elif s == 0 and saved.is_empty() and i < DEFAULT_HOTBAR.size():
+				slot = DEFAULT_HOTBAR[i].duplicate()
+			set_slots.append(slot)
+		hotbar_sets.append(set_slots)
+	hotbar = hotbar_sets[0]
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
 	_build()
 	_npc_dialog = NpcDialog.new()
 	add_child(_npc_dialog)
 	_npc_dialog.setup(player)
-	player.inventory.changed.connect(_rebuild_inventory)
-	player.stats_changed.connect(_update_footer)
+	add_child(tip)
+	player.stats_changed.connect(_refresh_all)
+	player.inventory.changed.connect(_refresh_all)
 	player.message.connect(add_message)
 	player.choice_requested.connect(_show_choice)
-	_rebuild_inventory()
+	get_viewport().size_changed.connect(_layout)
+	_layout()
 	add_message("Selamat datang di Eterna Saga (preview)")
-	add_message("Klik monster: serang. Klik item: ambil. 1-9: hotbar (S: skill, Pin buat pasang skill)")
+	add_message("Klik monster: serang. Klik item: ambil. F1-F9: hotbar, seret skill atau item ke slot. Alt+E tas, Alt+S skill, Alt+A status, Alt+Q perlengkapan.")
 
 
 func add_message(text: String) -> void:
 	_log.append(text)
 	if _log.size() > MAX_LOG:
 		_log.pop_front()
-	_log_label.text = "\n".join(_log)
+	_chat_log.clear()
+	for line in _log:
+		var col := Color.html("#ff8a6a") if line.contains("pingsan") or line.contains("tidak bisa") else Color.html("#ffe08a")
+		_chat_log.push_color(Color.WHITE if line.begins_with("Kamu: ") else col)
+		_chat_log.add_text(line + "\n")
+		_chat_log.pop()
 
 
 func open_npc(npc: Npc) -> void:
@@ -103,42 +141,201 @@ func npc_dialog() -> NpcDialog:
 
 
 func toggle_status() -> void:
-	_status_win.visible = not _status_win.visible
+	status_win.toggle()
 
 
 func toggle_inventory() -> void:
-	_inv_win.visible = not _inv_win.visible
+	inventory_win.toggle()
+
+
+func toggle_equipment() -> void:
+	equipment_win.toggle()
 
 
 func toggle_skills() -> void:
-	_skill_win.visible = not _skill_win.visible
+	skill_win.toggle()
 
+
+func toggle_quest() -> void:
+	_quest_hidden = not _quest_hidden
+
+
+func toggle_minimap() -> void:
+	_minimap_panel.visible = not _minimap_panel.visible
+
+
+func show_party() -> void:
+	add_message("Kamu belum punya party.")
+
+
+func show_options() -> void:
+	add_message("Opsi belum tersedia di preview. Esc menutup dialog, F10 menyimpan, ` membuka panel debug.")
+
+
+# --- tooltips -------------------------------------------------------------------
+
+## Shows a tooltip for a UI element until hide_tip(owner) is called. `data` is UiTip.show_tip's dictionary.
+func show_tip(data: Dictionary, owner: Object) -> void:
+	_tip_owner = owner
+	tip.show_tip(data, get_viewport().get_mouse_position())
+
+
+func hide_tip(owner: Object = null) -> void:
+	if owner == null or owner == _tip_owner:
+		tip.hide_tip()
+		_tip_owner = null
+
+
+# --- hotbar ------------------------------------------------------------------------
+
+func hotbar_use(index: int) -> void:
+	var slot: Dictionary = hotbar[index]
+	if slot.has("skill"):
+		map.request_skill(slot.skill)
+	elif slot.has("item"):
+		player.use_item(slot.item)
+
+
+func next_hotbar_set() -> void:
+	select_hotbar_set((set_index + 1) % SETS)
+
+
+func select_hotbar_set(i: int) -> void:
+	set_index = posmod(i, SETS)
+	hotbar = hotbar_sets[set_index]
+	_refresh_hotbar()
+
+
+## Pins a skill to the first empty slot after the four defaults, else to the last slot.
+## Returns the slot index.
+func pin_skill(id: String) -> int:
+	for i in range(DEFAULT_HOTBAR.size(), SLOTS):
+		if hotbar[i].is_empty():
+			hotbar[i] = {"skill": id}
+			_refresh_hotbar()
+			return i
+	hotbar[SLOTS - 1] = {"skill": id}
+	_refresh_hotbar()
+	return SLOTS - 1
+
+
+## Drops something on a slot: {"kind": "skill"/"item", "id": ...} from a window, or
+## {"kind": "hotbar", "from": i} from another slot (the two swap). Returns whether it was accepted.
+func hotbar_drop(index: int, data: Dictionary) -> bool:
+	if index < 0 or index >= SLOTS:
+		return false
+	match str(data.get("kind", "")):
+		"skill":
+			var id := str(data.get("id", ""))
+			if not SkillDB.has_skill(id) or SkillDB.get_skill(id).type != "active" or player.skill_level(id) < 1:
+				return false
+			hotbar[index] = {"skill": id}
+		"item":
+			var id := str(data.get("id", ""))
+			if not ItemDB.has_item(id) or not ItemDB.is_usable(id):
+				return false
+			hotbar[index] = {"item": id}
+		"hotbar":
+			var from := int(data.get("from", -1))
+			if from < 0 or from >= SLOTS or from == index:
+				return false
+			var held: Dictionary = hotbar[index]
+			hotbar[index] = hotbar[from]
+			hotbar[from] = held
+		_:
+			return false
+	_refresh_hotbar()
+	return true
+
+
+func hotbar_clear(index: int) -> void:
+	hotbar[index] = {}
+	_refresh_hotbar()
+
+
+## Text of the slot's hotkey, and for a slot that cannot act what is wrong with it.
+func _slot_text(i: int) -> String:
+	var slot: Dictionary = hotbar[i]
+	if slot.has("skill") and player.skill_cast(slot.skill).is_empty():
+		return "%s belum belajar" % KEYS[i]
+	return KEYS[i]
+
+
+## Fraction of a skill's cooldown left (0 = ready), for the radial sweep on its slot.
+func cooldown_fraction(skill_id: String) -> float:
+	var left := player.caster.cooldown_left(skill_id)
+	if left <= 0.0:
+		return 0.0
+	var cast := player.skill_cast(skill_id)
+	var total: float = maxf(float(cast.get("cd_ms", left)), left)
+	return clampf(left / total, 0.0, 1.0)
+
+
+func _refresh_hotbar() -> void:
+	for i in SLOTS:
+		var s: UiSlot = _hotbar_slots[i]
+		var slot: Dictionary = hotbar[i]
+		s.key_text = KEYS[i]
+		s.ref = ""
+		s.dimmed = false
+		s.no_sp = false
+		s.qty = 0
+		s.show_qty = false
+		s.cooldown_frac = 0.0
+		s.cooldown_left = 0.0
+		if slot.has("skill"):
+			var id: String = slot.skill
+			s.ref = id
+			s.set_icon(UiDB.skill_icon(id))
+			var cast := player.skill_cast(id)
+			s.dimmed = cast.is_empty()
+			s.no_sp = not cast.is_empty() and player.sp < int(cast.sp)
+			var frac := cooldown_fraction(id)
+			if frac > 0.0:
+				s.cooldown_frac = frac
+				s.cooldown_left = player.caster.cooldown_left(id) / 1000.0
+		elif slot.has("item"):
+			var id: String = slot.item
+			s.ref = id
+			s.set_icon(ItemDB.get_item(id).icon)
+			s.qty = player.inventory.count(id)
+			s.show_qty = true
+			s.dimmed = s.qty == 0
+		else:
+			s.set_icon(null)
+		s.casting = player.caster.is_casting() and slot.has("skill") and player.caster.casting.skill.id == slot.skill
+		s.queue_redraw()
+	_set_label.text = str(set_index + 1)
+
+
+func _hotbar_tip(i: int) -> void:
+	var slot: Dictionary = hotbar[i]
+	if slot.has("skill"):
+		show_tip(SkillWindow.skill_tip(player, null, slot.skill), _hotbar_slots[i])
+	elif slot.has("item"):
+		show_tip(InventoryWindow.item_tip(slot.item), _hotbar_slots[i])
+
+
+# --- per frame -------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	_title.text = "%s  Lv %d  /  Job %d" % [SkillDB.job_info(player.job).name, player.level, player.job_level]
-	_set_bar(_hp, player.hp, player.max_hp, "HP")
-	_set_bar(_sp, player.sp, player.max_sp, "SP")
-	_set_bar(_exp, player.exp_points, player.exp_to_next(), "EXP")
+	_title_label.text = SkillDB.job_info(player.job).name
+	_level_label.text = "Base %d  ·  Job %d" % [player.level, player.job_level]
+	_hp_bar.set_values(player.hp, player.max_hp, "%s / %s" % [UiKit.format_number(player.hp), UiKit.format_number(player.max_hp)])
+	_sp_bar.set_values(player.sp, player.max_sp, "%s / %s" % [UiKit.format_number(player.sp), UiKit.format_number(player.max_sp)])
+	var need := player.exp_to_next()
+	_base_bar.set_values(player.exp_points, need, "%.1f%%" % (100.0 * player.exp_points / maxi(need, 1)))
 	if player.job_level >= Player.JOB_MAX_LEVEL:
-		_set_bar(_job, 1, 1, "Job MAX")
+		_job_bar.set_values(1, 1, "MAX")
 	else:
-		_set_bar(_job, player.job_exp, player.job_exp_to_next(), "Job")
-	_skill_points_label.text = "Skill point: %d   Senjata: %s" % [player.skill_points, player.weapon_type]
-	_sync_skill_window()
-	for s in Player.STAT_NAMES:
-		_stat_values[s].text = str(player.stat(s))
-		var b: Button = _stat_buttons[s]
-		b.text = "+ (%d)" % player.stat_cost(s)
-		b.disabled = player.stat_points < player.stat_cost(s)
-	_points_label.text = "Stat point: %d" % player.stat_points
-	_derived_label.text = "ATK  %d ~ %d\nHIT  %d\nFLEE %d (+%d lucky)\nCRIT %.1f%%\nDEF  %d\nASPD %d  (%.0f ms)\nHP   %d / %d\nSP   %d / %d" % [
-		player.atk_min, player.atk_max, player.hit, player.flee, int(player.perfect_dodge),
-		player.crit, player.def, int(player.aspd), player.attack_delay_ms,
-		player.hp, player.max_hp, player.sp, player.max_sp]
-	for i in SLOTS:
-		_hotbar_labels[i].text = _slot_text(i)
+		var jneed := player.job_exp_to_next()
+		_job_bar.set_values(player.job_exp, jneed, "%.1f%%" % (100.0 * player.job_exp / maxi(jneed, 1)))
+	_weight_label.text = "%s / %s" % [UiKit.format_number(player.weight()), UiKit.format_number(player.max_weight())]
+	_keping_label.text = "%s Keping" % UiKit.format_number(player.keping)
+	_coord_label.text = "%d, %d" % [player.cell.x, player.cell.y]
+	_refresh_hotbar_state()
 	_update_quest_tracker()
 	_update_buffs()
 	_update_stall()
@@ -147,38 +344,132 @@ func _process(_delta: float) -> void:
 		var pending := map.pending_skill()
 		_hint_label.text = "%s: klik %s (klik kanan / Esc batal)" % [pending.name, "tanah" if pending.target == "ground" else "monster target"]
 	_cast_bar.visible = player.caster.is_casting()
-	_cast_bar.value = player.caster.cast_progress()
+	_cast_bar.set_values(player.caster.cast_progress(), 1.0, "")
+	_death_layer.visible = player.dead
+	_dim_layer.visible = player.dead
+	if player.dead:
+		_death_info.text = "EXP berkurang sedikit. Kamu bangkit dengan HP penuh di titik awal."
+	_update_target()
+	skill_win.sync()
+	equipment_win.sync()
+	status_win.sync()
+	inventory_win.sync()
 
 
-## One line per buff, debuff or status on the player, plus the Chi Pearls.
+## Cheap per-frame refresh of the hotbar: only cooldowns, quantities and SP need to follow.
+func _refresh_hotbar_state() -> void:
+	_refresh_hotbar()
+
+
+## The target frame: the monster the player is fighting.
+func _update_target() -> void:
+	var m := player.target as Monster
+	_target_panel.visible = m != null and is_instance_valid(m) and not m.dead
+	if not _target_panel.visible:
+		return
+	if m.id != _target_id:
+		_target_id = m.id
+		var anims := MonsterSprites.anims(m.id) if MonsterSprites.has_monster(m.id) else {}
+		if anims.has("idle"):
+			var a: Dictionary = anims.idle
+			var t := AtlasTexture.new()
+			t.atlas = a.texture
+			t.region = Rect2(Vector2.ZERO, a.cell)
+			_target_icon.texture = t
+		else:
+			_target_icon.texture = null
+	_target_name.text = m.display_name + ("  [Bos]" if m.boss else "")
+	_target_info.text = "Lv %d · %s" % [m.level, ElementDB.name_of(m.def_element)]
+	_target_bar.set_values(m.hp, m.max_hp, "%d%%" % roundi(100.0 * m.hp / maxi(m.max_hp, 1)))
+
+
+## Enter opens the chat line; Enter again says it.
+func focus_chat() -> void:
+	_chat_input.grab_focus()
+
+
+func _chat_submit(text: String) -> void:
+	_chat_input.release_focus()
+	_chat_input.clear()
+	if text.strip_edges() != "":
+		add_message("Kamu: " + text.strip_edges())
+
+
+func _refresh_all() -> void:
+	inventory_win.mark_dirty()
+	equipment_win.mark_dirty()
+	status_win.mark_dirty()
+	skill_win.mark_dirty()
+
+
+## One icon per buff, debuff, status ailment and Chi Pearl, with its seconds left under it.
 func _update_buffs() -> void:
-	var lines: Array[String] = []
+	var entries: Array[Dictionary] = []
 	if player.pearls > 0:
-		lines.append("Chi Pearl: %d" % player.pearls)
+		entries.append({"icon": UiDB.skill_icon("mk_pearlcall"), "label": str(player.pearls), "tip": "Chi Pearl: %d" % player.pearls})
 	for id in player.buffs:
 		var b: Buff = player.buffs[id]
 		if b.id in ["hidden", "tp_performing"]:
 			continue
-		lines.append("%s%s%s" % [b.name, "" if b.left == INF else " %ds" % ceili(b.left), "" if b.count < 0 else " x%d" % b.count])
+		var icon := UiDB.skill_icon(b.id)
+		if icon == null:
+			icon = UiDB.status_icon(b.id)
+		entries.append({
+			"icon": icon,
+			"label": "" if b.left == INF else "%ds" % ceili(b.left),
+			"tip": "%s%s" % [b.name, "" if b.count < 0 else " x%d" % b.count],
+			"bad": b.kind == "debuff",
+		})
 	for st in player.statuses:
-		lines.append("%s %ds" % [Unit.STATUS_TEXT.get(st, st), ceili(player.statuses[st])])
-	_buff_label.text = "\n".join(lines)
-	_buff_label.visible = not lines.is_empty()
+		entries.append({
+			"icon": UiDB.status_icon(st),
+			"label": "%ds" % ceili(player.statuses[st]),
+			"tip": Unit.STATUS_TEXT.get(st, st),
+			"bad": true,
+		})
+	var key := JSON.stringify(entries.map(func(e: Dictionary) -> String: return "%s%s" % [e.tip, e.label]))
+	if key == _buff_key:
+		return
+	_buff_key = key
+	for c in _buff_row.get_children():
+		_buff_row.remove_child(c)
+		c.queue_free()
+	var x := 0.0
+	for e in entries:
+		var icon := Control.new()
+		icon.position = Vector2(x, 0)
+		icon.size = Vector2(28, 40)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.tooltip_text = ""
+		_buff_row.add_child(icon)
+		var frame := UiKit.nine(icon, "slot_casting" if e.get("bad", false) else "slot", Vector2.ZERO, Vector2(28, 28))
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var pic := TextureRect.new()
+		pic.texture = e.icon
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.position = Vector2(3, 3)
+		pic.size = Vector2(22, 22)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.add_child(pic)
+		UiKit.outline(UiKit.label(icon, e.label, 10, "title", Vector2(2, 27)))
+		x += 31.0
 
 
 ## Shows the options of Player.ask() as buttons; the answer goes back through Player.answer().
 func _show_choice(title: String, options: Array) -> void:
 	for c in _choice_box.get_children():
+		_choice_box.remove_child(c)
 		c.queue_free()
-	_label(_choice_box, title, 14).add_theme_color_override("font_color", Color(1, 0.85, 0.5))
+	UiKit.label(_choice_box, title, 14, "text")
 	for i in options.size():
-		_button(_choice_box, str(options[i]), _pick_choice.bind(i))
-	_button(_choice_box, "Batal", _pick_choice.bind(-1))
-	_choice_win.visible = true
+		UiKit.button(_choice_box, str(options[i]), "normal", _pick_choice.bind(i))
+	UiKit.button(_choice_box, "Batal", "normal", _pick_choice.bind(-1))
+	_choice_win.resize_window(Vector2(280, 60 + 34 * (options.size() + 2)))
+	_choice_win.open()
 
 
 func _pick_choice(i: int) -> void:
-	_choice_win.visible = false
+	_choice_win.close()
 	if i >= 0:
 		player.answer(i)
 	else:
@@ -191,31 +482,35 @@ func choice_window_visible() -> bool:
 
 ## The stall window: bag items to put up (price and amount), what is up, a close button.
 func _update_stall() -> void:
-	_stall_win.visible = not player.stall.is_empty()
 	if player.stall.is_empty():
+		if _stall_win.visible:
+			_stall_win.visible = false
 		_stall_key = ""
 		return
+	if not _stall_win.visible:
+		_stall_win.open()
 	var key := JSON.stringify([player.stall.items, player.inventory.items, player.stall.earned])
 	if key == _stall_key:
 		return
 	_stall_key = key
 	for c in _stall_box.get_children():
+		_stall_box.remove_child(c)
 		c.queue_free()
-	_label(_stall_box, "Slot %d/%d  untung %d keping" % [player.stall.items.size(), player.stall.slots, player.stall.earned], 12)
+	UiKit.label(_stall_box, "Slot %d/%d  untung %d keping" % [player.stall.items.size(), player.stall.slots, player.stall.earned], 12)
 	for it: Dictionary in player.stall.items:
-		_label(_stall_box, "%s x%d @ %d" % [ItemDB.get_item(it.id).name, it.qty, it.price], 12)
+		UiKit.label(_stall_box, "%s x%d @ %d" % [ItemDB.get_item(it.id).name, it.qty, it.price], 12)
 	for id in ItemDB.all_ids():
 		if player.inventory.count(id) > 0:
 			var row := HBoxContainer.new()
 			_stall_box.add_child(row)
-			_label(row, "%s x%d" % [ItemDB.get_item(id).name, player.inventory.count(id)], 12).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			UiKit.label(row, "%s x%d" % [ItemDB.get_item(id).name, player.inventory.count(id)], 12).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			var price := SpinBox.new()
 			price.min_value = 1
 			price.max_value = SkillMisc.MAX_PRICE
 			price.value = maxi(ItemDB.get_item(id).get("sell", 1) * 2, 1)
 			row.add_child(price)
-			_button(row, "Pasang", _stall_put.bind(id, price))
-	_button(_stall_box, "Tutup lapak", SkillMisc.close_stall.bind(player))
+			UiKit.button(row, "Pasang", "normal", _stall_put.bind(id, price))
+	UiKit.button(_stall_box, "Tutup lapak", "normal", SkillMisc.close_stall.bind(player))
 
 
 func _stall_put(id: String, price: SpinBox) -> void:
@@ -225,13 +520,12 @@ func _stall_put(id: String, price: SpinBox) -> void:
 	_stall_key = ""
 
 
-## Open quests under the basic info: title, the item and its count, where it drops, what next.
+## Open quests in the tracker: title, the item and its count, where it drops, what next.
 func _update_quest_tracker() -> void:
 	var open := player.active_quests()
-	_quest_win.visible = not open.is_empty()
+	_quest_win.visible = not open.is_empty() and not _quest_hidden
 	if open.is_empty():
 		return
-	_quest_win.position.y = _info_win.position.y + _info_win.size.y + 8.0
 	var lines: Array[String] = []
 	for q in open:
 		lines.append(q.title)
@@ -242,414 +536,417 @@ func _update_quest_tracker() -> void:
 		else:
 			lines.append("  " + NpcDB.source_text(q))
 	_quest_label.text = "\n".join(lines)
-	_quest_win.reset_size()
+	_quest_win.size.y = _quest_label.get_combined_minimum_size().y + 18.0
+	(_quest_win.get_node("Bg") as Control).size = _quest_win.size
 
 
-func hotbar_use(index: int) -> void:
-	var slot: Dictionary = hotbar[index]
-	if slot.has("skill"):
-		map.request_skill(slot.skill)
-	elif slot.has("item"):
-		player.use_item(slot.item)
-
-
-## Pins a skill to the first empty slot after the four defaults, else to the last slot.
-## Returns the slot index.
-func pin_skill(id: String) -> int:
-	for i in range(DEFAULT_HOTBAR.size(), SLOTS):
-		if hotbar[i].is_empty():
-			hotbar[i] = {"skill": id}
-			return i
-	hotbar[SLOTS - 1] = {"skill": id}
-	return SLOTS - 1
-
-
-func _slot_text(i: int) -> String:
-	var slot: Dictionary = hotbar[i]
-	var key := str(i + 1)
-	if slot.has("skill"):
-		var cast := player.skill_cast(slot.skill)
-		if cast.is_empty():
-			return "%s\n%s\nbelum belajar" % [key, SkillDB.get_skill(slot.skill).name]
-		var third := "%d SP" % cast.sp
-		var cd := player.caster.cooldown_left(slot.skill)
-		if cd > 0.0:
-			third = "CD %.1f s" % (cd / 1000.0)
-		elif player.caster.global_ms > 0.0:
-			third = "delay"
-		return "%s\n%s Lv%d\n%s" % [key, cast.name, cast.level, third]
-	if slot.has("item"):
-		return "%s\n%s\nx%d" % [key, ItemDB.get_item(slot.item).name, player.inventory.count(slot.item)]
-	return key
-
-
-## Rows follow the job: rebuilt when the job changes, refreshed every frame otherwise.
-func _sync_skill_window() -> void:
-	if player.job != _shown_job:
-		_rebuild_skill_rows()
-	for id: String in _skill_rows:
-		var s := SkillDB.get_skill(id)
-		var lv := player.skill_level(id)
-		var row: Array = _skill_rows[id]
-		var tag := " (belum didukung)" if SkillCaster.support_of(s.handler) == "unsupported" else ""
-		row[0].text = "%s  Lv %d/%d%s" % [s.name, lv, s.max_level, tag]
-		row[0].tooltip_text = s.desc
-		var why := player.learn_blocker(id)
-		(row[1] as Button).disabled = why != ""
-		(row[1] as Button).tooltip_text = why
-		(row[2] as Button).disabled = lv == 0 or s.type != "active"
-	var key := "%s|%d|%d" % [player.job, player.job_level, player.skill_level(SkillDB.BASIC_TRAINING)]
-	if key != _job_key:
-		_job_key = key
-		_rebuild_job_buttons()
-
-
-func _rebuild_skill_rows() -> void:
-	_shown_job = player.job
-	_skill_rows.clear()
-	for c in _skill_list.get_children():
-		c.queue_free()
-	for j in SkillDB.job_chain(player.job):
-		_label(_skill_list, SkillDB.job_info(j).name, 12).add_theme_color_override("font_color", Color(0.7, 0.85, 1))
-		for id in SkillDB.ids_for_job(j):
-			var row := HBoxContainer.new()
-			_skill_list.add_child(row)
-			var name_label := _label(row, "", 12)
-			name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			name_label.mouse_filter = Control.MOUSE_FILTER_PASS
-			_skill_rows[id] = [
-				name_label,
-				_button(row, "+", player.learn_skill.bind(id)),
-				_button(row, "Pakai", map.request_skill.bind(id)),
-				_button(row, "Pin", pin_skill.bind(id)),
-			]
-
-
-func _rebuild_job_buttons() -> void:
-	for c in _job_box.get_children():
-		c.queue_free()
-	for j in SkillDB.children_of(player.job):
-		var b := _button(_job_box, "Ganti job: %s" % SkillDB.job_info(j).name, player.change_job.bind(j))
-		var why := player.change_job_blocker(j)
-		b.disabled = why != ""
-		b.tooltip_text = why
-
-
-# --- building the boxes -----------------------------------------------------
+# --- building -----------------------------------------------------------------------------
 
 func _build() -> void:
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
-
 	# Basic info, top left.
-	var info := _window(root, "")
-	info.position = Vector2(10, 10)
-	info.custom_minimum_size = Vector2(270, 0)
-	_info_win = info
-	var box := info.get_child(0) as VBoxContainer
-	_title = _label(box, "", 15)
-	_hp = _bar(box, Color(0.3, 0.85, 0.35))
-	_sp = _bar(box, Color(0.3, 0.55, 1.0))
-	_exp = _bar(box, Color(0.95, 0.8, 0.3))
-	_job = _bar(box, Color(0.55, 0.9, 0.55))
-	var buttons := HBoxContainer.new()
-	box.add_child(buttons)
-	_button(buttons, "Status (A)", toggle_status)
-	_button(buttons, "Inventory (E)", toggle_inventory)
-	_button(buttons, "Skill (S)", toggle_skills)
+	_info_panel = UiKit.panel(_root, Vector2(8, 8), Vector2(244, 130), "-")
+	_title_label = _info_panel.get_meta("title")
+	_level_label = UiKit.label(_info_panel, "", 11, "title", Vector2(70, 5))
+	_level_label.size = Vector2(146, 16)
+	_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UiKit.label(_info_panel, "HP", 11, "muted", Vector2(10, 32))
+	_hp_bar = UiBar.new("bar_fill_hp", Vector2(196, 14))
+	_hp_bar.position = Vector2(36, 32)
+	_info_panel.add_child(_hp_bar)
+	UiKit.label(_info_panel, "SP", 11, "muted", Vector2(10, 50))
+	_sp_bar = UiBar.new("bar_fill_sp", Vector2(196, 14))
+	_sp_bar.position = Vector2(36, 50)
+	_info_panel.add_child(_sp_bar)
+	UiKit.label(_info_panel, "Base", 9, "muted", Vector2(10, 69))
+	_base_bar = UiBar.new("bar_fill_base_exp", Vector2(196, 11))
+	_base_bar.position = Vector2(36, 70)
+	_base_bar.text_size = 9
+	_info_panel.add_child(_base_bar)
+	UiKit.label(_info_panel, "Job", 9, "muted", Vector2(10, 82))
+	_job_bar = UiBar.new("bar_fill_job_exp", Vector2(196, 11))
+	_job_bar.position = Vector2(36, 83)
+	_job_bar.text_size = 9
+	_info_panel.add_child(_job_bar)
+	var bag := TextureRect.new()
+	bag.texture = UiDB.menu_icon("bag")
+	bag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bag.position = Vector2(10, 102)
+	bag.size = Vector2(16, 16)
+	bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_info_panel.add_child(bag)
+	_weight_label = UiKit.label(_info_panel, "", 11, "text", Vector2(30, 102))
+	_keping_label = UiKit.label(_info_panel, "", 12, "gold_dk", Vector2(110, 102))
+	_keping_label.size = Vector2(126, 18)
+	_keping_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
-	# Skill window, under the basic info.
-	_skill_win = _window(root, "Skill")
-	_skill_win.position = Vector2(10, 190)
-	_skill_win.custom_minimum_size = Vector2(380, 0)
-	var kbox := _skill_win.get_child(0) as VBoxContainer
-	_skill_points_label = _label(kbox, "", 13)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 230)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	kbox.add_child(scroll)
-	_skill_list = VBoxContainer.new()
-	_skill_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_skill_list)
-	_job_box = GridContainer.new()
-	_job_box.columns = 2
-	kbox.add_child(_job_box)
+	# Menu bar under it.
+	_menu = Control.new()
+	_menu.position = Vector2(8, 142)
+	_menu.size = Vector2(244, 28)
+	_menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_menu)
+	UiKit.nine(_menu, "inset", Vector2.ZERO, Vector2(244, 28))
+	var entries := [
+		["muscle", "Status (Alt+A)", toggle_status],
+		["bag", "Tas (Alt+E)", toggle_inventory],
+		["armor", "Perlengkapan (Alt+Q)", toggle_equipment],
+		["book", "Skill (Alt+S)", toggle_skills],
+		["scroll", "Quest (Alt+U)", toggle_quest],
+		["heart", "Party (Alt+Z)", show_party],
+		["footprints", "Peta (Ctrl+`)", toggle_minimap],
+		["gear", "Opsi (Esc)", show_options],
+	]
+	for i in entries.size():
+		var b := TextureButton.new()
+		b.texture_normal = UiDB.menu_icon(entries[i][0])
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_SCALE
+		b.custom_minimum_size = Vector2(22, 22)
+		b.size = Vector2(22, 22)
+		b.position = Vector2(8 + i * 29, 3)
+		b.focus_mode = Control.FOCUS_NONE
+		b.tooltip_text = entries[i][1]
+		b.pressed.connect(entries[i][2])
+		b.name = "Menu" + str(entries[i][1]).get_slice(" ", 0)
+		_menu.add_child(b)
 
-	# Quest tracker, under the basic info: only while a quest is open.
-	_quest_win = _window(root, "Quest")
-	_quest_win.position = Vector2(10, 170)
-	_quest_win.custom_minimum_size = Vector2(270, 0)
+	# Minimap, top right.
+	_minimap_panel = UiKit.panel(_root, Vector2.ZERO, Vector2(176, 212), "Peta")
+	var well := UiKit.nine(_minimap_panel, "inset", Vector2(5, 31), Vector2(166, 166))
+	_minimap = Minimap.new(map, 160.0)
+	_minimap.position = Vector2(3, 3)
+	well.add_child(_minimap)
+	_coord_label = UiKit.label(_minimap_panel, "", 10, "muted", Vector2(10, 196))
+	UiKit.tiny_button(_minimap_panel, "btn_plus", Vector2(137, 195), _minimap.zoom_in).name = "MapZoomIn"
+	UiKit.tiny_button(_minimap_panel, "btn_minus", Vector2(155, 195), _minimap.zoom_out).name = "MapZoomOut"
+
+	_buff_row = Control.new()
+	_buff_row.size = Vector2(176, 40)
+	_buff_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_buff_row)
+
+	# Quest tracker.
+	_quest_win = Control.new()
+	_quest_win.size = Vector2(200, 74)
+	_quest_win.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_quest_win.visible = false
-	_quest_label = _label(_quest_win.get_child(0) as VBoxContainer, "", 12)
+	_root.add_child(_quest_win)
+	UiKit.nine(_quest_win, "chat_bg", Vector2.ZERO, Vector2(200, 400)).name = "Bg"
+	_quest_label = UiKit.label(_quest_win, "", 11, "title", Vector2(10, 8))
 	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_quest_label.custom_minimum_size = Vector2(180, 0)
+	_quest_label.size = Vector2(180, 0)
 
-	_buff_label = _label(root, "", 12)
-	_buff_label.position = Vector2(300, 10)
-	_buff_label.add_theme_color_override("font_color", Color(0.8, 1, 0.8))
+	# Chat box, bottom left.
+	_chat_panel = Control.new()
+	_chat_panel.size = Vector2(420, 178)
+	_chat_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_chat_panel)
+	UiKit.nine(_chat_panel, "chat_bg", Vector2.ZERO, Vector2(420, 178))
+	var tab_x := 14.0
+	for t in ["Umum", "Party", "Guild", "Bisik", "Sistem"]:
+		var pill := Panel.new()
+		var ps := StyleBoxFlat.new()
+		ps.bg_color = UiDB.color("panel") if t == "Umum" else Color(0.12, 0.07, 0.07, 0.75)
+		ps.set_corner_radius_all(6)
+		pill.add_theme_stylebox_override("panel", ps)
+		var pw: float = 17.0 + t.length() * 6.4
+		pill.position = Vector2(tab_x, 9)
+		pill.size = Vector2(pw, 18)
+		pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_chat_panel.add_child(pill)
+		var pl := UiKit.label(pill, t, 11, "text" if t == "Umum" else "tip_text")
+		pl.size = pill.size
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tab_x += pw + 6.0
+	_chat_log = RichTextLabel.new()
+	_chat_log.position = Vector2(18, 34)
+	_chat_log.size = Vector2(380, 112)
+	_chat_log.add_theme_constant_override("line_separation", 2)
+	_chat_log.scroll_following = true
+	_chat_log.bbcode_enabled = false
+	_chat_log.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chat_log.add_theme_font_size_override("normal_font_size", 12)
+	_chat_log.get_v_scroll_bar().modulate.a = 0.0
+	_chat_log.add_theme_constant_override("outline_size", 3)
+	_chat_log.add_theme_color_override("font_outline_color", Color.html("#1e1216"))
+	_chat_panel.add_child(_chat_log)
+	var strip := Panel.new()
+	var sts := StyleBoxFlat.new()
+	sts.bg_color = Color(0, 0, 0, 0.3)
+	sts.set_corner_radius_all(6)
+	strip.add_theme_stylebox_override("panel", sts)
+	strip.position = Vector2(8, 150)
+	strip.size = Vector2(404, 22)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chat_panel.add_child(strip)
+	var scope := Panel.new()
+	var ss := StyleBoxFlat.new()
+	ss.bg_color = UiDB.color("panel")
+	ss.set_corner_radius_all(6)
+	scope.add_theme_stylebox_override("panel", ss)
+	scope.position = Vector2(12, 152)
+	scope.size = Vector2(56, 18)
+	scope.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chat_panel.add_child(scope)
+	var scope_l := UiKit.label(scope, "Umum ▾", 11, "text")
+	scope_l.size = scope.size
+	scope_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	scope_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_chat_input = LineEdit.new()
+	_chat_input.position = Vector2(76, 150)
+	_chat_input.size = Vector2(330, 22)
+	_chat_input.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_chat_input.caret_blink = true
+	_chat_input.set("vertical_alignment", VERTICAL_ALIGNMENT_CENTER)
+	_chat_input.placeholder_text = "Tekan Enter untuk ngobrol"
+	_chat_input.flat = true
+	_chat_input.add_theme_font_size_override("font_size", 12)
+	_chat_input.add_theme_color_override("font_color", UiDB.color("title"))
+	_chat_input.add_theme_color_override("font_placeholder_color", Color(1, 1, 1, 0.45))
+	_chat_input.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	_chat_input.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	_chat_input.text_submitted.connect(_chat_submit)
+	_chat_panel.add_child(_chat_input)
 
-	_choice_win = _window(root, "")
-	_choice_win.set_anchors_preset(Control.PRESET_CENTER)
-	_choice_win.custom_minimum_size = Vector2(260, 0)
-	_choice_win.visible = false
-	_choice_box = _choice_win.get_child(0) as VBoxContainer
+	# Hotbar, bottom center.
+	_hotbar_panel = UiKit.panel(_root, Vector2.ZERO, Vector2(452, 62), "")
+	UiKit.nine(_hotbar_panel, "inset", Vector2(8, 9), Vector2(26, 44))
+	var up := Chevron.new(true, func() -> void: select_hotbar_set(set_index - 1))
+	up.position = Vector2(8, 9)
+	up.name = "SetPrev"
+	_hotbar_panel.add_child(up)
+	_set_label = UiKit.label(_hotbar_panel, "1", 12, "text", Vector2(17, 23))
+	_set_label.size = Vector2(8, 16)
+	var down := Chevron.new(false, func() -> void: select_hotbar_set(set_index + 1))
+	down.position = Vector2(8, 37)
+	down.name = "SetNext"
+	_hotbar_panel.add_child(down)
+	for i in SLOTS:
+		var s := UiSlot.new()
+		s.position = Vector2(42 + i * 45, 11)
+		s.name = "HotbarSlot%d" % i
+		s.drag_data = _hotbar_drag
+		s.can_drop_cb = _hotbar_can_drop
+		s.drop_cb = _hotbar_dropped
+		s.pressed.connect(_hotbar_pressed.bind(i))
+		s.hovered.connect(func(_x: UiSlot) -> void: _hotbar_tip(i))
+		s.unhovered.connect(func(x: UiSlot) -> void: hide_tip(x))
+		_hotbar_panel.add_child(s)
+		_hotbar_slots.append(s)
 
-	_stall_win = _window(root, "Lapak")
+	_target_panel = UiKit.panel(_root, Vector2.ZERO, Vector2(280, 50), "")
+	_target_panel.visible = false
+	_target_icon = TextureRect.new()
+	_target_icon.position = Vector2(8, 5)
+	_target_icon.size = Vector2(40, 40)
+	_target_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_target_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_target_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.nine(_target_panel, "slot", Vector2(8, 5), Vector2(40, 40))
+	_target_panel.add_child(_target_icon)
+	_target_name = UiKit.label(_target_panel, "", 14, "header", Vector2(56, 4))
+	_target_info = UiKit.label(_target_panel, "", 11, "muted", Vector2(150, 7))
+	_target_info.size = Vector2(122, 16)
+	_target_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_target_bar = UiBar.new("bar_fill_hp", Vector2(212, 14))
+	_target_bar.position = Vector2(56, 28)
+	_target_panel.add_child(_target_bar)
+
+	_cast_bar = UiBar.new("bar_fill_cast", Vector2(200, 12))
+	_cast_bar.visible = false
+	_root.add_child(_cast_bar)
+
+	_hint_label = UiKit.outline(UiKit.label(_root, "", 13, "gold"))
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_label.size = Vector2(440, 20)
+
+	# Windows. They sit above the HUD and below the dialog.
+	status_win = StatusWindow.new(self)
+	inventory_win = InventoryWindow.new(self)
+	equipment_win = EquipmentWindow.new(self)
+	skill_win = SkillWindow.new(self)
+	for w: UiWindow in [status_win, equipment_win, inventory_win, skill_win]:
+		_root.add_child(w)
+		w.build()
+	status_win.position = Vector2(24, 181)
+	equipment_win.position = Vector2(301, 181)
+	inventory_win.position = Vector2(665, 237)
+	skill_win.position = Vector2(233, 152)
+
+	_choice_win = UiWindow.new("Pilih", Vector2(280, 120))
+	_choice_win.position = Vector2(500, 200)
+	_root.add_child(_choice_win)
+	_choice_box = VBoxContainer.new()
+	_choice_box.size = _choice_win.content.size
+	_choice_win.content.add_child(_choice_box)
+
+	_stall_win = UiWindow.new("Lapak", Vector2(360, 340))
 	_stall_win.position = Vector2(420, 120)
-	_stall_win.custom_minimum_size = Vector2(340, 0)
-	_stall_win.visible = false
+	_root.add_child(_stall_win)
 	var stall_scroll := ScrollContainer.new()
-	stall_scroll.custom_minimum_size = Vector2(0, 260)
-	(_stall_win.get_child(0) as VBoxContainer).add_child(stall_scroll)
+	stall_scroll.size = _stall_win.content.size
+	stall_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+	_stall_win.content.add_child(stall_scroll)
 	_stall_box = VBoxContainer.new()
 	_stall_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stall_scroll.add_child(_stall_box)
-	_quest_label.custom_minimum_size = Vector2(250, 0)
 
-	# Status window, top right.
-	_status_win = _window(root, "Status")
-	_anchor_top_right(_status_win, 10, 270)
-	var sbox := _status_win.get_child(0) as VBoxContainer
-	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 14)
-	sbox.add_child(cols)
-	var grid := GridContainer.new()
-	grid.columns = 3
-	cols.add_child(grid)
-	for s in Player.STAT_NAMES:
-		_label(grid, STAT_LABELS[s], 13)
-		var v := _label(grid, "", 13)
-		v.custom_minimum_size = Vector2(26, 0)
-		_stat_values[s] = v
-		_stat_buttons[s] = _button(grid, "+", player.raise_stat.bind(s))
-	_derived_label = _label(cols, "", 12)
-	_points_label = _label(sbox, "", 13)
-
-	# Inventory window, under the status window.
-	_inv_win = _window(root, "Inventory")
-	_anchor_top_right(_inv_win, 250, 270)
-	var ibox := _inv_win.get_child(0) as VBoxContainer
-	_inv_grid = GridContainer.new()
-	_inv_grid.columns = 5
-	ibox.add_child(_inv_grid)
-	_inv_footer = _label(ibox, "Klik potion buat pakai", 11)
-
-	# Hotbar, bottom center.
-	var hot := PanelContainer.new()
-	hot.add_theme_stylebox_override("panel", _style())
-	hot.anchor_left = 0.5
-	hot.anchor_right = 0.5
-	hot.anchor_top = 1.0
-	hot.anchor_bottom = 1.0
-	hot.offset_left = -370
-	hot.offset_right = 370
-	hot.offset_top = -78
-	hot.offset_bottom = -10
-	hot.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	root.add_child(hot)
-	var hrow := HBoxContainer.new()
-	hot.add_child(hrow)
-	for i in SLOTS:
-		var b := _slot_button(hrow, Vector2(80, 56), _slot_color(hotbar[i]))
-		b.pressed.connect(hotbar_use.bind(i))
-		# Small item/skill box in the top-left corner so the text stays readable.
-		var icon := b.get_child(0) as ColorRect
-		icon.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		icon.position = Vector2(5, 5)
-		icon.size = Vector2(12, 12)
-		var l := _label(b, "", 10)
-		l.set_anchors_preset(Control.PRESET_FULL_RECT)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_hotbar_labels.append(l)
-
-	# Cast bar, just above the hotbar.
-	_cast_bar = ProgressBar.new()
-	_cast_bar.anchor_left = 0.5
-	_cast_bar.anchor_right = 0.5
-	_cast_bar.anchor_top = 1.0
-	_cast_bar.anchor_bottom = 1.0
-	_cast_bar.offset_left = -100
-	_cast_bar.offset_right = 100
-	_cast_bar.offset_top = -102
-	_cast_bar.offset_bottom = -88
-	_cast_bar.show_percentage = false
-	_cast_bar.max_value = 1.0
-	_cast_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cast_bar.visible = false
-	root.add_child(_cast_bar)
-
-	# Message log, bottom left.
-	_log_label = Label.new()
-	_log_label.anchor_top = 1.0
-	_log_label.anchor_bottom = 1.0
-	_log_label.offset_left = 12
-	_log_label.offset_right = 440
-	_log_label.offset_top = -190  # Above the hotbar, which is wide with nine slots.
-	_log_label.offset_bottom = -84
-	_log_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_log_label.add_theme_font_size_override("font_size", 12)
-	_log_label.add_theme_constant_override("outline_size", 4)
-	_log_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_log_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(_log_label)
-
-	# Skill targeting hint, top center.
-	_hint_label = Label.new()
-	_hint_label.text = "Skill: klik target (klik kanan / Esc batal)"
-	_hint_label.anchor_left = 0.5
-	_hint_label.anchor_right = 0.5
-	_hint_label.offset_left = -220
-	_hint_label.offset_right = 220
-	_hint_label.offset_top = 14
-	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint_label.add_theme_color_override("font_color", Color(1, 0.7, 0.3))
-	_hint_label.add_theme_constant_override("outline_size", 5)
-	_hint_label.add_theme_color_override("font_outline_color", Color.BLACK)
-	_hint_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(_hint_label)
+	_death_layer = _build_death_screen()
 
 
-func _update_footer() -> void:
-	_inv_footer.text = "Keping: %d  |  Klik potion buat pakai" % player.keping
+func _build_death_screen() -> Control:
+	layer = 2
+	# The map dims (desaturated, darker, vignette) on a canvas layer below the HUD, so the panels stay bright.
+	_dim_layer = CanvasLayer.new()
+	_dim_layer.layer = 1
+	_dim_layer.visible = false
+	add_child(_dim_layer)
+	var dim := ColorRect.new()
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
+void fragment() {
+	vec3 c = texture(screen, SCREEN_UV).rgb;
+	float g = dot(c, vec3(0.299, 0.587, 0.114));
+	c = mix(c, vec3(g), 0.25) * 0.55;
+	vec2 d = SCREEN_UV - 0.5;
+	c *= 1.0 - dot(d, d) * 0.9;
+	COLOR = vec4(c, 1.0);
+}"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	dim.material = mat
+	_dim_layer.add_child(dim)
+	var holder := Control.new()
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_STOP
+	holder.visible = false
+	var box := UiKit.panel(holder, Vector2.ZERO, Vector2(420, 220), "")
+	box.name = "DeathBox"
+	var sun := Sun.new()
+	sun.position = Vector2(210, 4)
+	box.add_child(sun)
+	var title := UiKit.label(box, "Kamu tumbang", 30, "header", Vector2(0, 34))
+	title.size = Vector2(420, 40)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sub := UiKit.label(box, "Darahmu habis di medan pertempuran.", 13, "text", Vector2(0, 80))
+	sub.size = Vector2(420, 20)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var info := Panel.new()
+	var istyle := StyleBoxFlat.new()
+	istyle.bg_color = Color.html("#e3f0d6")
+	istyle.border_color = Color.html("#a9cf97")
+	istyle.set_border_width_all(1)
+	istyle.set_corner_radius_all(6)
+	info.add_theme_stylebox_override("panel", istyle)
+	info.position = Vector2(22, 106)
+	info.size = Vector2(376, 30)
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(info)
+	_death_info = UiKit.label(info, "", 12, "good", Vector2(0, 5))
+	_death_info.size = Vector2(376, 20)
+	_death_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var wait_l := UiKit.label(box, "Belum ada rekan di dekatmu.", 11, "muted", Vector2(0, 142))
+	wait_l.size = Vector2(420, 16)
+	wait_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var revive := UiKit.button(box, "Kembali ke titik simpan", "primary", func() -> void: player.revive())
+	revive.name = "ReviveButton"
+	revive.position = Vector2(22, 166)
+	revive.size = Vector2(210, 34)
+	var wait := UiKit.button(box, "Tunggu bantuan", "normal", func() -> void: add_message("Tidak ada rekan yang bisa menolong. Pilih kembali ke titik simpan."))
+	wait.name = "WaitButton"
+	wait.position = Vector2(244, 166)
+	wait.size = Vector2(154, 34)
+	_root.add_child(holder)
+	return holder
 
 
-func _rebuild_inventory() -> void:
-	_update_footer()
-	for c in _inv_grid.get_children():
-		c.queue_free()
-	for id in player.inventory.items:
-		var data := ItemDB.get_item(id)
-		var b := _slot_button(_inv_grid, Vector2(44, 44), data.color, data.icon)
-		b.tooltip_text = "%s\n%s" % [data.name, data.desc]
-		var count := _label(b, str(player.inventory.items[id]), 11)
-		count.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		count.offset_left = -24
-		count.offset_top = -18
-		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		if ItemDB.is_usable(id):
-			b.pressed.connect(player.use_item.bind(id))
-	# Empty slots so the grid reads as a bag.
-	for i in Inventory.MAX_SLOTS - player.inventory.items.size():
-		var empty := _slot_button(_inv_grid, Vector2(44, 44), Color(0, 0, 0, 0))
-		empty.disabled = true
+## Death screen button, for the tests: the same as clicking "Kembali ke titik simpan".
+func revive_button() -> Button:
+	return _death_layer.find_child("ReviveButton", true, false) as Button
 
 
-func _slot_color(slot: Dictionary) -> Color:
-	if slot.has("skill"):
-		return Color(1, 0.55, 0.2)
-	if slot.has("item"):
-		return ItemDB.get_item(slot.item).color
-	return Color(0.35, 0.35, 0.4, 0.6)  # Empty slot.
+func death_screen_visible() -> bool:
+	return _death_layer.visible
 
 
-func _style(bg := BG) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = BORDER
-	s.set_border_width_all(1)
-	s.set_content_margin_all(8)
-	return s
+func _layout() -> void:
+	var vp := _root.size
+	if vp == Vector2.ZERO:
+		vp = get_viewport().get_visible_rect().size
+	_minimap_panel.position = Vector2(vp.x - 176 - 8, 8)
+	_buff_row.position = Vector2(vp.x - 176 - 8, 228)
+	_quest_win.position = Vector2(vp.x - 200 - 8, 284)
+	_chat_panel.position = Vector2(8, vp.y - 178 - 8)
+	_hotbar_panel.position = Vector2((vp.x - 452) / 2.0, vp.y - 62 - 8)
+	_cast_bar.position = Vector2((vp.x - 200) / 2.0, vp.y - 62 - 30)
+	_hint_label.position = Vector2((vp.x - 440) / 2.0, 72)
+	_target_panel.position = Vector2((vp.x - 280) / 2.0, 8)
+	var box := _death_layer.find_child("DeathBox", false, false) as Control
+	box.position = (vp - box.size) / 2.0
 
 
-func _window(parent: Control, title: String) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", _style())
-	parent.add_child(p)
-	var v := VBoxContainer.new()
-	p.add_child(v)
-	if title != "":
-		_label(v, title, 14).add_theme_color_override("font_color", Color(1, 0.85, 0.5))
-	return p
+# --- hotbar slot input ----------------------------------------------------------------------------
+
+func _hotbar_pressed(button: int, _double: bool, i: int) -> void:
+	if button == MOUSE_BUTTON_LEFT:
+		hotbar_use(i)
+	elif button == MOUSE_BUTTON_RIGHT:
+		hotbar_clear(i)
 
 
-func _anchor_top_right(c: Control, top: float, width: float) -> void:
-	c.anchor_left = 1.0
-	c.anchor_right = 1.0
-	c.offset_left = -width - 10
-	c.offset_right = -10
-	c.offset_top = top
-	c.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+func _hotbar_drag(slot: UiSlot) -> Variant:
+	var i := _hotbar_slots.find(slot)
+	if i < 0 or hotbar[i].is_empty():
+		return null
+	hide_tip()
+	return {"kind": "hotbar", "from": i}
 
 
-func _label(parent: Node, text: String, size: int) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.add_theme_font_size_override("font_size", size)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(l)
-	return l
+func _hotbar_can_drop(_slot: UiSlot, data: Variant) -> bool:
+	return data is Dictionary and str(data.get("kind", "")) in ["skill", "item", "hotbar"]
 
 
-func _button(parent: Node, text: String, on_press: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.focus_mode = Control.FOCUS_NONE  # Keep number keys for the hotbar.
-	b.add_theme_font_size_override("font_size", 12)
-	b.pressed.connect(on_press)
-	parent.add_child(b)
-	return b
+func _hotbar_dropped(slot: UiSlot, data: Variant) -> void:
+	hotbar_drop(_hotbar_slots.find(slot), data)
 
 
-## A square slot: dark box with a colored item box inside.
-func _slot_button(parent: Node, size: Vector2, color: Color, icon_tex: Texture2D = null) -> Button:
-	var b := Button.new()
-	b.custom_minimum_size = size
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_stylebox_override("normal", _style(Color(0.15, 0.16, 0.2, 0.95)))
-	b.add_theme_stylebox_override("hover", _style(Color(0.25, 0.27, 0.33, 0.95)))
-	b.add_theme_stylebox_override("pressed", _style(Color(0.35, 0.37, 0.45, 0.95)))
-	b.add_theme_stylebox_override("disabled", _style(Color(0.1, 0.1, 0.13, 0.6)))
-	parent.add_child(b)
-	if icon_tex != null:
-		var pic := TextureRect.new()
-		pic.texture = icon_tex
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pic.set_anchors_preset(Control.PRESET_CENTER)
-		pic.offset_left = -14
-		pic.offset_right = 14
-		pic.offset_top = -14
-		pic.offset_bottom = 14
-		b.add_child(pic)
-	elif color.a > 0.0:
-		var icon := ColorRect.new()
-		icon.color = color
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		icon.set_anchors_preset(Control.PRESET_CENTER)
-		icon.offset_left = -10
-		icon.offset_right = 10
-		icon.offset_top = -10
-		icon.offset_bottom = 10
-		icon.modulate.a = 0.85
-		b.add_child(icon)
-	return b
+## The up / down arrow of the hotbar set selector.
+class Chevron extends Control:
+	var up := true
+	var on_press: Callable
+
+	func _init(is_up: bool, cb: Callable) -> void:
+		up = is_up
+		on_press = cb
+		size = Vector2(26, 16)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _gui_input(event: InputEvent) -> void:
+		var mb := event as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			on_press.call()
+
+	func _draw() -> void:
+		var c := UiDB.color("line")
+		var y0 := 10.0 if up else 4.0
+		var y1 := 5.0 if up else 11.0
+		draw_polyline(PackedVector2Array([Vector2(7, y0), Vector2(13, y1), Vector2(19, y0)]), c, 2.0, true)
 
 
-func _bar(parent: Node, color: Color) -> Array:
-	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(0, 16)
-	bar.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0, 0, 0, 0.6)
-	bar.add_theme_stylebox_override("fill", fill)
-	bar.add_theme_stylebox_override("background", back)
-	parent.add_child(bar)
-	var text := _label(bar, "", 11)
-	text.set_anchors_preset(Control.PRESET_FULL_RECT)
-	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.add_theme_constant_override("outline_size", 3)
-	text.add_theme_color_override("font_outline_color", Color.BLACK)
-	return [bar, text]
-
-
-func _set_bar(bar: Array, value: int, max_value: int, label: String) -> void:
-	var pb: ProgressBar = bar[0]
-	pb.max_value = maxi(max_value, 1)
-	pb.value = value
-	(bar[1] as Label).text = "%s  %d / %d" % [label, value, max_value]
+## The sun emblem on top of the death panel.
+class Sun extends Control:
+	func _draw() -> void:
+		var pts := PackedVector2Array()
+		for i in 32:
+			var r := 28.0 if i % 2 == 0 else 20.0
+			var a := TAU * i / 32.0 - PI / 2.0
+			pts.append(Vector2(cos(a), sin(a)) * r + Vector2(0, 0))
+		draw_colored_polygon(pts, Color.html("#f2c14e"))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), UiDB.color("line"), 2.0)
+		draw_circle(Vector2.ZERO, 14.0, Color.html("#fff4dc"))
+		draw_arc(Vector2.ZERO, 14.0, 0, TAU, 24, UiDB.color("line"), 2.0)

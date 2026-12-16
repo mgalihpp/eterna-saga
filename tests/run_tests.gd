@@ -62,6 +62,7 @@ func _run() -> void:
 	await _test_keping_quest_save()
 	await load("res://tests/skill_handler_tests.gd").new().run(self)
 	await load("res://tests/motion_tests.gd").new().run(self)
+	await load("res://tests/ui_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -135,12 +136,14 @@ func _test_death_penalty() -> void:
 	var expected := 50 - ceili(player.exp_to_next() * 0.01)
 	player.take_hit(null, 999999, false, false)
 	check(player.dead and player.exp_points == expected, "death costs 1%% of next level EXP (%d -> %d)" % [50, player.exp_points])
-	await create_timer(Player.RESPAWN_SEC + 0.3).timeout
-	check(not player.dead and player.cell == player.spawn_cell, "player respawns at spawn cell")
+	await process_frame
+	check(player.dead and map.hud.death_screen_visible(), "death: the death screen shows and the player stays down")
+	map.hud.revive_button().pressed.emit()
+	check(not player.dead and player.cell == player.spawn_cell and player.hp == player.max_hp, "death: the revive button brings the player back at the spawn cell")
 	player.exp_points = 0
 	player.take_hit(null, 999999, false, false)
 	check(player.exp_points == 0, "death penalty never goes below 0 EXP")
-	await create_timer(Player.RESPAWN_SEC + 0.3).timeout
+	player.revive()
 
 
 func _spawn(id: String, at: Vector2i) -> Monster:
@@ -260,7 +263,7 @@ func _test_new_monster_data() -> void:
 	for item: String in ["bulbit_leaf", "fluffle_puff", "pebbloc_shell", "chirpkin_feather", "mossback_tusk", "moss_shroom", "red_tonic"]:
 		all_icons = all_icons and ItemDB.get_item(item).icon is Texture2D
 	check(all_icons, "items.json: the 7 new items load their icons")
-	check(ItemDB.get_item("red_potion").icon == null, "items.json: old items still have no icon")
+	check(ItemDB.get_item("red_potion").icon is Texture2D, "items.json: the old potions use the design page icons")
 	check(ItemDB.is_usable("red_tonic") and ItemDB.get_item("red_tonic").heal_hp == 25, "items.json: Tonik Merah heals 25")
 
 
@@ -1090,7 +1093,7 @@ func _test_hud_skills() -> void:
 	player.hp = 5
 	hud.hotbar_use(4)
 	check(player.hp > 5, "hud: key 5 casts the pinned skill")
-	check(hud._slot_text(0).contains("belum belajar") and hud._slot_text(8) == "9", "hud: unlearned and empty slots read right")
+	check(hud._slot_text(0).contains("belum belajar") and hud._slot_text(8) == "F9", "hud: unlearned and empty slots read right")
 
 
 func _test_save_job_and_migration() -> void:
@@ -1349,18 +1352,24 @@ func _test_liora_shop() -> void:
 	map.hud.open_npc(npc)
 	_find_button(d, "Toko").pressed.emit()
 	var buy := _find_button(d, "Beli")
-	check(buy != null, "shop dialog: lists items to buy")
+	check(buy != null and d.shop_open(), "shop dialog: lists items to buy")
+	d.cart_add("red_tonic")
 	await process_frame
 	await process_frame
-	check(Rect2(Vector2.ZERO, d.get_viewport_rect().size).encloses(d.get_global_rect()), "shop dialog: the shop page sits fully on screen (%s)" % d.get_global_rect())
+	check(Rect2(Vector2.ZERO, d.get_viewport_rect().size).encloses(d._shop_win.get_global_rect()) and Rect2(Vector2.ZERO, d.get_viewport_rect().size).encloses(d._win.get_global_rect()), "shop dialog: the dialog and the shop sit fully on screen (%s, %s)" % [d._win.get_global_rect(), d._shop_win.get_global_rect()])
 	var c1 := player.inventory.count("red_tonic")
 	buy.pressed.emit()
 	check(player.keping == 24 and player.inventory.count("red_tonic") == c1 + 1, "shop dialog: the Beli button buys the first item")
-	var sell := _find_button(d, "Jual 1")
-	check(sell != null, "shop dialog: lists sellable items")
+	d.set_shop_tab("sell")
+	var sellable := ""
+	for id: String in player.inventory.items:
+		if sellable == "" and ItemDB.get_item(id).sell > 0:
+			sellable = id
+	check(sellable != "" and d.cart_add(sellable), "shop dialog: lists sellable items")
+	var sell := _find_button(d, "Jual")
+	check(sell != null, "shop dialog: the Jual button shows on the sell tab")
 	sell.pressed.emit()
 	check(player.keping > 24, "shop dialog: the Jual button sells")
-	_find_button(d, "Kembali").pressed.emit()
 	check(_find_button(d, "Terima quest: Daun untuk Ramuan") != null, "quest dialog: offers the quest")
 	_find_button(d, "Terima quest: Daun untuk Ramuan").pressed.emit()
 	check(player.quest_state(QUEST) == Player.QUEST_ACCEPTED, "quest dialog: the button accepts the quest")

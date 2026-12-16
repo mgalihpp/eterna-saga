@@ -1,65 +1,94 @@
 class_name NpcDialog
-extends PanelContainer
-## Talk window of an NPC: greeting, quest offer and hand-in, and the shop (buy and sell).
-## The map opens it when the player reaches the NPC. It closes on Esc, when the player
-## walks more than CLOSE_DIST tiles away, or when the player dies. Built in code like the HUD.
+extends Control
+## Talk window of an NPC (greeting, quest offer and hand-in, options) and the shop window beside it
+## (Beli / Jual tabs, a cart, Total). The map opens it when the player reaches the NPC. It closes on Esc,
+## when the player walks more than CLOSE_DIST tiles away, or when the player dies. Built in code like the HUD.
+## Number keys 1-9 pick the options while it is open.
 
-const WIDTH := 380.0
-const ICON_SIZE := 28.0
+const WIDTH := 500.0
 const CLOSE_DIST := 3
-## Distance from the top of the screen, in pixels.
-const TOP := 16.0
-## Height of the scrolling item lists of the shop page.
-const SHOP_HEIGHT := 300.0
-const BG := Color(0.08, 0.09, 0.12, 0.94)
-const BORDER := Color(0.5, 0.55, 0.65)
+const ROW_H := 34.0
+const SHOP_SIZE := Vector2(330, 347)
 
 var npc: Npc
 var _player: Player
-var _page := "main"
+var _win: UiWindow
 var _box := VBoxContainer.new()
+var _options: Array[Button] = []
+## Shop: "buy" or "sell", and what is in the cart (item id -> amount).
+var _shop_tab := "buy"
+var _cart: Dictionary = {}
+var _shop_win: UiWindow
+var _tab_heads := {}
+var _list_box := VBoxContainer.new()
+var _cart_box := VBoxContainer.new()
+var _total_label: Label
+var _money_label: Label
+var _checkout: Button
+var _clear: Button
+var _arrow: Texture2D
 
 
 func _init() -> void:
 	visible = false
-	add_child(_box)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
 
 
 func setup(p: Player) -> void:
 	_player = p
-	custom_minimum_size = Vector2(WIDTH, 0)
-	add_theme_stylebox_override("panel", _style())
+	_win = UiWindow.new("", Vector2(WIDTH, 200))
+	add_child(_win)
+	_win.closed.connect(close)
+	_box.size = _win.content.size
+	_box.add_theme_constant_override("separation", 6)
+	_win.content.add_child(_box)
+	_build_shop()
 	_player.inventory.changed.connect(_refresh)
 	_player.stats_changed.connect(_refresh)
+	var img := Image.create(8, 10, false, Image.FORMAT_RGBA8)
+	for y in 10:
+		for x in 8:
+			if x <= (4 - absi(y - 5)):
+				img.set_pixel(x, y, UiDB.color("header"))
+	_arrow = ImageTexture.create_from_image(img)
 
 
 func open(n: Npc) -> void:
 	npc = n
-	_page = "main"
+	_shop_tab = "buy"
+	_cart.clear()
 	visible = true
+	_shop_win.visible = false
 	_render()
+	_place()
 
 
 func close() -> void:
 	visible = false
 	npc = null
-	_clear()
+	_win.visible = false
+	_shop_win.visible = false
+	_clear_box()
 
 
 func is_open() -> bool:
 	return visible and is_instance_valid(npc)
 
 
+func shop_open() -> bool:
+	return is_open() and _shop_win.visible
+
+
 func _process(_delta: float) -> void:
 	if is_open() and (_player.dead or _distance() > CLOSE_DIST):
 		close()
-	if visible:
-		_place()
 
 
-## Top centre of the screen, between the HUD panels on the left and right.
 func _place() -> void:
-	position = Vector2(roundf((get_viewport_rect().size.x - size.x) / 2.0), TOP)
+	var vp := get_viewport_rect().size
+	_win.global_position = Vector2(roundf((vp.x - WIDTH) / 2.0 - 18.0), roundf(vp.y * 0.38))
+	_shop_win.global_position = Vector2(24, 181)
 
 
 func _distance() -> int:
@@ -69,22 +98,24 @@ func _distance() -> int:
 func _refresh() -> void:
 	if is_open():
 		_render()
+		if _shop_win.visible:
+			_render_shop()
+
+
+## Picks the option at this 1-based position, like clicking it. Returns whether there was one.
+func pick(number: int) -> bool:
+	if number < 1 or number > _options.size():
+		return false
+	_options[number - 1].pressed.emit()
+	return true
 
 
 func _render() -> void:
-	_clear()
+	_clear_box()
 	if not is_open():
 		return
-	_title("%s  -  %s" % [npc.display_name, npc.title])
-	if _page == "shop":
-		_render_shop()
-	else:
-		_render_main()
-	reset_size()  # Shrink or grow to the new content.
-	_place()
-
-
-func _render_main() -> void:
+	_win.set_title(npc.display_name)
+	_win.open()
 	_text(npc.lines.greet)
 	if npc.has_quest():
 		var q: Dictionary = npc.quest
@@ -93,11 +124,11 @@ func _render_main() -> void:
 			_text(npc.lines.offer)
 			_text(npc.lines.hint)
 			_objective(q)
-			_button("Terima quest: %s" % q.title, _accept)
+			_option("Terima quest: %s" % q.title, _accept)
 		elif state == Player.QUEST_ACCEPTED:
 			if _player.quest_ready(q):
 				_text(npc.lines.ready)
-				_button("Serahkan %s" % q.title, _turn_in)
+				_option("Serahkan %s" % q.title, _turn_in)
 			else:
 				_text(npc.lines.progress)
 				_text(npc.lines.hint)
@@ -105,8 +136,22 @@ func _render_main() -> void:
 		else:
 			_text(npc.lines.done)
 	if not npc.shop.is_empty():
-		_button("Toko", _open_shop)
-	_button("Tutup", close)
+		_option("Toko", _open_shop)
+	_option("Tutup", close)
+	var hint := _label("Klik pilihan, atau tekan 1 sampai %d" % _options.size())
+	hint.add_theme_font_size_override("font_size", 10)
+	hint.add_theme_color_override("font_color", UiDB.color("muted"))
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_box.add_child(hint)
+	_fit.call_deferred()
+
+
+## Grows or shrinks the window to its content once the labels have wrapped.
+func _fit() -> void:
+	if _win == null or not _win.visible:
+		return
+	_box.reset_size()
+	_win.resize_window(Vector2(WIDTH, _box.get_combined_minimum_size().y + UiWindow.HEADER + 6.0 + UiWindow.PAD + 4.0))
 
 
 ## What to do, how many, where to get it and the current count.
@@ -115,33 +160,6 @@ func _objective(q: Dictionary) -> void:
 	for line in _player.quest_progress_lines(q):
 		_text("- Kumpulkan " + line)
 	_text("- " + NpcDB.source_text(q))
-
-
-func _render_shop() -> void:
-	_text("Keping kamu: %d" % _player.keping)
-	# The long lists scroll so the page stays on screen however many items the shop has.
-	var outer := _box
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, SHOP_HEIGHT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(scroll)
-	_box = VBoxContainer.new()
-	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_box)
-	_section("Beli")
-	for entry in npc.shop:
-		_item_row(entry.item, "%d Keping" % entry.price, "Beli", _buy.bind(entry.item, entry.price))
-	_section("Jual")
-	var sellable := false
-	for id in _player.inventory.items:
-		var sell: int = ItemDB.get_item(id).sell
-		if sell > 0:
-			sellable = true
-			_item_row(id, "x%d  |  +%d Keping" % [_player.inventory.count(id), sell], "Jual 1", _sell.bind(id))
-	if not sellable:
-		_text("Tidak ada barang yang bisa dijual.")
-	_box = outer
-	_button("Kembali", _back)
 
 
 func _accept() -> void:
@@ -154,41 +172,16 @@ func _turn_in() -> void:
 	_render()
 
 
-func _open_shop() -> void:
-	_page = "shop"
-	_render()
-
-
-func _back() -> void:
-	_page = "main"
-	_render()
-
-
-func _buy(item_id: String, price: int) -> void:
-	_player.buy_item(item_id, price)
-	_render()
-
-
-func _sell(item_id: String) -> void:
-	_player.sell_item(item_id)
-	_render()
-
-
-func _clear() -> void:
+func _clear_box() -> void:
+	_options.clear()
 	for c in _box.get_children():
 		_box.remove_child(c)
 		c.queue_free()
 
 
-func _title(s: String) -> void:
-	var l := _label(s)
-	l.add_theme_font_size_override("font_size", 18)
-	_box.add_child(l)
-
-
 func _section(s: String) -> void:
 	var l := _label(s)
-	l.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
+	l.add_theme_color_override("font_color", UiDB.color("gold_dk"))
 	_box.add_child(l)
 
 
@@ -200,53 +193,250 @@ func _label(s: String) -> Label:
 	var l := Label.new()
 	l.text = s
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(WIDTH - 32, 0)
+	l.custom_minimum_size = Vector2(WIDTH - 2.0 * UiWindow.PAD - 8.0, 0)
+	l.add_theme_color_override("font_color", UiDB.color("text"))
+	l.add_theme_font_size_override("font_size", 13)
 	return l
 
 
-func _button(s: String, on_press: Callable) -> void:
-	_box.add_child(_make_button(s, on_press))
-
-
-func _item_row(item_id: String, detail: String, button_text: String, on_press: Callable) -> void:
-	var row := HBoxContainer.new()
-	row.add_child(_icon(item_id))
-	var info := _label("%s\n%s" % [ItemDB.get_item(item_id).name, detail])
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(info)
-	row.add_child(_make_button(button_text, on_press))
-	_box.add_child(row)
-
-
-func _make_button(s: String, on_press: Callable) -> Button:
+## A dialog option: a flat row with an arrow; the first one is highlighted gold.
+func _option(s: String, on_press: Callable) -> void:
 	var b := Button.new()
 	b.text = s
-	b.focus_mode = Control.FOCUS_NONE  # Keep number keys for the hotbar.
+	b.icon = _arrow
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 28)
+	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_constant_override("h_separation", 8)
+	var hi := StyleBoxFlat.new()
+	hi.bg_color = Color(UiDB.color("gold"), 0.6)
+	hi.set_corner_radius_all(4)
+	hi.set_content_margin_all(5)
+	var flat := hi.duplicate() as StyleBoxFlat
+	flat.bg_color = Color(0, 0, 0, 0)
+	var first := _options.is_empty()
+	b.add_theme_stylebox_override("normal", hi if first else flat)
+	b.add_theme_stylebox_override("hover", hi)
+	b.add_theme_stylebox_override("pressed", hi)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, UiDB.color("text"))
 	b.pressed.connect(on_press)
-	return b
+	_box.add_child(b)
+	_options.append(b)
 
 
-## The item's icon from the art set, or a colored box for items without one.
-func _icon(item_id: String) -> Control:
-	var data := ItemDB.get_item(item_id)
-	if data.icon != null:
-		var tr := TextureRect.new()
-		tr.texture = data.icon
-		tr.custom_minimum_size = Vector2(ICON_SIZE, ICON_SIZE)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		return tr
-	var box := ColorRect.new()
-	box.color = data.color
-	box.custom_minimum_size = Vector2(ICON_SIZE, ICON_SIZE)
-	return box
+# --- shop -------------------------------------------------------------------------------------
+
+func _open_shop() -> void:
+	_shop_win.open()
+	_shop_win.global_position = Vector2(24, 181)
+	_render_shop()
 
 
-func _style() -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = BG
-	s.border_color = BORDER
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(10)
-	s.set_content_margin_all(14)
-	return s
+func _build_shop() -> void:
+	_shop_win = UiWindow.new("Toko", SHOP_SIZE)
+	add_child(_shop_win)
+	_shop_win.closed.connect(func() -> void: _cart.clear())
+	var x := 12.0
+	for pair in [["Beli", "buy"], ["Jual", "sell"]]:
+		var tab := PanelContainer.new()
+		tab.position = Vector2(x, 31)
+		tab.size = Vector2(70, 24)
+		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var l := Label.new()
+		l.text = pair[0]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", 12)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tab.add_child(l)
+		var kind: String = pair[1]
+		tab.gui_input.connect(func(ev: InputEvent) -> void:
+			var mb := ev as InputEventMouseButton
+			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				set_shop_tab(kind))
+		_shop_win.add_child(tab)
+		_tab_heads[kind] = tab
+		x += 74.0
+	_money_label = UiKit.label(_shop_win, "", 11, "gold_dk", Vector2(150, 36))
+	_money_label.size = Vector2(168, 16)
+	_money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UiKit.nine(_shop_win, "inset", Vector2(10, 58), Vector2(310, 146))
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(14, 62)
+	scroll.size = Vector2(302, 138)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var bar := scroll.get_v_scroll_bar()
+	bar.add_theme_stylebox_override("scroll", UiKit.box("scroll_track"))
+	bar.add_theme_stylebox_override("grabber", UiKit.box("scroll_thumb"))
+	bar.add_theme_stylebox_override("grabber_highlight", UiKit.box("scroll_thumb"))
+	bar.add_theme_stylebox_override("grabber_pressed", UiKit.box("scroll_thumb"))
+	_shop_win.add_child(scroll)
+	_list_box.add_theme_constant_override("separation", 0)
+	_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_list_box)
+	UiKit.label(_shop_win, "Keranjang", 11, "muted", Vector2(14, 212))
+	var cart_scroll := ScrollContainer.new()
+	cart_scroll.position = Vector2(14, 230)
+	cart_scroll.size = Vector2(302, 52)
+	cart_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_shop_win.add_child(cart_scroll)
+	_cart_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cart_scroll.add_child(_cart_box)
+	var rule := ColorRect.new()
+	rule.color = Color(UiDB.color("line"), 0.35)
+	rule.position = Vector2(14, 286)
+	rule.size = Vector2(302, 1)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shop_win.add_child(rule)
+	UiKit.label(_shop_win, "Total", 13, "text", Vector2(14, 290))
+	_total_label = UiKit.label(_shop_win, "", 13, "gold_dk", Vector2(150, 290))
+	_total_label.size = Vector2(166, 18)
+	_total_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_clear = UiKit.button(_shop_win, "Kosongkan", "normal", clear_cart)
+	_clear.position = Vector2(12, 312)
+	_clear.size = Vector2(110, 28)
+	_checkout = UiKit.button(_shop_win, "Beli", "primary", checkout)
+	_checkout.position = Vector2(206, 312)
+	_checkout.size = Vector2(112, 28)
+
+
+func set_shop_tab(kind: String) -> void:
+	_shop_tab = kind
+	_cart.clear()
+	_render_shop()
+
+
+## Puts one more of the item in the cart (buying up to a stack of 99, selling up to what the bag holds).
+func cart_add(id: String) -> bool:
+	if not is_open():
+		return false
+	var held := 99 if _shop_tab == "buy" else _player.inventory.count(id)
+	if int(_cart.get(id, 0)) >= held or (_shop_tab == "sell" and ItemDB.get_item(id).sell <= 0):
+		return false
+	_cart[id] = int(_cart.get(id, 0)) + 1
+	_render_shop()
+	return true
+
+
+func cart_remove(id: String) -> void:
+	if _cart.has(id):
+		_cart[id] -= 1
+		if _cart[id] <= 0:
+			_cart.erase(id)
+		_render_shop()
+
+
+func clear_cart() -> void:
+	_cart.clear()
+	_render_shop()
+
+
+func cart_total() -> int:
+	var total := 0
+	for id: String in _cart:
+		total += _unit_price(id) * int(_cart[id])
+	return total
+
+
+func _unit_price(id: String) -> int:
+	if _shop_tab == "sell":
+		return ItemDB.get_item(id).sell
+	for entry: Dictionary in npc.shop:
+		if entry.item == id:
+			return int(entry.price)
+	return 0
+
+
+## Buys or sells everything in the cart, item by item, until the money or the bag says stop.
+func checkout() -> void:
+	if not is_open():
+		return
+	for id: String in _cart.keys():
+		for i in int(_cart[id]):
+			var ok: bool = _player.buy_item(id, _unit_price(id)) if _shop_tab == "buy" else _player.sell_item(id)
+			if not ok:
+				break
+	_cart.clear()
+	_render_shop()
+
+
+func _render_shop() -> void:
+	if not is_open():
+		return
+	_shop_win.set_title("Toko %s" % npc.display_name)
+	for kind: String in _tab_heads:
+		var tab: PanelContainer = _tab_heads[kind]
+		tab.add_theme_stylebox_override("panel", UiKit.box("tab_active" if kind == _shop_tab else "tab_inactive"))
+		(tab.get_child(0) as Label).add_theme_color_override("font_color", UiDB.color("text") if kind == _shop_tab else UiDB.color("muted"))
+	_money_label.text = "%s Keping" % UiKit.format_number(_player.keping)
+	for c in _list_box.get_children():
+		_list_box.remove_child(c)
+		c.queue_free()
+	if _shop_tab == "buy":
+		for entry: Dictionary in npc.shop:
+			_row(entry.item, "%s Keping" % UiKit.format_number(int(entry.price)))
+	else:
+		var any := false
+		for id: String in _player.inventory.items:
+			var sell: int = ItemDB.get_item(id).sell
+			if sell > 0:
+				any = true
+				_row(id, "x%d  +%s" % [_player.inventory.count(id), UiKit.format_number(sell)])
+		if not any:
+			var l := _label("Tidak ada barang yang bisa dijual.")
+			l.custom_minimum_size = Vector2(280, 0)
+			_list_box.add_child(l)
+	for c in _cart_box.get_children():
+		_cart_box.remove_child(c)
+		c.queue_free()
+	for id: String in _cart:
+		var line := HBoxContainer.new()
+		_cart_box.add_child(line)
+		var name_l := UiKit.label(line, "%s × %d" % [ItemDB.get_item(id).name, _cart[id]], 11, "text")
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var price_l := UiKit.label(line, UiKit.format_number(_unit_price(id) * int(_cart[id])), 11, "text")
+		price_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		price_l.custom_minimum_size = Vector2(70, 0)
+	_total_label.text = "%s Keping" % UiKit.format_number(cart_total())
+	_checkout.text = "Beli" if _shop_tab == "buy" else "Jual"
+	_checkout.disabled = _cart.is_empty() or (_shop_tab == "buy" and cart_total() > _player.keping)
+	_clear.disabled = _cart.is_empty()
+
+
+## One list row: icon, name, price on the right. Click adds one to the cart, right-click takes one out.
+func _row(id: String, price_text: String) -> void:
+	var d := ItemDB.get_item(id)
+	var row := Control.new()
+	row.custom_minimum_size = Vector2(290, ROW_H)
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	var hl := ColorRect.new()
+	hl.color = Color(UiDB.color("gold"), 0.6)
+	hl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hl.visible = _cart.has(id)
+	row.add_child(hl)
+	var pic := TextureRect.new()
+	pic.texture = d.icon
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.position = Vector2(6, 5)
+	pic.size = Vector2(24, 24)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(pic)
+	UiKit.label(row, d.name, 12, "text", Vector2(38, 8))
+	var pr := UiKit.label(row, price_text, 12, "gold_dk", Vector2(150, 8))
+	pr.size = Vector2(134, 18)
+	pr.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var hud := get_parent() as Hud
+	row.gui_input.connect(func(ev: InputEvent) -> void:
+		var mb := ev as InputEventMouseButton
+		if mb != null and mb.pressed:
+			if mb.button_index == MOUSE_BUTTON_LEFT:
+				cart_add(id)
+			elif mb.button_index == MOUSE_BUTTON_RIGHT:
+				cart_remove(id))
+	if hud != null:
+		row.mouse_entered.connect(func() -> void: hud.show_tip(InventoryWindow.item_tip(id), row))
+		row.mouse_exited.connect(func() -> void: hud.hide_tip(row))
+	_list_box.add_child(row)

@@ -2,8 +2,9 @@ class_name MovementMap
 extends Node2D
 ## Fase 0/1 test map: a 2D isometric tile grid with A* click-to-walk, monsters, auto attack,
 ## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
-## attack it, an item to pick it up. Keys: 1-9 hotbar (skills and potions), A status, E inventory,
-## S skills, F5 save. Progress autosaves (see SaveGame) and loads on start.
+## attack it, an item to pick it up. Keys: F1-F9 or 1-9 hotbar (skills and potions), F12 next hotbar set,
+## Alt+A status, Alt+E bag, Alt+Q equipment, Alt+S skills (plain A, E/I, S still work), F10 save,
+## ` (backtick) cheat panel. Progress autosaves (see SaveGame) and loads on start.
 ## Dark tiles are blocked.
 
 const TILE_SIZE := Vector2(64, 32)
@@ -72,7 +73,7 @@ const DEBUG_PANEL_PATH := "res://scripts/debug/debug_panel.gd"
 var _debug_panel: Control
 
 
-## F1: shows or hides the cheat panel. Does nothing outside a debug build or when the script is
+## ` (backtick): shows or hides the cheat panel. It used to be F1, which now is hotbar slot 1. Does nothing outside a debug build or when the script is
 ## not in the package.
 func toggle_debug_panel() -> bool:
 	if not OS.is_debug_build():
@@ -349,7 +350,34 @@ func _place_obstacles() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
+		if key.alt_pressed:
+			match key.keycode:
+				KEY_A: hud.toggle_status()
+				KEY_E: hud.toggle_inventory()
+				KEY_Q: hud.toggle_equipment()
+				KEY_S: hud.toggle_skills()
+				KEY_U: hud.toggle_quest()
+				KEY_Z: hud.show_party()
+			return
+		if key.ctrl_pressed and key.keycode == KEY_QUOTELEFT:
+			hud.toggle_minimap()
+			return
+		if hud.npc_dialog().is_open() and key.keycode >= KEY_1 and key.keycode <= KEY_9 and hud.npc_dialog().pick(key.keycode - KEY_0):
+			return
 		match key.keycode:
+			KEY_F1: hud.hotbar_use(0)
+			KEY_F2: hud.hotbar_use(1)
+			KEY_F3: hud.hotbar_use(2)
+			KEY_F4: hud.hotbar_use(3)
+			KEY_F5: hud.hotbar_use(4)
+			KEY_F6: hud.hotbar_use(5)
+			KEY_F7: hud.hotbar_use(6)
+			KEY_F8: hud.hotbar_use(7)
+			KEY_F9: hud.hotbar_use(8)
+			KEY_F12: hud.next_hotbar_set()
+			KEY_ENTER, KEY_KP_ENTER: hud.focus_chat()
+			KEY_F10: save_game(true)
+			KEY_QUOTELEFT: toggle_debug_panel()
 			KEY_1: hud.hotbar_use(0)
 			KEY_2: hud.hotbar_use(1)
 			KEY_3: hud.hotbar_use(2)
@@ -362,8 +390,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_A: hud.toggle_status()
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
-			KEY_F5: save_game(true)
-			KEY_F1: toggle_debug_panel()
 			KEY_ESCAPE:
 				skill_targeting = false
 				hud.close_npc()

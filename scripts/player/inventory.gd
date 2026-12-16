@@ -4,7 +4,7 @@ extends RefCounted
 
 signal changed
 
-const MAX_SLOTS := 20
+const MAX_SLOTS := 100
 
 var items: Dictionary[String, int] = {}
 

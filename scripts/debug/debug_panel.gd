@@ -1,5 +1,5 @@
 extends PanelContainer
-## The developer cheat panel (F1). Built in code like the HUD. Debug builds only: the map loads
+## The developer cheat panel (` backtick). Built in code like the HUD. Debug builds only: the map loads
 ## this script through OS.is_debug_build() and the folder is excluded from release exports.
 ## Every button calls a function of cheats.gd.
 
@@ -43,7 +43,7 @@ func setup(m: MovementMap) -> void:
 
 
 func _build() -> void:
-	_label("DEBUG (F1)  cuma di build debug")
+	_label("DEBUG (`)  cuma di build debug")
 	_status = _label("")
 	_section("Job dan level")
 	_job_pick = _options(SkillDB.job_ids().map(func(j: String) -> String: return j))

@@ -22,7 +22,11 @@ const ANIMS := {
 	"atk": {"frames": 6, "ms": 120.0, "loop": false, "cell": Vector2(104, 110), "feet_y": 0.917},
 	"die": {"frames": 5, "ms": 150.0, "loop": false, "cell": Vector2(104, 96), "feet_y": 0.952},
 }
-const RESPAWN_SEC := 2.0
+## Slots of the Perlengkapan window, in the order the window lists them.
+const EQUIP_SLOTS: Array[String] = [
+	"kepala_atas", "kepala_tengah", "kepala_bawah", "badan", "jubah",
+	"tangan_kanan", "tangan_kiri", "sepatu", "aksesori_1", "aksesori_2",
+]
 const STAT_NAMES: Array[String] = ["str", "agi", "vit", "int", "dex", "luk"]
 const MAX_STAT := 99
 const HP_REGEN_SEC := 6.0
@@ -113,6 +117,16 @@ var talk_target: Npc
 ## Keping, and each quest's state: quest id -> QUEST_ACCEPTED or QUEST_DONE.
 var keping := 0
 var quests: Dictionary[String, String] = {}
+## Worn items: slot (EQUIP_SLOTS) -> item id. A two-handed weapon sits in tangan_kanan and blocks tangan_kiri.
+var equipment: Dictionary[String, String] = {}
+## Armor numbers and stat bonuses of everything worn (rebuilt by _apply_equipment).
+var equip_def := 0
+var equip_mdef := 0
+var _equip_bonus: Dictionary = {}
+## Gear flags that worn items switched on (so taking the item off switches only those off).
+var _equip_gear: Array[String] = []
+## The weapon held before the first one was equipped; unequipping it brings it back.
+var _bare_weapon: Dictionary = {}
 
 var _hp_regen_t := 0.0
 var _sp_regen_t := 0.0
@@ -143,7 +157,7 @@ func _load_sheets() -> void:
 
 ## Buffs, debuffs and toggles plus what the learned passives add (PASSIVE_KEYS).
 func mod(key: String) -> float:
-	return super(key) + _passive_mods.get(key, 0.0)
+	return super(key) + _passive_mods.get(key, 0.0) + (float(equip_mdef) if key == "mdef" else 0.0)
 
 
 ## Adds up the passives of the learned skills whose weapon rule and gear rule fit right now.
@@ -167,9 +181,9 @@ func _rebuild_passive_mods() -> void:
 				_passive_mods[rule[0]] = _passive_mods.get(rule[0], 0.0) + float(v)
 
 
-## The stat as fights see it: the points spent plus buffs and debuffs ("str", "str_pct").
+## The stat as fights see it: the points spent plus buffs, debuffs and worn gear ("str", "str_pct").
 func stat(stat_name: String) -> int:
-	var v := float(stats[stat_name]) + mod(stat_name)
+	var v := float(stats[stat_name]) + mod(stat_name) + float(_equip_bonus.get(stat_name, 0))
 	return maxi(int(v * (1.0 + mod(stat_name + "_pct") / 100.0)), 1)
 
 
@@ -213,7 +227,7 @@ func recalc() -> void:
 	flee = level + s_agi
 	crit = 1.0 + s_luk * 0.3
 	perfect_dodge = 1.0 + floori(s_luk / 10.0)
-	def = floori(s_vit * 0.8)  # Soft DEF from VIT.
+	def = floori(s_vit * 0.8) + equip_def  # Soft DEF from VIT, plus worn armor.
 	# ASPD = 200 - WeaponDelay x (1 - AGI/250 - DEX/1000); delay = (200 - ASPD) x 20 ms.
 	aspd = 200.0 - weapon_delay * (1.0 - s_agi / 250.0 - s_dex / 1000.0)
 	attack_delay_ms = (200.0 - aspd) * 20.0
@@ -240,25 +254,50 @@ func skill_level(id: String) -> int:
 	return skill_levels.get(id, 0)
 
 
-## Why the skill cannot be raised by one level now, or "".
-func learn_blocker(id: String) -> String:
+## Why the skill cannot be raised by one level now, or "". `pending` is skill id -> points already
+## planned in the skill window but not applied: they count as levels and as spent points.
+func learn_blocker(id: String, pending := {}) -> String:
 	var s := SkillDB.get_skill(id)
 	if not s.job in SkillDB.job_chain(job):
 		return "%s milik job %s" % [s.name, SkillDB.job_info(s.job).name]
-	if skill_level(id) >= s.max_level:
+	if s.quest:
+		return "%s didapat lewat quest, bukan skill point" % s.name
+	if skill_level(id) + int(pending.get(id, 0)) >= s.max_level:
 		return "%s sudah maksimal" % s.name
-	if skill_points < 1:
+	var spent := 0
+	for k: String in pending:
+		spent += int(pending[k])
+	if skill_points - spent < 1:
 		return "tidak ada skill point"
+	return requirement_problem(id, pending)
+
+
+## What the skill still needs from other skills (levels from the bag of points counted), or "".
+func requirement_problem(id: String, pending := {}) -> String:
+	var s := SkillDB.get_skill(id)
 	for q: Dictionary in s.requires:
-		if skill_level(q.skill) < q.level:
+		if skill_level(q.skill) + int(pending.get(q.skill, 0)) < q.level:
 			return "butuh %s Lv %d" % [SkillDB.get_skill(q.skill).name, q.level]
 	if not s.requires_any.is_empty():
 		var ok := false
 		for q: Dictionary in s.requires_any:
-			ok = ok or skill_level(q.skill) >= q.level
+			ok = ok or skill_level(q.skill) + int(pending.get(q.skill, 0)) >= q.level
 		if not ok:
 			return "butuh salah satu: " + ", ".join(s.requires_any.map(func(q: Dictionary) -> String: return "%s Lv %d" % [SkillDB.get_skill(q.skill).name, q.level]))
 	return ""
+
+
+## Refunds every skill point spent in the current job line (quest skills stay).
+func reset_skills() -> int:
+	var back := 0
+	for id: String in skill_levels.keys():
+		var s := SkillDB.get_skill(id)
+		if not s.quest and s.job in SkillDB.job_chain(job):
+			back += skill_levels[id]
+			skill_levels.erase(id)
+	skill_points += back
+	recalc()
+	return back
 
 
 func learn_skill(id: String) -> bool:
@@ -662,6 +701,10 @@ func use_item(id: String) -> void:
 	if dead or not ItemDB.is_usable(id) or not inventory.remove(id):
 		return
 	var data := ItemDB.get_item(id)
+	if data.cure:
+		statuses.clear()
+		buffs_changed.emit()
+		map.spawn_text(position + Vector2(0, -60), "Sembuh", Color(0.7, 1, 0.8))
 	if data.has("heal_hp"):
 		var healed := int(data.heal_hp * (1.0 + mod("potion_heal_pct") / 100.0))
 		hp = mini(hp + healed, max_hp)
@@ -670,6 +713,115 @@ func use_item(id: String) -> void:
 		sp = mini(sp + data.heal_sp, max_sp)
 		map.spawn_text(position + Vector2(0, -60), "+%d SP" % data.heal_sp, Color(0.5, 0.7, 1))
 	hp_changed.emit(self)
+	stats_changed.emit()
+
+
+## Item weight carried (bag and worn) and what the player can carry: 2000 + 30 per STR.
+func weight() -> int:
+	var total := 0
+	for id in inventory.items:
+		total += ItemDB.get_item(id).weight * inventory.items[id]
+	for slot in equipment:
+		total += ItemDB.get_item(equipment[slot]).weight
+	return total
+
+
+func max_weight() -> int:
+	return 2000 + stat("str") * 30
+
+
+## The slot an item of the bag would go to (the first free accessory slot, else the first), or "".
+func equip_slot_for(id: String) -> String:
+	if not ItemDB.has_item(id) or not ItemDB.is_equipment(id):
+		return ""
+	var slot: String = ItemDB.get_item(id).slot
+	if slot == "dua_tangan":
+		return "tangan_kanan"
+	if slot == "aksesori":
+		return "aksesori_1" if not equipment.has("aksesori_1") or equipment.has("aksesori_2") else "aksesori_2"
+	return slot
+
+
+## Why the item cannot be worn now, or "".
+func equip_blocker(id: String) -> String:
+	var slot := equip_slot_for(id)
+	if slot == "":
+		return "bukan perlengkapan"
+	if inventory.count(id) < 1:
+		return "tidak ada di tas"
+	var data := ItemDB.get_item(id)
+	if data.slot == "dua_tangan" and equipment.has("tangan_kiri"):
+		return "lepas tangan kiri dulu"
+	if slot == "tangan_kiri" and equipment.has("tangan_kanan") and ItemDB.get_item(equipment.tangan_kanan).slot == "dua_tangan":
+		return "tangan kanan memegang senjata dua tangan"
+	return ""
+
+
+## Wears an item from the bag. What was in the slot goes back to the bag.
+func equip_item(id: String) -> bool:
+	var why := equip_blocker(id)
+	if why != "":
+		message.emit("%s: %s" % [ItemDB.get_item(id).name, why] if id != "" else why)
+		return false
+	var slot := equip_slot_for(id)
+	var old: String = equipment.get(slot, "")
+	inventory.remove(id)
+	if old != "" and not inventory.add(old):
+		inventory.add(id)
+		message.emit("Tas penuh, tidak bisa ganti perlengkapan")
+		return false
+	if ItemDB.get_item(id).weapon_type != "" and not equipment.has("tangan_kanan"):
+		_bare_weapon = {"type": weapon_type, "atk": weapon_atk, "delay": weapon_delay}
+	equipment[slot] = id
+	_apply_equipment()
+	message.emit("Pakai %s" % ItemDB.get_item(id).name)
+	return true
+
+
+## Takes the item of a slot off into the bag.
+func unequip_slot(slot: String) -> bool:
+	if not equipment.has(slot):
+		return false
+	var id := equipment[slot]
+	if not inventory.add(id):
+		message.emit("Tas penuh, tidak bisa melepas %s" % ItemDB.get_item(id).name)
+		return false
+	equipment.erase(slot)
+	if slot == "tangan_kanan" and not _bare_weapon.is_empty():
+		weapon_type = _bare_weapon.type
+		weapon_atk = _bare_weapon.atk
+		weapon_delay = _bare_weapon.delay
+		_bare_weapon = {}
+	_apply_equipment()
+	message.emit("Lepas %s" % ItemDB.get_item(id).name)
+	return true
+
+
+## Rebuilds weapon, armor, stat bonuses and gear flags from the worn items, then recalc().
+func _apply_equipment() -> void:
+	equip_def = 0
+	equip_mdef = 0
+	_equip_bonus = {}
+	for flag in _equip_gear:
+		gear.erase(flag)
+	_equip_gear.clear()
+	for slot in equipment:
+		var d := ItemDB.get_item(equipment[slot])
+		equip_def += d.def
+		equip_mdef += d.mdef
+		for k: String in d.bonus:
+			_equip_bonus[k] = _equip_bonus.get(k, 0) + int(d.bonus[k])
+		if d.gear != "":
+			gear[d.gear] = true
+			_equip_gear.append(d.gear)
+	if equipment.has("tangan_kanan"):
+		var w := ItemDB.get_item(equipment.tangan_kanan)
+		if w.weapon_type != "":
+			weapon_type = w.weapon_type
+			weapon_atk = w.atk
+			weapon_delay = w.delay
+	SkillBuffs.on_weapon_changed(self)
+	recalc()
 
 
 func gain_exp(amount: int, job_amount := 0) -> void:
@@ -807,6 +959,18 @@ func _regen(delta: float) -> void:
 			sp = mini(sp + maxi(int(back * (1.0 + (mod("sp_regen_pct") + mod("sp_regen_maxsp_pct")) / 100.0)), 1), max_sp)
 
 
+## Gets up at the spawn point with full HP and SP: the death screen's button.
+func revive() -> void:
+	if not dead:
+		return
+	dead = false
+	hp = max_hp
+	sp = max_sp
+	teleport_to(spawn_cell)
+	hp_changed.emit(self)
+	stats_changed.emit()
+
+
 func _die(killer: Unit) -> void:
 	super(killer)
 	_play("die")
@@ -817,14 +981,8 @@ func _die(killer: Unit) -> void:
 	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)
 	exp_points -= loss
 	stats_changed.emit()
-	message.emit("Kamu pingsan... EXP -%d (1%%), respawn di titik awal" % loss)
+	message.emit("Kamu pingsan... EXP -%d (1%%). Pilih Hidup lagi untuk kembali ke titik awal" % loss)
 	map.spawn_text(position + Vector2(0, head_y - 15.0), "Kamu pingsan...", Color(1, 0.4, 0.4), 1.2)
-	await get_tree().create_timer(RESPAWN_SEC).timeout
-	dead = false
-	hp = max_hp
-	sp = max_sp
-	teleport_to(spawn_cell)
-	hp_changed.emit(self)
 
 
 func _attack(other: Unit) -> void:

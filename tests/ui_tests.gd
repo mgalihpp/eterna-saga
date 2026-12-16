@@ -1,0 +1,171 @@
+extends RefCounted
+## The design-page UI: the skill plan (requirements, points, quest skills, Terapkan/Batal/Reset),
+## the hotbar (drop, swap, sets, cooldown, save), potions, and equipment. `r` is run_tests.gd.
+
+var r: Object
+
+
+func run(runner: Object) -> void:
+	r = runner
+	r._delete_save()
+	await r._new_map(r.GRASSLAND)
+	_test_skill_plan()
+	await _test_hotbar()
+	_test_potions()
+	await _test_equipment()
+	_test_windows()
+	r._delete_save()
+
+
+func check(ok: bool, what: String) -> void:
+	r.check(ok, what)
+
+
+func _test_skill_plan() -> void:
+	var p: Player = r.player
+	p.skill_levels.clear()
+	p.skill_points = 9
+	p.job = "fledgling"
+	var child := ""
+	var pre := ""
+	var need := 0
+	p.job = "vanguard"
+	p.skill_points = 30
+	for id in SkillDB.ids_for_job("vanguard"):
+		var s := SkillDB.get_skill(id)
+		if not s.quest and s.requires.size() == 1 and s.requires_any.is_empty() and s.requires[0].level <= 3 and SkillDB.get_skill(s.requires[0].skill).requires.is_empty() and SkillDB.get_skill(s.requires[0].skill).job == "vanguard":
+			child = id
+			pre = s.requires[0].skill
+			need = s.requires[0].level
+			break
+	check(child != "", "skill plan: found a fledgling skill with one prerequisite (%s)" % child)
+	var plan := SkillPlan.new(p)
+	check(not plan.add(child), "skill plan: a skill whose prerequisite is not met cannot be planned")
+	for i in need:
+		plan.add(pre)
+	check(plan.add(child) and plan.level(child) == 1 and p.skill_level(child) == 0, "skill plan: with the prerequisite planned the skill can be planned, nothing learned yet")
+	check(not plan.can_remove(pre) and plan.can_remove(child), "skill plan: a point a planned skill needs cannot be taken back")
+	check(plan.points_left() == 30 - need - 1, "skill plan: points left count the plan")
+	plan.cancel()
+	check(plan.total() == 0 and p.skill_points == 30 and p.skill_level(pre) == 0, "skill plan: Batal drops everything and spends nothing")
+	for i in need:
+		plan.add(pre)
+	plan.add(child)
+	check(plan.apply() == need + 1 and p.skill_level(child) == 1 and p.skill_level(pre) == need and p.skill_points == 30 - need - 1, "skill plan: Terapkan learns the plan and spends the points")
+	p.skill_points = 0
+	check(not plan.add(pre) and p.learn_blocker(pre).contains("skill point"), "skill plan: no points, no plan")
+	p.skill_points = 3
+	check(p.reset_skills() == need + 1 and p.skill_points == 3 + need + 1 and p.skill_level(child) == 0, "skill plan: Reset gives every point back")
+	var quest := ""
+	for id in SkillDB.ids_for_job("fledgling"):
+		if SkillDB.get_skill(id).quest:
+			quest = id
+	if quest == "":
+		for id in SkillDB.ids_for_job("vanguard"):
+			if SkillDB.get_skill(id).quest:
+				quest = id
+				p.job = "vanguard"
+	check(quest != "" and not p.learn_skill(quest) and p.learn_blocker(quest).contains("quest"), "skill plan: a quest skill takes no skill point")
+	p.job = "fledgling"
+	p.skill_levels.clear()
+
+
+func _test_hotbar() -> void:
+	var hud: Hud = r.map.hud
+	var p: Player = r.player
+	p.job = "vanguard"
+	p.skill_levels["vg_ironfall_strike"] = 1
+	check(hud.hotbar_drop(6, {"kind": "skill", "id": "vg_ironfall_strike"}) and hud.hotbar[6].skill == "vg_ironfall_strike", "hotbar: a learned active skill can be dropped on a slot")
+	check(not hud.hotbar_drop(7, {"kind": "skill", "id": "ar_cinder_lance"}), "hotbar: a skill not learned is refused")
+	check(not hud.hotbar_drop(7, {"kind": "item", "id": "bulbit_leaf"}) and hud.hotbar[7].is_empty(), "hotbar: an item that cannot be used is refused")
+	check(hud.hotbar_drop(7, {"kind": "item", "id": "ramuan_hp_kecil"}) and hud.hotbar[7].item == "ramuan_hp_kecil", "hotbar: a potion can be dropped on a slot")
+	check(hud.hotbar_drop(8, {"kind": "hotbar", "from": 7}) and hud.hotbar[8].item == "ramuan_hp_kecil" and hud.hotbar[7].is_empty(), "hotbar: dragging a slot onto another swaps them")
+	hud.hotbar_clear(8)
+	check(hud.hotbar[8].is_empty(), "hotbar: clearing a slot empties it")
+	p.caster.cooldowns["vg_ironfall_strike"] = 1000.0
+	var f := hud.cooldown_fraction("vg_ironfall_strike")
+	check(f > 0.0 and f <= 1.0 and hud.cooldown_fraction("fl_basic_training") == 0.0, "hotbar: a skill on cooldown shows a fraction left, others none (%.2f)" % f)
+	p.caster.cooldowns.clear()
+	hud.select_hotbar_set(1)
+	check(hud.set_index == 1 and hud.hotbar[0].is_empty(), "hotbar: set 2 starts empty")
+	hud.hotbar_drop(0, {"kind": "item", "id": "ramuan_sp_kecil"})
+	hud.next_hotbar_set()
+	hud.select_hotbar_set(0)
+	check(hud.hotbar[0].skill == "vg_ironfall_strike", "hotbar: switching back keeps set 1")
+	p.hp = 1
+	p.inventory.add("ramuan_hp_kecil", 2)
+	hud.hotbar_drop(8, {"kind": "item", "id": "ramuan_hp_kecil"})
+	var before: int = p.inventory.count("ramuan_hp_kecil")
+	hud.hotbar_use(8)
+	check(p.hp > 1 and p.inventory.count("ramuan_hp_kecil") == before - 1, "hotbar: using a potion slot drinks it")
+	r.map.save_game()
+	var saved := SaveGame.saved_hotbar()
+	check(saved.size() == 4 and saved[0][6].get("skill", "") == "vg_ironfall_strike" and saved[1][0].get("item", "") == "ramuan_sp_kecil", "hotbar: all sets survive a save")
+	await r._new_map(r.GRASSLAND)
+	check(r.map.hud.hotbar_sets[1][0].get("item", "") == "ramuan_sp_kecil", "hotbar: and load again")
+	r._delete_save()
+	await r._new_map(r.GRASSLAND)
+
+
+func _test_potions() -> void:
+	var p: Player = r.player
+	var cases := {"ramuan_hp_kecil": [50, 0], "ramuan_hp_sedang": [150, 0], "ramuan_hp_besar": [400, 0], "ramuan_sp_kecil": [0, 30], "ramuan_sp_sedang": [0, 80], "ramuan_sp_besar": [0, 200]}
+	for id: String in cases:
+		p.hp = 1
+		p.sp = 0
+		p.inventory.add(id)
+		p.use_item(id)
+		var want_hp := mini(1 + int(cases[id][0] * (1.0 + p.mod("potion_heal_pct") / 100.0)), p.max_hp)
+		var want_sp := mini(cases[id][1], p.max_sp)
+		check(p.hp == want_hp and p.sp == want_sp, "potion %s: HP %d (want %d), SP %d (want %d)" % [id, p.hp, want_hp, p.sp, want_sp])
+
+
+func _test_equipment() -> void:
+	var p: Player = r.player
+	var atk0 := p.weapon_atk
+	var def0 := p.def
+	p.inventory.add("pedang_pejuang")
+	check(p.equip_item("pedang_pejuang") and p.weapon_type == "sword_1h" and p.weapon_atk == 28 and p.inventory.count("pedang_pejuang") == 0, "equip: a sword sets the weapon and leaves the bag")
+	p.inventory.add("buckler_kayu")
+	p.equip_item("buckler_kayu")
+	check(p.has_gear("shield") and p.def == def0 + 3, "equip: a shield gives the gear flag and DEF")
+	p.inventory.add("pedang_besar")
+	check(not p.equip_item("pedang_besar") or p.equipment.get("tangan_kanan") == "pedang_besar", "equip: a two-hander is handled")
+	if p.equipment.get("tangan_kanan") != "pedang_besar":
+		p.unequip_slot("tangan_kiri")
+		check(p.equip_item("pedang_besar") and p.inventory.count("pedang_pejuang") == 1, "equip: a two-hander replaces the weapon once the left hand is free")
+		p.inventory.add("buckler_kayu")
+		check(not p.equip_item("buckler_kayu"), "equip: no shield beside a two-hander")
+	map_save_roundtrip(p)
+	p.unequip_slot("tangan_kanan")
+	check(p.weapon_atk == atk0 and p.weapon_type == "dagger", "equip: taking the weapon off brings the starter blade back")
+	p.inventory.add("cincin_rubi", 2)
+	p.equip_item("cincin_rubi")
+	p.equip_item("cincin_rubi")
+	check(p.equipment.get("aksesori_1") == "cincin_rubi" and p.equipment.get("aksesori_2") == "cincin_rubi", "equip: two accessory slots")
+	await r.process_frame
+
+
+func map_save_roundtrip(p: Player) -> void:
+	var before := p.equipment.duplicate()
+	r.map.save_game()
+	SaveGame.load_into(p)
+	check(p.equipment == before, "equip: worn gear survives a save")
+
+
+func _test_windows() -> void:
+	var hud: Hud = r.map.hud
+	hud.toggle_inventory()
+	hud.toggle_equipment()
+	hud.toggle_status()
+	hud.toggle_skills()
+	check(hud.inventory_win.visible and hud.equipment_win.visible and hud.status_win.visible and hud.skill_win.visible, "windows: Alt+E / Q / A / S open the four windows")
+	hud.inventory_win.set_tab("equip")
+	hud.inventory_win.sync()
+	hud.inventory_win.set_tab("item")
+	var w: UiWindow = hud.status_win
+	var start := w.global_position
+	w.move_to_screen_pos(start + Vector2(40, 30))
+	check(w.global_position.is_equal_approx(start + Vector2(40, 30)), "windows: a window moves where it is dragged")
+	for win: UiWindow in [hud.inventory_win, hud.equipment_win, hud.status_win, hud.skill_win]:
+		win.close()
