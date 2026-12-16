@@ -109,8 +109,16 @@ func _add_prop(kind: String, at: Vector2i) -> Sprite2D:
 			for x in size.x:
 				astar.set_point_solid(at + Vector2i(x, y))
 	s.set_meta("prop", kind)
+	var sway: float = {"tree_round": 5.0, "tree_pine": 4.0, "bush": 2.0}.get(kind, 0.0)
+	if sway > 0.0:
+		s.set_meta("sway", sway * k)
+		s.add_to_group("wind_props")
 	units.add_child(s)
 	return s
+
+
+func color_grade() -> Color:
+	return Color(1.0, 1.02, 0.97)
 
 
 func paint_ground(canvas: CanvasItem) -> void:

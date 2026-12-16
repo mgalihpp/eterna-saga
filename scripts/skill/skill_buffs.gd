@@ -220,7 +220,7 @@ static func _communion(c: SkillCaster, sd: Dictionary, lv: int) -> void:
 	p.pearls = 0
 	p.pearl_left = 0.0
 	p.sp = mini(p.sp + gain, p.max_sp)
-	p.map.spawn_text(p.position + Vector2(0, p.head_y - 14.0), "+%d SP" % gain, Color(0.5, 0.7, 1))
+	p.map.spawn_text(p.position + Vector2(0, p.head_y - 14.0), "+%d SP" % gain, Color(0.5, 0.7, 1), 1.0, "sp")
 	SkillFxPlayer.play(p.map, sd, ["buff", "release"], p, [p], p.cell)
 
 

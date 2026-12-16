@@ -85,6 +85,8 @@ var _lunge := Vector2.ZERO
 ## forward and glide back after every swing.
 var lunge_px := 10.0
 var _flash := 0.0
+## Squash and stretch of the sprite (x, y); a hit squashes it, then it springs back.
+var _squash := Vector2.ONE
 ## Status effects: stun blocks steps, attacks and skills; slow stretches every step.
 var _stun_t := 0.0
 var _slow_t := 0.0
@@ -175,7 +177,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 		return
 	var head := position + Vector2(0, head_y)
 	if is_miss:
-		map.spawn_text(head, miss_text, Color(0.8, 0.8, 1.0))
+		map.spawn_text(head, miss_text, Color(0.8, 0.8, 1.0), 1.0, "miss" if miss_text == "Miss" else "")
 		return
 	if amount > 0:
 		last_damaged_sec = Time.get_ticks_msec() / 1000.0
@@ -184,7 +186,11 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 			buffs_changed.emit()
 	hp = maxi(hp - amount, 0)
 	_flash = 0.15
-	map.spawn_text(head, str(amount) + ("!" if is_crit else ""), Color(1, 0.85, 0.2) if is_crit else Color.WHITE, 1.4 if is_crit else 1.0)
+	if GameSettings.squash:
+		_squash = Vector2(1.16, 0.84)
+	if map.feel != null:
+		map.feel.on_hit(attacker, self, is_crit, hp == 0)
+	map.spawn_text(head, str(amount) + ("!" if is_crit else ""), Color.WHITE, 1.0, "taken" if self is Player else ("crit" if is_crit else "normal"))
 	hp_changed.emit(self)
 	queue_redraw()
 	if hp == 0:
@@ -533,6 +539,7 @@ func _process(delta: float) -> void:
 	_attack_cd -= delta * 1000.0
 	_lunge = _lunge.move_toward(Vector2.ZERO, 60.0 * delta)
 	_flash = maxf(_flash - delta, 0.0)
+	_squash = _squash.move_toward(Vector2.ONE, 1.6 * delta)
 	_stun_t = maxf(_stun_t - delta, 0.0)
 	_slow_t = maxf(_slow_t - delta, 0.0)
 	_tick_buffs(delta)
@@ -546,7 +553,8 @@ func _process(delta: float) -> void:
 			step_finished.emit(cell)
 			_start_next_step(_elapsed - _duration)
 	_tick(delta)
-	queue_redraw()
+	if map == null or map.view_rect.grow(240.0).has_point(position):
+		queue_redraw()
 
 
 func _start_next_step(carry_ms: float) -> void:
@@ -574,17 +582,33 @@ func facing_vector() -> Vector2:
 	return Vector2.DOWN.rotated(facing * PI / 4.0)
 
 
+static var _blob: GradientTexture2D
+
+
+## A soft blob shadow: one radial-gradient texture, squashed to an ellipse.
 func draw_shadow(radius: float) -> void:
 	if not GameSettings.shadows:
 		return
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, radius, Color(0, 0, 0, 0.35))
-	draw_set_transform(Vector2.ZERO)
+	if _blob == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(0, 0, 0, 0.42))
+		g.set_color(1, Color(0, 0, 0, 0.0))
+		g.add_point(0.55, Color(0, 0, 0, 0.28))
+		_blob = GradientTexture2D.new()
+		_blob.gradient = g
+		_blob.fill = GradientTexture2D.FILL_RADIAL
+		_blob.fill_from = Vector2(0.5, 0.5)
+		_blob.fill_to = Vector2(1.0, 0.5)
+		_blob.width = 64
+		_blob.height = 64
+	var r := radius * 1.25
+	draw_texture_rect(_blob, Rect2(-r, -r * 0.5, r * 2.0, r), false)
 
 
-func draw_hp_bar(y: float, width := 36.0) -> void:
-	var r := Rect2(-width / 2.0, y, width, 5)
+## Overhead bars (ui_spec: under the feet, HP 60x6, SP 60x5 for party members).
+func draw_hp_bar(y: float, width := 60.0, height := 6.0) -> void:
+	var r := Rect2(-width / 2.0, y, width, height)
 	draw_rect(r, Color(0, 0, 0, 0.7))
 	var pct := float(hp) / float(max_hp)
 	var col := Color(0.3, 0.9, 0.3) if pct > 0.5 else (Color(1, 0.8, 0.2) if pct > 0.25 else Color(1, 0.3, 0.3))
-	draw_rect(Rect2(r.position + Vector2(1, 1), Vector2((width - 2) * pct, 3)), col)
+	draw_rect(Rect2(r.position + Vector2(1, 1), Vector2((width - 2) * pct, height - 2.0)), col)

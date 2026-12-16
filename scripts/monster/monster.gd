@@ -275,7 +275,7 @@ func _draw() -> void:
 	draw_string_outline(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0, 0, 0, 0.8))
 	draw_string(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, name_color)
 	if hp < max_hp and not dead:
-		draw_hp_bar(head_y - 2.0 if has_sprite() else -46.0, 56.0 if boss else 32.0)
+		draw_hp_bar(21.0)
 
 
 func _draw_sprite() -> void:
@@ -291,7 +291,9 @@ func _draw_sprite() -> void:
 	var tint := Color(glow, glow, glow)
 	if curled:
 		tint *= Color(0.85, 0.85, 0.95)
+	draw_set_transform(Vector2.ZERO, 0.0, _squash)
 	draw_texture_rect_region(a.texture, dst, src, tint)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_box() -> void:

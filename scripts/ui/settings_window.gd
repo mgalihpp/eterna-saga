@@ -4,31 +4,47 @@ extends UiWindow
 ## [<] value [>]; the choices only count after Terapkan. Kembalikan default applies the defaults at once.
 ## Applied values go to GameSettings, which saves them to user://settings.cfg.
 
-const ROW_H := 28.0
+const ROW_H := 26.0
+const PAGES := ["Tampilan", "Efek & Suara"]
 
 var hud: Hud
 ## key -> {"options": Array of values, "labels": Array of text, "index": int, "value_label": Label, "prev": Button, "next": Button}
 var rows: Dictionary = {}
 var apply_button: Button
 var default_button: Button
+var page := 0
+var page_buttons: Array[Button] = []
 var _pending: Dictionary = {}
 var _status: Label
 
 
 func _init(h: Hud) -> void:
-	super._init("Pengaturan", Vector2(372, 480))
+	super._init("Pengaturan", Vector2(396, 534))
 	hud = h
-	position = Vector2(454, 50)
-	_add_row("resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
-	_add_row("mode", "Mode layar", [0, 1, 2], GameSettings.MODES)
-	_add_row("vsync", "VSync", [true, false], ["Nyala", "Mati"])
-	_add_row("fps_cap", "Batas FPS", GameSettings.FPS_CAPS, GameSettings.FPS_CAPS.map(func(c: int) -> String: return "Tanpa batas" if c == 0 else str(c)))
-	_add_row("ui_scale", "Skala UI", GameSettings.SCALES, GameSettings.SCALES.map(func(s: float) -> String: return "%d%%" % roundi(s * 100.0)))
-	_add_row("smooth", "Filter tekstur", [true, false], ["Halus", "Tajam"])
-	_add_row("skill_fx", "Efek skill", [true, false], ["Nyala", "Mati"])
-	_add_row("shadows", "Bayangan", [true, false], ["Nyala", "Mati"])
-	_add_row("show_fps", "Hitung FPS", [false, true], ["Mati", "Nyala"])
-	var y := 8.0 + ROW_H * rows.size() + 6.0
+	position = Vector2(454, 30)
+	for i in PAGES.size():
+		var tb := _button(PAGES[i], "normal", Vector2(i * 188.0, 0), Vector2(184, 24), show_page.bind(i))
+		tb.name = "Page%d" % i
+		page_buttons.append(tb)
+	_add_row(0, "resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
+	_add_row(0, "mode", "Mode layar", [0, 1, 2], GameSettings.MODES)
+	_add_row(0, "vsync", "VSync", [true, false], ["Nyala", "Mati"])
+	_add_row(0, "fps_cap", "Batas FPS", GameSettings.FPS_CAPS, GameSettings.FPS_CAPS.map(func(c: int) -> String: return "Tanpa batas" if c == 0 else str(c)))
+	_add_row(0, "ui_scale", "Skala UI", GameSettings.SCALES, GameSettings.SCALES.map(func(s: float) -> String: return "%d%%" % roundi(s * 100.0)))
+	_add_row(0, "show_fps", "Hitung FPS", [false, true], ["Mati", "Nyala"])
+	_add_row(1, "smooth", "Filter tekstur", [true, false], ["Halus", "Tajam"])
+	_add_row(1, "skill_fx", "Efek skill", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "shadows", "Bayangan", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "bloom", "Cahaya efek skill", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "hitstop", "Jeda saat kena", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "shake", "Getar layar (crit)", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "smooth_cam", "Kamera halus", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "squash", "Sprite kenyal", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "grading", "Warna & siang-malam", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "particles", "Daun & debu", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "wind", "Pohon bergoyang", [true, false], ["Nyala", "Mati"])
+	_add_row(1, "sound", "Suara & musik", [true, false], ["Nyala", "Mati"])
+	var y := 36.0 + ROW_H * 12.0 + 6.0
 	_status = UiKit.label(content, "", 10, "muted", Vector2(0, y))
 	_status.size = Vector2(content.size.x, 14)
 	apply_button = _button("Terapkan", "primary", Vector2(0, y + 20), Vector2(160, 30), apply_pending)
@@ -38,6 +54,17 @@ func _init(h: Hud) -> void:
 	_button("Simpan game (F10)", "normal", Vector2(0, y + 96), Vector2(160, 30), func() -> void: hud.map.save_game(true))
 	_button("Lanjut main", "normal", Vector2(168, y + 96), Vector2(172, 30), close)
 	sync_from_settings()
+	show_page(0)
+
+
+## Shows one page of settings ("Tampilan" or "Efek & Suara").
+func show_page(i: int) -> void:
+	page = i
+	for key: String in rows:
+		var row: Dictionary = rows[key]
+		for c: Control in row.controls:
+			c.visible = int(row.page) == i
+	_refresh()
 
 
 func _button(text: String, kind: String, pos: Vector2, sz: Vector2, on_press: Callable) -> Button:
@@ -47,15 +74,20 @@ func _button(text: String, kind: String, pos: Vector2, sz: Vector2, on_press: Ca
 	return b
 
 
-func _add_row(key: String, text: String, options: Array, labels: Array) -> void:
-	var y := 8.0 + ROW_H * rows.size()
-	UiKit.label(content, text, 12, "text", Vector2(0, y + 4))
-	var row := {"options": options, "labels": labels, "index": 0}
-	row.prev = _button("‹", "normal", Vector2(142, y), Vector2(26, 24), step.bind(key, -1))
-	row.value_label = UiKit.label(content, "", 12, "text", Vector2(170, y + 4))
+func _add_row(pg: int, key: String, text: String, options: Array, labels: Array) -> void:
+	var idx := 0
+	for k: String in rows:
+		if int(rows[k].page) == pg:
+			idx += 1
+	var y := 36.0 + ROW_H * idx
+	var row := {"options": options, "labels": labels, "index": 0, "page": pg, "controls": []}
+	var name_l := UiKit.label(content, text, 12, "text", Vector2(0, y + 4))
+	row.prev = _button("‹", "normal", Vector2(172, y), Vector2(26, 22), step.bind(key, -1))
+	row.value_label = UiKit.label(content, "", 12, "text", Vector2(200, y + 3))
 	row.value_label.size = Vector2(132, 18)
 	row.value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.next = _button("›", "normal", Vector2(304, y), Vector2(26, 24), step.bind(key, 1))
+	row.next = _button("›", "normal", Vector2(334, y), Vector2(26, 22), step.bind(key, 1))
+	row.controls = [name_l, row.prev, row.value_label, row.next]
 	rows[key] = row
 
 
@@ -106,6 +138,7 @@ func _refresh() -> void:
 func apply_pending() -> void:
 	GameSettings.set_values(_pending)
 	GameSettings.apply(get_window())
+	_apply_feel()
 	var saved := GameSettings.save_file()
 	_status.text = "Pengaturan diterapkan dan disimpan." if saved else "Diterapkan, tapi gagal menyimpan file pengaturan."
 	sync_from_settings()
@@ -115,9 +148,15 @@ func apply_pending() -> void:
 func restore_defaults() -> void:
 	GameSettings.reset()
 	GameSettings.apply(get_window())
+	_apply_feel()
 	GameSettings.save_file()
 	sync_from_settings()
 	_status.text = "Pengaturan dikembalikan ke default."
+
+
+func _apply_feel() -> void:
+	if hud.map.feel != null:
+		hud.map.feel.apply_settings()
 
 
 ## Every window goes back to where it first opened.

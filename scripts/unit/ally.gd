@@ -54,5 +54,5 @@ func _draw() -> void:
 	draw_string(font, Vector2(-w / 2.0, 16), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, COLOR)
 	if has_buff("tp_vigil_tether_mark"):
 		draw_arc(Vector2(0, -26), 20.0, 0.0, TAU, 20, Color(1, 0.81, 0.29), 2.0)
-	draw_hp_bar(-62.0, 32.0)
+	draw_hp_bar(21.0)
 	queue_redraw()

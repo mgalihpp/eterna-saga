@@ -108,6 +108,7 @@ static func _parse_quest(npc_id: String, q: Dictionary) -> Dictionary:
 	var reward_items := _counts(npc_id, reward.get("items", {}))
 	return {
 		"id": str(q.get("id", "")),
+		"npc": npc_id,
 		"title": str(q.get("title", "")),
 		"need": need,
 		"from": from,

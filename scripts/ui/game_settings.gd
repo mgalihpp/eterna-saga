@@ -9,6 +9,8 @@ const MODES := ["Windowed", "Borderless", "Fullscreen"]
 const FPS_CAPS: Array[int] = [30, 60, 120, 144, 240, 0]
 const SCALES: Array[float] = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5]
 
+const FEEL_KEYS := ["hitstop", "shake", "smooth_cam", "squash", "grading", "particles", "wind", "bloom", "sound"]
+
 static var path := "user://settings.cfg"
 static var resolution := Vector2i(1920, 1080)
 static var mode := 0
@@ -21,6 +23,16 @@ static var smooth := true
 static var skill_fx := true
 static var shadows := true
 static var show_fps := false
+## Game feel (see GameFeel): each can be switched off.
+static var hitstop := true
+static var shake := true
+static var smooth_cam := true
+static var squash := true
+static var grading := true
+static var particles := true
+static var wind := true
+static var bloom := true
+static var sound := true
 ## Window key -> where the player last dragged it (canvas coordinates).
 static var panel_positions: Dictionary = {}
 ## Tour ids the player has seen or skipped.
@@ -28,11 +40,11 @@ static var tours_seen: Array = []
 
 
 static func defaults() -> Dictionary:
-	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false}
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "sound": true}
 
 
 static func values() -> Dictionary:
-	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps}
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "sound": sound}
 
 
 ## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
@@ -55,6 +67,15 @@ static func set_values(d: Dictionary) -> void:
 	skill_fx = bool(d.get("skill_fx", true))
 	shadows = bool(d.get("shadows", true))
 	show_fps = bool(d.get("show_fps", false))
+	hitstop = bool(d.get("hitstop", true))
+	shake = bool(d.get("shake", true))
+	smooth_cam = bool(d.get("smooth_cam", true))
+	squash = bool(d.get("squash", true))
+	grading = bool(d.get("grading", true))
+	particles = bool(d.get("particles", true))
+	wind = bool(d.get("wind", true))
+	bloom = bool(d.get("bloom", true))
+	sound = bool(d.get("sound", true))
 
 
 ## Back to the default choices (panel positions and seen tours are kept; see reset_panels / reset_tours).
@@ -82,6 +103,8 @@ static func save_file() -> bool:
 	cf.set_value("graphics", "skill_fx", skill_fx)
 	cf.set_value("graphics", "shadows", shadows)
 	cf.set_value("display", "show_fps", show_fps)
+	for k: String in FEEL_KEYS:
+		cf.set_value("feel", k, values()[k])
 	for k: String in panel_positions:
 		var v: Vector2 = panel_positions[k]
 		cf.set_value("panels", k, [v.x, v.y])
@@ -105,6 +128,15 @@ static func load_file() -> bool:
 		"skill_fx": cf.get_value("graphics", "skill_fx", true),
 		"shadows": cf.get_value("graphics", "shadows", true),
 		"show_fps": cf.get_value("display", "show_fps", false),
+		"hitstop": cf.get_value("feel", "hitstop", true),
+		"shake": cf.get_value("feel", "shake", true),
+		"smooth_cam": cf.get_value("feel", "smooth_cam", true),
+		"squash": cf.get_value("feel", "squash", true),
+		"grading": cf.get_value("feel", "grading", true),
+		"particles": cf.get_value("feel", "particles", true),
+		"wind": cf.get_value("feel", "wind", true),
+		"bloom": cf.get_value("feel", "bloom", true),
+		"sound": cf.get_value("feel", "sound", true),
 	})
 	panel_positions = {}
 	if cf.has_section("panels"):

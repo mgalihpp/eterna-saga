@@ -31,6 +31,7 @@ var skill_win: SkillWindow
 var party_win: UiWindow
 var options_win: UiWindow
 var tour: Tour
+var quest_win: QuestWindow
 var _fps_label: Label
 var _fps_timer := 0.0
 var _party_box: VBoxContainer
@@ -58,7 +59,6 @@ var _buff_row: Control
 var _buff_key := ""
 var _quest_win: Control
 var _quest_label: Label
-var _quest_hidden := false
 var _chat_panel: Control
 var _chat_log: RichTextLabel
 var _chat_input: LineEdit
@@ -169,7 +169,7 @@ func toggle_skills() -> void:
 
 
 func toggle_quest() -> void:
-	_quest_hidden = not _quest_hidden
+	quest_win.toggle()
 
 
 func toggle_minimap() -> void:
@@ -249,7 +249,7 @@ func escape() -> void:
 		close_npc()
 		return
 	var top: UiWindow = null
-	for w: UiWindow in [options_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]:
+	for w: UiWindow in [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]:
 		if w.visible and (top == null or w.get_index() > top.get_index()):
 			top = w
 	if top != null:
@@ -478,6 +478,7 @@ func _process(_delta: float) -> void:
 	_refresh_party()
 	_refresh_hotbar_state()
 	_update_quest_tracker()
+	quest_win.sync()
 	_update_buffs()
 	_update_stall()
 	_hint_label.visible = map.skill_targeting
@@ -705,7 +706,7 @@ func _stall_put(id: String, price: SpinBox) -> void:
 ## Open quests in the tracker: title, the item and its count, where it drops, what next.
 func _update_quest_tracker() -> void:
 	var open := player.active_quests()
-	_quest_win.visible = not open.is_empty() and not _quest_hidden
+	_quest_win.visible = not open.is_empty()
 	if open.is_empty():
 		return
 	var lines: Array[String] = []
@@ -997,6 +998,8 @@ func _build() -> void:
 	_party_hint = UiKit.label(party_win.content, "Belum ada rekan.", 10, "muted", Vector2(0, 100))
 	options_win = SettingsWindow.new(self)
 	_root.add_child(options_win)
+	quest_win = QuestWindow.new(self)
+	_root.add_child(quest_win)
 
 	_choice_win = UiWindow.new("Pilih", Vector2(280, 120))
 	_choice_win.position = Vector2(500, 200)

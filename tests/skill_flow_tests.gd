@@ -19,6 +19,7 @@ func run(runner: Object) -> void:
 	await _real_clicks()
 	await _panels_and_locks()
 	await _tours()
+	await _audit_and_feel()
 	r._delete_save()
 
 
@@ -572,4 +573,99 @@ func _tours() -> void:
 	check(Tour.TOURS.keys().size() >= 8, "tours: every moment has a tour")
 	t.skip()
 	Tour.enabled = false
+	_fresh()
+
+
+## Damage numbers and overhead bars from ui_spec.json, the Quest window, and the game-feel parts.
+func _audit_and_feel() -> void:
+	_fresh()
+	await r._new_map(r.GRASSLAND)
+	var hud: Hud = r.map.hud
+	var p: Player = r.player
+	var map: MovementMap = r.map
+	var spec: Dictionary = UiDB.spec().damage_numbers
+	for kind in ["normal", "crit", "heal", "miss", "sp", "taken", "exp"]:
+		var ft := map.spawn_text(Vector2.ZERO, "12", Color.WHITE, 1.0, kind)
+		await r.process_frame
+		check(ft.style().size == spec[kind].size and ft.color.is_equal_approx(Color.html(str(spec[kind].color))), "damage numbers: %s uses the size and colour of ui_spec.json" % kind)
+		if kind == "miss":
+			check(ft.text == "Miss", "damage numbers: a miss reads Miss")
+		ft.queue_free()
+	var crit := map.spawn_text(Vector2.ZERO, "99!", Color.WHITE, 1.0, "crit")
+	await r.process_frame
+	check(crit.pop_scale() > 1.2, "damage numbers: a crit pops to about 1.3x")
+	crit._age = 0.5
+	check(is_equal_approx(crit.pop_scale(), 1.0), "damage numbers: and settles")
+	check(FloatingText.RISE == 40.0 and FloatingText.LIFE == 0.8 and FloatingText.FADE == 0.3, "damage numbers: rise 40 px over 0.8 s, fade over the last 0.3 s")
+	crit.queue_free()
+	# A real hit makes the right popup.
+	p.hp = p.max_hp
+	p.take_hit(null, 5, false, false)
+	var found_taken := false
+	for c in map.get_children():
+		if c is FloatingText and (c as FloatingText).kind == "taken":
+			found_taken = true
+	check(found_taken, "damage numbers: damage the player takes shows the taken style")
+	# Quest window.
+	var q := NpcDB.find_quest("bulbit_leaves")
+	check(p.accept_quest(q), "quest: Liora's quest is accepted")
+	hud.quest_win.open()
+	hud.quest_win.sync()
+	var txt := hud.quest_win.render()
+	check(txt.contains("Daun untuk Ramuan") and txt.contains("Liora") and txt.contains("0/5") and txt.contains("Hadiah") and txt.contains("120 Keping") and txt.contains("60 EXP"), "quest: the window shows title, giver, progress and reward")
+	check(txt.contains("Bulbit"), "quest: and where the leaves come from")
+	p.inventory.add("bulbit_leaf", 5)
+	check(hud.quest_win.render().contains("Lengkap!") and hud.quest_win.render().contains("5/5"), "quest: ready to hand in is announced")
+	p.turn_in_quest(q)
+	check(hud.quest_win.render().contains("selesai"), "quest: a finished quest moves to Selesai")
+	hud.toggle_quest()
+	check(not hud.quest_win.visible, "quest: Alt+U toggles the window")
+	# Game feel.
+	check(is_instance_valid(map.feel) and map.feel.modulate_node.is_inside_tree(), "feel: the game-feel layer is on the map")
+	check(GameFeel.tint_at(0.25).v > 0.9 and GameFeel.tint_at(0.75).b > GameFeel.tint_at(0.75).r, "feel: noon is bright and night is blue")
+	check(map.feel.leaves != null and map.feel.dust != null, "feel: leaves and dust exist")
+	GameSettings.particles = false
+	GameSettings.grading = false
+	GameSettings.wind = false
+	GameSettings.smooth_cam = false
+	map.feel.apply_settings()
+	check(not map.feel.leaves.visible and not map.feel.dust.visible and not map.feel.modulate_node.visible, "feel: leaves, dust and grading switch off")
+	var cam: Camera2D = p.get_node("Camera2D")
+	check(not cam.position_smoothing_enabled, "feel: the smooth camera switches off")
+	for n in map.get_tree().get_nodes_in_group("wind_props"):
+		check((n as CanvasItem).material == null, "feel: wind off leaves props still")
+		break
+	GameSettings.particles = true
+	GameSettings.grading = true
+	GameSettings.wind = true
+	GameSettings.smooth_cam = true
+	map.feel.apply_settings()
+	check(cam.position_smoothing_enabled and map.feel.leaves.visible, "feel: and on again")
+	var swaying := map.get_tree().get_nodes_in_group("wind_props")
+	check(not swaying.is_empty() and (swaying[0] as CanvasItem).material is ShaderMaterial, "feel: trees and bushes sway with a shared shader")
+	# Shake on a crit, squash on a hit.
+	map.feel.on_hit(p, p, true, false)
+	check(map.feel._shake > 0.0, "feel: a crit shakes the screen")
+	p.take_hit(null, 1, false, false)
+	check(p._squash.y < 1.0, "feel: a hit squashes the sprite")
+	GameSettings.shake = false
+	map.feel._shake = 0.0
+	map.feel.on_hit(p, p, true, false)
+	check(map.feel._shake == 0.0, "feel: shake off means no shake")
+	GameSettings.shake = true
+	# Footsteps and music are built in code.
+	check(Synth.footstep("grass").data.size() > 100 and Synth.footstep("dirt").data.size() > 100, "feel: footsteps exist for grass and dirt")
+	check(Synth.footstep("grass").data != Synth.footstep("dirt").data, "feel: and they differ by surface")
+	check(Synth.music(false, 1.0).loop_mode == AudioStreamWAV.LOOP_FORWARD and Synth.wind(1.0).loop_mode == AudioStreamWAV.LOOP_FORWARD, "feel: wind and music loop")
+	# Culling: a far unit skips its redraw.
+	map._process(0.0)
+	check(map.view_rect.size.x > 0 and map.view_rect.size.x < 1e5, "feel: the on-screen rectangle is tracked for culling")
+	# Settings page.
+	var st := hud.options_win as SettingsWindow
+	check(st.rows.has("hitstop") and st.rows.has("sound") and st.rows.has("bloom") and st.rows.has("wind"), "feel: every effect has a switch in Pengaturan")
+	st.show_page(1)
+	check(st.rows.sound.controls[0].visible and not st.rows.resolution.controls[0].visible, "feel: the second page shows the effects")
+	st.show_page(0)
+	var d := GameSettings.defaults()
+	check(d.hitstop and d.sound and d.grading, "feel: effects are on by default")
 	_fresh()

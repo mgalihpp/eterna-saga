@@ -723,10 +723,10 @@ func use_item(id: String) -> void:
 	if data.has("heal_hp"):
 		var healed := int(data.heal_hp * (1.0 + mod("potion_heal_pct") / 100.0))
 		hp = mini(hp + healed, max_hp)
-		map.spawn_text(position + Vector2(0, -60), "+%d" % healed, Color(0.4, 1, 0.4))
+		map.spawn_text(position + Vector2(0, -60), "+%d" % healed, Color(0.4, 1, 0.4), 1.0, "heal")
 	if data.has("heal_sp"):
 		sp = mini(sp + data.heal_sp, max_sp)
-		map.spawn_text(position + Vector2(0, -60), "+%d SP" % data.heal_sp, Color(0.5, 0.7, 1))
+		map.spawn_text(position + Vector2(0, -60), "+%d SP" % data.heal_sp, Color(0.5, 0.7, 1), 1.0, "sp")
 	hp_changed.emit(self)
 	stats_changed.emit()
 
@@ -841,7 +841,7 @@ func _apply_equipment() -> void:
 
 func gain_exp(amount: int, job_amount := 0) -> void:
 	exp_points += amount
-	map.spawn_text(position + Vector2(0, -70), "+%d EXP  +%d Job" % [amount, job_amount], Color(0.6, 0.9, 1.0), 0.9)
+	map.spawn_text(position + Vector2(0, -70), "+%d EXP  +%d Job" % [amount, job_amount], Color(0.6, 0.9, 1.0), 0.9, "exp")
 	_gain_job_exp(job_amount)
 	while exp_points >= exp_to_next():
 		exp_points -= exp_to_next()
@@ -1051,7 +1051,9 @@ func _draw() -> void:
 	var tint := Color(glow, glow, glow)
 	if is_slowed():
 		tint *= Color(0.75, 1.0, 0.7)  # Spore green while slowed.
+	draw_set_transform(Vector2.ZERO, 0.0, _squash)
 	draw_texture_rect_region(_sheets[_anim], dst, src, tint)
+	draw_set_transform(Vector2.ZERO)
 	if is_stunned():
 		# Three little stars circling over the head.
 		var t := Time.get_ticks_msec() / 1000.0 * 4.0
@@ -1062,3 +1064,17 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
 		draw_arc(Vector2.ZERO, 24.0, 0, TAU, 32, Color(1, 0.6, 0.2), 2.0)
 		draw_set_transform(Vector2.ZERO)
+	# Overhead (ui_spec): HP 60x6 and SP 60x5 under the feet, the cast bar 76x9 above the head.
+	var font := ThemeDB.fallback_font
+	draw_hp_bar(21.0)
+	var sp_r := Rect2(-30.0, 28.0, 60.0, 5.0)
+	draw_rect(sp_r, Color(0, 0, 0, 0.7))
+	draw_rect(Rect2(sp_r.position + Vector2(1, 1), Vector2(58.0 * float(sp) / float(maxi(max_sp, 1)), 3.0)), UiDB.color("sp"))
+	if caster.is_casting():
+		var cb := Rect2(-38.0, head_y - 4.0 - 9.0, 76.0, 9.0)
+		draw_rect(cb, Color(0, 0, 0, 0.7))
+		draw_rect(Rect2(cb.position + Vector2(1, 1), Vector2(74.0 * caster.cast_progress(), 7.0)), UiDB.color("cast"))
+		var nm := str(caster.casting.skill.name)
+		var nw := font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		draw_string_outline(font, Vector2(-nw / 2.0, cb.position.y - 3.0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color.html("#1e1216"))
+		draw_string(font, Vector2(-nw / 2.0, cb.position.y - 3.0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)

@@ -34,6 +34,9 @@ var astar := AStarGrid2D.new()
 var decals := Node2D.new()
 ## Ground tiles, drawn once (see GroundLayer).
 var ground_layer := GroundLayer.new()
+var feel: GameFeel
+## World rectangle on screen this frame (units off it skip their per-frame redraw).
+var view_rect := Rect2(-1e6, -1e6, 2e6, 2e6)
 var hover_cell := NO_CELL
 var target_cell := NO_CELL
 var _dragging_ground := false
@@ -64,6 +67,9 @@ func _ready() -> void:
 	player.npc_reached.connect(_on_npc_reached)
 	hud.setup(self)
 	GameSettings.startup(get_window())
+	feel = GameFeel.new()
+	add_child(feel)
+	feel.setup(self)
 	if not loaded:
 		hud.tour.trigger("move")
 	var autosave := Timer.new()
@@ -234,8 +240,18 @@ func add_skill_fx(fx_id: String, at: Vector2, facing := 0, life := 0.0, to := Ve
 	var fx := SkillFx.new()
 	fx.setup(fx_id, at, facing, life, to)
 	fx.visible = GameSettings.skill_fx
+	_glow(fx)
 	units.add_child(fx)
 	return fx
+
+
+## Light bloom on a skill effect: additive blending and a slight overbright.
+func _glow(fx: CanvasItem) -> void:
+	if GameSettings.bloom:
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		fx.material = m
+		fx.modulate = Color(1.1, 1.1, 1.1)
 
 
 ## A looping effect stretched between two units (Vigil Tether rope, Lockstep chain).
@@ -243,6 +259,7 @@ func add_skill_beam(fx_id: String, a: Unit, b: Unit, life := 0.0, reach_tiles :=
 	var fx := SkillFx.new()
 	fx.setup_beam(fx_id, a, b, life, reach_tiles, base)
 	fx.visible = GameSettings.skill_fx
+	_glow(fx)
 	units.add_child(fx)
 	return fx
 
@@ -256,13 +273,15 @@ func add_skill_decal(decal: Dictionary, at: Vector2, screen_dir: Vector2, sec: f
 	return d
 
 
-func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1.0) -> void:
+func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1.0, kind := "") -> FloatingText:
 	var t := FloatingText.new()
 	t.text = text
 	t.color = color
 	t.size_scale = size_scale
+	t.kind = kind
 	t.position = at
 	add_child(t)
+	return t
 
 
 ## Drops an item on the given tile, or a free tile next to it if that one already has loot.
@@ -467,8 +486,14 @@ func _on_player_step_finished(c: Vector2i) -> void:
 		target_cell = NO_CELL
 
 
+## Colour grade of this map, multiplied over the day-night tint (maps override).
+func color_grade() -> Color:
+	return Color.WHITE
+
+
 func _process(_delta: float) -> void:
 	hover_cell = world_to_cell(get_global_mouse_position())
+	view_rect = get_canvas_transform().affine_inverse() * get_viewport_rect()
 	queue_redraw()
 
 
