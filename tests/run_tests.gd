@@ -56,6 +56,7 @@ func _run() -> void:
 	await _test_liora_placement()
 	await _test_liora_talk()
 	_test_liora_quest()
+	await _test_liora_quest_clarity()
 	await _test_liora_shop()
 	await _test_keping_quest_save()
 	_delete_save()
@@ -916,6 +917,7 @@ func _test_skill_damage() -> void:
 	for u in [a, b, far]:
 		u.hp = 500
 		u.aggressive = false
+		u._think = 9999.0  # Stand still: a wanderer could step out of the blast.
 	player.teleport_to(Vector2i(8, 10))
 	var sp0 := player.sp
 	check(player.caster.begin("ar_ember_comet", a), "damage: Ember Comet starts")
@@ -1240,6 +1242,61 @@ func _test_liora_quest() -> void:
 	var k1 := player.keping
 	check(not player.turn_in_quest(q) and full.count("bulbit_leaf") == 6 and player.keping == k1 and player.quest_state(QUEST) == Player.QUEST_ACCEPTED, "quest: full bag keeps the leaves and the quest open")
 	player.inventory = real
+	player.quests.erase(QUEST)
+
+
+func _all_text(node: Node) -> String:
+	var out := ""
+	for c in node.get_children():
+		if c is Label:
+			out += (c as Label).text + "\n"
+		elif c is Button:
+			out += (c as Button).text + "\n"
+		out += _all_text(c)
+	return out
+
+
+## The quest says what to bring, how many, where it drops, and shows progress in the dialog, the tracker and the log.
+func _test_liora_quest_clarity() -> void:
+	player.quests.erase(QUEST)
+	if player.inventory.count("bulbit_leaf") > 0:
+		player.inventory.remove("bulbit_leaf", player.inventory.count("bulbit_leaf"))
+	var npc := _liora()
+	var q: Dictionary = npc.quest
+	check(q.from == (["bulbit"] as Array[String]) and MonsterDB.get_monster("bulbit").drops[0][0] == "bulbit_leaf", "quest clarity: the leaf comes from Bulbit and Bulbit really drops it")
+	check(NpcDB.source_text(q) == "Dari Bulbit (jatuh 50%)", "quest clarity: source text names the monster and the chance (%s)" % NpcDB.source_text(q))
+	check(npc.lines.hint.contains("Bulbit") and npc.lines.hint.contains("5") and not npc.lines.offer.contains("Serahkan"), "quest clarity: the hint line names Bulbit and the amount")
+	check(not npc.lines.offer.contains("Bawakan") and not npc.lines.greet.contains("Selamat datang di padang rumput"), "quest clarity: the stiff wording is gone")
+	check(FileAccess.get_file_as_string(GRASSLAND).contains('["bulbit", '), "quest clarity: the grassland scene spawns Bulbits")
+	var d := map.hud.npc_dialog()
+	player.teleport_to(npc.cell + Vector2i(1, 0))
+	map.hud.open_npc(npc)
+	var text := _all_text(d)
+	check(text.contains("Kumpulkan Daun Bulbit 0/5") and text.contains("Dari Bulbit (jatuh 50%)") and text.contains(npc.lines.hint), "quest clarity: the offer shows item, amount, source and hint")
+	check(not map.hud._quest_win.visible, "quest clarity: no tracker before accepting")
+	_find_button(d, "Terima quest: Daun untuk Ramuan").pressed.emit()
+	player.inventory.add("bulbit_leaf", 2)
+	await process_frame
+	await process_frame
+	text = _all_text(d)
+	check(text.contains("Daun Bulbit 2/5") and text.contains("Dari Bulbit"), "quest clarity: the dialog shows progress 2/5 and the source")
+	check(map.hud._quest_win.visible and map.hud._quest_label.text.contains("Daun Bulbit 2/5") and map.hud._quest_label.text.contains("Dari Bulbit"), "quest clarity: the HUD tracker shows 2/5 and the source")
+	var log := []
+	var grab := func(t: String) -> void: log.append(t)
+	player.message.connect(grab)
+	var leaf := map.drop_item("bulbit_leaf", player.cell + Vector2i(0, 1))
+	player._take(leaf)
+	player.message.disconnect(grab)
+	check(log.any(func(t: String) -> bool: return t.contains("Daun Bulbit 3/5")), "quest clarity: picking up a leaf logs the new count (%s)" % [log])
+	player.inventory.add("bulbit_leaf", 2)
+	await process_frame
+	await process_frame
+	check(map.hud._quest_label.text.contains("Lengkap") and _all_text(d).contains("Serahkan Daun untuk Ramuan"), "quest clarity: a full count says to hand in")
+	_find_button(d, "Serahkan Daun untuk Ramuan").pressed.emit()
+	await process_frame
+	await process_frame
+	check(not map.hud._quest_win.visible and _all_text(d).contains(npc.lines.done), "quest clarity: the tracker clears once handed in")
+	map.hud.close_npc()
 	player.quests.erase(QUEST)
 
 

@@ -22,6 +22,10 @@ static func get_monster(id: String) -> Dictionary:
 	return _all()[id]
 
 
+static func has_monster(id: String) -> bool:
+	return _all().has(id)
+
+
 static func _all() -> Dictionary:
 	if _monsters.is_empty():
 		var raw := DataFile.read(PATH)

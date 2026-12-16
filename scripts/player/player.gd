@@ -377,6 +377,23 @@ func quest_ready(q: Dictionary) -> bool:
 	return true
 
 
+## "Daun Bulbit 2/5" for each needed item, counts capped at the amount asked.
+func quest_progress_lines(q: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for id in q.need:
+		out.append("%s %d/%d" % [ItemDB.get_item(id).name, mini(inventory.count(id), q.need[id]), q.need[id]])
+	return out
+
+
+## Quests taken and not handed in yet.
+func active_quests() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for qid: String in quests:
+		if quests[qid] == QUEST_ACCEPTED and NpcDB.has_quest(qid):
+			out.append(NpcDB.find_quest(qid))
+	return out
+
+
 func accept_quest(q: Dictionary) -> bool:
 	if dead or quest_state(q.id) != "":
 		return false
@@ -550,6 +567,9 @@ func _take(item: GroundItem) -> void:
 	var data := ItemDB.get_item(item.item_id)
 	if inventory.add(item.item_id, item.amount):
 		message.emit("Dapat %s x%d" % [data.name, item.amount])
+		for q in active_quests():
+			if q.need.has(item.item_id):
+				message.emit("Quest %s: %s%s" % [q.title, ", ".join(quest_progress_lines(q)), "  (sudah lengkap, balik ke NPC)" if quest_ready(q) else ""])
 		item.queue_free()
 	else:
 		message.emit("Inventory penuh")

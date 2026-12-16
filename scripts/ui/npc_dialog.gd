@@ -89,6 +89,8 @@ func _render_main() -> void:
 		var state := _player.quest_state(q.id)
 		if state == "":
 			_text(npc.lines.offer)
+			_text(npc.lines.hint)
+			_objective(q)
 			_button("Terima quest: %s" % q.title, _accept)
 		elif state == Player.QUEST_ACCEPTED:
 			if _player.quest_ready(q):
@@ -96,13 +98,21 @@ func _render_main() -> void:
 				_button("Serahkan %s" % q.title, _turn_in)
 			else:
 				_text(npc.lines.progress)
-			for id in q.need:
-				_text("%s: %d/%d" % [ItemDB.get_item(id).name, _player.inventory.count(id), q.need[id]])
+				_text(npc.lines.hint)
+			_objective(q)
 		else:
 			_text(npc.lines.done)
 	if not npc.shop.is_empty():
 		_button("Toko", _open_shop)
 	_button("Tutup", close)
+
+
+## What to do, how many, where to get it and the current count.
+func _objective(q: Dictionary) -> void:
+	_section("Tujuan: %s" % q.title)
+	for line in _player.quest_progress_lines(q):
+		_text("- Kumpulkan " + line)
+	_text("- " + NpcDB.source_text(q))
 
 
 func _render_shop() -> void:

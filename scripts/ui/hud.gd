@@ -49,6 +49,9 @@ var hotbar: Array[Dictionary] = []
 var _cast_bar: ProgressBar
 var _hotbar_labels: Array[Label] = []
 var _log_label: Label
+var _info_win: PanelContainer
+var _quest_win: PanelContainer
+var _quest_label: Label
 var _hint_label: Label
 var _log: Array[String] = []
 
@@ -127,12 +130,33 @@ func _process(_delta: float) -> void:
 		player.hp, player.max_hp, player.sp, player.max_sp]
 	for i in SLOTS:
 		_hotbar_labels[i].text = _slot_text(i)
+	_update_quest_tracker()
 	_hint_label.visible = map.skill_targeting
 	if map.skill_targeting:
 		var pending := map.pending_skill()
 		_hint_label.text = "%s: klik %s (klik kanan / Esc batal)" % [pending.name, "tanah" if pending.target == "ground" else "monster target"]
 	_cast_bar.visible = player.caster.is_casting()
 	_cast_bar.value = player.caster.cast_progress()
+
+
+## Open quests under the basic info: title, the item and its count, where it drops, what next.
+func _update_quest_tracker() -> void:
+	var open := player.active_quests()
+	_quest_win.visible = not open.is_empty()
+	if open.is_empty():
+		return
+	_quest_win.position.y = _info_win.position.y + _info_win.size.y + 8.0
+	var lines: Array[String] = []
+	for q in open:
+		lines.append(q.title)
+		for line in player.quest_progress_lines(q):
+			lines.append("  Kumpulkan " + line)
+		if player.quest_ready(q):
+			lines.append("  Lengkap! Serahkan ke NPC pemberi quest.")
+		else:
+			lines.append("  " + NpcDB.source_text(q))
+	_quest_label.text = "\n".join(lines)
+	_quest_win.reset_size()
 
 
 func hotbar_use(index: int) -> void:
@@ -237,6 +261,7 @@ func _build() -> void:
 	var info := _window(root, "")
 	info.position = Vector2(10, 10)
 	info.custom_minimum_size = Vector2(270, 0)
+	_info_win = info
 	var box := info.get_child(0) as VBoxContainer
 	_title = _label(box, "", 15)
 	_hp = _bar(box, Color(0.3, 0.85, 0.35))
@@ -265,6 +290,15 @@ func _build() -> void:
 	_job_box = GridContainer.new()
 	_job_box.columns = 2
 	kbox.add_child(_job_box)
+
+	# Quest tracker, under the basic info: only while a quest is open.
+	_quest_win = _window(root, "Quest")
+	_quest_win.position = Vector2(10, 170)
+	_quest_win.custom_minimum_size = Vector2(270, 0)
+	_quest_win.visible = false
+	_quest_label = _label(_quest_win.get_child(0) as VBoxContainer, "", 12)
+	_quest_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_quest_label.custom_minimum_size = Vector2(250, 0)
 
 	# Status window, top right.
 	_status_win = _window(root, "Status")

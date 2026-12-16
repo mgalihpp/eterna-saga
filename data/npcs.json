@@ -6,15 +6,17 @@
 		"sprite": "liora",
 		"cell": [4, 13],
 		"lines": {
-			"greet": "Selamat datang di padang rumput. Hati-hati di luar sana, ya.",
-			"offer": "Aku butuh Daun Bulbit untuk ramuanku. Bawakan 5 helai, nanti aku beri Keping dan sedikit pengalaman.",
-			"progress": "Belum cukup. Terus cari Daun Bulbit, ya.",
-			"ready": "Daun Bulbit-nya sudah lengkap! Serahkan sekarang.",
-			"done": "Terima kasih, padang ini jadi lebih aman. Mau belanja ramuan?"
+			"greet": "Eh, ada pendatang baru! Aku Liora, yang jagain padang rumput ini. Santai aja, tapi jangan jalan jauh-jauh kalau HP lagi tipis ya.",
+			"offer": "Kebetulan banget kamu lewat. Aku lagi bikin ramuan, tapi daunnya habis. Bisa tolong cariin 5 Daun Bulbit? Nanti kukasih Keping, EXP, sama 2 Tonik Merah.",
+			"hint": "Daun Bulbit itu jatuhan dari Bulbit, monster hijau kecil yang keliaran di padang ini. Kalahin aja, kira-kira separuhnya bakal ninggalin daun di tanah. Tinggal klik buat dipungut, kumpulin 5, terus balik ke aku.",
+			"progress": "Masih kurang nih. Kalahin Bulbit lagi, terus jangan lupa pungut daun yang jatuh ya.",
+			"ready": "Wah, daunnya udah lengkap! Sini, kasih ke aku.",
+			"done": "Makasih banget, ramuanku jadi deh! Mau mampir ke toko dulu?"
 		},
 		"quest": {
 			"id": "bulbit_leaves",
 			"title": "Daun untuk Ramuan",
+			"from": ["bulbit"],
 			"need": {
 				"bulbit_leaf": 5
 			},
