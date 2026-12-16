@@ -356,19 +356,18 @@ func set_gear(name: String, on: bool) -> void:
 		recalc()
 
 
-## Tiles a basic attack reaches. Bows, whips and instruments shoot from afar; staves and books do
-## for the Arcanist line (mages cast from range); every other job swings at melee range (1 tile).
+## Tiles a basic attack reaches. Archers, bards and mages shoot or cast from afar whatever they hold
+## (a fresh Archer still carries the starting dagger); any other job shoots only with a bow, whip or
+## instrument in hand. Everything else swings at melee range (1 tile).
 const RANGED_WEAPON_TILES := {"bow": 7, "whip": 4, "instrument": 4}
-const CASTER_WEAPON_TILES := {"staff": 6, "book": 6}
-const CASTER_JOBS: Array[String] = ["arcanist", "elementalist", "loremaster"]
+const RANGED_JOB_TILES := {
+	"strider": 7, "beastmaster": 7, "troubadour": 4,
+	"arcanist": 6, "elementalist": 6, "loremaster": 6,
+}
 
 
 func basic_attack_range() -> int:
-	if RANGED_WEAPON_TILES.has(weapon_type):
-		return RANGED_WEAPON_TILES[weapon_type]
-	if CASTER_WEAPON_TILES.has(weapon_type) and job in CASTER_JOBS:
-		return CASTER_WEAPON_TILES[weapon_type]
-	return attack_range
+	return maxi(attack_range, maxi(RANGED_JOB_TILES.get(job, 0), RANGED_WEAPON_TILES.get(weapon_type, 0)))
 
 
 func in_attack_range(other: Unit) -> bool:

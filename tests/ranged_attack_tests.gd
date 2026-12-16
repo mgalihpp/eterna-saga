@@ -13,10 +13,14 @@ func run(t: SceneTree, suite) -> void:
 	suite.check(_range(p, "elementalist", "staff") >= 5, "ranged: mage with a staff reaches several tiles")
 	suite.check(_range(p, "arcanist", "book") >= 5, "ranged: mage with a book reaches several tiles")
 	suite.check(_range(p, "troubadour", "instrument") >= 3, "ranged: instrument reaches several tiles")
+	suite.check(_range(p, "strider", "dagger") >= 5, "ranged: Archer still holding the starting dagger reaches several tiles")
+	suite.check(_range(p, "strider", "unarmed") >= 5, "ranged: bare-handed Archer reaches several tiles")
+	suite.check(_range(p, "elementalist", "dagger") >= 5, "ranged: Wizard with a dagger reaches several tiles")
+	suite.check(_range(p, "outlaw", "bow") >= 5, "ranged: any job with a bow in hand reaches several tiles")
 	suite.check(_range(p, "votary", "staff") == 1, "melee: staff outside the mage line stays at 1 tile")
 	suite.check(_range(p, "vanguard", "sword_1h") == 1, "melee: sword stays at 1 tile")
 	suite.check(_range(p, "fledgling", "dagger") == 1, "melee: dagger stays at 1 tile")
-	for case in [["strider", "bow", true], ["elementalist", "staff", true], ["vanguard", "sword_1h", false]]:
+	for case in [["strider", "dagger", true], ["strider", "bow", true], ["elementalist", "staff", true], ["vanguard", "sword_1h", false]]:
 		p.teleport_to(home)
 		var d: int = await _chase(t, suite, p, case[0], case[1])
 		var label := "%s with %s" % [case[0], case[1]]
