@@ -67,3 +67,7 @@ Kredit yang disarankan di layar credits game (tidak wajib):
 Mossback skill (Seruduk Lumut, Awan Spora, Hentak Akar), Bulbit, Fluffle, dan Pebbloc tetap sintesis: itu efek atau makhluk fantasi (tanaman, bulu, batu) yang nggak punya padanan rekaman asli yang cocok.
 
 Bahan mentahnya ada di src/rec/ dan diolah oleh src/recorded.py. Bangun ulang: `python3 src/rebuild_rec.py`.
+
+## Suara UI lembut (diganti)
+
+Suara UI yang dulu mirip lonceng (buka/tutup window, notify, beli, jual, ambil item, stat/skill naik, terima quest, klik, dialog) diganti dengan nada sinus lembut buatan sendiri (sintesis, bebas hak): attack 4-14 ms, pendek (0,05-0,4 dtk), frekuensi di atas ~2,4 kHz dipotong, lebih pelan dari klik lama. Level up, job up, dan quest selesai tetap file asli tapi dipotong di atas ~3 kHz dan diturunkan.

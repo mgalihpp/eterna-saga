@@ -24,6 +24,8 @@ func run(runner: Object) -> void:
 	_test_pack()
 	_test_skill_map()
 	_test_volumes()
+	_test_soft_ui_sounds()
+	await _test_settings_layout()
 	await _test_title_and_maps()
 	await _test_ui_events()
 	await _test_combat_events()
@@ -144,6 +146,152 @@ func _test_volumes() -> void:
 	GameSettings.set_values(old)
 	AudioManager.apply_settings()
 	GameSettings.save_file()
+
+
+# --- soft UI sounds ------------------------------------------------------------------------
+
+## Window, notice, shop and pickup sounds must not ring: short, quiet, nothing bright (no bell or metal tone).
+func _test_soft_ui_sounds() -> void:
+	var soft := ["ui_click", "ui_dialog", "ui_window_open", "ui_window_close", "ui_notify", "ui_buy", "ui_sell", "ui_item_pickup", "ui_stat_up", "ui_skill_up", "ui_quest_accept"]
+	var click_rms := _rms(_file_samples("ui_click").d)
+	for id: String in soft:
+		var fs := _file_samples(id)
+		var d: PackedFloat32Array = fs.d
+		var rate: int = fs.rate
+		var secs := float(d.size()) / float(rate)
+		var bright := _bright_share(d, rate)
+		check(secs <= 0.5, "soft ui: %s is short (%.2fs)" % [id, secs])
+		check(bright < 0.02, "soft ui: %s has no bright part above 3 kHz (%.3f of the energy)" % [id, bright])
+		check(_peak(d) <= 0.5, "soft ui: %s peaks softly (%.2f)" % [id, _peak(d)])
+		check(_attack_ms(d, rate) >= 3.0, "soft ui: %s has a soft attack (%.1f ms)" % [id, _attack_ms(d, rate)])
+	for id in ["ui_window_open", "ui_window_close"]:
+		check(_rms(_file_samples(id).d) < click_rms * 1.01, "soft ui: %s is not louder than the click" % id)
+	for id in ["ui_level_up", "ui_job_level_up", "ui_quest_complete"]:
+		var fs := _file_samples(id)
+		check(_bright_share(fs.d, fs.rate) < 0.02, "soft ui: the %s fanfare is dulled above 3 kHz" % id)
+
+
+## The raw 16-bit PCM samples of a pack file (read from the .wav itself: the imported stream may be compressed).
+func _file_samples(id: String) -> Dictionary:
+	var f := FileAccess.open(AudioManager.catalog[id].file, FileAccess.READ)
+	var bytes := f.get_buffer(f.get_length())
+	var ch := bytes.decode_u16(22)
+	var rate := int(bytes.decode_u32(24))
+	var pos := 12
+	while pos + 8 <= bytes.size() and bytes.slice(pos, pos + 4).get_string_from_ascii() != "data":
+		pos += 8 + int(bytes.decode_u32(pos + 4))
+	var n := int(bytes.decode_u32(pos + 4)) / (2 * ch)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var acc := 0.0
+		for c in ch:
+			acc += float(bytes.decode_s16(pos + 8 + (i * ch + c) * 2)) / 32768.0
+		out[i] = acc / ch
+	return {"d": out, "rate": rate}
+
+
+func _peak(d: PackedFloat32Array) -> float:
+	var pk := 0.0
+	for v in d:
+		pk = maxf(pk, absf(v))
+	return pk
+
+
+func _rms(d: PackedFloat32Array) -> float:
+	var acc := 0.0
+	for v in d:
+		acc += v * v
+	return sqrt(acc / maxf(1.0, float(d.size())))
+
+
+## Time until the signal first passes half its peak.
+func _attack_ms(d: PackedFloat32Array, rate: int) -> float:
+	var half := _peak(d) * 0.5
+	for i in d.size():
+		if absf(d[i]) >= half:
+			return float(i) / float(rate) * 1000.0
+	return 0.0
+
+
+## Share of the energy above 3 kHz (Goertzel sweep, every 250 Hz).
+func _bright_share(d: PackedFloat32Array, rate: int) -> float:
+	var n := mini(d.size(), 8192)
+	var total := 0.0
+	var high := 0.0
+	var f := 100.0
+	while f < float(rate) / 2.0 - 1.0 and f < 16000.0:
+		var k := 2.0 * cos(TAU * f / float(rate))
+		var s1 := 0.0
+		var s2 := 0.0
+		for i in n:
+			var s0 := d[i] + k * s1 - s2
+			s2 = s1
+			s1 = s0
+		var power := s1 * s1 + s2 * s2 - k * s1 * s2
+		total += power
+		if f >= 3000.0:
+			high += power
+		f += 250.0
+	return high / maxf(total, 1e-12)
+
+
+# --- Pengaturan layout -----------------------------------------------------------------------
+
+## Every page of Pengaturan: rows evenly spaced with air between them, nothing overlapping, all inside the
+## window, the footer below the longest page; and the whole window fits a 1920x1080 screen (1280x720 logical).
+func _test_settings_layout() -> void:
+	await r._new_map(r.GRASSLAND)
+	var win: SettingsWindow = r.map.hud.options_win
+	win.open()
+	var viewport := Vector2(float(ProjectSettings.get_setting("display/window/size/viewport_width")), float(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	check(win.position.y + win.size.y <= viewport.y and win.position.x + win.size.x <= viewport.x, "layout: the window fits 1920x1080 (%s at %s in %s)" % [win.size, win.position, viewport])
+	var footer_top := 1e9
+	for c in win.content.get_children():
+		if c is Button and not (c as Button).name.begins_with("Page") and (c as Button).position.y > SettingsWindow.TOP + SettingsWindow.ROW_H * SettingsWindow.MAX_ROWS:
+			footer_top = minf(footer_top, (c as Button).position.y)
+	for pg in SettingsWindow.PAGES.size():
+		win.show_page(pg)
+		var rects: Array[Rect2] = []
+		var ys: Array[float] = []
+		var groups: Array = []
+		for key: String in win.rows:
+			if int(win.rows[key].page) == pg:
+				groups.append(win.rows[key].controls)
+		if pg == 2:
+			for key: String in win.sliders:
+				groups.append(win.sliders[key].controls)
+		check(groups.size() >= 6 and groups.size() <= SettingsWindow.MAX_ROWS, "layout: page %d has %d rows" % [pg, groups.size()])
+		var prev_bottom := -1e9
+		var step := -1.0
+		var last_top := -1e9
+		for g: Array in groups:
+			var top := 1e9
+			var bottom := -1e9
+			var row_rects: Array[Rect2] = []
+			for c: Control in g:
+				var rc := Rect2(c.position, c.size)
+				if c is Label:
+					rc.size.y = 18.0
+				row_rects.append(rc)
+				top = minf(top, rc.position.y)
+				bottom = maxf(bottom, rc.end.y)
+			for i in row_rects.size():
+				check(row_rects[i].position.x >= 0.0 and row_rects[i].end.x <= win.content.size.x + 0.5, "layout: page %d control %d stays inside the window width" % [pg, i])
+				for j in range(i + 1, row_rects.size()):
+					check(not row_rects[i].intersects(row_rects[j]), "layout: page %d row controls %d and %d do not overlap" % [pg, i, j])
+			check(top - prev_bottom >= 6.0 or prev_bottom < -1e8, "layout: page %d keeps at least 6 px between rows (%.1f)" % [pg, top - prev_bottom])
+			var line := (g[0] as Control).position.y  # The row's label sits at the same offset on every page.
+			if last_top > -1e8:
+				if step < 0.0:
+					step = line - last_top
+				check(is_equal_approx(line - last_top, step), "layout: page %d rows are evenly spaced" % pg)
+			last_top = line
+			prev_bottom = bottom
+		check(prev_bottom + 10.0 <= footer_top, "layout: page %d ends well above the footer buttons (%.0f vs %.0f)" % [pg, prev_bottom, footer_top])
+		check(is_equal_approx(step, SettingsWindow.ROW_H), "layout: page %d uses the same row step as the others" % pg)
+	win.show_page(0)
+	win.close()
 
 
 # --- 3. events ---------------------------------------------------------------------------

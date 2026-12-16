@@ -4,8 +4,16 @@ extends UiWindow
 ## [<] value [>]; the choices only count after Terapkan. Kembalikan default applies the defaults at once.
 ## Applied values go to GameSettings, which saves them to user://settings.cfg.
 
-const ROW_H := 26.0
-const PAGES := ["Tampilan", "Efek & Suara", "Volume"]
+## Layout, shared by every page: the page tabs, then rows ROW_H apart (controls are 24 high, so 8 px of air),
+## then the footer buttons FOOT_H apart after the longest page.
+const ROW_H := 36.0
+const TOP := 40.0
+const CTRL_H := 24.0
+const LABEL_W := 150.0
+const FOOT_H := 42.0
+const BTN_H := 33.0
+const MAX_ROWS := 11
+const PAGES := ["Tampilan", "Efek", "Suara"]
 ## Volume page: setting key -> label (the sliders are 0..100 percent of that bus).
 const VOLUMES := {"vol_master": "Master", "vol_bgm": "Musik (BGM)", "vol_sfx": "Efek (SFX)", "vol_ui": "Antarmuka (UI)", "vol_voice": "Suara karakter", "vol_ambience": "Suasana"}
 
@@ -23,11 +31,11 @@ var sliders: Dictionary = {}
 
 
 func _init(h: Hud) -> void:
-	super._init("Pengaturan", Vector2(396, 556))
+	super._init("Pengaturan", Vector2(396, 690))
 	hud = h
-	position = Vector2(454, 30)
+	position = Vector2(454, 20)
 	for i in PAGES.size():
-		var tb := _button(PAGES[i], "normal", Vector2(i * 126.0, 0), Vector2(122, 24), show_page.bind(i))
+		var tb := _button(PAGES[i], "normal", Vector2(i * 126.0, 0), Vector2(122, 26), show_page.bind(i))
 		tb.name = "Page%d" % i
 		page_buttons.append(tb)
 	_add_row(0, "resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
@@ -47,18 +55,19 @@ func _init(h: Hud) -> void:
 	_add_row(1, "grading", "Warna & siang-malam", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "particles", "Daun & debu", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "wind", "Pohon bergoyang", [true, false], ["Nyala", "Mati"])
-	_add_row(1, "sound", "Suara & musik", [true, false], ["Nyala", "Mati"])
+	_add_row(2, "sound", "Suara & musik", [true, false], ["Nyala", "Mati"])  # Heads the Volume page, above the sliders.
 	_add_volume_rows()
-	var y := 36.0 + ROW_H * 12.0 + 6.0
+	var y := TOP + ROW_H * MAX_ROWS + 12.0
 	_status = UiKit.label(content, "", 10, "muted", Vector2(0, y))
 	_status.size = Vector2(content.size.x, 14)
-	apply_button = _button("Terapkan", "primary", Vector2(0, y + 20), Vector2(160, 30), apply_pending)
-	default_button = _button("Kembalikan default", "normal", Vector2(168, y + 20), Vector2(172, 30), restore_defaults)
-	_button("Reset posisi panel", "normal", Vector2(0, y + 58), Vector2(160, 30), reset_panels)
-	_button("Ulangi tutorial", "normal", Vector2(168, y + 58), Vector2(172, 30), replay_tours)
-	_button("Simpan game (F10)", "normal", Vector2(0, y + 96), Vector2(160, 30), func() -> void: hud.map.save_game(true))
-	_button("Lanjut main", "normal", Vector2(168, y + 96), Vector2(172, 30), close)
-	UiKit.label(content, "Build " + GameSettings.BUILD, 10, "muted", Vector2(0, y + 134))
+	y += 22.0
+	apply_button = _button("Terapkan", "primary", Vector2(0, y), Vector2(170, BTN_H), apply_pending)
+	default_button = _button("Kembalikan default", "normal", Vector2(182, y), Vector2(178, BTN_H), restore_defaults)
+	_button("Reset posisi panel", "normal", Vector2(0, y + FOOT_H), Vector2(170, BTN_H), reset_panels)
+	_button("Ulangi tutorial", "normal", Vector2(182, y + FOOT_H), Vector2(178, BTN_H), replay_tours)
+	_button("Simpan game (F10)", "normal", Vector2(0, y + FOOT_H * 2.0), Vector2(170, BTN_H), func() -> void: hud.map.save_game(true))
+	_button("Lanjut main", "normal", Vector2(182, y + FOOT_H * 2.0), Vector2(178, BTN_H), close)
+	UiKit.label(content, "Build " + GameSettings.BUILD, 10, "muted", Vector2(0, y + FOOT_H * 3.0 + 4.0))
 	sync_from_settings()
 	show_page(0)
 
@@ -78,9 +87,23 @@ func show_page(i: int) -> void:
 
 func _button(text: String, kind: String, pos: Vector2, sz: Vector2, on_press: Callable) -> Button:
 	var b := UiKit.button(content, text, kind, on_press)
+	if sz.y < 30.0:
+		_compact(b)
 	b.position = pos
 	b.size = sz
 	return b
+
+
+## The framed buttons are 33 px tall by their 9-slice margins; the little row and tab buttons get slimmer
+## copies of the frames so a CTRL_H row really is CTRL_H tall (and the rows do not overlap).
+func _compact(b: Button) -> void:
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		var sb := b.get_theme_stylebox(state).duplicate() as StyleBoxTexture
+		sb.content_margin_top = 1.0
+		sb.content_margin_bottom = 1.0
+		sb.content_margin_left = 4.0
+		sb.content_margin_right = 4.0
+		b.add_theme_stylebox_override(state, sb)
 
 
 func _add_row(pg: int, key: String, text: String, options: Array, labels: Array) -> void:
@@ -88,35 +111,36 @@ func _add_row(pg: int, key: String, text: String, options: Array, labels: Array)
 	for k: String in rows:
 		if int(rows[k].page) == pg:
 			idx += 1
-	var y := 36.0 + ROW_H * idx
+	var y := TOP + ROW_H * idx
 	var row := {"options": options, "labels": labels, "index": 0, "page": pg, "controls": []}
 	var name_l := UiKit.label(content, text, 12, "text", Vector2(0, y + 4))
-	row.prev = _button("‹", "normal", Vector2(172, y), Vector2(26, 22), step.bind(key, -1))
-	row.value_label = UiKit.label(content, "", 12, "text", Vector2(200, y + 3))
-	row.value_label.size = Vector2(132, 18)
+	row.prev = _button("‹", "normal", Vector2(172, y), Vector2(28, CTRL_H), step.bind(key, -1))
+	row.value_label = UiKit.label(content, "", 12, "text", Vector2(206, y + 4))
+	row.value_label.size = Vector2(122, 18)
 	row.value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.next = _button("›", "normal", Vector2(334, y), Vector2(26, 22), step.bind(key, 1))
+	row.next = _button("›", "normal", Vector2(332, y), Vector2(28, CTRL_H), step.bind(key, 1))
 	row.controls = [name_l, row.prev, row.value_label, row.next]
 	rows[key] = row
 
 
 ## Page 3: one slider per audio bus. Moving a slider changes the volume at once and is saved when let go.
 func _add_volume_rows() -> void:
-	var i := 0
+	var i := 1  # Row 0 of this page is the sound switch.
 	for key: String in VOLUMES:
-		var y := 36.0 + ROW_H * i
+		var y := TOP + ROW_H * i
 		var name_l := UiKit.label(content, VOLUMES[key], 12, "text", Vector2(0, y + 4))
 		var sl := HSlider.new()
 		sl.min_value = 0
 		sl.max_value = 100
 		sl.step = 1
-		sl.position = Vector2(150, y + 3)
-		sl.size = Vector2(160, 18)
+		sl.position = Vector2(LABEL_W, y + 3)
+		sl.size = Vector2(158, 18)
 		sl.value_changed.connect(_on_volume.bind(key))
 		sl.drag_ended.connect(_on_volume_saved)
 		content.add_child(sl)
-		var val := UiKit.label(content, "100%", 12, "text", Vector2(318, y + 4))
-		val.size = Vector2(42, 18)
+		var val := UiKit.label(content, "100%", 12, "text", Vector2(322, y + 4))
+		val.size = Vector2(38, 18)
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		sliders[key] = {"slider": sl, "value": val, "controls": [name_l, sl, val]}
 		i += 1
 

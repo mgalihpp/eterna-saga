@@ -52,19 +52,19 @@
     "file": "sfx/ui/ui_click.wav",
     "use": "Klik tombol / pilih item di window",
     "channels": 1,
-    "seconds": 0.055
+    "seconds": 0.05
    },
    "ui_window_open": {
     "file": "sfx/ui/ui_window_open.wav",
     "use": "Buka window (inventory, status, skill, shop, dll)",
     "channels": 1,
-    "seconds": 1.77
+    "seconds": 0.17
    },
    "ui_window_close": {
     "file": "sfx/ui/ui_window_close.wav",
     "use": "Tutup window",
     "channels": 1,
-    "seconds": 1.75
+    "seconds": 0.15
    },
    "ui_error": {
     "file": "sfx/ui/ui_error.wav",
@@ -88,19 +88,19 @@
     "file": "sfx/ui/ui_buy.wav",
     "use": "Beli item di toko (zeny keluar)",
     "channels": 1,
-    "seconds": 2.95
+    "seconds": 0.35
    },
    "ui_sell": {
     "file": "sfx/ui/ui_sell.wav",
     "use": "Jual item ke toko (zeny masuk)",
     "channels": 1,
-    "seconds": 1.97
+    "seconds": 0.35
    },
    "ui_item_pickup": {
     "file": "sfx/ui/ui_item_pickup.wav",
     "use": "Ambil item dari tanah",
     "channels": 1,
-    "seconds": 1.76
+    "seconds": 0.13
    },
    "ui_item_drop": {
     "file": "sfx/ui/ui_item_drop.wav",
@@ -112,7 +112,7 @@
     "file": "sfx/ui/ui_quest_accept.wav",
     "use": "Terima quest dari NPC",
     "channels": 1,
-    "seconds": 2.92
+    "seconds": 0.38
    },
    "ui_quest_complete": {
     "file": "sfx/ui/ui_quest_complete.wav",
@@ -124,13 +124,13 @@
     "file": "sfx/ui/ui_skill_up.wav",
     "use": "Pakai skill point (naikin level skill di window Skill)",
     "channels": 1,
-    "seconds": 1.76
+    "seconds": 0.43
    },
    "ui_stat_up": {
     "file": "sfx/ui/ui_stat_up.wav",
     "use": "Naikin stat (STR/AGI/VIT/INT/DEX/LUK) di window Status",
     "channels": 1,
-    "seconds": 1.74
+    "seconds": 0.15
    },
    "ui_equip": {
     "file": "sfx/ui/ui_equip.wav",
@@ -154,13 +154,13 @@
     "file": "sfx/ui/ui_notify.wav",
     "use": "Tutorial / tur panduan muncul, notifikasi",
     "channels": 1,
-    "seconds": 2.79
+    "seconds": 0.35
    },
    "ui_dialog": {
     "file": "sfx/ui/ui_dialog.wav",
     "use": "Ngobrol dengan NPC (dialog box muncul / next)",
     "channels": 1,
-    "seconds": 0.06
+    "seconds": 0.07
    }
   },
   "combat": {

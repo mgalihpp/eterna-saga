@@ -675,8 +675,8 @@ func _audit_and_feel() -> void:
 	# Settings page.
 	var st := hud.options_win as SettingsWindow
 	check(st.rows.has("hitstop") and st.rows.has("sound") and st.rows.has("bloom") and st.rows.has("wind"), "feel: every effect has a switch in Pengaturan")
-	st.show_page(1)
-	check(st.rows.sound.controls[0].visible and not st.rows.resolution.controls[0].visible, "feel: the second page shows the effects")
+	st.show_page(2)
+	check(st.rows.sound.controls[0].visible and not st.rows.resolution.controls[0].visible, "feel: the sound page shows the sound switch")
 	st.show_page(0)
 	var d := GameSettings.defaults()
 	check(d.hitstop and d.sound and d.grading, "feel: effects are on by default")
