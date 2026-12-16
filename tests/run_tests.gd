@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_attack_lands_on_hit_frame()
 	await _test_monster_behaviors()
 	await _test_stun_and_slow()
+	await _test_mossback_skills()
 	await _test_save_roundtrip()
 	await _test_save_rejects_bad_data()
 	await _test_grassland_map()
@@ -371,3 +372,133 @@ func _test_grassland_spawns() -> void:
 	# Let the field run for a while: monsters wander, animate and draw.
 	await create_timer(3.0).timeout
 	check(player.hp > 0, "grassland: the field runs for 3 s without errors")
+	# Stand next to the boss and survive: it should open with a skill and paint its decal.
+	player.max_hp = 999999
+	player.hp = player.max_hp
+	boss.hp = boss.max_hp / 2 - 1
+	player.teleport_to(boss.cell + Vector2i(-1, 0))
+	var saw_decal := false
+	var used := {}
+	for i in 60 * 12:
+		await process_frame
+		saw_decal = saw_decal or map.decals.get_child_count() > 0
+		if boss.skill != Mossback.Skill.NONE:
+			used[boss.skill] = true
+		if player.cell != boss.cell + Vector2i(-1, 0) and not player.is_moving():
+			player.teleport_to(boss.cell + Vector2i(-1, 0))
+	check(saw_decal and used.size() >= 2, "grassland: Mossback uses its skills on its own with decals (%d kinds)" % used.size())
+
+
+func _boss_at(offset: Vector2i) -> Mossback:
+	var boss := _spawn("mossback", player.cell + offset) as Mossback
+	boss.aggressive = false  # Tests start every skill by hand.
+	boss._gap = 999.0
+	return boss
+
+
+func _decal_count() -> int:
+	var n := 0
+	for d in map.decals.get_children():
+		if d is GroundDecal and not d.is_queued_for_deletion() and d.style != "burst":
+			n += 1
+	return n
+
+
+## Starts skill s at the player; if dodge_to is set, the player steps there during the wind-up.
+## Returns [HP lost, player cell right after the blow].
+func _cast_boss_skill(boss: Mossback, s: Mossback.Skill, dodge_to := MovementMap.NO_CELL) -> Array:
+	var start := player.cell
+	player.hp = player.max_hp
+	player._stun_t = 0.0
+	player._slow_t = 0.0
+	boss.start_skill(s, player)
+	await process_frame
+	var tell: float = Mossback.SKILLS[s].tell
+	if dodge_to != MovementMap.NO_CELL:
+		player.teleport_to(dodge_to)
+	var hp_before := player.hp
+	var land := tell
+	if s != Mossback.Skill.CHARGE:
+		var act: Dictionary = boss.anims[Mossback.SKILLS[s].act_anim]
+		land += act.hit_frame * act.ms / 1000.0
+	await create_timer(land + 0.12).timeout
+	var result := [hp_before - player.hp, player.cell]
+	await create_timer(1.0).timeout
+	player.teleport_to(start)
+	return result
+
+
+func _test_mossback_skills() -> void:
+	var p0 := player.cell
+	var boss := _boss_at(Vector2i(3, 0))
+	await process_frame
+	boss.start_skill(Mossback.Skill.CHARGE, player)
+	await process_frame
+	var decal := map.decals.get_child(0) as GroundDecal
+	check(decal != null and decal.cells == boss.skill_cells and p0 in boss.skill_cells, "Seruduk Lumut: the decal covers exactly the 4-tile charge line")
+	check(boss.skill_cells.size() == 4 and boss._anim == "sk1_tell", "Seruduk Lumut: 4 tiles, tell animation")
+	check(not boss.start_skill(Mossback.Skill.SPORE, player), "Mossback runs only one skill at a time")
+	await create_timer(Mossback.SKILLS[Mossback.Skill.CHARGE].tell + 0.6).timeout
+	check(_decal_count() == 0 and boss.skill == Mossback.Skill.NONE and boss.cooldowns[Mossback.Skill.CHARGE] > 10.0, "Seruduk Lumut: decal gone and 12 s cooldown after it lands")
+	boss.free()
+	player.teleport_to(p0)
+
+	boss = _boss_at(Vector2i(3, 0))
+	var r := await _cast_boss_skill(boss, Mossback.Skill.CHARGE)
+	check(r[0] > 0 and r[1] == p0 + Vector2i(-2, 0), "Seruduk Lumut hits inside the line and knocks back 2 tiles (-%d HP)" % r[0])
+	boss.free()
+	boss = _boss_at(Vector2i(3, 0))
+	r = await _cast_boss_skill(boss, Mossback.Skill.CHARGE, p0 + Vector2i(0, 2))
+	check(r[0] <= 0, "Seruduk Lumut misses a player who stepped off the line")
+	boss.free()
+
+	boss = _boss_at(Vector2i(1, 0))
+	r = await _cast_boss_skill(boss, Mossback.Skill.SPORE)
+	check(r[0] > 0 and player.is_slowed(), "Awan Spora hits inside the cloud (-%d HP)" % r[0])
+	boss.free()
+	boss = _boss_at(Vector2i(1, 0))
+	player.hp = player.max_hp
+	boss.start_skill(Mossback.Skill.SPORE, player)
+	await create_timer(0.8 + 0.24 + 0.12).timeout
+	check(player.is_slowed() and player.step_time_factor() > 1.4, "Awan Spora slows 30%")
+	await create_timer(1.0).timeout
+	boss.free()
+	player._slow_t = 0.0
+	boss = _boss_at(Vector2i(1, 0))
+	r = await _cast_boss_skill(boss, Mossback.Skill.SPORE, p0 + Vector2i(-3, 0))
+	check(r[0] <= 0 and not player.is_slowed(), "Awan Spora misses outside its 2-tile radius")
+	boss.free()
+
+	boss = _boss_at(Vector2i(1, 0))
+	check(boss.choose_skill(player) == Mossback.Skill.SPORE, "Mossback picks Awan Spora when the player is close")
+	boss.hp = boss.max_hp / 2 - 1
+	check(boss.choose_skill(player) == Mossback.Skill.ROOT, "below half HP it opens with Hentak Akar")
+	boss.cooldowns[Mossback.Skill.SPORE] = 5.0
+	boss.hp = boss.max_hp
+	check(boss.choose_skill(player) == Mossback.Skill.NONE, "Hentak Akar is never used above half HP")
+	player.hp = player.max_hp
+	boss.start_skill(Mossback.Skill.ROOT, player)
+	await process_frame
+	check(p0 in boss.skill_cells and not (p0 + Vector2i(2, 0)) in boss.skill_cells and boss.skill_cells.size() >= 9, "Hentak Akar: cone of %d tiles in front only" % boss.skill_cells.size())
+	await create_timer(1.2 + 0.12).timeout
+	check(player.hp < player.max_hp and player.is_stunned(), "Hentak Akar hits inside the cone and stuns")
+	await create_timer(1.2).timeout
+	check(not player.is_stunned(), "the stun wears off after 1 s")
+	boss.free()
+	boss = _boss_at(Vector2i(1, 0))
+	r = await _cast_boss_skill(boss, Mossback.Skill.ROOT, p0 + Vector2i(3, 0))
+	check(r[0] <= 0 and not player.is_stunned(), "Hentak Akar misses behind the boss")
+	boss.free()
+
+	boss = _boss_at(Vector2i(3, 0))
+	check(boss.choose_skill(player) == Mossback.Skill.CHARGE, "Mossback charges a player 3 tiles away in a line")
+	boss.start_skill(Mossback.Skill.CHARGE, player)
+	await create_timer(0.3).timeout
+	boss.take_hit(player, 999999, false, false)
+	await process_frame
+	check(_decal_count() == 0 and boss.skill == Mossback.Skill.NONE, "a dying Mossback clears its decal")
+	await create_timer(1.0).timeout
+	check(player.hp == player.max_hp, "a dead Mossback's skill never lands")
+	boss.free()
+	player.teleport_to(p0)
+	player.hp = player.max_hp

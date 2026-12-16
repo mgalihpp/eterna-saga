@@ -17,7 +17,7 @@ extends Node
 
 ## Builds a monster of the right class for its id, stats already set.
 static func make(id: String) -> Monster:
-	var m := Monster.new()
+	var m: Monster = Mossback.new() if id == "mossback" else Monster.new()
 	m.setup(MonsterDB.get_monster(id))
 	return m
 

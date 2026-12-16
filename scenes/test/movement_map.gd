@@ -29,6 +29,8 @@ const ENEMY_RING := Color(1, 0.3, 0.3)
 @onready var hud: Hud = $HUD
 
 var astar := AStarGrid2D.new()
+## Ground markers (boss skill warnings): above the tiles, below every unit.
+var decals := Node2D.new()
 var hover_cell := NO_CELL
 var target_cell := NO_CELL
 var _dragging_ground := false
@@ -43,6 +45,9 @@ func _ready() -> void:
 	astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	astar.update()
+	decals.name = "Decals"
+	add_child(decals)
+	move_child(decals, units.get_index())
 	_place_obstacles()
 	player.map = self
 	player.spawn_cell = start_cell()
@@ -98,6 +103,19 @@ func add_unit(u: Unit, at: Vector2i) -> void:
 	u.map = self
 	units.add_child(u)
 	u.teleport_to(at)
+
+
+func add_decal(cells: Array[Vector2i], color: Color, sec: float, style: String, origin := Vector2.ZERO, dir := Vector2i.ZERO) -> GroundDecal:
+	var d := GroundDecal.new()
+	d.map = self
+	d.cells = cells.duplicate()
+	d.color = color
+	d.duration = sec
+	d.style = style
+	d.origin = origin
+	d.dir = dir
+	decals.add_child(d)
+	return d
 
 
 func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1.0) -> void:
