@@ -63,6 +63,7 @@ func _run() -> void:
 	await load("res://tests/skill_handler_tests.gd").new().run(self)
 	await load("res://tests/motion_tests.gd").new().run(self)
 	await load("res://tests/ui_tests.gd").new().run(self)
+	await load("res://tests/skill_flow_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -1081,19 +1082,21 @@ func _test_hud_skills() -> void:
 	_delete_save()
 	await _new_map(GRASSLAND)
 	var hud := map.hud
-	check(hud.hotbar[0].skill == "vg_ironfall_strike" and hud.hotbar[3].skill == "ar_cinder_lance" and hud.hotbar[1].item == "red_potion", "hud: the old hotbar slots carry the new skill ids")
+	check(hud.hotbar[0].item == "red_potion" and hud.hotbar[1].item == "blue_potion" and hud.hotbar[2].is_empty() and hud.hotbar[3].is_empty(), "hud: a new game starts with potions only, no unlearned skill on the bar")
 	check(hud.hotbar.size() == 9 and hud.hotbar[8].is_empty(), "hud: nine hotbar slots, the last empty")
-	check(hud.pin_skill("fl_field_dressing") == 4 and hud.hotbar[4].skill == "fl_field_dressing", "hud: pin puts a skill in the first free slot")
+	player.skill_levels["fl_field_dressing"] = 1
+	check(hud.pin_skill("fl_field_dressing") == 2 and hud.hotbar[2].skill == "fl_field_dressing", "hud: pin puts a skill in the first free slot")
 	check(hud._skill_rows.has("fl_basic_training") and not hud._skill_rows.has(PS), "hud: a Fledgling's skill window lists only Fledgling skills")
 	player.job = "vanguard"
 	await process_frame
 	await process_frame
 	check(hud._skill_rows.has(PS) and hud._skill_rows.has("fl_basic_training") and not hud._skill_rows.has("ar_cinder_lance"), "hud: after a job change it lists the whole job line")
-	player.skill_levels["fl_field_dressing"] = 1
 	player.hp = 5
-	hud.hotbar_use(4)
+	hud.hotbar_use(2)
 	check(player.hp > 5, "hud: key 5 casts the pinned skill")
-	check(hud._slot_text(0).contains("belum belajar") and hud._slot_text(8) == "F9", "hud: unlearned and empty slots read right")
+	hud.hotbar[5] = {"skill": "ar_cinder_lance"}
+	check(hud._slot_text(5).contains("belum belajar") and hud._slot_text(8) == "F9", "hud: unlearned and empty slots read right")
+	hud.hotbar[5] = {}
 
 
 func _test_save_job_and_migration() -> void:

@@ -14,6 +14,7 @@ var content := Control.new()
 ## Keeps the full height while folded.
 var full_size := Vector2.ZERO
 var folded := false
+var _dock: Button
 
 var _title_label: Label
 var _body: NinePatchRect
@@ -68,12 +69,14 @@ func resize_window(new_size: Vector2) -> void:
 
 
 func open() -> void:
+	_undock()
 	visible = true
 	move_to_front()
 	_keep_on_screen()
 
 
 func close() -> void:
+	_undock()
 	if visible:
 		visible = false
 		closed.emit()
@@ -86,13 +89,59 @@ func toggle() -> void:
 		open()
 
 
+## The dash: the window tucks away and a small tab stays hooked on the left edge of the screen.
+## Clicking the tab (or opening the window again) brings it back where it was.
 func toggle_fold() -> void:
-	folded = not folded
-	_body.visible = not folded
-	content.visible = not folded
-	size = Vector2(full_size.x, HEADER) if folded else full_size
-	custom_minimum_size = size
-	_bar.size = Vector2(full_size.x, HEADER)
+	if folded:
+		open()
+		return
+	folded = true
+	visible = false
+	_dock = Button.new()
+	_dock.text = title
+	_dock.icon = UiDB.frame("sun_title")
+	_dock.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_dock.focus_mode = Control.FOCUS_NONE
+	_dock.add_theme_font_size_override("font_size", 12)
+	_dock.add_theme_constant_override("h_separation", 6)
+	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
+		_dock.add_theme_color_override(k, UiDB.color("title"))
+	for st in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = UiDB.color("header") if st != "hover" else UiDB.color("header").lightened(0.12)
+		sb.corner_radius_top_right = 8
+		sb.corner_radius_bottom_right = 8
+		sb.content_margin_left = 8
+		sb.content_margin_right = 12
+		sb.border_color = UiDB.color("line")
+		sb.set_border_width_all(1)
+		sb.border_width_left = 0
+		_dock.add_theme_stylebox_override(st, sb)
+	_dock.size = Vector2(112, 26)
+	_dock.pressed.connect(open)
+	get_parent().add_child(_dock)
+	_layout_docks(get_parent())
+
+
+func _undock() -> void:
+	if _dock != null:
+		var parent := _dock.get_parent()
+		_dock.queue_free()
+		_dock = null
+		_layout_docks(parent)
+	folded = false
+
+
+## Stacks the tabs of all minimized windows down the left edge.
+static func _layout_docks(parent: Node) -> void:
+	if parent == null:
+		return
+	var y := 200.0
+	for c in parent.get_children():
+		var w := c as UiWindow
+		if w != null and w._dock != null and is_instance_valid(w._dock):
+			w._dock.position = Vector2(0, y)
+			y += 30.0
 
 
 func _draw() -> void:

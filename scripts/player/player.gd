@@ -981,7 +981,7 @@ func _die(killer: Unit) -> void:
 	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)
 	exp_points -= loss
 	stats_changed.emit()
-	message.emit("Kamu pingsan... EXP -%d (1%%). Pilih Hidup lagi untuk kembali ke titik awal" % loss)
+	message.emit("Kamu pingsan... EXP -%d (1%%). Pilih Kembali ke titik simpan ke titik awal" % loss)
 	map.spawn_text(position + Vector2(0, head_y - 15.0), "Kamu pingsan...", Color(1, 0.4, 0.4), 1.2)
 
 

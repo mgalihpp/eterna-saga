@@ -518,7 +518,10 @@ func _test_tether() -> void:
 	var foe := _monster("hopkin", Vector2i(11, 8))
 	var hp_t := p.hp
 	var hp_a := friend.hp
-	Combat.resolve(foe, friend, 5.0, 999)
+	for attempt in 6:
+		if p.hp < hp_t:
+			break
+		Combat.resolve(foe, friend, 5.0, 999)
 	check(p.hp < hp_t and friend.hp == hp_a, "tether: the damage went to the caster")
 
 

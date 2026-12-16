@@ -575,6 +575,8 @@ func facing_vector() -> Vector2:
 
 
 func draw_shadow(radius: float) -> void:
+	if not GameSettings.shadows:
+		return
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
 	draw_circle(Vector2.ZERO, radius, Color(0, 0, 0, 0.35))
 	draw_set_transform(Vector2.ZERO)

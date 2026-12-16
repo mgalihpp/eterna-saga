@@ -44,6 +44,15 @@ static func skill_icons() -> Dictionary:
 	return _icons
 
 
+## Fredoka for window titles and big numbers, like the design page. Inter (body) is the project default font.
+static var _title_font: Font
+
+static func title_font() -> Font:
+	if _title_font == null:
+		_title_font = load("res://ui/fonts/Fredoka-Variable.ttf")
+	return _title_font
+
+
 static func color(name: String) -> Color:
 	return Color.html(spec().colors[name])
 

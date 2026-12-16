@@ -11,11 +11,10 @@ const SLOTS := 9
 const SETS := 4
 const KEYS := ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"]
 ## Slots a new game starts with; the rest are empty until a skill or item is dropped on them.
+## Only items: a skill goes on the bar once it is learned (Skill window, Pin ke hotbar, or a drag).
 const DEFAULT_HOTBAR := [
-	{"skill": "vg_ironfall_strike"},
 	{"item": "red_potion"},
 	{"item": "blue_potion"},
-	{"skill": "ar_cinder_lance"},
 ]
 
 var map: MovementMap
@@ -29,6 +28,11 @@ var status_win: StatusWindow
 var inventory_win: InventoryWindow
 var equipment_win: EquipmentWindow
 var skill_win: SkillWindow
+var party_win: UiWindow
+var options_win: UiWindow
+var _party_box: VBoxContainer
+var _party_rows: Array = []
+var _party_hint: Label
 
 var _root := Control.new()
 var _npc_dialog: NpcDialog
@@ -42,6 +46,8 @@ var _job_bar: UiBar
 var _weight_label: Label
 var _keping_label: Label
 var _menu: Control
+## Gold counters on the Status and Skill icons while stat or skill points wait to be spent.
+var _badges := {}
 var _minimap: Minimap
 var _minimap_panel: Control
 var _coord_label: Label
@@ -53,6 +59,7 @@ var _quest_hidden := false
 var _chat_panel: Control
 var _chat_log: RichTextLabel
 var _chat_input: LineEdit
+var _chat_strip: Panel
 var _target_panel: Control
 var _target_name: Label
 var _target_info: Label
@@ -98,6 +105,7 @@ func setup(m: MovementMap) -> void:
 			set_slots.append(slot)
 		hotbar_sets.append(set_slots)
 	hotbar = hotbar_sets[0]
+	prune_hotbar()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
@@ -165,11 +173,60 @@ func toggle_minimap() -> void:
 
 
 func show_party() -> void:
-	add_message("Kamu belum punya party.")
+	party_win.toggle()
+	_refresh_party()
 
 
 func show_options() -> void:
-	add_message("Opsi belum tersedia di preview. Esc menutup dialog, F10 menyimpan, ` membuka panel debug.")
+	options_win.toggle()
+
+
+## Esc: the dialog first, then the window on top, and with nothing open the options.
+func escape() -> void:
+	if npc_dialog().is_open():
+		close_npc()
+		return
+	var top: UiWindow = null
+	for w: UiWindow in [options_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]:
+		if w.visible and (top == null or w.get_index() > top.get_index()):
+			top = w
+	if top != null:
+		top.close()
+	else:
+		options_win.open()
+
+
+## Rows of the party window: you and the friends standing on the map (stand-ins for party members).
+func _refresh_party() -> void:
+	if not party_win.visible:
+		return
+	var members: Array = [player]
+	members.append_array(map.allies())
+	if members.size() != _party_rows.size():
+		for c in _party_box.get_children():
+			_party_box.remove_child(c)
+			c.queue_free()
+		_party_rows.clear()
+		for m: Unit in members:
+			var row := Control.new()
+			row.custom_minimum_size = Vector2(190, 38)
+			var nm := UiKit.label(row, SkillDB.job_info(player.job).name + " (kamu)" if m == player else (m as Ally).display_name, 12, "text", Vector2(0, 0))
+			var hp := UiBar.new("bar_fill_hp", Vector2(150, 12))
+			hp.position = Vector2(0, 18)
+			row.add_child(hp)
+			var sp := UiBar.new("bar_fill_sp", Vector2(150, 12))
+			sp.position = Vector2(0, 30)
+			sp.visible = m == player
+			row.add_child(sp)
+			row.custom_minimum_size.y = 46
+			_party_box.add_child(row)
+			_party_rows.append([m, hp, sp])
+		_party_hint.visible = members.size() == 1
+	for r: Array in _party_rows:
+		var u: Unit = r[0]
+		(r[1] as UiBar).set_values(u.hp, u.max_hp, "%d / %d" % [u.hp, u.max_hp])
+		if u == player:
+			(r[2] as UiBar).set_values(player.sp, player.max_sp, "%d / %d" % [player.sp, player.max_sp])
 
 
 # --- tooltips -------------------------------------------------------------------
@@ -246,6 +303,23 @@ func hotbar_drop(index: int, data: Dictionary) -> bool:
 			return false
 	_refresh_hotbar()
 	return true
+
+
+## Empties every slot (of all sets) that holds a skill the player has not learned, or that is no longer
+## active or in the job line (after a reset, a job change, an old save or a cheat). Returns how many.
+func prune_hotbar() -> int:
+	var removed := 0
+	var chain := SkillDB.job_chain(player.job)
+	for set_slots: Array in hotbar_sets:
+		for i in set_slots.size():
+			var slot: Dictionary = set_slots[i]
+			if not slot.has("skill"):
+				continue
+			var id := str(slot.skill)
+			if not SkillDB.has_skill(id) or player.skill_level(id) < 1 or not SkillDB.get_skill(id).job in chain:
+				set_slots[i] = {}
+				removed += 1
+	return removed
 
 
 func hotbar_clear(index: int) -> void:
@@ -335,6 +409,10 @@ func _process(_delta: float) -> void:
 	_weight_label.text = "%s / %s" % [UiKit.format_number(player.weight()), UiKit.format_number(player.max_weight())]
 	_keping_label.text = "%s Keping" % UiKit.format_number(player.keping)
 	_coord_label.text = "%d, %d" % [player.cell.x, player.cell.y]
+	_update_badges()
+	if prune_hotbar() > 0:
+		_refresh_hotbar()
+	_refresh_party()
 	_refresh_hotbar_state()
 	_update_quest_tracker()
 	_update_buffs()
@@ -354,6 +432,19 @@ func _process(_delta: float) -> void:
 	equipment_win.sync()
 	status_win.sync()
 	inventory_win.sync()
+
+
+func _toggle_fullscreen() -> void:
+	GameSettings.toggle_fullscreen(get_window())
+	(options_win as SettingsWindow).sync_from_settings()
+
+
+func _update_badges() -> void:
+	var counts := {"stat": player.stat_points, "skill": player.skill_points}
+	for k: String in _badges:
+		var l: Label = _badges[k]
+		l.visible = counts[k] > 0
+		l.text = str(mini(counts[k], 99))
 
 
 ## Cheap per-frame refresh of the hotbar: only cooldowns, quantities and SP need to follow.
@@ -386,6 +477,15 @@ func _update_target() -> void:
 ## Enter opens the chat line; Enter again says it.
 func focus_chat() -> void:
 	_chat_input.grab_focus()
+
+
+## The line lights up while typing so it is obvious Enter worked.
+func _chat_focus(on: bool) -> void:
+	var sb := _chat_strip.get_theme_stylebox("panel") as StyleBoxFlat
+	sb.bg_color = Color(0.2, 0.14, 0.1, 0.85) if on else Color(0.06, 0.04, 0.05, 0.55)
+	sb.border_color = UiDB.color("gold")
+	sb.set_border_width_all(1 if on else 0)
+	_chat_input.placeholder_text = "Ketik pesan, Enter kirim, Esc batal" if on else "Tekan Enter untuk ngobrol"
 
 
 func _chat_submit(text: String) -> void:
@@ -609,6 +709,26 @@ func _build() -> void:
 		b.pressed.connect(entries[i][2])
 		b.name = "Menu" + str(entries[i][1]).get_slice(" ", 0)
 		_menu.add_child(b)
+		if i == 0 or i == 3:
+			var badge := Label.new()
+			badge.name = "Badge"
+			badge.size = Vector2(16, 14)
+			badge.position = b.position + Vector2(10, -6)
+			badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			badge.add_theme_font_size_override("font_size", 10)
+			badge.add_theme_color_override("font_color", Color.WHITE)
+			var bs := StyleBoxFlat.new()
+			bs.bg_color = Color.html("#d4452f")
+			bs.set_corner_radius_all(7)
+			bs.border_color = Color.WHITE
+			bs.set_border_width_all(1)
+			bs.content_margin_top = -2
+			bs.content_margin_bottom = -2
+			badge.add_theme_stylebox_override("normal", bs)
+			badge.visible = false
+			_menu.add_child(badge)
+			_badges["stat" if i == 0 else "skill"] = badge
 
 	# Minimap, top right.
 	_minimap_panel = UiKit.panel(_root, Vector2.ZERO, Vector2(176, 212), "Peta")
@@ -639,10 +759,10 @@ func _build() -> void:
 
 	# Chat box, bottom left.
 	_chat_panel = Control.new()
-	_chat_panel.size = Vector2(420, 178)
+	_chat_panel.size = Vector2(372, 178)
 	_chat_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_chat_panel)
-	UiKit.nine(_chat_panel, "chat_bg", Vector2.ZERO, Vector2(420, 178))
+	UiKit.nine(_chat_panel, "chat_bg", Vector2.ZERO, Vector2(372, 178))
 	var tab_x := 14.0
 	for t in ["Umum", "Party", "Guild", "Bisik", "Sistem"]:
 		var pill := Panel.new()
@@ -662,7 +782,7 @@ func _build() -> void:
 		tab_x += pw + 6.0
 	_chat_log = RichTextLabel.new()
 	_chat_log.position = Vector2(18, 34)
-	_chat_log.size = Vector2(380, 112)
+	_chat_log.size = Vector2(332, 112)
 	_chat_log.add_theme_constant_override("line_separation", 2)
 	_chat_log.scroll_following = true
 	_chat_log.bbcode_enabled = false
@@ -673,12 +793,13 @@ func _build() -> void:
 	_chat_log.add_theme_color_override("font_outline_color", Color.html("#1e1216"))
 	_chat_panel.add_child(_chat_log)
 	var strip := Panel.new()
+	_chat_strip = strip
 	var sts := StyleBoxFlat.new()
 	sts.bg_color = Color(0, 0, 0, 0.3)
 	sts.set_corner_radius_all(6)
 	strip.add_theme_stylebox_override("panel", sts)
 	strip.position = Vector2(8, 150)
-	strip.size = Vector2(404, 22)
+	strip.size = Vector2(356, 22)
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chat_panel.add_child(strip)
 	var scope := Panel.new()
@@ -695,8 +816,8 @@ func _build() -> void:
 	scope_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	scope_l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_chat_input = LineEdit.new()
-	_chat_input.position = Vector2(76, 150)
-	_chat_input.size = Vector2(330, 22)
+	_chat_input.position = Vector2(76, 147)
+	_chat_input.size = Vector2(282, 22)
 	_chat_input.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_chat_input.caret_blink = true
 	_chat_input.set("vertical_alignment", VERTICAL_ALIGNMENT_CENTER)
@@ -708,6 +829,15 @@ func _build() -> void:
 	_chat_input.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	_chat_input.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	_chat_input.text_submitted.connect(_chat_submit)
+	_chat_input.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev.is_action_pressed("ui_cancel"):
+			_chat_input.clear()
+			_chat_input.release_focus()
+			_chat_input.accept_event())
+	_chat_input.focus_entered.connect(_chat_focus.bind(true))
+	_chat_input.focus_exited.connect(_chat_focus.bind(false))
+	_chat_input.add_theme_constant_override("caret_width", 2)
+	_chat_input.add_theme_color_override("caret_color", Color.WHITE)
 	_chat_panel.add_child(_chat_input)
 
 	# Hotbar, bottom center.
@@ -774,6 +904,17 @@ func _build() -> void:
 	equipment_win.position = Vector2(301, 181)
 	inventory_win.position = Vector2(665, 237)
 	skill_win.position = Vector2(233, 152)
+
+	party_win = UiWindow.new("Party", Vector2(226, 170))
+	party_win.position = Vector2(24, 181)
+	_root.add_child(party_win)
+	party_win.visible = false
+	_party_box = VBoxContainer.new()
+	_party_box.size = party_win.content.size - Vector2(0, 34)
+	party_win.content.add_child(_party_box)
+	_party_hint = UiKit.label(party_win.content, "Belum ada rekan di party. Ajak teman dengan\nsistem party (belum ada di preview).", 10, "muted", Vector2(0, 100))
+	options_win = SettingsWindow.new(self)
+	_root.add_child(options_win)
 
 	_choice_win = UiWindow.new("Pilih", Vector2(280, 120))
 	_choice_win.position = Vector2(500, 200)

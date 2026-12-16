@@ -57,6 +57,7 @@ func _ready() -> void:
 	player.step_finished.connect(_on_player_step_finished)
 	player.npc_reached.connect(_on_npc_reached)
 	hud.setup(self)
+	GameSettings.startup(get_window())
 	if loaded:
 		hud.add_message("Save dimuat: Lv %d / Job %d" % [player.level, player.job_level])
 	var autosave := Timer.new()
@@ -226,6 +227,7 @@ func add_decal(cells: Array[Vector2i], color: Color, sec: float, style: String, 
 func add_skill_fx(fx_id: String, at: Vector2, facing := 0, life := 0.0, to := Vector2.ZERO) -> SkillFx:
 	var fx := SkillFx.new()
 	fx.setup(fx_id, at, facing, life, to)
+	fx.visible = GameSettings.skill_fx
 	units.add_child(fx)
 	return fx
 
@@ -234,6 +236,7 @@ func add_skill_fx(fx_id: String, at: Vector2, facing := 0, life := 0.0, to := Ve
 func add_skill_beam(fx_id: String, a: Unit, b: Unit, life := 0.0, reach_tiles := 0.0, base := Color.WHITE) -> SkillFx:
 	var fx := SkillFx.new()
 	fx.setup_beam(fx_id, a, b, life, reach_tiles, base)
+	fx.visible = GameSettings.skill_fx
 	units.add_child(fx)
 	return fx
 
@@ -242,6 +245,7 @@ func add_skill_beam(fx_id: String, a: Unit, b: Unit, life := 0.0, reach_tiles :=
 func add_skill_decal(decal: Dictionary, at: Vector2, screen_dir: Vector2, sec: float) -> SkillDecal:
 	var d := SkillDecal.new()
 	d.setup(decal, at, screen_dir, sec)
+	d.visible = GameSettings.skill_fx
 	decals.add_child(d)
 	return d
 
@@ -375,6 +379,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F8: hud.hotbar_use(7)
 			KEY_F9: hud.hotbar_use(8)
 			KEY_F12: hud.next_hotbar_set()
+			KEY_F11: hud._toggle_fullscreen()
 			KEY_ENTER, KEY_KP_ENTER: hud.focus_chat()
 			KEY_F10: save_game(true)
 			KEY_QUOTELEFT: toggle_debug_panel()
@@ -391,8 +396,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
 			KEY_ESCAPE:
-				skill_targeting = false
-				hud.close_npc()
+				if skill_targeting:
+					skill_targeting = false
+				else:
+					hud.escape()
 		return
 	if not event is InputEventMouse:
 		return

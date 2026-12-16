@@ -9,6 +9,9 @@ const WIDTH := 500.0
 const CLOSE_DIST := 3
 const ROW_H := 34.0
 const SHOP_SIZE := Vector2(330, 347)
+const PORTRAIT := Vector2(92, 118)
+## Where the head and hat sit in the 200 x 294 art of an NPC (art units, the art starts at y = -14).
+const HEAD_ART := Rect2(18, -10, 164, 212)
 
 var npc: Npc
 var _player: Player
@@ -27,6 +30,7 @@ var _money_label: Label
 var _checkout: Button
 var _clear: Button
 var _arrow: Texture2D
+var _portrait: TextureRect
 
 
 func _init() -> void:
@@ -40,7 +44,17 @@ func setup(p: Player) -> void:
 	_win = UiWindow.new("", Vector2(WIDTH, 200))
 	add_child(_win)
 	_win.closed.connect(close)
-	_box.size = _win.content.size
+	var frame := UiKit.nine(_win.content, "slot", Vector2.ZERO, PORTRAIT)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait = TextureRect.new()
+	_portrait.position = Vector2(4, 4)
+	_portrait.size = PORTRAIT - Vector2(8, 8)
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_win.content.add_child(_portrait)
+	_box.position = Vector2(PORTRAIT.x + 10.0, 0)
+	_box.size = _win.content.size - Vector2(PORTRAIT.x + 10.0, 0)
 	_box.add_theme_constant_override("separation", 6)
 	_win.content.add_child(_box)
 	_build_shop()
@@ -115,6 +129,7 @@ func _render() -> void:
 	if not is_open():
 		return
 	_win.set_title(npc.display_name)
+	_set_portrait()
 	_win.open()
 	_text(npc.lines.greet)
 	if npc.has_quest():
@@ -146,12 +161,30 @@ func _render() -> void:
 	_fit.call_deferred()
 
 
+## The head of the NPC's own art, cut out of its sprite.
+func _set_portrait() -> void:
+	var path: String = NpcDB.SPRITE_PATH % npc.id
+	if not ResourceLoader.exists(path):
+		_portrait.texture = null
+		return
+	var tex: Texture2D = load(path)
+	var k := tex.get_width() / Npc.ART_WIDTH
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(HEAD_ART.position.x * k, (HEAD_ART.position.y + 14.0) * k, HEAD_ART.size.x * k, HEAD_ART.size.y * k)
+	_portrait.texture = at
+
+
 ## Grows or shrinks the window to its content once the labels have wrapped.
 func _fit() -> void:
 	if _win == null or not _win.visible:
 		return
 	_box.reset_size()
-	_win.resize_window(Vector2(WIDTH, _box.get_combined_minimum_size().y + UiWindow.HEADER + 6.0 + UiWindow.PAD + 4.0))
+	var h := maxf(_box.get_combined_minimum_size().y, PORTRAIT.y)
+	_win.resize_window(Vector2(WIDTH, h + UiWindow.HEADER + 6.0 + UiWindow.PAD + 4.0))
+	# Never over the hotbar at the bottom or the info panel at the top.
+	var vp := get_viewport_rect().size
+	_win.global_position.y = clampf(_win.global_position.y, 8.0, maxf(8.0, vp.y - 84.0 - _win.size.y))
 
 
 ## What to do, how many, where to get it and the current count.
@@ -193,7 +226,7 @@ func _label(s: String) -> Label:
 	var l := Label.new()
 	l.text = s
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(WIDTH - 2.0 * UiWindow.PAD - 8.0, 0)
+	l.custom_minimum_size = Vector2(WIDTH - 2.0 * UiWindow.PAD - PORTRAIT.x - 18.0, 0)
 	l.add_theme_color_override("font_color", UiDB.color("text"))
 	l.add_theme_font_size_override("font_size", 13)
 	return l

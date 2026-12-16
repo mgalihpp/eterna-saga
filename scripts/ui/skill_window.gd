@@ -274,9 +274,15 @@ func _pin() -> void:
 	hud.add_message("%s dipasang di F%d" % [SkillDB.get_skill(selected).name, hud.pin_skill(selected) + 1])
 
 
+## Only the "Ganti job..." button calls this, and only a job whose conditions are met is offered.
+## Nothing else in the window (+, Terapkan, Batal, Reset, Pin, a skill icon) can open the job panel.
 func _change_job() -> void:
 	var p := hud.player
-	var kids := SkillDB.children_of(p.job)
+	var kids: Array = SkillDB.children_of(p.job).filter(func(j: String) -> bool: return p.change_job_blocker(j) == "")
+	if kids.is_empty():
+		var why := p.change_job_blocker(SkillDB.children_of(p.job)[0]) if not SkillDB.children_of(p.job).is_empty() else "tidak ada job lanjutan"
+		hud.add_message("Belum bisa ganti job: %s" % why)
+		return
 	var names: Array = kids.map(func(j: String) -> String: return SkillDB.job_info(j).name)
 	p.ask("Ganti job ke:", names, func(i: int) -> void: p.change_job(kids[i]))
 
@@ -315,8 +321,8 @@ func _refresh() -> void:
 	var kids := SkillDB.children_of(p.job)
 	job_button.visible = not kids.is_empty()
 	var first_why := p.change_job_blocker(kids[0]) if not kids.is_empty() else ""
-	job_button.disabled = false
-	job_button.tooltip_text = first_why
+	job_button.disabled = first_why != ""
+	job_button.tooltip_text = first_why if first_why != "" else "Pilih job lanjutan"
 	_refresh_detail()
 
 
@@ -338,7 +344,7 @@ func _refresh_detail() -> void:
 	var kind := "Aktif" if s.type == "active" else "Pasif"
 	if n.quest:
 		kind = "Quest"
-	detail_sub.text = "%s%s" % [kind, "" if str(s.element) in ["", "null", "neutral"] else " · " + str(s.element).capitalize()]
+	detail_sub.text = "%s%s" % [kind, "" if str(s.element) in ["", "null", "<null>", "neutral", "netral"] or s.element == null else " · " + str(s.element).capitalize()]
 	var lvl := plan.level(selected)
 	detail_level.text = "%d/%d" % [lvl, n.max_lv]
 	detail_pips.set_levels(hud.player.skill_level(selected), plan.planned(selected), n.max_lv)

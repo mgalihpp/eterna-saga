@@ -91,7 +91,7 @@ func _test_hotbar() -> void:
 	hud.hotbar_drop(0, {"kind": "item", "id": "ramuan_sp_kecil"})
 	hud.next_hotbar_set()
 	hud.select_hotbar_set(0)
-	check(hud.hotbar[0].skill == "vg_ironfall_strike", "hotbar: switching back keeps set 1")
+	check(hud.hotbar[6].skill == "vg_ironfall_strike", "hotbar: switching back keeps set 1")
 	p.hp = 1
 	p.inventory.add("ramuan_hp_kecil", 2)
 	hud.hotbar_drop(8, {"kind": "item", "id": "ramuan_hp_kecil"})

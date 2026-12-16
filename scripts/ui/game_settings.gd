@@ -1,0 +1,136 @@
+class_name GameSettings
+extends RefCounted
+## The player's display and graphics choices, kept in user://settings.cfg and applied to the window.
+## Windowed at 1920x1080 (resizable) is the default. Under a headless run (tests) only the values that
+## do not touch the OS window are applied, so a test never moves or resizes anything.
+
+const RESOLUTIONS: Array[Vector2i] = [Vector2i(1280, 720), Vector2i(1366, 768), Vector2i(1600, 900), Vector2i(1920, 1080), Vector2i(2560, 1440)]
+const MODES := ["Windowed", "Borderless", "Fullscreen"]
+const FPS_CAPS: Array[int] = [30, 60, 120, 144, 240, 0]
+const SCALES: Array[float] = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5]
+
+static var path := "user://settings.cfg"
+static var resolution := Vector2i(1920, 1080)
+static var mode := 0
+static var vsync := true
+## 0 = no limit.
+static var fps_cap := 0
+static var ui_scale := 1.0
+## Smooth (linear) or sharp (nearest) texture filter.
+static var smooth := true
+static var skill_fx := true
+static var shadows := true
+
+
+static func defaults() -> Dictionary:
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true}
+
+
+static func values() -> Dictionary:
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows}
+
+
+## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
+static func set_values(d: Dictionary) -> void:
+	var def := defaults()
+	var res: Variant = d.get("resolution", def.resolution)
+	resolution = res if res is Vector2i and res in RESOLUTIONS else def.resolution
+	var m: Variant = d.get("mode", 0)
+	mode = int(m) if (m is int or m is float) and int(m) >= 0 and int(m) < MODES.size() else 0
+	vsync = bool(d.get("vsync", true))
+	var cap: Variant = d.get("fps_cap", 0)
+	fps_cap = int(cap) if (cap is int or cap is float) and int(cap) in FPS_CAPS else 0
+	var sc: Variant = d.get("ui_scale", 1.0)
+	ui_scale = 1.0
+	if sc is int or sc is float:
+		for s in SCALES:
+			if absf(s - float(sc)) < 0.001:
+				ui_scale = s
+	smooth = bool(d.get("smooth", true))
+	skill_fx = bool(d.get("skill_fx", true))
+	shadows = bool(d.get("shadows", true))
+
+
+static func reset() -> void:
+	set_values(defaults())
+
+
+static func save_file() -> bool:
+	var cf := ConfigFile.new()
+	cf.set_value("display", "width", resolution.x)
+	cf.set_value("display", "height", resolution.y)
+	cf.set_value("display", "mode", mode)
+	cf.set_value("display", "vsync", vsync)
+	cf.set_value("display", "fps_cap", fps_cap)
+	cf.set_value("display", "ui_scale", ui_scale)
+	cf.set_value("graphics", "smooth", smooth)
+	cf.set_value("graphics", "skill_fx", skill_fx)
+	cf.set_value("graphics", "shadows", shadows)
+	return cf.save(path) == OK
+
+
+## Reads the config file if there is one (a damaged or missing file leaves the defaults).
+static func load_file() -> bool:
+	reset()
+	var cf := ConfigFile.new()
+	if cf.load(path) != OK:
+		return false
+	set_values({
+		"resolution": Vector2i(int(cf.get_value("display", "width", 1920)), int(cf.get_value("display", "height", 1080))),
+		"mode": cf.get_value("display", "mode", 0),
+		"vsync": cf.get_value("display", "vsync", true),
+		"fps_cap": cf.get_value("display", "fps_cap", 0),
+		"ui_scale": cf.get_value("display", "ui_scale", 1.0),
+		"smooth": cf.get_value("graphics", "smooth", true),
+		"skill_fx": cf.get_value("graphics", "skill_fx", true),
+		"shadows": cf.get_value("graphics", "shadows", true),
+	})
+	return true
+
+
+static func is_headless() -> bool:
+	return DisplayServer.get_name() == "headless"
+
+
+## Puts the current values to work on `window`.
+static func apply(window: Window) -> void:
+	Engine.max_fps = fps_cap
+	window.content_scale_factor = ui_scale
+	window.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR if smooth else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	if is_headless():
+		return
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	var screen := window.current_screen
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	window.borderless = mode == 1
+	match mode:
+		0:
+			window.mode = Window.MODE_WINDOWED
+			window.size = Vector2i(mini(resolution.x, usable.size.x), mini(resolution.y, usable.size.y))
+			window.position = usable.position + (usable.size - window.size) / 2
+		1:
+			window.mode = Window.MODE_WINDOWED
+			window.size = DisplayServer.screen_get_size(screen)
+			window.position = DisplayServer.screen_get_position(screen)
+		2:
+			window.mode = Window.MODE_EXCLUSIVE_FULLSCREEN
+
+
+static var _started := false
+
+
+## Startup (once per run, never headless): read the file and apply it. A map reload does not redo it,
+## so the window is not moved back to the centre every time.
+static func startup(window: Window) -> void:
+	if _started or is_headless():
+		return
+	_started = true
+	load_file()
+	apply(window)
+
+
+## F11: switches between windowed and fullscreen and remembers it.
+static func toggle_fullscreen(window: Window) -> void:
+	mode = 0 if mode == 2 else 2
+	apply(window)
+	save_file()

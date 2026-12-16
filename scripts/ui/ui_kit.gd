@@ -76,6 +76,8 @@ static func label(parent: Node, text: String, size := 12, color_name := "text", 
 	l.position = pos
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", UiDB.color(color_name))
+	if color_name == "title" or color_name == "header":
+		l.add_theme_font_override("font", UiDB.title_font())
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
 	return l
