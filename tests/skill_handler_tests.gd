@@ -1,11 +1,10 @@
 extends RefCounted
 ## Checks of every skill handler (buff, debuff, toggle, zones, traps, summons, warp, steal, vending,
 ## appraise, cosmetic, random cast, loot, crafting, ensembles), the status system, the effect rules,
-## the cost table, the limitations ledger and the debug cheat panel. Time is moved by calling the
+## the cost table, the limitations ledger and the developer functions of Kalaya (Lontar). Time is moved by calling the
 ## nodes' _process with a step (pass_time) instead of waiting. `r` is the runner (run_tests.gd or
 ## run_handler_tests.gd): it owns the map and the player.
 
-const Cheats := preload("res://scripts/debug/cheats.gd")
 const STEP := 0.25
 const NEW_HANDLERS: Array[String] = [
 	"buff", "debuff", "ground_zone", "trap", "toggle", "crafting", "warp", "summon", "steal",
@@ -38,7 +37,7 @@ func run(runner: Object) -> void:
 	_test_costs_and_ledger()
 	await _test_passives()
 	await _test_sweep()
-	await _test_debug_panel()
+	await _test_lontar_functions()
 
 
 func check(ok: bool, what: String) -> void:
@@ -63,7 +62,7 @@ func _fresh(weapon := "dagger") -> void:
 			_m().astar.set_point_solid(Vector2i(x, y), false)
 	var p := _p()
 	p.message.connect(func(t: String) -> void: last_msg = t)
-	Cheats.set_base_level(p, 60)
+	Lontar.set_base_level(p, 60)
 	p.weapon_type = weapon
 	p.recalc()
 	p.teleport_to(Vector2i(8, 8))
@@ -978,7 +977,7 @@ func _test_appraise_cosmetic() -> void:
 		counts[res] = counts.get(res, 0) + 1
 	check(counts.keys().all(func(k: String) -> bool: return k in results) and counts.size() >= 2, "appraise: results always come from the table (%s)" % [counts])
 	# Cosmetic.
-	Cheats.set_base_level(p, 25)
+	Lontar.set_base_level(p, 25)
 	p.skill_levels["pd_cart_repaint"] = 1
 	check(not p.caster.begin("pd_cart_repaint"), "cosmetic: Cart Repaint needs a cart")
 	p.set_gear("cart", true)
@@ -1322,88 +1321,93 @@ func check_no_stuck(id: String) -> void:
 		check(false, "sweep: %s left the player casting" % id)
 
 
-# --- debug panel --------------------------------------------------------------------------------------
+# --- Lontar: the functions Kalaya offers (the old cheat panel) --------------------------------------------------------------------------------------
 
-func _test_debug_panel() -> void:
+func _test_lontar_functions() -> void:
 	await _fresh()
 	var p := _p()
-	check(Cheats.set_job(p, "templar") and p.job == "templar" and p.job_level == 1, "debug: a job can be taken with no conditions (Fledgling -> Templar)")
-	check(not Cheats.set_job(p, "nonsense"), "debug: an unknown job is refused")
-	Cheats.set_base_level(p, 45)
-	check(p.level == 45 and p.hp == p.max_hp, "debug: base level is set and HP is full")
-	Cheats.set_job_level(p, 7)
-	check(p.job_level == 7, "debug: job level is set")
-	Cheats.set_job_level(p, 99)
-	check(p.job_level == Player.JOB_MAX_LEVEL, "debug: job level is capped at the maximum")
-	check(Cheats.set_stat(p, "int", 80) and p.base_stat("int") == 80, "debug: a stat is set")
-	check(not Cheats.set_stat(p, "luck", 5), "debug: an unknown stat is refused")
+	check(Lontar.set_job(p, "templar") and p.job == "templar" and p.job_level == 1, "lontar: a job can be taken with no conditions (Fledgling -> Templar)")
+	check(not Lontar.set_job(p, "nonsense"), "lontar: an unknown job is refused")
+	Lontar.set_base_level(p, 45)
+	check(p.level == 45 and p.hp == p.max_hp, "lontar: base level is set and HP is full")
+	Lontar.set_job_level(p, 7)
+	check(p.job_level == 7, "lontar: job level is set")
+	Lontar.set_job_level(p, 99)
+	check(p.job_level == Player.JOB_MAX_LEVEL, "lontar: job level is capped at the maximum")
+	check(Lontar.set_stat(p, "int", 80) and p.base_stat("int") == 80, "lontar: a stat is set")
+	check(not Lontar.set_stat(p, "luck", 5), "lontar: an unknown stat is refused")
 	p.hp = 1
 	p.sp = 0
-	Cheats.full_restore(p)
-	check(p.hp == p.max_hp and p.sp == p.max_sp, "debug: HP and SP are full")
-	check(Cheats.set_weapon(p, "spear") and p.weapon_type == "spear" and not Cheats.set_weapon(p, "laser"), "debug: weapon type changes (and an unknown one is refused)")
-	Cheats.set_gear(p, "falcon", true)
-	check(p.has_gear("falcon"), "debug: gear can be switched on")
+	Lontar.full_restore(p)
+	check(p.hp == p.max_hp and p.sp == p.max_sp, "lontar: HP and SP are full")
+	check(Lontar.set_weapon(p, "spear") and p.weapon_type == "spear" and not Lontar.set_weapon(p, "laser"), "lontar: weapon type changes (and an unknown one is refused)")
+	Lontar.set_gear(p, "falcon", true)
+	check(p.has_gear("falcon"), "lontar: gear can be switched on")
 	var sp0 := p.skill_points
-	Cheats.add_skill_points(p, 10)
-	check(p.skill_points == sp0 + 10, "debug: skill points are given")
-	var n := Cheats.max_all_skills(p)
-	check(n > 0 and p.skill_level("tp_vigil_tether") == SkillDB.get_skill("tp_vigil_tether").max_level, "debug: every skill of the job chain is at max (%d)" % n)
+	Lontar.add_skill_points(p, 10)
+	check(p.skill_points == sp0 + 10, "lontar: skill points are given")
+	var n := Lontar.max_all_skills(p)
+	check(n > 0 and p.skill_level("tp_vigil_tether") == SkillDB.get_skill("tp_vigil_tether").max_level, "lontar: every skill of the job chain is at max (%d)" % n)
 	var k0 := p.keping
-	Cheats.give_keping(p, 5000)
-	check(p.keping == k0 + 5000, "debug: keping is given")
-	check(Cheats.give_item(p, "iron_ore", 7) and p.inventory.count("iron_ore") == 7 and not Cheats.give_item(p, "no_such_item", 1), "debug: items are given")
+	Lontar.give_keping(p, 5000)
+	check(p.keping == k0 + 5000, "lontar: keping is given")
+	check(Lontar.give_item(p, "iron_ore", 7) and p.inventory.count("iron_ore") == 7 and not Lontar.give_item(p, "no_such_item", 1), "lontar: items are given")
 	var exp0 := p.exp_points
-	var m := Cheats.spawn_monster(_m(), "jelloo", p.cell)
-	check(m != null and m.cell != p.cell, "debug: a monster spawns next to the player")
+	var m := Lontar.spawn_monster(_m(), "jelloo", p.cell)
+	check(m != null and m.cell != p.cell, "lontar: a monster spawns next to the player")
 	m._think = 999999.0
 	m.take_hit(p, 99999, false, false)
-	check(m.dead and (p.exp_points > exp0 or p.level > 45), "debug: a spawned monster pays EXP when it dies even without a spawner")
-	var friend := Cheats.spawn_ally(_m(), "troubadour", "whip")
-	check(friend != null and friend.job == "troubadour" and friend.weapon_type == "whip" and friend.skill_level("tb_twinflame_overture") > 0, "debug: a Troubadour partner spawns")
-	check(Cheats.teleport(p, Vector2i(14, 14)) and p.cell == Vector2i(14, 14), "debug: teleport moves the player")
-	check(not Cheats.teleport(p, Vector2i(-5, 3)), "debug: teleport to a bad cell is refused")
+	check(m.dead and (p.exp_points > exp0 or p.level > 45), "lontar: a spawned monster pays EXP when it dies even without a spawner")
+	var friend := Lontar.spawn_ally(_m(), "troubadour", "whip")
+	check(friend != null and friend.job == "troubadour" and friend.weapon_type == "whip" and friend.skill_level("tb_twinflame_overture") > 0, "lontar: a Troubadour partner spawns")
+	check(Lontar.teleport(p, Vector2i(14, 14)) and p.cell == Vector2i(14, 14), "lontar: teleport moves the player")
+	check(not Lontar.teleport(p, Vector2i(-5, 3)), "lontar: teleport to a bad cell is refused")
 
-	# The panel itself.
-	check(_m().debug_panel() == null, "debug: the panel is not built until it is opened")
-	check(OS.is_debug_build() and _m().toggle_debug_panel(), "debug: backtick opens the panel in a debug build")
-	var panel := _m().debug_panel()
-	check(panel != null and panel.visible and panel.get_parent() == _m().hud, "debug: the panel sits in the HUD and shows")
-	await r.process_frame
-	check(panel.get_global_rect().size.x > 100.0, "debug: it has a size")
-	var buttons := panel.find_children("*", "Button", true, false)
-	check(buttons.size() >= 15, "debug: it has the buttons of every cheat (%d)" % buttons.size())
-	var texts: Array[String] = []
-	for b: Button in buttons:
-		texts.append(b.text)
-	for need in ["Ganti job (tanpa syarat)", "HP dan SP penuh", "Pasang senjata", "Max semua skill job ini", "Spawn monster", "Kasih item", "Teleport"]:
-		check(texts.has(need), "debug: the panel offers '%s'" % need)
-	for b: Button in buttons:
-		if b.text == "Max semua skill job ini":
-			b.pressed.emit()
-	check(p.skill_level("tp_polearm_tempo") > 0, "debug: the panel's own button works")
-	_m().toggle_debug_panel()
-	check(not panel.visible, "debug: backtick again hides it")
-
-	# Not in the release build.
-	var shipped: Array[String] = []
-	for dir in ["res://scripts/", "res://scenes/"]:
-		_scan_refs(dir, shipped)
-	check(shipped.is_empty(), "debug: nothing outside scripts/debug names the panel or the cheats statically %s" % [shipped])
-	var preset := FileAccess.get_file_as_string("res://export_presets.cfg")
-	check(preset.contains("exclude_filter=") and preset.contains("scripts/debug/*"), "debug: the export preset leaves scripts/debug out of release builds")
-	var map_src := FileAccess.get_file_as_string("res://scenes/test/movement_map.gd")
-	check(map_src.contains("OS.is_debug_build()") and map_src.contains("load(DEBUG_PANEL_PATH)"), "debug: the map loads the panel by path only when OS.is_debug_build()")
-	check(not map_src.contains("preload(\"res://scripts/debug"), "debug: the map does not preload it")
-
-
-func _scan_refs(dir: String, found: Array[String]) -> void:
-	for f in DirAccess.get_files_at(dir):
-		if f.ends_with(".gd") or f.ends_with(".tscn"):
-			var text := FileAccess.get_file_as_string(dir + f)
-			if text.contains("debug_panel.gd") or text.contains("cheats.gd") or text.contains("DebugPanel"):
-				if not (dir + f).ends_with("movement_map.gd"):
-					found.append(dir + f)
-	for d in DirAccess.get_directories_at(dir):
-		if d != "debug":
-			_scan_refs(dir + d + "/", found)
+	# What the old panel did not have: points like a level up, EXP share, stat reset, quest skills, cooldowns.
+	await _fresh()
+	p = _p()
+	Lontar.set_base_level(p, 1)
+	var stat0 := p.stat_points
+	Lontar.set_base_level(p, 10)
+	var want := 0
+	for lv in range(2, 11):
+		want += floori(lv / 5.0) + 3
+	check(p.level == 10 and p.stat_points == stat0 + want, "lontar: raising the base level pays the status points of a normal level up (%d)" % want)
+	Lontar.set_base_level(p, 5)
+	check(p.level == 5 and p.stat_points == stat0 + want, "lontar: lowering the level takes no points away")
+	var skill0 := p.skill_points
+	Lontar.set_job_level(p, 6)
+	check(p.job_level == 6 and p.skill_points == skill0 + 5, "lontar: job levels gained pay skill points")
+	Lontar.set_exp_percent(p, 50)
+	check(p.exp_points == p.exp_to_next() / 2, "lontar: EXP 50% is half of the next level")
+	Lontar.set_exp_percent(p, 99)
+	check(p.exp_points == p.exp_to_next() * 99 / 100 and p.exp_points < p.exp_to_next(), "lontar: EXP 99% stays under the next level")
+	Lontar.add_stat_points(p, 100)
+	check(p.stat_points == stat0 + want + 100, "lontar: +100 status points")
+	Lontar.all_stats_max(p)
+	check(Player.STAT_NAMES.all(func(n: String) -> bool: return p.base_stat(n) == Player.MAX_STAT), "lontar: all stats go to 99")
+	var before := p.stat_points
+	var back := Lontar.reset_stats(p)
+	check(Player.STAT_NAMES.all(func(n: String) -> bool: return p.base_stat(n) == p.start_stats[n]) and p.stat_points == before + back and back > 1000, "lontar: reset stats refunds every point they cost (%d)" % back)
+	Lontar.set_job(p, "vanguard")
+	var quest_skill := ""
+	for j in SkillDB.job_chain(p.job):
+		for id in SkillDB.ids_for_job(j):
+			if SkillDB.get_skill(id).quest and quest_skill == "":
+				quest_skill = id
+	if quest_skill != "":
+		check(p.learn_blocker(quest_skill) != "" and not p.quest_skills_open, "lontar: a quest skill is locked first")
+		Lontar.unlock_quest_skills(p)
+		check(p.lock_info(quest_skill).kind != "quest", "lontar: unlocking opens the quest skills in the skill window")
+	else:
+		check(true, "lontar: this job line has no quest skill to unlock")
+	p.caster.cooldowns["vg_ironfall_strike"] = 9000.0
+	Lontar.clear_cooldowns(p)
+	check(p.caster.cooldowns.is_empty(), "lontar: every cooldown is cleared")
+	var points := p.skill_points
+	Lontar.max_all_skills(p)
+	var gave := Lontar.reset_skills(p)
+	check(p.skill_points == points + gave and gave > 0, "lontar: reset skills refunds the spent points (%d)" % gave)
+	Lontar.give_keping(p, 500)
+	Lontar.zero_keping(p)
+	check(p.keping == 0, "lontar: Keping can be set to 0")

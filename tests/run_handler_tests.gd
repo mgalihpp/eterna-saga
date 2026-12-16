@@ -1,5 +1,5 @@
 extends SceneTree
-## Runs only the skill handler and debug panel checks (tests/skill_handler_tests.gd), which the
+## Runs only the skill handler and Lontar checks (tests/skill_handler_tests.gd), which the
 ## full suite (run_tests.gd) also runs. Run from the project folder:
 ## godot --headless --path . -s res://tests/run_handler_tests.gd
 ## Exit code = number of failed checks.

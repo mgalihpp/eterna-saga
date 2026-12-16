@@ -70,7 +70,8 @@ func _place_obstacles() -> void:
 	for p in INNER_PROPS:
 		_add_prop(p[0], p[1])
 	for npc_id in NpcDB.ids_on(scene_file_path):
-		add_npc(npc_id)
+		if NpcDB.is_present(npc_id):
+			add_npc(npc_id)
 
 
 ## Dirt road from the gate to the arena, flower patches scattered over the grass.

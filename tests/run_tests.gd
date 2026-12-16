@@ -69,6 +69,7 @@ func _run() -> void:
 	await _test_liora_quest_clarity()
 	await _test_liora_shop()
 	await _test_keping_quest_save()
+	await load("res://tests/npc_tests.gd").new().run(self)
 	await load("res://tests/skill_handler_tests.gd").new().run(self)
 	await load("res://tests/motion_tests.gd").new().run(self)
 	await load("res://tests/ui_tests.gd").new().run(self)

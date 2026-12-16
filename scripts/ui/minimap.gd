@@ -277,6 +277,9 @@ static func monster_portrait(m: Monster) -> Texture2D:
 
 static func npc_portrait(id: String) -> Texture2D:
 	var key := "npc:" + id
+	var head := NpcDB.minimap_head(id)
+	if head != null:
+		return head  # A bare head from the NPC's own art, no frame.
 	if not _tex_cache.has(key):
 		var path: String = NpcDB.SPRITE_PATH % id
 		if not ResourceLoader.exists(path):

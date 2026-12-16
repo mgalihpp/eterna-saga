@@ -1,14 +1,23 @@
+class_name Lontar
 extends RefCounted
-## The developer cheats behind the debug panel: every change the panel offers as a plain function,
-## so a test can run them without clicking. Debug builds only: the whole scripts/debug folder is
-## left out of release exports (export_presets.cfg) and the map only loads it when
-## OS.is_debug_build(). No class_name on purpose: nothing in the game may reference this
-## statically, a test checks that.
+## Everything Kalaya, the Juru Lontar, can rewrite about the character, as plain functions the Lontar Uji window
+## calls and a test can run without clicking. It replaced the old developer cheat panel (backtick).
+## Kalaya only stands on the map in a debug build or when the tester switch is on (available()).
 
 const MAX_BASE_LEVEL := 99
+const SETTING := "debug/tester_npc"
 
 
-## Job change with no conditions: any job, from any job. Job level restarts at 1.
+## Tests set this to act like a release build (the editor binary always reports a debug build).
+static var simulate_release := false
+
+
+## The tester switch: debug builds, project setting debug/tester_npc, or an export feature tag "tester_npc".
+static func available() -> bool:
+	return (OS.is_debug_build() and not simulate_release) or bool(ProjectSettings.get_setting(SETTING, false)) or OS.has_feature("tester_npc")
+
+
+## Job change with no conditions: any job, from any job. Job level restarts at 1; learned skills stay.
 static func set_job(p: Player, job: String) -> bool:
 	if not SkillDB.has_job(job):
 		return false
@@ -21,16 +30,34 @@ static func set_job(p: Player, job: String) -> bool:
 	return true
 
 
+## Base level 1..99. Going up pays status points like a normal level up; going down keeps what you have.
 static func set_base_level(p: Player, n: int) -> void:
+	var old := p.level
 	p.level = clampi(n, 1, MAX_BASE_LEVEL)
+	for lv in range(old + 1, p.level + 1):
+		p.stat_points += floori(lv / 5.0) + 3
 	p.exp_points = 0
 	p.recalc()
 	full_restore(p)
 
 
+## Job level 1..JOB_MAX_LEVEL. Every level gained pays one skill point, as in play.
 static func set_job_level(p: Player, n: int) -> void:
+	var old := p.job_level
 	p.job_level = clampi(n, 1, Player.JOB_MAX_LEVEL)
+	p.skill_points += maxi(p.job_level - old, 0)
 	p.job_exp = 0
+	p.stats_changed.emit()
+
+
+## Base EXP to this share (0..99 %) of what the next level needs.
+static func set_exp_percent(p: Player, percent: int) -> void:
+	p.exp_points = p.exp_to_next() * clampi(percent, 0, 99) / 100
+	p.stats_changed.emit()
+
+
+static func add_stat_points(p: Player, n: int) -> void:
+	p.stat_points = maxi(p.stat_points + n, 0)
 	p.stats_changed.emit()
 
 
@@ -42,11 +69,36 @@ static func set_stat(p: Player, stat_name: String, value: int) -> bool:
 	return true
 
 
+static func all_stats_max(p: Player) -> void:
+	for s in Player.STAT_NAMES:
+		p.stats[s] = Player.MAX_STAT
+	p.recalc()
+
+
+## Every stat back to its starting value; the points they cost go back to the pool.
+static func reset_stats(p: Player) -> int:
+	var back := 0
+	for s in Player.STAT_NAMES:
+		var start: int = p.start_stats[s]
+		for v in range(start, int(p.stats[s])):
+			back += floori((v - 1) / 10.0) + 2
+		p.stats[s] = start
+	p.stat_points += back
+	p.recalc()
+	return back
+
+
 static func full_restore(p: Player) -> void:
 	p.dead = false
 	p.hp = p.max_hp
 	p.sp = p.max_sp
 	p.hp_changed.emit(p)
+	p.stats_changed.emit()
+
+
+## Every skill ready at once.
+static func clear_cooldowns(p: Player) -> void:
+	p.caster.cooldowns.clear()
 	p.stats_changed.emit()
 
 
@@ -60,6 +112,19 @@ static func set_gear(p: Player, gear_name: String, on: bool) -> void:
 
 static func add_skill_points(p: Player, n: int) -> void:
 	p.skill_points = maxi(p.skill_points + n, 0)
+	p.stats_changed.emit()
+
+
+## Refunds every skill point spent in the current job line (default and quest skills stay).
+static func reset_skills(p: Player) -> int:
+	var back := p.reset_skills()
+	p.stats_changed.emit()
+	return back
+
+
+## Quest-only skills can be learned with skill points from now on.
+static func unlock_quest_skills(p: Player) -> void:
+	p.quest_skills_open = true
 	p.stats_changed.emit()
 
 
@@ -92,6 +157,11 @@ static func give_item(p: Player, id: String, amount: int) -> bool:
 
 static func give_keping(p: Player, amount: int) -> void:
 	p.keping = clampi(p.keping + amount, 0, Player.MAX_KEPING)
+	p.stats_changed.emit()
+
+
+static func zero_keping(p: Player) -> void:
+	p.keping = 0
 	p.stats_changed.emit()
 
 

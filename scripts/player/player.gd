@@ -81,6 +81,12 @@ var pearls := 0
 var pearl_left := 0.0
 ## Where Pilgrim's Leap and Sanctum Gate bring you back to, and the places Sanctum Gate remembers.
 var save_point := Vector2i.ZERO
+## Maps the player has stood on (scene paths): the Pigeon Gate only flies to these.
+var visited_maps: Array[String] = []
+## Map of the respawn point Ratri wrote down ("" = the map start).
+var respawn_map := ""
+## Quest-only skills can be learned with skill points (Kalaya's "buka skill quest").
+var quest_skills_open := false
 var warp_memos: Array[Vector2i] = []
 ## Cart look picked with Cart Repaint (0 = the plain cart).
 var cart_model := 0
@@ -231,13 +237,14 @@ func recalc() -> void:
 	perfect_dodge = 1.0 + floori(s_luk / 10.0)
 	def = floori(s_vit * 0.8) + equip_def  # Soft DEF from VIT, plus worn armor.
 	# ASPD = 200 - WeaponDelay x (1 - AGI/250 - DEX/1000); delay = (200 - ASPD) x 20 ms.
-	aspd = 200.0 - weapon_delay * (1.0 - s_agi / 250.0 - s_dex / 1000.0)
+	aspd = 200.0 - weapon_delay * (1.0 - s_agi / 250.0 - s_dex / 1000.0) + float(_equip_bonus.get("aspd", 0))
 	attack_delay_ms = (200.0 - aspd) * 20.0
 	atk_element = weapon_buff_element()
 	# MaxHP = BaseHP x (1 + VIT/100), MaxSP = BaseSP x (1 + INT/100), then the percent and flat buffs.
 	var base_hp := 100 + level * 15 + floori(level * level * 0.5)
 	var base_sp := 20 + level * 3
-	max_hp = maxi(int(base_hp * (1.0 + s_vit / 100.0) * (1.0 + mod("maxhp_pct_water") / 100.0)) + int(mod("maxhp_flat")), 1)
+	var gear_hp := 1.0 + float(_equip_bonus.get("maxhp_pct", 0)) / 100.0
+	max_hp = maxi(int(base_hp * (1.0 + s_vit / 100.0) * (1.0 + mod("maxhp_pct_water") / 100.0) * gear_hp) + int(mod("maxhp_flat")), 1)
 	max_sp = int(base_sp * (1.0 + s_int / 100.0) * (1.0 + mod("maxsp_pct") / 100.0))
 	hp = mini(hp, max_hp)
 	sp = mini(sp, max_sp)
@@ -262,7 +269,7 @@ func learn_blocker(id: String, pending := {}) -> String:
 	var s := SkillDB.get_skill(id)
 	if not s.job in SkillDB.job_chain(job):
 		return "%s milik job %s" % [s.name, SkillDB.job_info(s.job).name]
-	if s.quest:
+	if s.quest and not quest_skills_open:
 		return "%s didapat lewat quest, bukan skill point" % s.name
 	if skill_level(id) + int(pending.get(id, 0)) >= s.max_level:
 		return "%s sudah maksimal" % s.name
@@ -281,7 +288,7 @@ func lock_info(id: String, pending := {}) -> Dictionary:
 	var s := SkillDB.get_skill(id)
 	if not s.job in SkillDB.job_chain(job):
 		return {"kind": "job", "text": "Butuh job %s" % SkillDB.job_info(s.job).name}
-	if s.quest and skill_level(id) < 1:
+	if s.quest and skill_level(id) < 1 and not quest_skills_open:
 		return {"kind": "quest", "text": "Skill quest: belum tersedia"}
 	var why := requirement_problem(id, pending)
 	if why != "":
@@ -847,6 +854,40 @@ func unequip_slot(slot: String) -> bool:
 	_apply_equipment()
 	AudioManager.ui("ui_equip")
 	message.emit("Lepas %s" % ItemDB.get_item(id).name)
+	return true
+
+
+## Swaps one copy of `old_id` (worn in `slot`, or in the bag when slot is "") for `new_id`: what a smith or
+## an enchanter does. False when there is no such copy or the bag has no room.
+func replace_item(old_id: String, new_id: String, slot := "") -> bool:
+	if slot != "":
+		if equipment.get(slot, "") != old_id:
+			return false
+		equipment[slot] = new_id
+		_apply_equipment()
+		return true
+	if inventory.count(old_id) < 1:
+		return false
+	inventory.remove(old_id)
+	if not inventory.add(new_id):
+		inventory.add(old_id)
+		return false
+	return true
+
+
+## Throws away one copy of an item (worn in `slot`, or in the bag when slot is ""): a piece the forge broke.
+func destroy_item(id: String, slot := "") -> bool:
+	if slot == "":
+		return inventory.remove(id)
+	if equipment.get(slot, "") != id:
+		return false
+	equipment.erase(slot)
+	if slot == "tangan_kanan" and not _bare_weapon.is_empty():
+		weapon_type = _bare_weapon.type
+		weapon_atk = _bare_weapon.atk
+		weapon_delay = _bare_weapon.delay
+		_bare_weapon = {}
+	_apply_equipment()
 	return true
 
 

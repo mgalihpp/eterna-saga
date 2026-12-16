@@ -40,6 +40,7 @@ var _party_hint: Label
 
 var _root := Control.new()
 var _npc_dialog: NpcDialog
+var _services: NpcServices
 var _info_panel: Control
 var _portrait: PortraitRing
 var _base_bar: UiBar
@@ -111,6 +112,8 @@ func setup(m: MovementMap) -> void:
 	_npc_dialog = NpcDialog.new()
 	add_child(_npc_dialog)
 	_npc_dialog.setup(player)
+	_services = NpcServices.new(self)
+	add_child(_services)
 	add_child(tip)
 	tour = Tour.new(self)
 	add_child(tour)
@@ -147,6 +150,11 @@ func close_npc() -> void:
 
 func npc_dialog() -> NpcDialog:
 	return _npc_dialog
+
+
+## The windows of the service NPCs (Lontar Uji, storage, gate, forge, enchanter).
+func services() -> NpcServices:
+	return _services
 
 
 func toggle_status() -> void:
@@ -246,7 +254,9 @@ func escape() -> void:
 		close_npc()
 		return
 	var top: UiWindow = null
-	for w: UiWindow in [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]:
+	var candidates: Array[UiWindow] = [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]
+	candidates.append_array(_services.all_open())
+	for w: UiWindow in candidates:
 		if w.visible and (top == null or w.get_index() > top.get_index()):
 			top = w
 	if top != null:

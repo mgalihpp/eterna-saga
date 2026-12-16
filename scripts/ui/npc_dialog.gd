@@ -31,6 +31,10 @@ var _checkout: Button
 var _clear: Button
 var _arrow: Texture2D
 var _portrait: TextureRect
+## Cut-in of a service NPC, bottom right of the screen while the dialog is open.
+var _cut_in: TextureRect
+## A line the service NPC added to what it said (the answer to "what bonuses can come out?").
+var _info := ""
 
 
 func _init() -> void:
@@ -59,6 +63,13 @@ func setup(p: Player) -> void:
 	_box.add_theme_constant_override("separation", 6)
 	_win.content.add_child(_box)
 	_build_shop()
+	_cut_in = TextureRect.new()
+	_cut_in.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_cut_in.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	_cut_in.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cut_in.visible = false
+	add_child(_cut_in)
+	move_child(_cut_in, 0)
 	_player.inventory.changed.connect(_refresh)
 	_player.stats_changed.connect(_refresh)
 	var img := Image.create(8, 10, false, Image.FORMAT_RGBA8)
@@ -71,9 +82,12 @@ func setup(p: Player) -> void:
 
 func open(n: Npc) -> void:
 	npc = n
+	_info = ""
 	_shop_tab = "buy"
 	_cart.clear()
 	visible = true
+	if n.is_sheet():
+		n.look_at_cell(_player.map, _player.cell)
 	_shop_win.visible = false
 	AudioManager.ui("ui_dialog")
 	_render()
@@ -82,6 +96,9 @@ func open(n: Npc) -> void:
 
 func close() -> void:
 	visible = false
+	if is_instance_valid(npc) and npc.is_sheet():
+		npc.face(0)
+	_cut_in.visible = false
 	npc = null
 	_win.visible = false
 	_shop_win.visible = false
@@ -103,10 +120,17 @@ func _process(_delta: float) -> void:
 
 func _place() -> void:
 	var vp := get_viewport_rect().size
+	if npc != null and npc.is_sheet():
+		var sz: Vector2 = Vector2(NpcSpec.npc(npc.id).cut_in_size[0], NpcSpec.npc(npc.id).cut_in_size[1])
+		_cut_in.size = sz
+		_cut_in.position = Vector2(vp.x - sz.x - 8.0, vp.y - sz.y + 4.0)
 	if _win.has_saved_position():
 		_win.position = GameSettings.panel_positions[_win.pos_key]
 	else:
-		_win.global_position = Vector2(roundf((vp.x - WIDTH) / 2.0 - 18.0), roundf(vp.y * 0.38))
+		var x := roundf((vp.x - WIDTH) / 2.0 - 18.0)
+		if npc != null and npc.role != "":
+			x = maxf(x, 508.0)  # The service windows open on the left; keep the talk clear of them.
+		_win.global_position = Vector2(x, roundf(vp.y * 0.38))
 	if _shop_win.has_saved_position():
 		_shop_win.position = GameSettings.panel_positions[_shop_win.pos_key]
 	else:
@@ -142,6 +166,10 @@ func _render() -> void:
 	if not _win.visible:
 		_win.open()
 	_text(npc.lines.greet)
+	if npc.role != "":
+		_render_service()
+		_fit.call_deferred()
+		return
 	if npc.has_quest():
 		var q: Dictionary = npc.quest
 		var state := _player.quest_state(q.id)
@@ -168,6 +196,12 @@ func _render() -> void:
 
 ## The head of the NPC's own art, cut out of its sprite.
 func _set_portrait() -> void:
+	var art := NpcDB.portrait(npc.id)
+	_cut_in.visible = art != null
+	if art != null:
+		_portrait.texture = art
+		_cut_in.texture = load(NpcSpec.asset(NpcDB.get_npc(npc.id).sheet, "cut_in_2x"))
+		return
 	var path: String = NpcDB.SPRITE_PATH % npc.id
 	if not ResourceLoader.exists(path):
 		_portrait.texture = null
@@ -184,6 +218,7 @@ func _set_portrait() -> void:
 func _fit() -> void:
 	if _win == null or not _win.visible:
 		return
+	UiKit.calm_text(_box)
 	_box.reset_size()
 	var h := maxf(_box.get_combined_minimum_size().y, PORTRAIT.y)
 	_win.resize_window(Vector2(WIDTH, h + UiWindow.HEADER + 6.0 + UiWindow.PAD + 4.0))
@@ -263,6 +298,63 @@ func _option(s: String, on_press: Callable) -> void:
 	b.pressed.connect(on_press)
 	_box.add_child(b)
 	_options.append(b)
+
+
+# --- service NPCs -----------------------------------------------------------------------------
+
+## What a service NPC offers, from the option lines of its spec: [label, Callable] in order. Money is Keping here.
+func service_options() -> Array[Dictionary]:
+	var spec_lines: Array = NpcSpec.npc(npc.id).options
+	var out: Array[Dictionary] = []
+	var close_row := {"text": str(spec_lines[spec_lines.size() - 1]), "act": close}
+	match npc.role:
+		"tester":
+			for i in 5:
+				out.append({"text": spec_lines[i], "act": _open_service.bind("lontar", i)})
+			out.append({"text": spec_lines[5], "act": _heal})
+			out.append({"text": "Dunia: senjata, spawn, teleport", "act": _open_service.bind("lontar", 5)})
+		"service":
+			out.append({"text": spec_lines[0], "act": _open_service.bind("storage", 0)})
+			out.append({"text": spec_lines[1], "act": _open_service.bind("save", 0)})
+			out.append({"text": spec_lines[2], "act": _open_service.bind("gate", 0)})
+		"refine":
+			out.append({"text": spec_lines[0], "act": _open_service.bind("forge", 0)})
+			out.append({"text": spec_lines[1], "act": _open_service.bind("rules", 0)})
+		"enchant":
+			out.append({"text": spec_lines[0], "act": _open_service.bind("enchant", 0)})
+			out.append({"text": spec_lines[1], "act": _open_service.bind("enchant", 0)})
+			out.append({"text": spec_lines[2], "act": _show_bonuses})
+	out.append(close_row)
+	for row in out:
+		row.text = str(row.text).replace("Zel", "Keping")
+	return out
+
+
+func _render_service() -> void:
+	if _info != "":
+		_text(_info)
+	for row in service_options():
+		_option(row.text, row.act)
+
+
+func _open_service(kind: String, page: int) -> void:
+	var services := (get_parent() as Hud).services()
+	if kind == "lontar":
+		(services.window("lontar") as LontarWindow).set_page(page)
+	services.open(kind, npc)
+
+
+func _heal() -> void:
+	Lontar.full_restore(_player)
+	(get_parent() as Hud).add_message("HP dan SP dipulihkan")
+
+
+func _show_bonuses() -> void:
+	var lines: Array[String] = []
+	for row: Array in Enchant.table():
+		lines.append("%s: %d%%" % [str(row[0]).replace("..", " sampai +").replace("rare: ", "Langka: ").replace(" or ", " atau "), int(row[1])])
+	_info = "Bonus yang bisa keluar:\n" + "\n".join(lines)
+	_render()
 
 
 # --- shop -------------------------------------------------------------------------------------

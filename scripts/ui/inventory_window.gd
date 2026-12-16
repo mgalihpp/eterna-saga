@@ -143,6 +143,7 @@ func _rebuild() -> void:
 			s.qty = hud.player.inventory.count(id)
 			s.show_qty = d.tab != "equip" or s.qty > 1
 			s.rarity = d.rarity
+			s.refine = ItemDB.refine_of(id)
 			s.selected = id == selected
 			s.pressed.connect(_pressed.bind(id))
 			s.hovered.connect(func(x: UiSlot) -> void: hud.show_tip(item_tip(id), x))
@@ -199,7 +200,9 @@ static func item_tip(id: String) -> Dictionary:
 	if d.mdef > 0:
 		rows.append(["MDEF", str(d.mdef)])
 	for k: String in d.bonus:
-		rows.append([k.to_upper(), "+%d" % int(d.bonus[k])])
+		match k:
+			"maxhp_pct": rows.append(["MaxHP", "+%d%%" % int(d.bonus[k])])
+			_: rows.append([k.to_upper(), "+%d" % int(d.bonus[k])])
 	if d.get("heal_hp", 0) > 0:
 		rows.append(["Pulihkan HP", str(d.heal_hp)])
 	if d.get("heal_sp", 0) > 0:

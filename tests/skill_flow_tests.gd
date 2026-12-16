@@ -1,8 +1,7 @@
 extends RefCounted
-const Cheats := preload("res://scripts/debug/cheats.gd")
 ## The whole skill-point road a player walks: job level up gives a point, the Skill window shows it, the
 ## + button works, Terapkan spends it, the skill is used from the hotbar, and it all survives a job change,
-## a save and the debug panel. `r` is run_tests.gd.
+## a save and the Lontar functions. `r` is run_tests.gd.
 
 var r: Object
 
@@ -95,19 +94,18 @@ func _flow() -> void:
 	check(win.add_point("vg_ironfall_strike") and win.add_point("vg_blade_discipline"), "skill flow: + works after loading")
 	win._apply()
 	check(p.skill_points == 1 and p.skill_level("vg_ironfall_strike") == 2, "skill flow: Terapkan works after loading")
-	# Debug panel.
-	var cheats: GDScript = load("res://scripts/debug/cheats.gd")
-	cheats.add_skill_points(p, 10)
+	# Kalaya's Lontar functions.
+	Lontar.add_skill_points(p, 10)
 	_frame()
-	check(win.points_num.text == "11", "skill flow: debug +10 shows in the open window (%s)" % win.points_num.text)
-	cheats.set_job(p, "arcanist")
+	check(win.points_num.text == "11", "skill flow: Lontar +10 shows in the open window (%s)" % win.points_num.text)
+	Lontar.set_job(p, "arcanist")
 	_frame()
-	check(win.shown_job == "arcanist" and win.points_num.text == "11", "skill flow: the debug job change moves the window and keeps the points")
+	check(win.shown_job == "arcanist" and win.points_num.text == "11", "skill flow: the Lontar job change moves the window and keeps the points")
 	var first := ""
 	for id in SkillDB.ids_for_job("arcanist"):
 		if first == "" and not SkillDB.get_skill(id).quest and SkillDB.get_skill(id).requires.is_empty() and SkillDB.get_skill(id).requires_any.is_empty():
 			first = id
-	check(first != "" and win.add_point(first), "skill flow: + works on the debug job's first skill (%s)" % first)
+	check(first != "" and win.add_point(first), "skill flow: + works on the Lontar job's first skill (%s)" % first)
 	win._apply()
 	check(p.skill_level(first) == 1, "skill flow: and it is learned")
 	# Reset.
@@ -393,7 +391,7 @@ func _real_clicks() -> void:
 	var p: Player = r.player
 	var hud: Hud = r.map.hud
 	var win := hud.skill_win
-	Cheats.set_job(p, "vanguard")
+	Lontar.set_job(p, "vanguard")
 	p.level = 16
 	p.job_level = 10
 	p.skill_points = 13
@@ -487,7 +485,7 @@ func _panels_and_locks() -> void:
 	check(r.map.hud.npc_dialog() != null, "panels: the dialog exists")
 	# Lock reasons.
 	var p: Player = r.player
-	Cheats.set_job(p, "vanguard")
+	Lontar.set_job(p, "vanguard")
 	p.skill_levels = {}
 	var chain := SkillDB.job_chain("vanguard")
 	var prereq := ""
@@ -557,7 +555,7 @@ func _tours() -> void:
 	check(t.active_id == "bag" or "bag" in t.queue, "tours: the first item shows the Tas tour")
 	while t.is_active():
 		t.skip()
-	Cheats.set_job(p, "vanguard")
+	Lontar.set_job(p, "vanguard")
 	p.skill_levels["vg_ironfall_strike"] = 1
 	t.watch()
 	check(t.active_id == "hotbar" or "hotbar" in t.queue, "tours: a learned skill that is not on the bar shows the hotbar tour")
@@ -804,7 +802,12 @@ func _minimap_portraits() -> void:
 	var found := false
 	for d in mm._markers:
 		if d.kind == "npc":
-			check(mm.marker_at(d.pos).name.contains("Liora") and mm._get_tooltip(d.pos).contains("Liora"), "minimap: the tooltip names the NPC")
+			# Neighbours (Kalaya stands two tiles from Liora) may sit on top: the tooltip names one NPC marker under the pointer.
+			var names: Array = []
+			for o in mm._markers:
+				if o.kind == "npc" and d.pos.distance_to(o.pos) <= float(d.r) + 2.0:
+					names.append(o.name)
+			check(mm.marker_at(d.pos).kind == "npc" and mm._get_tooltip(d.pos) in names, "minimap: the tooltip names the NPC (%s)" % d.name)
 			found = true
 	check(found, "minimap: an NPC marker exists to point at")
 	for d in mm._markers:

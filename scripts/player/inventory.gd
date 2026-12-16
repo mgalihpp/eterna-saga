@@ -6,11 +6,14 @@ signal changed
 
 const MAX_SLOTS := 100
 
+## Slots this bag holds (the Pigeon Guild storage uses a bigger one).
+var max_slots := MAX_SLOTS
+
 var items: Dictionary[String, int] = {}
 
 
 func add(id: String, amount := 1) -> bool:
-	if not items.has(id) and items.size() >= MAX_SLOTS:
+	if not items.has(id) and items.size() >= max_slots:
 		return false
 	items[id] = items.get(id, 0) + amount
 	changed.emit()
@@ -38,7 +41,7 @@ func count(id: String) -> int:
 
 ## Room for one more of this item (a new slot, or a stack that already exists).
 func can_add(id: String) -> bool:
-	return items.has(id) or items.size() < MAX_SLOTS
+	return items.has(id) or items.size() < max_slots
 
 
 ## True when the bag can take `add` after `remove` leaves it: a trade or a quest turn-in
@@ -51,4 +54,4 @@ func can_add_all(remove: Dictionary, add: Dictionary) -> bool:
 			after.erase(id)
 	for id in add:
 		after[id] = 1
-	return after.size() <= MAX_SLOTS
+	return after.size() <= max_slots

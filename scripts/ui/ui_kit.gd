@@ -76,6 +76,14 @@ static func label(parent: Node, text: String, size := 12, color_name := "text", 
 	return l
 
 
+## Gives the body text under `root` the calm font (labels and buttons that have no font of their own, so the title
+## font stays) and wraps nothing. Cheap: call it again after text was added.
+static func calm_text(root: Node) -> void:
+	for c in root.find_children("*", "Control", true, false):
+		if (c is Label or c is Button) and not c.has_theme_font_override("font"):
+			c.add_theme_font_override("font", UiDB.calm_font())
+
+
 ## Dark outline for text drawn over the map (outline 3, #1e1216).
 static func outline(l: Label) -> Label:
 	l.add_theme_constant_override("outline_size", 3)

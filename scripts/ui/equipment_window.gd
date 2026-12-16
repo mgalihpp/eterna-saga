@@ -76,6 +76,7 @@ func sync() -> void:
 		s.dimmed = false
 		s.set_icon(null if item == "" else ItemDB.get_item(item).icon)
 		s.rarity = 0 if item == "" else ItemDB.get_item(item).rarity
+		s.refine = 0 if item == "" else ItemDB.refine_of(item)
 		s.queue_redraw()
 	name_label.text = "Kamu / %s" % SkillDB.job_info(p.job).name
 	var key := "%s%s" % [p.job, p.gender]

@@ -4,7 +4,7 @@ extends Node2D
 ## item drops and one skill. Left click a tile to walk (hold to keep walking), a monster to
 ## attack it, an item to pick it up. Keys: F1-F9 or 1-9 hotbar (skills and potions), F12 next hotbar set,
 ## Alt+A status, Alt+E bag, Alt+Q equipment, Alt+S skills (plain A, E/I, S still work), F10 save,
-## ` (backtick) cheat panel. Progress autosaves (see SaveGame) and loads on start.
+## Progress autosaves (see SaveGame) and loads on start.
 ## Dark tiles are blocked.
 
 const TILE_SIZE := Vector2(64, 32)
@@ -63,6 +63,8 @@ func _ready() -> void:
 	player.spawn_cell = start_cell()
 	player.teleport_to(player.spawn_cell)
 	var loaded := SaveGame.load_into(player)
+	if not player.visited_maps.has(scene_file_path):
+		player.visited_maps.append(scene_file_path)
 	player.step_finished.connect(_on_player_step_finished)
 	player.npc_reached.connect(_on_npc_reached)
 	hud.setup(self)
@@ -81,32 +83,6 @@ func _ready() -> void:
 
 
 ## Where the player appears on a fresh start and after dying. Maps override this.
-## The developer cheat panel lives in scripts/debug, which release exports leave out (see
-## export_presets.cfg). Nothing here names it statically: it is loaded by path, in debug builds only.
-const DEBUG_PANEL_PATH := "res://scripts/debug/debug_panel.gd"
-var _debug_panel: Control
-
-
-## ` (backtick): shows or hides the cheat panel. It used to be F1, which now is hotbar slot 1. Does nothing outside a debug build or when the script is
-## not in the package.
-func toggle_debug_panel() -> bool:
-	if not OS.is_debug_build():
-		return false
-	if _debug_panel == null:
-		var script: Script = load(DEBUG_PANEL_PATH) if ResourceLoader.exists(DEBUG_PANEL_PATH) else null
-		if script == null:
-			return false
-		_debug_panel = script.new()
-		_debug_panel.call("setup", self)
-		hud.add_child(_debug_panel)
-	_debug_panel.visible = not _debug_panel.visible
-	return true
-
-
-func debug_panel() -> Control:
-	return _debug_panel
-
-
 func start_cell() -> Vector2i:
 	return START_CELL
 
@@ -409,7 +385,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F11: hud._toggle_fullscreen()
 			KEY_ENTER, KEY_KP_ENTER: hud.focus_chat()
 			KEY_F10: save_game(true)
-			KEY_QUOTELEFT: toggle_debug_panel()
 			KEY_1: hud.hotbar_use(0)
 			KEY_2: hud.hotbar_use(1)
 			KEY_3: hud.hotbar_use(2)
@@ -501,6 +476,13 @@ func color_grade() -> Color:
 func _process(_delta: float) -> void:
 	hover_cell = world_to_cell(get_global_mouse_position())
 	view_rect = get_canvas_transform().affine_inverse() * get_viewport_rect()
+	# Holding the button keeps walking toward the tile under the pointer, also while the camera
+	# scrolls under a pointer that is not moving (mouse motion alone would leave the old goal).
+	if _dragging_ground:
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or (hud != null and hud.over_ui(get_viewport().get_mouse_position())):
+			_dragging_ground = false
+		else:
+			_walk_to(hover_cell)
 	queue_redraw()
 
 
@@ -518,6 +500,8 @@ func _outline(c: Vector2i, inset: float, color: Color, width: float) -> void:
 
 
 func _draw() -> void:
+	# The camera moves after _process: read the pointer again so the highlight is the tile that is really under it.
+	hover_cell = world_to_cell(get_global_mouse_position())
 	if is_walkable(hover_cell):
 		draw_colored_polygon(_diamond(hover_cell), HOVER)
 	for c in player.path:

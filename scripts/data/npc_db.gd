@@ -5,6 +5,9 @@ class_name NpcDB
 ## "from" lists the monster ids that drop the needed items, so the dialog and the HUD can say
 ## where to get them (each one must exist and drop at least one needed item).
 ## Shop entries are {item, price}: the price is what the NPC charges, not the sell value.
+## An NPC with a "sheet" (kalaya, ratri, dharu, kumis) uses the art of res://npc (see NpcSpec) instead of an SVG
+## and a "role" that says what its dialog offers: "tester" (Kalaya, only when Lontar.available()), "service"
+## (Ratri), "refine" (Empu Dharu) or "enchant" (Mbah Kumis).
 
 const PATH := "res://data/npcs.json"
 const SPRITE_PATH := "res://assets/sprites/npc/%s.svg"
@@ -31,6 +34,30 @@ static func ids_on(map_path: String) -> Array:
 	return out
 
 
+## False for an NPC that does not stand in this build (Kalaya outside debug builds and tester mode).
+static func is_present(id: String) -> bool:
+	return get_npc(id).role != "tester" or Lontar.available()
+
+
+## Cut-in, portrait and minimap head of a sheet NPC, or null for the SVG ones.
+static func cut_in(id: String) -> Texture2D:
+	return _sheet_art(id, "cut_in", 0)
+
+
+static func portrait(id: String) -> Texture2D:
+	return _sheet_art(id, "portrait", 1)
+
+
+static func minimap_head(id: String) -> Texture2D:
+	return _sheet_art(id, "minimap_head", 2)
+
+
+static func _sheet_art(id: String, key: String, index: int) -> Texture2D:
+	if not has_npc(id) or get_npc(id).sheet == "":
+		return null
+	return load(NpcSpec.asset(get_npc(id).sheet, key, index))
+
+
 static func has_quest(quest_id: String) -> bool:
 	return not find_quest(quest_id).is_empty()
 
@@ -54,7 +81,12 @@ static func _all() -> Dictionary:
 
 static func _parse(id: String, r: Dictionary) -> Dictionary:
 	var sprite := str(r.get("sprite", ""))
-	if not ResourceLoader.exists(SPRITE_PATH % sprite):
+	var sheet := str(r.get("sheet", ""))
+	if sheet != "":
+		for key in ["idle_s", "cut_in", "portrait", "minimap_head", "marker"]:
+			if not ResourceLoader.exists(NpcSpec.asset(sheet, key)):
+				push_error("NpcDB: %s has a missing %s art for sheet '%s'" % [id, key, sheet])
+	elif not ResourceLoader.exists(SPRITE_PATH % sprite):
 		push_error("NpcDB: %s has a missing sprite '%s'" % [id, sprite])
 	var cell: Array = r.get("cell", [])
 	if cell.size() != 2:
@@ -81,6 +113,8 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"title": str(r.get("title", "")),
 		"map": str(r.get("map", "")),
 		"sprite": sprite,
+		"sheet": sheet,
+		"role": str(r.get("role", "")),
 		"cell": Vector2i(int(cell[0]), int(cell[1])),
 		"lines": lines,
 		"quest": quest,

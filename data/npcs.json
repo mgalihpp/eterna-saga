@@ -70,5 +70,49 @@
 			{"item": "sepatu_kulit", "price": 150},
 			{"item": "zirah_ringan", "price": 700}
 		]
+	},
+	"kalaya": {
+		"name": "Kalaya",
+		"title": "Juru Lontar",
+		"map": "res://scenes/test/grassland_test.tscn",
+		"sheet": "kalaya",
+		"role": "tester",
+		"cell": [6, 13],
+		"lines": {
+			"greet": "Lembar ceritamu kebuka di sini. Mau nulis ulang bagian mana?"
+		}
+	},
+	"ratri": {
+		"name": "Ratri",
+		"title": "Serikat Merpati",
+		"map": "res://scenes/test/grassland_test.tscn",
+		"sheet": "ratri",
+		"role": "service",
+		"cell": [3, 18],
+		"lines": {
+			"greet": "Serikat Merpati siap! Titip barang, catat titik pulang, atau terbang ke tempat lain? Bilang aja."
+		}
+	},
+	"dharu": {
+		"name": "Empu Dharu",
+		"title": "Pandai tempa",
+		"map": "res://scenes/test/grassland_test.tscn",
+		"sheet": "dharu",
+		"role": "refine",
+		"cell": [6, 19],
+		"lines": {
+			"greet": "Hmm. Besi yang sabar jadi kuat, besi yang dipaksa jadi abu. Mau ditempa yang mana?"
+		}
+	},
+	"kumis": {
+		"name": "Mbah Kumis",
+		"title": "Juru pesona",
+		"map": "res://scenes/test/grassland_test.tscn",
+		"sheet": "kumis",
+		"role": "enchant",
+		"cell": [3, 21],
+		"lines": {
+			"greet": "Nyaa... sini, sini. Biar Mbah bisikin sedikit pesona ke barangmu. Hasilnya? Untung-untungan, hehe."
+		}
 	}
 }

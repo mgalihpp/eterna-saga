@@ -21,8 +21,10 @@ static func exists() -> bool:
 	return FileAccess.file_exists(path)
 
 
-static func write(player: Player) -> bool:
-	var at := player.spawn_cell if player.dead else player.cell
+## `map_path` and `cell` override where the save says the player stands (the Pigeon Gate saves the
+## arrival spot of the map it is about to load).
+static func write(player: Player, map_path := "", cell := Vector2i(-1, -1)) -> bool:
+	var at := (player.spawn_cell if player.dead else player.cell) if cell == Vector2i(-1, -1) else cell
 	var data := {
 		"version": VERSION,
 		"level": player.level,
@@ -37,8 +39,12 @@ static func write(player: Player) -> bool:
 		"skill_points": player.skill_points,
 		"skills": player.skill_levels,
 		"inventory": player.inventory.items,
-		"map": player.map.scene_file_path,
+		"map": map_path if map_path != "" else player.map.scene_file_path,
 		"cell": [at.x, at.y],
+		"visited": player.visited_maps,
+		"respawn": [player.spawn_cell.x, player.spawn_cell.y] if player.respawn_map != "" else [],
+		"respawn_map": player.respawn_map,
+		"quest_skills_open": player.quest_skills_open,
 		"hp": player.max_hp if player.dead else player.hp,
 		"sp": player.max_sp if player.dead else player.sp,
 		"keping": player.keping,
@@ -122,6 +128,12 @@ static func load_into(player: Player) -> bool:
 	player._apply_equipment()
 	# Saves from before NPCs have no keping or quests: both default to nothing.
 	player.keping = clampi(_int(d.get("keping"), 0), 0, Player.MAX_KEPING)
+	player.visited_maps.clear()
+	var visited: Variant = d.get("visited")
+	for m in (visited if visited is Array else []):
+		if str(m).begins_with("res://") and str(m).ends_with(".tscn") and not str(m) in player.visited_maps:
+			player.visited_maps.append(str(m))
+	player.quest_skills_open = bool(d.get("quest_skills_open", false))
 	player.quests.clear()
 	var quests := _dict(d.get("quests"))
 	for qid: String in quests:
@@ -131,6 +143,12 @@ static func load_into(player: Player) -> bool:
 	player.recalc()
 	player.hp = clampi(_int(d.get("hp"), player.max_hp), 1, player.max_hp)
 	player.sp = clampi(_int(d.get("sp"), player.max_sp), 0, player.max_sp)
+	var rp: Variant = d.get("respawn")
+	var rmap := str(d.get("respawn_map", ""))
+	if rmap == player.map.scene_file_path and rp is Array and rp.size() == 2 and player.map.is_walkable(Vector2i(_int(rp[0], -1), _int(rp[1], -1))):
+		player.spawn_cell = Vector2i(_int(rp[0], -1), _int(rp[1], -1))
+		player.save_point = player.spawn_cell
+		player.respawn_map = rmap
 	var at := player.spawn_cell
 	var c: Variant = d.get("cell")
 	var same_map: bool = str(d.get("map", FIRST_MAP)) == player.map.scene_file_path

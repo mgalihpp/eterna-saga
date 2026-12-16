@@ -227,7 +227,7 @@ func _style_tabs() -> void:
 ## "locked", "learnable", "learned", "maxed" or "quest" for a skill, counting the planned points.
 func state(id: String) -> String:
 	var n: Dictionary = nodes[id]
-	if n.quest:
+	if n.quest and not hud.player.quest_skills_open:
 		return "quest"
 	var lvl := plan.level(id)
 	if lvl >= n.max_lv:

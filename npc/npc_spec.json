@@ -1,0 +1,479 @@
+{
+ "version": 1,
+ "note": "Four original Eterna Saga NPCs. Sprites follow the player sheets: rows S, SW, W, NW, N, NE, E, SE; idle 4 frames x 300 ms loop.",
+ "sheet": {
+  "idle": {
+   "frames": 4,
+   "ms": 300,
+   "loop": true
+  },
+  "rows": [
+   "S",
+   "SW",
+   "W",
+   "NW",
+   "N",
+   "NE",
+   "E",
+   "SE"
+  ],
+  "cell": [
+   150,
+   220
+  ],
+  "cell_s": [
+   65,
+   96
+  ],
+  "ground": [
+   0.5,
+   0.952
+  ],
+  "files": "{id}_idle.png (concept size) and {id}_idle_s.png (in-game size, same px per unit as player _s sheets)"
+ },
+ "dialog": {
+  "window": [
+   500,
+   "auto height"
+  ],
+  "options": "numbered 1..n, highlighted row = gold 60%, keys 1..n",
+  "cut_in": "portraits/{id}_cutin.png bottom-right (1.45x, like Liora)",
+  "name_color": "#ffe08a",
+  "title_color": "#fff4dc",
+  "marker": "markers/{id}_marker_44.png drawn at 22x22 about 25 px above the head"
+ },
+ "npcs": {
+  "kalaya": {
+   "name": "Kalaya",
+   "title": "Juru Lontar",
+   "role": "tester",
+   "concept": "Juru tulis kerajaan yang menyimpan lontar takdir. Dia bisa menulis ulang bagian cerita seorang petualang: job, level, stat, skill, dan isi tas. Di game dia menggantikan panel cheat (debug).",
+   "greeting": "Lembar ceritamu kebuka di sini. Mau nulis ulang bagian mana?",
+   "personality": "Kalem, halus, sabar, ngomong kayak lagi membacakan naskah.",
+   "options": [
+    "Ganti job",
+    "Atur level dan EXP",
+    "Atur stat",
+    "Skill: poin, reset, buka skill quest",
+    "Zel dan barang",
+    "Pulihkan HP dan SP",
+    "Udah, makasih"
+   ],
+   "unique": "Satu-satunya yang bersanggul tinggi dengan tusuk konde emas bersilang, plus dua benda melayang (kipas lontar dan jam pasir). Palet koral, krem, dan kain hijau toska bermotif kawung emas. Idle tenang: benda melayang naik turun pelan.",
+   "palette": {
+    "hair": "#cfc4e8",
+    "kebaya": "#e27a5e",
+    "inner": "#f6e8cf",
+    "kain": "#24767a",
+    "sash": "#d9a43e",
+    "glow": "#6fe0d0"
+   },
+   "gender": "f",
+   "id": "kalaya",
+   "files": {
+    "idle": "sprites/kalaya_idle.png",
+    "idle_s": "sprites/kalaya_idle_s.png",
+    "front_svg": "sprites/kalaya_front.svg",
+    "cut_in": "portraits/kalaya_cutin.png",
+    "cut_in_2x": "portraits/kalaya_cutin@2x.png",
+    "portrait": [
+     "portraits/kalaya_portrait_256.png",
+     "portraits/kalaya_portrait_128.png"
+    ],
+    "minimap_head": [
+     "minimap/kalaya_head_64.png",
+     "minimap/kalaya_head_48.png",
+     "minimap/kalaya_head_32.png"
+    ],
+    "marker": [
+     "markers/kalaya_marker_64.png",
+     "markers/kalaya_marker_44.png",
+     "markers/kalaya_marker_22.png"
+    ],
+    "mockups": [
+     "mockups/kalaya_dialog.png",
+     "mockups/kalaya_lontar_tabs.png"
+    ]
+   },
+   "cut_in_size": [
+    222,
+    335
+   ],
+   "functions": {
+    "availability": "Only when the tester flag is on (default: OS.is_debug_build() or settings key debug/tester_npc). Hidden in release builds.",
+    "tabs": [
+     "Job",
+     "Level",
+     "Stat",
+     "Skill",
+     "Barang"
+    ],
+    "actions": {
+     "change_job": "any of the 19 jobs, requirements skipped; learned skills kept, skill points recounted",
+     "set_base_level": "1..99, gives status points like a normal level up",
+     "set_job_level": "1..50 (job max), gives skill points",
+     "set_exp_percent": "0 / 50 / 99 %",
+     "add_status_points": "+100",
+     "set_stat": "STR AGI VIT INT DEX LUK 1..99 with -10 - + +10",
+     "all_stats_99": "",
+     "reset_stats": "refund all status points",
+     "add_skill_points": "+1 / +10 / +50",
+     "reset_skills": "refund all skill points, default skills stay",
+     "unlock_quest_skills": "quest-only skills become learnable",
+     "max_job_skills": "every skill of the current job to max level",
+     "heal_full": "HP and SP to max",
+     "clear_cooldowns": "every skill cooldown ready",
+     "add_zel": "+10.000 / +100.000 / +1.000.000",
+     "zel_zero": "set Zel to 0",
+     "give_item": "search box + qty, any item id"
+    }
+   },
+   "built_with": "job figure kit (same layers as player jobs)"
+  },
+  "ratri": {
+   "name": "Ratri",
+   "title": "Serikat Merpati",
+   "role": "service",
+   "concept": "Juru gerbang Serikat Merpati, jaringan kurir merpati antarkota. Serikat menitipkan barang (gudang), mencatat tempat kamu kembali kalau tumbang (titik simpan), dan menerbangkan petualang lewat Gerbang Merpati ke tempat yang sudah pernah didatangi.",
+   "greeting": "Serikat Merpati siap! Titip barang, catat titik pulang, atau terbang ke tempat lain? Bilang aja.",
+   "personality": "Sigap, ceria, rapi, selalu pegang buku catatan.",
+   "options": [
+    "Buka gudang (40 Zel)",
+    "Simpan titik kembali di sini",
+    "Gerbang Merpati (pindah tempat)",
+    "Udah, makasih"
+   ],
+   "unique": "Topi kurir mustard dengan bulu merpati, kapelet biru langit, rok abu slate, buku catatan biru di tangan, rangkaian kunci kuningan di pinggang, dan merpati pengantar yang terbang di sebelahnya. Idle: kepala miring ceria, merpati mengepak.",
+   "palette": {
+    "hair": "#3a2f4a",
+    "cap": "#e7b739",
+    "capelet": "#6db3e4",
+    "skirt": "#43586f",
+    "blouse": "#f7f3ea"
+   },
+   "gender": "f",
+   "id": "ratri",
+   "files": {
+    "idle": "sprites/ratri_idle.png",
+    "idle_s": "sprites/ratri_idle_s.png",
+    "front_svg": "sprites/ratri_front.svg",
+    "cut_in": "portraits/ratri_cutin.png",
+    "cut_in_2x": "portraits/ratri_cutin@2x.png",
+    "portrait": [
+     "portraits/ratri_portrait_256.png",
+     "portraits/ratri_portrait_128.png"
+    ],
+    "minimap_head": [
+     "minimap/ratri_head_64.png",
+     "minimap/ratri_head_48.png",
+     "minimap/ratri_head_32.png"
+    ],
+    "marker": [
+     "markers/ratri_marker_64.png",
+     "markers/ratri_marker_44.png",
+     "markers/ratri_marker_22.png"
+    ],
+    "mockups": [
+     "mockups/ratri_dialog.png",
+     "mockups/ratri_windows.png"
+    ]
+   },
+   "cut_in_size": [
+    211,
+    314
+   ],
+   "functions": {
+    "storage": {
+     "slots": 300,
+     "shared": "account wide (all characters)",
+     "open_fee_zel": 40,
+     "tabs": [
+      "Pakai",
+      "Perlengkapan",
+      "Lain-lain"
+     ]
+    },
+    "save_point": "sets the respawn point to this NPC spot; confirm window, free",
+    "teleport": {
+     "name": "Gerbang Merpati",
+     "rule": "only to maps the character has visited",
+     "destinations_example": [
+      [
+       "Padang Embun",
+       0
+      ],
+      [
+       "Hutan Lumut",
+       600
+      ],
+      [
+       "Pelabuhan",
+       1200
+      ],
+      [
+       "Kota Tambang",
+       1800
+      ]
+     ],
+     "note": "Only Padang Embun exists now; the others are placeholders for maps in the GDD, cost proposal in Zel."
+    }
+   },
+   "built_with": "job figure kit (same layers as player jobs)"
+  },
+  "dharu": {
+   "name": "Empu Dharu",
+   "title": "Pandai tempa",
+   "role": "refine",
+   "concept": "Empu tua penempa senjata. Dia menaikkan tingkat tempa senjata dan zirah (+1, +2, dan seterusnya). Sampai batas aman pasti berhasil; lewat batas aman bisa gagal dan barangnya hancur.",
+   "greeting": "Hmm. Besi yang sabar jadi kuat, besi yang dipaksa jadi abu. Mau ditempa yang mana?",
+   "personality": "Irit kata, keras, tapi teliti dan jujur soal risiko.",
+   "options": [
+    "Tempa senjata atau zirah",
+    "Lihat aturan tempa",
+    "Udah, makasih"
+   ],
+   "unique": "Satu-satunya NPC laki-laki tua: rambut putih, kumis tebal, iket batik merah bata dengan simpul di samping, celemek arang dengan tanda bara, palu tempa di satu tangan dan capit yang menjepit bilah membara di tangan lain, percikan api di sebelahnya. Idle: mengetuk palu, percikan meloncat.",
+   "palette": {
+    "hair": "#ecebe6",
+    "iket": "#9a3a2e",
+    "apron": "#3c3a40",
+    "ember": "#ff8a3a",
+    "sash": "#d8762a",
+    "trousers": "#5e4a3a"
+   },
+   "gender": "m",
+   "id": "dharu",
+   "files": {
+    "idle": "sprites/dharu_idle.png",
+    "idle_s": "sprites/dharu_idle_s.png",
+    "front_svg": "sprites/dharu_front.svg",
+    "cut_in": "portraits/dharu_cutin.png",
+    "cut_in_2x": "portraits/dharu_cutin@2x.png",
+    "portrait": [
+     "portraits/dharu_portrait_256.png",
+     "portraits/dharu_portrait_128.png"
+    ],
+    "minimap_head": [
+     "minimap/dharu_head_64.png",
+     "minimap/dharu_head_48.png",
+     "minimap/dharu_head_32.png"
+    ],
+    "marker": [
+     "markers/dharu_marker_64.png",
+     "markers/dharu_marker_44.png",
+     "markers/dharu_marker_22.png"
+    ],
+    "mockups": [
+     "mockups/dharu_dialog.png",
+     "mockups/dharu_windows.png"
+    ]
+   },
+   "cut_in_size": [
+    201,
+    321
+   ],
+   "functions": {
+    "refine": {
+     "max": 10,
+     "material_weapon": "bijih_bintang",
+     "material_armor": "bijih_bintang",
+     "safe_limit": {
+      "weapon_tier_1": 7,
+      "weapon_tier_2": 6,
+      "weapon_tier_3": 5,
+      "weapon_tier_4": 4,
+      "armor": 4
+     },
+     "cost_zel": {
+      "weapon_tier_1": 50,
+      "weapon_tier_2": 200,
+      "weapon_tier_3": 5000,
+      "weapon_tier_4": 20000,
+      "armor": 2000
+     },
+     "chance_over_safe_percent": {
+      "weapon_tier_1": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       60,
+       40,
+       19
+      ],
+      "weapon_tier_2": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       60,
+       40,
+       20,
+       19
+      ],
+      "weapon_tier_3": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       60,
+       50,
+       20,
+       20,
+       19
+      ],
+      "weapon_tier_4": [
+       100,
+       100,
+       100,
+       100,
+       60,
+       40,
+       40,
+       20,
+       20,
+       9
+      ],
+      "armor": [
+       100,
+       100,
+       100,
+       100,
+       60,
+       40,
+       40,
+       20,
+       20,
+       9
+      ]
+     },
+     "on_fail": "item is destroyed with its cards; material and Zel are spent",
+     "atk_per_level": {
+      "weapon_tier_1": 2,
+      "weapon_tier_2": 3,
+      "weapon_tier_3": 5,
+      "weapon_tier_4": 7
+     },
+     "def_per_level_armor": 1,
+     "note": "Index i of a chance list = chance to go from +i to +i+1. All numbers are proposals to tune."
+    }
+   },
+   "built_with": "job figure kit (same layers as player jobs)"
+  },
+  "kumis": {
+   "name": "Mbah Kumis",
+   "title": "Juru pesona",
+   "role": "enchant",
+   "concept": "Kucing tua belang tiga yang paham sihir pesona. Dia membisikkan pesona ke perlengkapan: bonus stat acak di slot pesona barang. Hasilnya untung-untungan.",
+   "greeting": "Nyaa... sini, sini. Biar Mbah bisikin sedikit pesona ke barangmu. Hasilnya? Untung-untungan, hehe.",
+   "personality": "Kakek iseng, santai, suka ngantuk, senang main untung-untungan.",
+   "options": [
+    "Kasih pesona ke barang",
+    "Hapus pesona (5.000 Zel)",
+    "Bonus apa aja yang bisa keluar?",
+    "Udah, makasih"
+   ],
+   "unique": "Satu-satunya yang bukan manusia: kucing belang tiga (krem, oranye, hitam) yang berdiri, kacamata bulat emas, alis putih panjang menjuntai, jubah ungu bertabur bintang emas, kalung batu warna-warni, kristal ungu melayang. Idle: telinga berkedut, kedip, ekor bergoyang, kristal naik turun.",
+   "palette": {
+    "fur": "#f6ecdc",
+    "patch_orange": "#e89a4a",
+    "patch_black": "#4a4048",
+    "robe": "#5a3f8e",
+    "trim": "#e8c25a",
+    "crystal": "#c9a8ff"
+   },
+   "gender": "m",
+   "id": "kumis",
+   "files": {
+    "idle": "sprites/kumis_idle.png",
+    "idle_s": "sprites/kumis_idle_s.png",
+    "front_svg": "sprites/kumis_front.svg",
+    "cut_in": "portraits/kumis_cutin.png",
+    "cut_in_2x": "portraits/kumis_cutin@2x.png",
+    "portrait": [
+     "portraits/kumis_portrait_256.png",
+     "portraits/kumis_portrait_128.png"
+    ],
+    "minimap_head": [
+     "minimap/kumis_head_64.png",
+     "minimap/kumis_head_48.png",
+     "minimap/kumis_head_32.png"
+    ],
+    "marker": [
+     "markers/kumis_marker_64.png",
+     "markers/kumis_marker_44.png",
+     "markers/kumis_marker_22.png"
+    ],
+    "mockups": [
+     "mockups/kumis_dialog.png",
+     "mockups/kumis_windows.png"
+    ]
+   },
+   "cut_in_size": [
+    211,
+    324
+   ],
+   "functions": {
+    "enchant": {
+     "slots_per_item": 3,
+     "item_types": [
+      "badan",
+      "jubah",
+      "sepatu",
+      "aksesori"
+     ],
+     "cost": {
+      "item": "permata_hijau",
+      "qty": 1,
+      "zel": 15000
+     },
+     "success_percent": 85,
+     "on_fail": "gem is lost, item and old bonuses stay",
+     "bonus_table_percent": [
+      [
+       "STR +1..3",
+       18
+      ],
+      [
+       "AGI +1..3",
+       18
+      ],
+      [
+       "VIT +1..3",
+       18
+      ],
+      [
+       "INT +1..3",
+       18
+      ],
+      [
+       "DEX +1..3",
+       18
+      ],
+      [
+       "LUK +1..3",
+       5
+      ],
+      [
+       "rare: MaxHP +3% or ASPD +1",
+       5
+      ]
+     ],
+     "value_roll": "+1 60%, +2 30%, +3 10%",
+     "remove": {
+      "zel": 5000,
+      "effect": "clears every enchant slot of the item"
+     },
+     "note": "All numbers are proposals to tune."
+    }
+   },
+   "built_with": "monster engine (round 3D body)"
+  }
+ }
+}
