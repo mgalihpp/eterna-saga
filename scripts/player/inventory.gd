@@ -34,3 +34,21 @@ func clear() -> void:
 
 func count(id: String) -> int:
 	return items.get(id, 0)
+
+
+## Room for one more of this item (a new slot, or a stack that already exists).
+func can_add(id: String) -> bool:
+	return items.has(id) or items.size() < MAX_SLOTS
+
+
+## True when the bag can take `add` after `remove` leaves it: a trade or a quest turn-in
+## never half-applies when the bag is full. Both maps are item id -> amount.
+func can_add_all(remove: Dictionary, add: Dictionary) -> bool:
+	var after: Dictionary = items.duplicate()
+	for id in remove:
+		after[id] = after.get(id, 0) - int(remove[id])
+		if after[id] <= 0:
+			after.erase(id)
+	for id in add:
+		after[id] = 1
+	return after.size() <= MAX_SLOTS

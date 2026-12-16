@@ -4,7 +4,7 @@ class_name ElementDB
 ## against another. "netral" (neutral) never gains or loses against anything.
 ##
 ## Damage multiplier for an attack of element A hitting a defender of element D at level L:
-## - A beats D: 1 + (strong_pct - level_step_pct * (L - 1)) / 100, never below 1.0 bonus.
+## - A beats D: 1 + (strong_pct - level_step_pct * (L - 1)) / 100, never a negative bonus.
 ## - D beats A: 1 - (weak_pct - level_step_pct * (L - 1)) / 100, never below 0 penalty.
 ## - Anything else, including the same element: 1.0.
 ## A higher defender level therefore shrinks both the bonus and the penalty, so a

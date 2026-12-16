@@ -4,7 +4,8 @@ class_name MonsterDB
 ## "sprite" names a sheet set in MonsterSprites; monsters without one are drawn as a
 ## placeholder "shape". Drops may carry an "amount" (default 1). Optional behavior fields:
 ## knockback_on_hit (tiles), curl_at (HP fraction) + curl_def, flee_at (HP fraction),
-## wander (tiles from home), respawn_sec, boss (orange name).
+## wander (tiles from home), respawn_sec, boss (orange name). Elements (ElementDB):
+## element + element_level (1-4) for defense, atk_element for its blows; all default neutral.
 
 const PATH := "res://data/monsters.json"
 const SHAPES := {

@@ -1,0 +1,35 @@
+{
+	"liora": {
+		"name": "Liora",
+		"title": "Penjaga Padang",
+		"map": "res://scenes/test/grassland_test.tscn",
+		"sprite": "liora",
+		"cell": [6, 12],
+		"lines": {
+			"greet": "Selamat datang di padang rumput. Hati-hati di luar sana, ya.",
+			"offer": "Aku butuh Daun Bulbit untuk ramuanku. Bawakan 5 helai, nanti aku beri Keping dan sedikit pengalaman.",
+			"progress": "Belum cukup. Terus cari Daun Bulbit, ya.",
+			"ready": "Daun Bulbit-nya sudah lengkap! Serahkan sekarang.",
+			"done": "Terima kasih, padang ini jadi lebih aman. Mau belanja ramuan?"
+		},
+		"quest": {
+			"id": "bulbit_leaves",
+			"title": "Daun untuk Ramuan",
+			"need": {
+				"bulbit_leaf": 5
+			},
+			"reward": {
+				"keping": 120,
+				"exp": 60,
+				"items": {
+					"red_tonic": 2
+				}
+			}
+		},
+		"shop": [
+			{"item": "red_tonic", "price": 40},
+			{"item": "red_potion", "price": 25},
+			{"item": "blue_potion", "price": 30}
+		]
+	}
+}

@@ -37,6 +37,8 @@ static func _parse(r: Dictionary) -> Dictionary:
 		"type": Type.USABLE if r.type == "usable" else Type.ETC,
 		"color": Color.html(r.color),
 		"desc": str(r.get("desc", "")),
+		## Keping an NPC pays for one of this item. 0 = cannot be sold.
+		"sell": maxi(int(r.get("sell", 0)), 0),
 	}
 	if r.has("heal_hp"):
 		item.heal_hp = int(r.heal_hp)

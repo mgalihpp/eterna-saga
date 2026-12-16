@@ -7,6 +7,8 @@ extends Unit
 
 signal stats_changed
 signal message(text: String)
+## The player stands next to this NPC and wants to talk: the map opens its dialog.
+signal npc_reached(npc: Npc)
 
 ## Sprite sheets from the character design sheet: one per gender and animation,
 ## rows = the 8 facings in Unit.DIR_NAMES order, columns = frames.
@@ -27,6 +29,10 @@ const SP_REGEN_SEC := 8.0
 const JOB_MAX_LEVEL := 10
 ## Share of the EXP needed for the next level lost on death (RO classic: 1%).
 const DEATH_EXP_PENALTY := 0.01
+## Keping (the currency) is capped so no save can overflow it.
+const MAX_KEPING := 999999999
+const QUEST_ACCEPTED := "accepted"
+const QUEST_DONE := "done"
 
 ## Starting stats and free points to spend. Points per level: floor(lv/5) + 3.
 @export var start_stats := {"str": 5, "agi": 5, "vit": 5, "int": 5, "dex": 5, "luk": 5}
@@ -55,6 +61,11 @@ var inventory := Inventory.new()
 ## Skill waiting to fire as soon as the target is in range. Empty = none.
 var queued_skill: Dictionary = {}
 var pickup_target: GroundItem
+## NPC to walk up to and talk to. Any other command cancels it.
+var talk_target: Npc
+## Keping, and each quest's state: quest id -> QUEST_ACCEPTED or QUEST_DONE.
+var keping := 0
+var quests: Dictionary[String, String] = {}
 
 var _hp_regen_t := 0.0
 var _sp_regen_t := 0.0
@@ -159,6 +170,7 @@ func move_to(goal: Vector2i) -> bool:
 		return false
 	target = null
 	pickup_target = null
+	talk_target = null
 	queued_skill = {}
 	return walk_to(goal)
 
@@ -170,6 +182,7 @@ func attack(monster: Unit) -> void:
 		queued_skill = {}
 	target = monster
 	pickup_target = null
+	talk_target = null
 	_chase_cell = Vector2i(-999, -999)
 
 
@@ -177,9 +190,140 @@ func pickup(item: GroundItem) -> void:
 	if dead:
 		return
 	target = null
+	talk_target = null
 	queued_skill = {}
 	pickup_target = item
 	walk_to(item.cell)
+
+
+## Walks next to the NPC, then emits npc_reached. A click elsewhere cancels the talk.
+func talk_to(npc: Npc) -> void:
+	if dead:
+		return
+	target = null
+	pickup_target = null
+	queued_skill = {}
+	talk_target = npc
+	if _next_to(npc.cell):
+		_reach_npc()
+	elif not _walk_next_to(npc.cell):
+		talk_target = null
+		message.emit("Tidak ada jalan ke %s" % npc.display_name)
+
+
+func _next_to(c: Vector2i) -> bool:
+	return maxi(absi(c.x - cell.x), absi(c.y - cell.y)) <= 1
+
+
+## Walks to the free tile around c that is closest to the player; false when none is reachable.
+func _walk_next_to(c: Vector2i) -> bool:
+	var spots: Array[Vector2i] = []
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+		if map.is_walkable(c + d):
+			spots.append(c + d)
+	spots.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return (a - cell).length_squared() < (b - cell).length_squared())
+	for spot in spots:
+		if walk_to(spot):
+			return true
+	return false
+
+
+func _reach_npc() -> void:
+	var npc := talk_target
+	talk_target = null
+	path.clear()  # Finish the current step, then stand still.
+	npc_reached.emit(npc)
+
+
+func _tick_talk() -> void:
+	if not is_instance_valid(talk_target):
+		talk_target = null
+		return
+	if _moving:
+		return
+	if _next_to(talk_target.cell):
+		_reach_npc()
+	elif path.is_empty():
+		message.emit("Tidak bisa sampai ke %s" % talk_target.display_name)
+		talk_target = null
+
+
+## Quest state: "" (not taken), QUEST_ACCEPTED or QUEST_DONE.
+func quest_state(quest_id: String) -> String:
+	return quests.get(quest_id, "")
+
+
+## Every item the quest asks for is in the bag.
+func quest_ready(q: Dictionary) -> bool:
+	for id in q.need:
+		if inventory.count(id) < q.need[id]:
+			return false
+	return true
+
+
+func accept_quest(q: Dictionary) -> bool:
+	if dead or quest_state(q.id) != "":
+		return false
+	quests[q.id] = QUEST_ACCEPTED
+	message.emit("Quest diterima: %s" % q.title)
+	return true
+
+
+## Hands in a finished quest: removes the items, pays the reward. Nothing changes if the
+## quest is not ready or the reward would not fit in the bag.
+func turn_in_quest(q: Dictionary) -> bool:
+	if dead or quest_state(q.id) != QUEST_ACCEPTED:
+		return false
+	if not quest_ready(q):
+		message.emit("Itemnya belum lengkap")
+		return false
+	var reward: Dictionary = q.reward
+	if not inventory.can_add_all(q.need, reward["items"]):
+		message.emit("Tas penuh, kosongkan satu slot dulu")
+		return false
+	for id in q.need:
+		inventory.remove(id, q.need[id])
+	for id in reward["items"]:
+		inventory.add(id, reward["items"][id])
+	keping = mini(keping + int(reward["keping"]), MAX_KEPING)
+	quests[q.id] = QUEST_DONE
+	message.emit("Quest selesai: %s, +%d Keping" % [q.title, reward["keping"]])
+	stats_changed.emit()
+	if reward["exp"] > 0:
+		gain_exp(reward["exp"])
+	return true
+
+
+## Buys one of the item at the NPC's price. Nothing is charged when the keping or the bag falls short.
+func buy_item(item_id: String, price: int) -> bool:
+	if dead:
+		return false
+	if keping < price:
+		message.emit("Keping kurang, butuh %d" % price)
+		return false
+	if not inventory.can_add(item_id):
+		message.emit("Tas penuh, tidak bisa membeli %s" % ItemDB.get_item(item_id).name)
+		return false
+	keping -= price
+	inventory.add(item_id)
+	message.emit("Beli %s, -%d Keping" % [ItemDB.get_item(item_id).name, price])
+	stats_changed.emit()
+	return true
+
+
+## Sells one of the item for its sell value from items.json. Items with value 0 cannot be sold.
+func sell_item(item_id: String) -> bool:
+	if dead or inventory.count(item_id) < 1:
+		return false
+	var price: int = ItemDB.get_item(item_id).sell
+	if price <= 0:
+		message.emit("%s tidak bisa dijual" % ItemDB.get_item(item_id).name)
+		return false
+	inventory.remove(item_id)
+	keping = mini(keping + price, MAX_KEPING)
+	message.emit("Jual %s, +%d Keping" % [ItemDB.get_item(item_id).name, price])
+	stats_changed.emit()
+	return true
 
 
 ## Queue Power Strike on the current target. Returns false if it cannot be used now.
@@ -246,6 +390,8 @@ func _tick(delta: float) -> void:
 	_regen(delta)
 	if is_stunned():
 		return  # No attacks, skills or pickups; a walk resumes once the stun ends.
+	if talk_target != null:
+		_tick_talk()
 	if pickup_target != null:
 		if not is_instance_valid(pickup_target):
 			pickup_target = null
@@ -303,6 +449,7 @@ func _die(killer: Unit) -> void:
 	_play("die")
 	queued_skill = {}
 	pickup_target = null
+	talk_target = null
 	var loss := mini(ceili(exp_to_next() * DEATH_EXP_PENALTY), exp_points)
 	exp_points -= loss
 	stats_changed.emit()

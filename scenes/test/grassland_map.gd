@@ -4,6 +4,7 @@ extends MovementMap
 ## road from the town gate on the west edge to the boss clearing in the middle.
 ## Round trees, pines and big boulders block their footprint cells (2x2, 1x1, 3x2);
 ## bushes and small rocks are decoration you can walk through.
+## Liora (npcs.json) stands by the gate: click her for her quest and shop.
 ## Same controls as the movement test map.
 
 const TILE_TEX := {
@@ -68,6 +69,8 @@ func _place_obstacles() -> void:
 				_add_prop("tree_round", Vector2i(0, i))
 	for p in INNER_PROPS:
 		_add_prop(p[0], p[1])
+	for npc_id in NpcDB.ids_on(scene_file_path):
+		add_npc(npc_id)
 
 
 ## Dirt road from the gate to the arena, flower patches scattered over the grass.

@@ -1,5 +1,5 @@
 class_name SaveGame
-## Local save file (JSON): level, job, stats, skills, inventory, position, HP/SP.
+## Local save file (JSON): level, job, stats, skills, inventory, position, HP/SP, keping and quests.
 ## Writes go to a temp file first and then replace the save, so a crash mid-write
 ## never leaves a half-written save. Loading trusts nothing in the file: unknown ids
 ## are dropped, numbers are clamped, and a blocked position falls back to spawn.
@@ -35,6 +35,8 @@ static func write(player: Player) -> bool:
 		"cell": [at.x, at.y],
 		"hp": player.hp,
 		"sp": player.sp,
+		"keping": player.keping,
+		"quests": player.quests,
 	}
 	var tmp := path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -78,6 +80,14 @@ static func load_into(player: Player) -> bool:
 		var amount := _int(items[id], 0)
 		if ItemDB.has_item(id) and amount > 0:
 			player.inventory.add(id, amount)
+	# Saves from before NPCs have no keping or quests: both default to nothing.
+	player.keping = clampi(_int(d.get("keping"), 0), 0, Player.MAX_KEPING)
+	player.quests.clear()
+	var quests := _dict(d.get("quests"))
+	for qid: String in quests:
+		var state := str(quests[qid])
+		if NpcDB.has_quest(qid) and state in [Player.QUEST_ACCEPTED, Player.QUEST_DONE]:
+			player.quests[qid] = state
 	player.recalc()
 	player.hp = clampi(_int(d.get("hp"), player.max_hp), 1, player.max_hp)
 	player.sp = clampi(_int(d.get("sp"), player.max_sp), 0, player.max_sp)

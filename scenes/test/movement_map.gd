@@ -54,6 +54,7 @@ func _ready() -> void:
 	player.teleport_to(player.spawn_cell)
 	var loaded := SaveGame.load_into(player)
 	player.step_finished.connect(_on_player_step_finished)
+	player.npc_reached.connect(_on_npc_reached)
 	hud.setup(self)
 	if loaded:
 		hud.add_message("Save dimuat: Lv %d / Job %d" % [player.level, player.job_level])
@@ -103,6 +104,34 @@ func add_unit(u: Unit, at: Vector2i) -> void:
 	u.map = self
 	units.add_child(u)
 	u.teleport_to(at)
+
+
+## Places an NPC from npcs.json on its tile. The tile is blocked, so nothing walks onto it.
+func add_npc(npc_id: String) -> Npc:
+	var npc := Npc.new()
+	npc.setup(npc_id, NpcDB.get_npc(npc_id), self)
+	units.add_child(npc)
+	astar.set_point_solid(npc.cell)
+	return npc
+
+
+## NPC under the cursor, the nearest one whose body the click lands on.
+func npc_at(world_pos: Vector2) -> Npc:
+	var best: Npc = null
+	var best_d := 1.0
+	for u in units.get_children():
+		var n := u as Npc
+		if n == null:
+			continue
+		var d := world_pos.distance_to(n.position + n.pick_offset()) / n.pick_radius()
+		if d < best_d:
+			best_d = d
+			best = n
+	return best
+
+
+func _on_npc_reached(npc: Npc) -> void:
+	hud.open_npc(npc)
 
 
 func add_decal(cells: Array[Vector2i], color: Color, sec: float, style: String, origin := Vector2.ZERO, dir := Vector2i.ZERO) -> GroundDecal:
@@ -217,7 +246,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_S: hud.toggle_skills()
 			KEY_E, KEY_I: hud.toggle_inventory()
 			KEY_F5: save_game(true)
-			KEY_ESCAPE: skill_targeting = false
+			KEY_ESCAPE:
+				skill_targeting = false
+				hud.close_npc()
 		return
 	if not event is InputEventMouse:
 		return
@@ -234,11 +265,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var m := monster_at(mouse)
 		var it := item_at(mouse)
+		var npc := npc_at(mouse)
 		if m != null:
 			target_cell = NO_CELL
 			player.attack(m)
 			if skill_targeting:
 				player.use_skill(_pending_skill)
+		elif npc != null and not skill_targeting:
+			target_cell = NO_CELL
+			player.talk_to(npc)
 		elif it != null and not skill_targeting:
 			target_cell = it.cell
 			player.pickup(it)

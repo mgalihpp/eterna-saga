@@ -41,6 +41,11 @@ func _run() -> void:
 	await _test_element_damage()
 	await _test_element_data()
 	await _test_ember_strike()
+	await _test_liora_placement()
+	await _test_liora_talk()
+	_test_liora_quest()
+	_test_liora_shop()
+	await _test_keping_quest_save()
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -626,3 +631,186 @@ func _test_ember_strike() -> void:
 	player.atk_element = ElementDB.NEUTRAL
 	check(Combat.elemental_damage(player, m, 24, cast.element) == 33, "Ember Strike on spora: 24 x1.4 = 33")
 	check(Combat.elemental_damage(player, m, 24, "") == 24, "a neutral player's plain skill keeps 24")
+
+
+const QUEST := "bulbit_leaves"
+
+
+func _liora() -> Npc:
+	for u in map.units.get_children():
+		if u is Npc and (u as Npc).id == "liora":
+			return u
+	return null
+
+
+func _find_button(node: Node, text: String) -> Button:
+	for c in node.get_children():
+		if c is Button and (c as Button).text == text:
+			return c
+		var deeper := _find_button(c, text)
+		if deeper != null:
+			return deeper
+	return null
+
+
+func _wait_until(cond: Callable, sec: float) -> bool:
+	var t := 0.0
+	while t < sec:
+		if cond.call():
+			return true
+		await create_timer(0.05).timeout
+		t += 0.05
+	return cond.call()
+
+
+## Liora stands near the gate on her own blocked tile, drawn with the asset set's sprite.
+func _test_liora_placement() -> void:
+	_delete_save()
+	await _new_map(GRASSLAND)
+	var g := map as GrasslandMap
+	var npc := _liora()
+	check(npc != null and npc.cell == NpcDB.get_npc("liora").cell, "liora: stands on her tile from npcs.json")
+	check(NpcDB.ids_on(SCENE).is_empty(), "liora: only on the grassland map")
+	check(not g.is_walkable(npc.cell), "liora: her tile is blocked")
+	check(npc.cell != GrasslandMap.START and g.ground.get(npc.cell, "grass") != "dirt", "liora: off the start tile and off the dirt road")
+	check(_tiles(npc.cell, GrasslandMap.START) <= 5, "liora: near the town gate (%d tiles)" % _tiles(npc.cell, GrasslandMap.START))
+	var sprite := npc.get_child(0) as Sprite2D
+	check(sprite != null and sprite.texture != null, "liora: sprite loaded from assets/sprites/npc/liora.svg")
+	var h := sprite.texture.get_height() * sprite.scale.y
+	check(absf(h - 96.0) < 1.0, "liora: drawn 96 px tall like the Fledgling (%.1f)" % h)
+	check(map.npc_at(npc.position + npc.pick_offset()) == npc, "liora: a click on her body picks her")
+	check(map.npc_at(map.cell_to_world(GrasslandMap.START)) == null, "liora: a click at the gate does not pick her")
+	check(ItemDB.get_item("bulbit_leaf").icon != null and ItemDB.get_item("red_tonic").icon != null, "liora: quest item and shop tonic show their icons")
+
+
+## A click on Liora walks the player next to her and opens her dialog; Esc and walking away close it.
+func _test_liora_talk() -> void:
+	var npc := _liora()
+	var d := map.hud.npc_dialog()
+	player.teleport_to(GrasslandMap.START)
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	ev.position = map.get_global_transform_with_canvas() * (npc.position + npc.pick_offset())
+	map._unhandled_input(ev)
+	check(player.talk_target == npc, "liora: clicking her starts the walk to her")
+	var opened: bool = await _wait_until(func() -> bool: return d.is_open(), 5.0)
+	check(opened and d.npc == npc, "liora: the dialog opens when the player arrives")
+	check(_tiles(player.cell, npc.cell) <= 1 and not player.is_moving(), "liora: the player stops next to her")
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	map._unhandled_input(esc)
+	check(not d.is_open(), "liora: Esc closes the dialog")
+	map.hud.open_npc(npc)
+	player.teleport_to(GrasslandMap.START)
+	# process_frame fires before nodes process, so give the dialog one full frame.
+	await process_frame
+	await process_frame
+	check(not d.is_open(), "liora: walking away closes the dialog")
+	player.talk_to(npc)
+	player.move_to(GrasslandMap.START + Vector2i(0, 1))
+	check(player.talk_target == null, "liora: a ground click cancels the walk to her")
+	player.teleport_to(GrasslandMap.START)
+
+
+## Accept, collect and hand in the Bulbit leaf quest.
+func _test_liora_quest() -> void:
+	var q: Dictionary = _liora().quest
+	check(q.id == QUEST and q.need.bulbit_leaf == 5, "quest: Liora asks for 5 Daun Bulbit")
+	check(not player.turn_in_quest(q), "quest: cannot hand in before accepting")
+	check(player.accept_quest(q) and player.quest_state(QUEST) == Player.QUEST_ACCEPTED, "quest: accepted")
+	check(not player.accept_quest(q), "quest: cannot accept twice")
+	player.inventory.add("bulbit_leaf", 4)
+	var k0 := player.keping
+	check(not player.turn_in_quest(q) and player.inventory.count("bulbit_leaf") == 4 and player.keping == k0, "quest: 4 leaves are not enough and nothing is taken")
+	player.inventory.add("bulbit_leaf", 2)
+	var exp0 := player.exp_points
+	var lv0 := player.level
+	var tonic0 := player.inventory.count("red_tonic")
+	check(player.turn_in_quest(q), "quest: handed in with 6 leaves")
+	check(player.inventory.count("bulbit_leaf") == 1 and player.inventory.count("red_tonic") == tonic0 + 2, "quest: takes exactly 5 leaves, gives 2 Tonik Merah")
+	check(player.keping == k0 + 120 and (player.exp_points > exp0 or player.level > lv0), "quest: pays 120 Keping and EXP")
+	check(player.quest_state(QUEST) == Player.QUEST_DONE and not player.turn_in_quest(q) and not player.accept_quest(q), "quest: done for good")
+	# A full bag must not swallow the leaves when the reward has no room.
+	player.quests.erase(QUEST)
+	player.accept_quest(q)
+	var real := player.inventory
+	var full := Inventory.new()
+	full.items["bulbit_leaf"] = 6
+	for i in Inventory.MAX_SLOTS - 1:
+		full.items["filler_%d" % i] = 1
+	player.inventory = full
+	var k1 := player.keping
+	check(not player.turn_in_quest(q) and full.count("bulbit_leaf") == 6 and player.keping == k1 and player.quest_state(QUEST) == Player.QUEST_ACCEPTED, "quest: full bag keeps the leaves and the quest open")
+	player.inventory = real
+	player.quests.erase(QUEST)
+
+
+## Buying and selling at Liora's shop, including the no-money and full-bag cases.
+func _test_liora_shop() -> void:
+	var npc := _liora()
+	check(npc.shop.size() == 3 and npc.shop[0].item == "red_tonic" and npc.shop[0].price == 40, "shop: Liora sells Tonik Merah for 40")
+	var c0 := player.inventory.count("red_tonic")
+	player.keping = 39
+	check(not player.buy_item("red_tonic", 40) and player.keping == 39 and player.inventory.count("red_tonic") == c0, "shop: 39 Keping cannot buy a 40 tonic")
+	player.keping = 100
+	check(player.buy_item("red_tonic", 40) and player.keping == 60 and player.inventory.count("red_tonic") == c0 + 1, "shop: buying takes 40 Keping and adds 1 tonic")
+	var real := player.inventory
+	var full := Inventory.new()
+	for i in Inventory.MAX_SLOTS:
+		full.items["filler_%d" % i] = 1
+	player.inventory = full
+	check(not player.buy_item("red_tonic", 40) and player.keping == 60 and not full.items.has("red_tonic"), "shop: a full bag buys nothing and charges nothing")
+	player.inventory = real
+	player.inventory.add("jelloo_gel", 2)
+	check(player.sell_item("jelloo_gel") and player.keping == 64 and player.inventory.count("jelloo_gel") == 1, "shop: selling 1 Lendir Jelloo pays 4")
+	player.inventory.add("bulbit_leaf", 1)
+	var leaves := player.inventory.count("bulbit_leaf")
+	check(not player.sell_item("bulbit_leaf") and player.inventory.count("bulbit_leaf") == leaves, "shop: the quest leaf cannot be sold")
+	check(not player.sell_item("red_tonic") and not player.sell_item("hopkin_horn") and player.keping == 64, "shop: potions and missing items cannot be sold")
+	# The same through the dialog buttons.
+	var d := map.hud.npc_dialog()
+	player.teleport_to(npc.cell + Vector2i(1, 0))
+	map.hud.open_npc(npc)
+	_find_button(d, "Toko").pressed.emit()
+	var buy := _find_button(d, "Beli")
+	check(buy != null, "shop dialog: lists items to buy")
+	var c1 := player.inventory.count("red_tonic")
+	buy.pressed.emit()
+	check(player.keping == 24 and player.inventory.count("red_tonic") == c1 + 1, "shop dialog: the Beli button buys the first item")
+	var sell := _find_button(d, "Jual 1")
+	check(sell != null, "shop dialog: lists sellable items")
+	sell.pressed.emit()
+	check(player.keping > 24, "shop dialog: the Jual button sells")
+	_find_button(d, "Kembali").pressed.emit()
+	check(_find_button(d, "Terima quest: Daun untuk Ramuan") != null, "quest dialog: offers the quest")
+	_find_button(d, "Terima quest: Daun untuk Ramuan").pressed.emit()
+	check(player.quest_state(QUEST) == Player.QUEST_ACCEPTED, "quest dialog: the button accepts the quest")
+	map.hud.close_npc()
+
+
+## Keping and quest state survive a save; old saves without them still load.
+func _test_keping_quest_save() -> void:
+	player.keping = 345
+	player.quests[QUEST] = Player.QUEST_DONE
+	map.save_game()
+	await _new_map(GRASSLAND)
+	check(player.keping == 345 and player.quest_state(QUEST) == Player.QUEST_DONE, "save: keping and quest state round-trip")
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveGame.path))
+	d.erase("keping")
+	d.erase("quests")
+	var lv: int = int(d.level)
+	var f := FileAccess.open(SaveGame.path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(d))
+	f.close()
+	await _new_map(GRASSLAND)
+	check(player.level == lv and player.keping == 0 and player.quests.is_empty(), "save: an old save without keping/quests loads with none")
+	d.keping = -50
+	d.quests = {"no_such_quest": "done", QUEST: "weird"}
+	f = FileAccess.open(SaveGame.path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(d))
+	f.close()
+	await _new_map(GRASSLAND)
+	check(player.keping == 0 and player.quests.is_empty(), "save: negative keping and unknown quests are dropped")
+	_delete_save()

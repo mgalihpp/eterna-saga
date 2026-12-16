@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## Placeholder "kotak-kotak" UI, built in code so there is no scene to keep in sync:
 ## basic info (HP/SP/EXP/Job bars), Status window (A), Inventory window (E), Skill window (S),
-## hotbar (1 = Power Strike, 2 = Red Potion, 3 = Blue Potion) and a message log.
+## hotbar (1 = Power Strike, 2 = Red Potion, 3 = Blue Potion, 4 = Ember Strike) and a message log.
 
 const BG := Color(0.08, 0.09, 0.12, 0.88)
 const BORDER := Color(0.5, 0.55, 0.65)
@@ -32,6 +32,7 @@ var _derived_label: Label
 var _inv_win: PanelContainer
 var _inv_grid: GridContainer
 var _inv_footer: Label
+var _npc_dialog: NpcDialog
 var _skill_win: PanelContainer
 var _skill_points_label: Label
 ## Skill id -> [name Label, learn Button]
@@ -46,7 +47,11 @@ func setup(m: MovementMap) -> void:
 	map = m
 	player = m.player
 	_build()
+	_npc_dialog = NpcDialog.new()
+	add_child(_npc_dialog)
+	_npc_dialog.setup(player)
 	player.inventory.changed.connect(_rebuild_inventory)
+	player.stats_changed.connect(_update_footer)
 	player.message.connect(add_message)
 	_rebuild_inventory()
 	add_message("Selamat datang di Eterna Saga (preview)")
@@ -58,6 +63,18 @@ func add_message(text: String) -> void:
 	if _log.size() > MAX_LOG:
 		_log.pop_front()
 	_log_label.text = "\n".join(_log)
+
+
+func open_npc(npc: Npc) -> void:
+	_npc_dialog.open(npc)
+
+
+func close_npc() -> void:
+	_npc_dialog.close()
+
+
+func npc_dialog() -> NpcDialog:
+	return _npc_dialog
 
 
 func toggle_status() -> void:
@@ -245,7 +262,12 @@ func _build() -> void:
 	root.add_child(_hint_label)
 
 
+func _update_footer() -> void:
+	_inv_footer.text = "Keping: %d  |  Klik potion buat pakai" % player.keping
+
+
 func _rebuild_inventory() -> void:
+	_update_footer()
 	for c in _inv_grid.get_children():
 		c.queue_free()
 	for id in player.inventory.items:

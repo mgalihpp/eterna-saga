@@ -17,24 +17,28 @@
 		"name": "Lendir Jelloo",
 		"type": "etc",
 		"color": "#99d9ff",
+		"sell": 4,
 		"desc": "Bahan quest, bisa dijual"
 	},
 	"grubby_silk": {
 		"name": "Benang Grubby",
 		"type": "etc",
 		"color": "#bff299",
+		"sell": 6,
 		"desc": "Bahan quest, bisa dijual"
 	},
 	"hopkin_horn": {
 		"name": "Tanduk Hopkin",
 		"type": "etc",
 		"color": "#f2e6b2",
+		"sell": 9,
 		"desc": "Bahan quest, bisa dijual"
 	},
 	"snarlhog_tusk": {
 		"name": "Taring Snarlhog",
 		"type": "etc",
 		"color": "#f2f2e6",
+		"sell": 12,
 		"desc": "Bahan quest, bisa dijual"
 	},
 	"bulbit_leaf": {
@@ -48,6 +52,7 @@
 		"name": "Kapas Fluffle",
 		"type": "etc",
 		"color": "#f2f0e6",
+		"sell": 5,
 		"icon": "puff",
 		"desc": "Bahan kerajinan, bisa dijual"
 	},
@@ -55,6 +60,7 @@
 		"name": "Keping Cangkang",
 		"type": "etc",
 		"color": "#a89a80",
+		"sell": 8,
 		"icon": "shell",
 		"desc": "Bahan zirah ringan"
 	},
@@ -62,6 +68,7 @@
 		"name": "Bulu Chirpkin",
 		"type": "etc",
 		"color": "#e8a040",
+		"sell": 7,
 		"icon": "feather",
 		"desc": "Bahan hiasan topi, bisa dijual"
 	},
@@ -69,6 +76,7 @@
 		"name": "Taring Mossback",
 		"type": "etc",
 		"color": "#efe6cc",
+		"sell": 60,
 		"icon": "tusk",
 		"desc": "Bahan senjata, jarang"
 	},
@@ -76,6 +84,7 @@
 		"name": "Jamur Lumut",
 		"type": "etc",
 		"color": "#6f9a4a",
+		"sell": 10,
 		"icon": "shroom",
 		"desc": "Bahan ramuan"
 	},
