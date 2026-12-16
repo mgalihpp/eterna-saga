@@ -413,7 +413,10 @@ func _test_grassland_spawns() -> void:
 	player.teleport_to(boss.cell + Vector2i(-1, 0))
 	var saw_decal := false
 	var used := {}
-	for i in 60 * 12:
+	# Up to 12 s of real time, not a frame count: headless runs well above 60 FPS,
+	# so 720 frames was only ~5 s and the second skill could miss the window.
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 12000 and not (saw_decal and used.size() >= 2):
 		await process_frame
 		saw_decal = saw_decal or map.decals.get_child_count() > 0
 		if boss.skill != Mossback.Skill.NONE:
