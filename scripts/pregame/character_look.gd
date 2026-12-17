@@ -1,9 +1,16 @@
 class_name CharacterLook
-## The looks a character can have: gender, hair style (4 per gender) and hair colour (9). Sheets live under
-## res://ui/pregame/sprites. A character is three stacked layers on one cell: hair back, body (hair removed), hair front.
+## The looks a character can have: gender, hair style (4 per gender) and hair colour (9). A character is four stacked
+## layers on one cell: hair back, job body (hair removed), hair front, then OVER (hats and headgear, a weapon or arm in
+## front of the head, attack effects). Job layers live under res://assets/sprites/player (see job_sheet / hair_sheet);
+## res://ui/pregame/sprites keeps the creation screen's own Fledgling sheets and thumbs.
 ## The hair sheets are grey; hair/hair_recolor.gdshader paints them with a 256x1 ramp per colour.
 
 const DIR := "res://ui/pregame/"
+const JOB_DIR := "res://assets/sprites/player/"
+## Which shared hair set each job uses per gender and anim (identical hair sheets are stored once).
+const HAIR_SETS := JOB_DIR + "hair/hair_sets.json"
+## Layer order, bottom to top. "body" and "over" are per job; "back" and "front" are the hair.
+const LAYERS: Array[String] = ["back", "body", "front", "over"]
 const GENDERS: Array[String] = ["m", "f"]
 const GENDER_LABELS := {"m": "Laki-laki", "f": "Perempuan"}
 const DEFAULT_COLOR := "kayu"
@@ -20,6 +27,7 @@ const DIR_LABELS: Array[String] = ["Depan", "Depan kiri", "Kiri", "Belakang kiri
 static var _colors: Array = []
 static var _shader: Shader
 static var _ramps: Dictionary = {}
+static var _sets: Dictionary = {}
 
 
 static func styles(gender: String) -> Array:
@@ -98,3 +106,31 @@ static func preview_sheet(gender: String, part: String) -> Texture2D:
 
 static func thumb(gender: String, part: String) -> Texture2D:
 	return load(DIR + "thumbs/%s_%s.png" % [gender, part])
+
+
+## Hair set id for a job ("fledgling", "vanguard", ...). `anim` is idle, walk, atk, die or idle_pv.
+static func hair_set(job: String, gender: String, anim: String) -> String:
+	if _sets.is_empty():
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(HAIR_SETS))
+		if d is Dictionary:
+			_sets = d.get("hair_set", {})
+	return str(_sets.get(gender, {}).get(anim, {}).get(job, job))
+
+
+## True when this job has the hair-free body and over sheets (every job of the pack does).
+static func has_job_layers(job: String, gender: String) -> bool:
+	return ResourceLoader.exists(job_sheet_path(job, gender, "idle", "body"))
+
+
+static func job_sheet_path(job: String, gender: String, anim: String, part: String) -> String:
+	return JOB_DIR + "%s/%s_%s_%s_%s.png" % [job, job, gender, anim, part]
+
+
+## `part` is "body" or "over". `anim` is idle, walk, atk, die, or idle_pv (1.5x idle for select and creation).
+static func job_sheet(job: String, gender: String, anim: String, part: String) -> Texture2D:
+	return load(job_sheet_path(job, gender, anim, part))
+
+
+## The grey hair sheet of `style` (`side` back or front) fitted to `job`.
+static func hair_sheet(job: String, gender: String, style: String, side: String, anim: String) -> Texture2D:
+	return load(JOB_DIR + "hair/%s/%s_%s_%s_%s.png" % [hair_set(job, gender, anim), gender, style, side, anim])

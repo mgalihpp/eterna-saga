@@ -153,9 +153,10 @@ var _bare_weapon: Dictionary = {}
 var _hp_regen_t := 0.0
 var _sp_regen_t := 0.0
 var _sheets: Dictionary[String, Texture2D] = {}
-## Hair layers of a Fledgling with a chosen style: [back, front] sprites behind and over the body, and their sheets per anim.
+## Layers over and under the hair-free body: [hair back, hair front, over] sprites and their sheets per anim.
+## Over holds the job's hats and headgear (and whatever the job draws in front of the head), so it sits above any hair.
 var _hair_nodes: Array[Sprite2D] = []
-var _hair_sheets: Array[Dictionary] = [{}, {}]
+var _hair_sheets: Array[Dictionary] = [{}, {}, {}]
 var _anim := "idle"
 var _anim_ms := 0.0
 
@@ -175,10 +176,9 @@ func _ready() -> void:
 	inventory.add("blue_potion", 2)
 
 
-## True while the body sheets are the hair-free ones and the hair is drawn as two coloured layers.
-## Job bodies without the hair split still carry their hair in the sheet, so only the Fledgling has layers for now.
+## True while the body sheets are the hair-free ones and the hair is drawn as coloured layers (every job with layer sheets).
 func has_hair_layer() -> bool:
-	return hair_style != "" and job == "fledgling" and CharacterLook.is_valid(gender, hair_style, hair_color)
+	return hair_style != "" and CharacterLook.is_valid(gender, hair_style, hair_color) and CharacterLook.has_job_layers(job, gender)
 
 
 ## Gender, hair style and colour in one go (invalid ones fall back to the old look); reloads the sheets.
@@ -195,27 +195,30 @@ var _portrait_vp: SubViewport
 func _load_sheets() -> void:
 	var layered := has_hair_layer()
 	for anim: String in ANIMS:
-		_sheets[anim] = CharacterLook.ingame_sheet(gender, "body", anim) if layered else load(SPRITE_PATH % [job, job, gender, anim])
+		_sheets[anim] = CharacterLook.job_sheet(job, gender, anim, "body") if layered else load(SPRITE_PATH % [job, job, gender, anim])
 	if _hair_nodes.is_empty():
-		for i in 2:
+		for i in 3:
 			var n := Sprite2D.new()
-			n.name = "HairBack" if i == 0 else "HairFront"
+			n.name = ["HairBack", "HairFront", "Over"][i]
 			n.centered = false
 			n.region_enabled = true
 			n.show_behind_parent = i == 0
 			n.visible = false
 			add_child(n)
 			_hair_nodes.append(n)
-	for i in 2:
+	for i in 3:
 		_hair_sheets[i].clear()
 		_hair_nodes[i].visible = layered
 		if layered:
 			for anim: String in ANIMS:
-				_hair_sheets[i][anim] = CharacterLook.ingame_sheet(gender, "%s_%s" % [hair_style, "back" if i == 0 else "front"], anim)
-			_hair_nodes[i].material = CharacterLook.material(hair_color)
+				if i == 2:
+					_hair_sheets[i][anim] = CharacterLook.job_sheet(job, gender, anim, "over")
+				else:
+					_hair_sheets[i][anim] = CharacterLook.hair_sheet(job, gender, hair_style, "back" if i == 0 else "front", anim)
+			_hair_nodes[i].material = null if i == 2 else CharacterLook.material(hair_color)
 
 
-## Still idle picture for portraits (HUD ring, equipment preview, minimap): body and hair composed into one cell.
+## Still idle picture for portraits (HUD ring, equipment preview, minimap): hair back, body, hair front and over in one cell.
 ## Same coordinates as the idle sheet, so callers crop it the way they cropped the sheet. Plain sheet without hair layers.
 func portrait_texture() -> Texture2D:
 	if not has_hair_layer():
@@ -224,23 +227,23 @@ func portrait_texture() -> Texture2D:
 		_portrait_vp = SubViewport.new()
 		_portrait_vp.transparent_bg = true
 		_portrait_vp.size = Vector2i(ANIMS.idle.cell)
-		for i in 3:
+		for i in 4:
 			var n := Sprite2D.new()
 			n.centered = false
 			n.region_enabled = true
 			n.region_rect = Rect2(Vector2.ZERO, ANIMS.idle.cell)
 			_portrait_vp.add_child(n)
 		add_child(_portrait_vp)
-	var layers: Array = [_hair_sheets[0]["idle"], _sheets["idle"], _hair_sheets[1]["idle"]]
-	for i in 3:
+	var layers: Array = [_hair_sheets[0]["idle"], _sheets["idle"], _hair_sheets[1]["idle"], _hair_sheets[2]["idle"]]
+	for i in 4:
 		var n: Sprite2D = _portrait_vp.get_child(i)
 		n.texture = layers[i]
-		n.material = null if i == 1 else CharacterLook.material(hair_color)
+		n.material = CharacterLook.material(hair_color) if i == 0 or i == 2 else null
 	_portrait_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	return _portrait_vp.get_texture()
 
 
-## The hair layers show the same cell as the body, in the same place, squash and tint.
+## The hair and over layers show the same cell as the body, in the same place, squash and tint.
 func _sync_hair(src: Rect2, dst: Rect2, tint: Color) -> void:
 	for i in _hair_nodes.size():
 		var n := _hair_nodes[i]

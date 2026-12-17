@@ -152,6 +152,7 @@ func _chars(data: Dictionary, account: String, server_id: String) -> Array:
 func entry(c: Dictionary) -> Dictionary:
 	var e := c.duplicate()
 	e["job"] = "Fledgling"
+	e["job_id"] = "fledgling"
 	e["base_level"] = 1
 	e["job_level"] = 1
 	e["hp"] = START_HP
@@ -171,6 +172,7 @@ func entry(c: Dictionary) -> Dictionary:
 			e["sp_max"] = maxi(int(d.get("max_sp", START_SP)), 1)
 			e["sp"] = clampi(int(d.get("sp", e.sp_max)), 0, int(e.sp_max))
 			var job := str(d.get("job", "fledgling"))
+			e["job_id"] = job
 			e["job"] = str(SkillDB.job_info(job).name) if SkillDB.has_job(job) else job.capitalize()
 			var map_path := str(d.get("map", TitleScreen.GAME_SCENE))
 			if map_path.begins_with("res://") and ResourceLoader.exists(map_path):

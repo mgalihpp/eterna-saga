@@ -108,6 +108,18 @@ func _test_data() -> void:
 			if CharacterLook.ingame_sheet(g, "body", anim) == null:
 				missing.append("%s_body_%s" % [g, anim])
 	check(missing.is_empty(), "every in-game hair and body sheet loads (%s)" % str(missing.slice(0, 3)))
+	var jmissing: Array[String] = []
+	for jid: String in SkillDB.job_ids():
+		for g in CharacterLook.GENDERS:
+			for anim in ["idle", "walk", "atk", "die", "idle_pv"]:
+				for part in ["body", "over"]:
+					if not ResourceLoader.exists(CharacterLook.job_sheet_path(jid, g, anim, part)):
+						jmissing.append("%s_%s_%s_%s" % [jid, g, anim, part])
+				for st in CharacterLook.style_ids(g):
+					for side in ["back", "front"]:
+						if CharacterLook.hair_sheet(jid, g, st, side, anim) == null:
+							jmissing.append("%s_%s_%s_%s_%s" % [jid, g, st, side, anim])
+	check(jmissing.is_empty(), "every job has hair-free body, over and fitted hair sheets (%s)" % str(jmissing.slice(0, 3)))
 	check(NetClient.name_problem("Seren") == "" and NetClient.name_problem("Se") != "" and NetClient.name_problem("Se!ren") != "", "name rules")
 	check(NetClient.id_problem("seren_embun") == "" and NetClient.id_problem("ab") != "", "account id rules")
 	check(NetClient.password_problem("rahasia123") == "" and NetClient.password_problem("pendek") != "", "password rules")
@@ -313,6 +325,25 @@ func _test_portrait() -> void:
 	await r.process_frame
 	check(tex != null and p.portrait_texture() != p._sheets["idle"], "with a hair style the portrait is the body and hair composed, not the bare body sheet")
 	check(Minimap.player_portrait(p) != bald, "changing the hair colour gives the portrait its own texture")
+	p.job = "elementalist"
+	p.set_look("m", "ikat", "perak")
+	check(p.has_hair_layer() and p._hair_nodes.size() == 3 and p._hair_nodes[2].visible and p._hair_nodes[2].material == null, "a job other than Fledgling gets hair layers too, with the hat layer on top uncoloured")
+	check(p._sheets["idle"].resource_path.ends_with("elementalist_m_idle_body.png"), "the job body without hair is drawn under the hair")
+	# The chosen hair style and colour follow the character through every job, both genders.
+	var kept := true
+	var why := ""
+	for g in ["m", "f"]:
+		var style: String = CharacterLook.style_ids(g)[1]
+		for jid in SkillDB.job_ids():
+			p.job = jid
+			p.set_look(g, style, "senja")
+			p._load_sheets()
+			var back: Sprite2D = p._hair_nodes[0]
+			var ok: bool = p.has_hair_layer() and p.hair_style == style and p.hair_color == "senja" and back.visible and back.material != null and p._sheets["idle"].resource_path.ends_with("%s_%s_idle_body.png" % [jid, g]) and p.portrait_texture() != null
+			if not ok:
+				kept = false
+				why = "%s %s" % [jid, g]
+	check(kept, "hair style and colour stay on the character in all 19 jobs, both genders, and in the portrait (%s)" % why)
 	r._delete_save()
 	await r._new_map(r.GRASSLAND)
 

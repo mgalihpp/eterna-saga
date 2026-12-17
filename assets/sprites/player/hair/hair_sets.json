@@ -1,0 +1,280 @@
+{
+ "stack": [
+  "hair back",
+  "body",
+  "hair front",
+  "over"
+ ],
+ "rows": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "atk": {
+   "cell": [
+    104,
+    110
+   ],
+   "frames": 6,
+   "ms": 120
+  },
+  "die": {
+   "cell": [
+    104,
+    96
+   ],
+   "frames": 5,
+   "ms": 150
+  },
+  "idle": {
+   "cell": [
+    65,
+    96
+   ],
+   "frames": 4,
+   "ms": 300
+  },
+  "idle_pv": {
+   "cell": [
+    300,
+    441
+   ],
+   "frames": 4,
+   "ms": 300
+  },
+  "walk": {
+   "cell": [
+    65,
+    96
+   ],
+   "frames": 8,
+   "ms": 100
+  }
+ },
+ "body": "res://assets/sprites/player/{job}/{job}_{g}_{anim}_body.png",
+ "over": "res://assets/sprites/player/{job}/{job}_{g}_{anim}_over.png",
+ "hair": "res://assets/sprites/player/hair/{set}/{g}_{style}_{back|front}_{anim}.png",
+ "preview_anim": "idle_pv (cell [300, 441], 1.5x of idle; for character select and creation)",
+ "hair_set": {
+  "m": {
+   "atk": {
+    "fledgling": "fledgling",
+    "vanguard": "vanguard",
+    "votary": "vanguard",
+    "peddler": "vanguard",
+    "templar": "vanguard",
+    "forgewright": "vanguard",
+    "outlaw": "vanguard",
+    "arcanist": "arcanist",
+    "elementalist": "arcanist",
+    "loremaster": "arcanist",
+    "oracle": "arcanist",
+    "strider": "strider",
+    "beastmaster": "strider",
+    "prowler": "prowler",
+    "shade": "prowler",
+    "warden": "warden",
+    "troubadour": "troubadour",
+    "ascetic": "ascetic",
+    "apothecary": "apothecary"
+   },
+   "die": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "idle": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "idle_pv": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "walk": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   }
+  },
+  "f": {
+   "atk": {
+    "fledgling": "fledgling",
+    "vanguard": "vanguard",
+    "votary": "vanguard",
+    "peddler": "vanguard",
+    "templar": "vanguard",
+    "forgewright": "vanguard",
+    "outlaw": "vanguard",
+    "arcanist": "arcanist",
+    "elementalist": "arcanist",
+    "loremaster": "arcanist",
+    "oracle": "arcanist",
+    "strider": "strider",
+    "beastmaster": "strider",
+    "prowler": "prowler",
+    "shade": "prowler",
+    "warden": "warden",
+    "troubadour": "troubadour",
+    "ascetic": "ascetic",
+    "apothecary": "apothecary"
+   },
+   "die": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "idle": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "idle_pv": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   },
+   "walk": {
+    "fledgling": "fledgling",
+    "vanguard": "fledgling",
+    "arcanist": "fledgling",
+    "strider": "fledgling",
+    "votary": "fledgling",
+    "peddler": "fledgling",
+    "prowler": "fledgling",
+    "warden": "fledgling",
+    "templar": "fledgling",
+    "elementalist": "fledgling",
+    "loremaster": "fledgling",
+    "beastmaster": "fledgling",
+    "troubadour": "fledgling",
+    "oracle": "fledgling",
+    "ascetic": "fledgling",
+    "forgewright": "fledgling",
+    "apothecary": "fledgling",
+    "shade": "fledgling",
+    "outlaw": "fledgling"
+   }
+  }
+ }
+}

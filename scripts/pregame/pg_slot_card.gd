@@ -50,6 +50,7 @@ func setup(slot_index: int, c: Dictionary) -> PgSlotCard:
 		var foot: Array = PregameKit.spec().rects.charselect.slot_sprite_foot
 		_preview.position = Vector2(float(foot[0]), float(foot[1]))
 		_preview.scale = Vector2.ONE * PregameKit.spec().rects.charselect.slot_sprite_scale[0]
+		_preview.job = str(c.get("job_id", "fledgling"))
 		_preview.set_look(str(c.gender), str(c.hair_style), str(c.hair_color))
 		_preview.set_playing(false)
 		add_child(_preview)

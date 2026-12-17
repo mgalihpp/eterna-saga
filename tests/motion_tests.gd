@@ -31,7 +31,8 @@ func check(ok: bool, what: String) -> void:
 func _jobs() -> Array[String]:
 	var out: Array[String] = []
 	for j in DirAccess.get_directories_at("res://assets/sprites/player"):
-		out.append(j)
+		if j != "hair":
+			out.append(j)
 	out.sort()
 	return out
 
