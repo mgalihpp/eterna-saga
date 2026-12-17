@@ -195,6 +195,13 @@ static func is_headless() -> bool:
 	return DisplayServer.get_name() == "headless"
 
 
+## False while the game runs inside the editor's Game view: that window belongs to the editor. Moving or
+## resizing it here leaves Window.position out of step with where the editor really puts it, and every
+## mouse position then reads shifted (the hover tile sat above and beside the cursor).
+static func moves_window() -> bool:
+	return not is_headless() and not Engine.is_embedded_in_editor()
+
+
 ## Puts the current values to work on `window`.
 static func apply(window: Window) -> void:
 	Engine.max_fps = fps_cap
@@ -206,6 +213,8 @@ static func apply(window: Window) -> void:
 	if is_headless():
 		return
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+	if not moves_window():
+		return
 	var screen := window.current_screen
 	var usable := DisplayServer.screen_get_usable_rect(screen)
 	window.borderless = mode == 1

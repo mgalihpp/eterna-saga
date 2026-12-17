@@ -5,6 +5,7 @@ extends RefCounted
 func run(t: SceneTree, suite) -> void:
 	var map: MovementMap = suite.map
 	var p: Player = suite.player
+	suite.check(not GameSettings.moves_window(), "settings: headless and the editor's Game view never get their window moved or resized")
 	var start := p.cell
 	for off in [Vector2i(1, 0), Vector2i(3, 0), Vector2i(0, 3), Vector2i(3, 3), Vector2i(-1, 1)]:
 		var g: Vector2i = start + off
