@@ -89,6 +89,8 @@ func _ready() -> void:
 	AudioManager.enter_map(self, player)
 	if not loaded:
 		hud.tour.trigger("move")
+	if self is WorldMap and CharacterSession.online():
+		OnlineWorld.attach(self)
 	var autosave := Timer.new()
 	autosave.wait_time = AUTOSAVE_SEC
 	autosave.autostart = true
@@ -109,6 +111,8 @@ func save_game(announce := false) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		save_game()
+		if CharacterSession.online():
+			(CharacterSession.net as OnlineClient).shutdown()
 
 
 func cell_to_world(c: Vector2i) -> Vector2:

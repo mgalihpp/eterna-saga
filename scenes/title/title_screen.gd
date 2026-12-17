@@ -555,7 +555,7 @@ static func version_text() -> String:
 
 ## What the save file says about the character: {} with no (readable) save, else job, level, map and a one-line summary.
 static func save_info() -> Dictionary:
-	if not SaveGame.exists():
+	if not NetMode.offline or not SaveGame.exists():
 		return {}
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SaveGame.path))
 	if not d is Dictionary:
@@ -577,9 +577,13 @@ static func map_name(path: String) -> String:
 ## Re-reads the save: Lanjutkan is on and gold with a save, off with "Belum ada simpanan" without one;
 ## Mulai Baru is the gold one when there is nothing to continue. It starts the pre-game flow and never touches a save.
 func refresh_save() -> void:
-	var has := SaveGame.exists()
+	var last := CharacterSession.last_character() if not NetMode.offline else {}
+	var has := SaveGame.exists() if NetMode.offline else not last.is_empty()
 	var info := save_info()
-	continue_button.sub_text = str(info.get("summary", "Simpanan ditemukan")) if has else "Belum ada simpanan"
+	if not NetMode.offline:
+		continue_button.sub_text = ("%s · %s" % [last.name, last.summary] if str(last.get("summary", "")) != "" else str(last.get("name", ""))) if has else "Belum ada karakter"
+	else:
+		continue_button.sub_text = str(info.get("summary", "Simpanan ditemukan")) if has else "Belum ada simpanan"
 	continue_button.kind = "primary" if has else "normal"
 	continue_button.set_enabled(has)
 	new_button.kind = "normal" if has else "primary"
@@ -614,7 +618,8 @@ func _pressed(id: String) -> void:
 		"continue":
 			if continue_button.disabled:
 				return
-			_begin(str(save_info().get("map", GAME_SCENE)))
+			# Online, the character is on the server: sign in again (the last character is picked first).
+			_begin(str(save_info().get("map", GAME_SCENE)) if NetMode.offline else PREGAME_SCENE)
 		"settings":
 			open_settings()
 		"credits":

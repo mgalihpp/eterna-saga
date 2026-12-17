@@ -19,6 +19,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	NetMode.offline = true  # the checks below run on FakeNetClient and save files; tests/net_tests.gd goes online on purpose
 	SaveGame.path = TEST_SAVE
 	GameSettings.path = "user://test_settings.cfg"
 	# Tests never touch the player's own Auto Serang settings.
@@ -29,6 +30,12 @@ func _run() -> void:
 		# godot --headless --path . -s res://tests/run_tests.gd -- world : only the world pack checks.
 		await load("res://tests/world_tests.gd").new().run(self)
 		_delete_save()
+		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
+		quit(_fails)
+		return
+	if "net" in OS.get_cmdline_user_args():
+		# godot --headless --path . -s res://tests/run_tests.gd -- net : only the online layer checks (no server needed).
+		await load("res://tests/net_tests.gd").new().run(self)
 		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 		quit(_fails)
 		return
@@ -96,6 +103,7 @@ func _run() -> void:
 	await load("res://tests/audio_tests.gd").new().run(self)
 	await load("res://tests/auto_attack_tests.gd").new().run(self, self)
 	await load("res://tests/pregame_tests.gd").new().run(self)
+	await load("res://tests/net_tests.gd").new().run(self)
 	await load("res://tests/world_tests.gd").new().run(self)
 	await load("res://tests/npc_portrait_tests.gd").new().run(self)
 	_delete_save()

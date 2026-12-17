@@ -17,8 +17,35 @@ const MAX_REFUND := 10
 const DEFAULT_PATH := "user://save.json"
 static var path := DEFAULT_PATH
 
+## Online play: the save lives on the server, not in a file. `online_data` is what the server sent on entering
+## the world (kept current by every write) and `sink` receives each write (it forwards it to the server).
+static var online := false
+static var online_data: Dictionary = {}
+static var sink := Callable()
+## Online: told when a write names the map and cell the player arrives on next (map_path, cell), like the Pigeon Gate.
+static var map_sink := Callable()
+
+
+## Leaves online mode; the game goes back to the save file at `path`.
+static func go_offline() -> void:
+	online = false
+	online_data = {}
+	sink = Callable()
+	map_sink = Callable()
+
+
+## The save as a Dictionary: the server's copy online, the file otherwise. {} when there is none.
+static func _read() -> Variant:
+	if online:
+		return online_data
+	if not FileAccess.file_exists(path):
+		return {}
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
 
 static func exists() -> bool:
+	if online:
+		return not online_data.is_empty()
 	return FileAccess.file_exists(path)
 
 
@@ -59,6 +86,13 @@ static func write(player: Player, map_path := "", cell := Vector2i(-1, -1)) -> b
 		"bare_weapon": player._bare_weapon,
 		"hotbar": player.map.hud.hotbar_sets if player.map.hud != null else [],
 	}
+	if online:
+		online_data = data
+		if sink.is_valid():
+			sink.call(data)
+		if map_path != "" and cell != Vector2i(-1, -1) and map_sink.is_valid():
+			map_sink.call(map_path, cell)
+		return true
 	var tmp := path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
@@ -77,7 +111,7 @@ static func write(player: Player, map_path := "", cell := Vector2i(-1, -1)) -> b
 static func load_into(player: Player) -> bool:
 	if not exists():
 		return false
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var d: Variant = _read()
 	if not d is Dictionary or _int(d.get("version"), 0) != VERSION:
 		push_warning("SaveGame: %s is unreadable or from another version, starting fresh" % path)
 		return false
@@ -175,7 +209,8 @@ static func load_into(player: Player) -> bool:
 	player.teleport_to(at)
 	player.stats_changed.emit()
 	player.hp_changed.emit(player)
-	return true
+	# A character the server just made has nothing saved yet: only its place and look came from the server.
+	return not bool(d.get("fresh", false))
 
 
 static func _slot_fits(slot: String, id: String) -> bool:
@@ -191,7 +226,7 @@ static func _slot_fits(slot: String, id: String) -> bool:
 static func saved_hotbar() -> Array:
 	if not exists():
 		return []
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var d: Variant = _read()
 	if not d is Dictionary or not d.get("hotbar") is Array:
 		return []
 	var out: Array = []

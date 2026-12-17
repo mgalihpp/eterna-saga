@@ -6,6 +6,10 @@ extends Node2D
 ## while the target is within attack_range tiles.
 
 signal step_finished(cell: Vector2i)
+## The unit was given a walk; `goal` is its last cell. The online map tells the server where the player wants to go.
+signal walk_started(goal: Vector2i)
+## The unit was put on a cell at once (respawn, a gate, a skill jump); the online map tells the server.
+signal teleported(cell: Vector2i)
 signal died(unit: Unit)
 signal hp_changed(unit: Unit)
 ## Buffs or statuses came or went: the Player recalculates its numbers.
@@ -108,6 +112,7 @@ func teleport_to(target_cell: Vector2i) -> void:
 	_moving = false
 	position = map.cell_to_world(cell)
 	queue_redraw()
+	teleported.emit(cell)
 
 
 ## new_path comes from AStarGrid2D.get_id_path(cell, goal); its first entry is the current cell.
@@ -115,6 +120,8 @@ func walk(new_path: Array[Vector2i]) -> void:
 	if is_rooted():
 		return
 	path = new_path.slice(1)
+	if not path.is_empty():
+		walk_started.emit(path.back())
 	if not _moving:
 		_start_next_step(0.0)
 

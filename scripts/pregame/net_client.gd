@@ -5,6 +5,9 @@ extends RefCounted
 ## FakeNetClient answers from local files; the real server drops in as another subclass without touching a screen.
 ## The server must re-check every rule (name format, uniqueness, slot range, hair ids): the client is never trusted.
 
+## The connection came up or went down, or the server list arrived: screens that show it refresh.
+signal status_changed
+
 const SLOTS := 5
 const ACCOUNT_ID_RULE := "^[a-z0-9_]{4,16}$"
 const NAME_RULE := "^[A-Za-z0-9]+( [A-Za-z0-9]+)*$"
@@ -19,6 +22,8 @@ const ERRORS := {
 	"already_online": "Akun ini sedang dipakai.",
 	"maintenance": "Server sedang dalam perawatan.",
 	"timeout": "Server tidak menjawab. Coba lagi sebentar lagi.",
+	"unreachable": "Server tidak terjangkau. Periksa koneksi.",
+	"server_error": "Server sedang bermasalah. Coba lagi nanti.",
 	"taken_account": "ID ini sudah dipakai akun lain.",
 	"weak_password": "Kata sandi terlalu lemah.",
 	"rate_limited": "Terlalu banyak percobaan. Tunggu sebentar.",
@@ -80,6 +85,11 @@ func login(_id: String, _password: String) -> Dictionary:
 
 
 func logout() -> void:
+	pass
+
+
+## Starts the connection ahead of the first request, if there is one to start.
+func warm_up() -> void:
 	pass
 
 

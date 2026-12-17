@@ -3,7 +3,7 @@ extends Control
 ## The pre-game flow: Login -> Server -> Character select -> Character create -> Loading -> the map.
 ## One persistent meadow background and veil, the title's logo and rays, a stage of 1920x1080 design units that holds the
 ## current screen, and a modal layer for the dialogs. Everything is scaled by the smaller side of the window, like the title.
-## `net` is the NetClient every screen talks to (a FakeNetClient until the real server exists).
+## `net` is the NetClient every screen talks to: the OnlineClient of the real server, or the FakeNetClient of `--offline` and the tests.
 
 const SCREENS := {
 	"login": "res://scenes/pregame/login.tscn",
@@ -40,6 +40,9 @@ var ui_scale := 1.0
 ## One line the next screen shows in its banner (e.g. "Koneksi terputus" after a lost connection).
 var status_message := ""
 var status_kind := "info"
+## A line for the next Pregame to show (set before leaving the world, e.g. after the connection dropped).
+static var next_status := ""
+static var next_status_kind := "info"
 var leaving := false
 var _veil_tween: Tween
 var _modal_return: Control
@@ -48,12 +51,17 @@ var _modal_return: Control
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	if net == null:
-		net = CharacterSession.net if CharacterSession.net != null else FakeNetClient.new()
+		net = CharacterSession.net if CharacterSession.net != null else NetMode.make_client()
 	CharacterSession.net = net
+	net.warm_up()
 	_build()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	AudioManager.title_screen()
+	if next_status != "":
+		status_message = next_status
+		status_kind = next_status_kind
+		next_status = ""
 	if screen_name == "":
 		go("login")
 

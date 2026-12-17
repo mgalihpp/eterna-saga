@@ -91,6 +91,7 @@ func open(args := {}) -> void:
 	remember.refresh()
 	id_field.text = saved
 	_show_server_line()
+	net.status_changed.connect(_on_net_status)
 	if host.status_message != "":
 		_show_banner(host.status_kind, host.status_message)
 		host.status_message = ""
@@ -146,6 +147,11 @@ func _show_server_line() -> void:
 	status_dot.position.x = (496.0 - total) * 0.5
 	status_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	status_text.position.x = status_dot.position.x + 26.0
+
+
+func _on_net_status() -> void:
+	if not busy and banner.kind != "err" and banner.kind != "ok":
+		_show_server_line()
 
 
 func _show_banner(kind: String, text: String) -> void:

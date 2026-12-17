@@ -344,7 +344,17 @@ func go_warp(w: Dictionary) -> void:
 	if not navigate.is_valid():
 		_fade_to(1.0)
 		await get_tree().create_timer(FADE_SEC).timeout
-	SaveGame.write(player, scene, w.to_cell)
+	var arrive: Vector2i = w.to_cell
+	var online := get_node_or_null("OnlineWorld") as OnlineWorld
+	if online != null:
+		# The server walks the character through the warp (it checks the character really stands there).
+		if not await online.warp(str(w.id)):
+			_warping = false
+			_fade_to(0.0)
+			return
+		SaveGame.write(player)
+	else:
+		SaveGame.write(player, scene, arrive)
 	fade_in_next = true
 	warped.emit(w)
 	if navigate.is_valid():
