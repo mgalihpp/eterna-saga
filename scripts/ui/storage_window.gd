@@ -25,16 +25,11 @@ func _init(h: Hud) -> void:
 	pos_key = "Gudang"
 	var x := 11.0
 	for t: Array in TABS:
-		var b := Button.new()
-		b.text = t[1]
+		var b := UiKit.tab(self, t[1], set_tab.bind(t[0]))
 		b.position = Vector2(x, 29)
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", UiKit.fs(12))
-		b.size = Vector2(ceilf(b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(12)).x + 28.0), 24)
+		b.size = Vector2(ceilf(UiKit.tab_bold_font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(12)).x + 28.0), 24)
 		x += b.size.x + 6.0
-		b.pressed.connect(set_tab.bind(t[0]))
 		b.name = "Tab" + t[0]
-		add_child(b)
 		tab_buttons[t[0]] = b
 	count_label = UiKit.label(self, "", 11, "muted", Vector2(380, 34))
 	count_label.size = Vector2(96, 16)
@@ -71,12 +66,7 @@ func _scroll_grid(pos: Vector2, sz: Vector2) -> Control:
 
 func _style_tabs() -> void:
 	for id: String in tab_buttons:
-		var b: Button = tab_buttons[id]
-		var frame := "tab_active" if id == tab else "tab_inactive"
-		for state in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(state, UiKit.box(frame))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.add_theme_color_override("font_color", UiDB.color("text") if id == tab else UiDB.color("muted"))
+		UiKit.set_tab_active(tab_buttons[id], id == tab)
 
 
 func set_tab(id: String) -> void:

@@ -156,15 +156,10 @@ func _rebuild() -> void:
 	var chain := SkillDB.job_chain(p.job)
 	for i in chain.size():
 		var j := chain[i]
-		var b := Button.new()
-		b.text = SkillDB.job_info(j).name
+		var b := UiKit.tab(_tabs_box, SkillDB.job_info(j).name, show_job.bind(j))
 		b.position = Vector2(12 + i * 110, 32)
 		b.size = Vector2(106, 24)
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", UiKit.fs(12))
-		b.pressed.connect(show_job.bind(j))
 		b.name = "Tab_" + j
-		_tabs_box.add_child(b)
 		tab_buttons[j] = b
 		var g := Grid.new(self, j)
 		g.position = GRID_ORIGIN
@@ -179,8 +174,7 @@ func _rebuild() -> void:
 	var kids := SkillDB.children_of(p.job)
 	if kids.size() <= 3:
 		for k in kids.size():
-			var lock := Button.new()
-			lock.text = SkillDB.job_info(kids[k]).name
+			var lock := UiKit.tab(_tabs_box, SkillDB.job_info(kids[k]).name)
 			lock.icon = UiDB.frame("skill_lock")
 			lock.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			lock.position = Vector2(12 + (chain.size() + k) * 110, 32)
@@ -188,12 +182,7 @@ func _rebuild() -> void:
 			lock.disabled = true
 			var why := p.change_job_blocker(kids[k])
 			lock.tooltip_text = "Butuh job %s. %s" % [SkillDB.job_info(kids[k]).name, "Syarat ganti job: " + why if why != "" else "Syarat terpenuhi: tekan tombol Ganti job."]
-			lock.focus_mode = Control.FOCUS_NONE
-			lock.add_theme_font_size_override("font_size", UiKit.fs(12))
-			for st in ["normal", "hover", "pressed", "disabled"]:
-				lock.add_theme_stylebox_override(st, UiKit.box("tab_inactive"))
-			lock.add_theme_color_override("font_disabled_color", UiDB.color("muted"))
-			_tabs_box.add_child(lock)
+			lock.mouse_default_cursor_shape = Control.CURSOR_HELP
 	show_job(p.job if grids.has(p.job) else chain[0])
 	if selected == "" or not nodes.has(selected):
 		selected = ""
@@ -212,14 +201,7 @@ func show_job(j: String) -> void:
 
 func _style_tabs() -> void:
 	for id: String in tab_buttons:
-		var b: Button = tab_buttons[id]
-		var frame := "tab_active" if id == shown_job else "tab_inactive"
-		for st in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(st, UiKit.box(frame))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		var col := UiDB.color("text") if id == shown_job else UiDB.color("muted")
-		for k in ["font_color", "font_hover_color", "font_pressed_color"]:
-			b.add_theme_color_override(k, col)
+		UiKit.set_tab_active(tab_buttons[id], id == shown_job)
 
 
 # --- state and actions -----------------------------------------------------------------------

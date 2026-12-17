@@ -16,6 +16,8 @@ func run(runner: Object) -> void:
 	_test_windows()
 	await _test_buff_bar()
 	r._delete_save()
+	await load("res://tests/ui_contrast_tests.gd").new().run(r)
+	r._delete_save()
 	await load("res://tests/title_tests.gd").new().run(r)
 
 

@@ -653,6 +653,7 @@ func _update_stall() -> void:
 			price.min_value = 1
 			price.max_value = SkillMisc.MAX_PRICE
 			price.value = maxi(ItemDB.get_item(id).get("sell", 1) * 2, 1)
+			UiKit.style_spin(price)
 			row.add_child(price)
 			UiKit.button(row, "Pasang", "normal", _stall_put.bind(id, price))
 	UiKit.button(_stall_box, "Tutup lapak", "normal", SkillMisc.close_stall.bind(player))

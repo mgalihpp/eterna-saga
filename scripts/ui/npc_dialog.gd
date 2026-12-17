@@ -272,6 +272,14 @@ func _label(s: String) -> Label:
 	return l
 
 
+func _option_box(col: Color, alpha: float) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(col, alpha)
+	s.set_corner_radius_all(4)
+	s.set_content_margin_all(5)
+	return s
+
+
 ## A dialog option: a flat row with an arrow; the first one is highlighted gold.
 func _option(s: String, on_press: Callable) -> void:
 	var b := Button.new()
@@ -282,19 +290,12 @@ func _option(s: String, on_press: Callable) -> void:
 	b.custom_minimum_size = Vector2(0, 28)
 	b.add_theme_font_size_override("font_size", UiKit.fs(13))
 	b.add_theme_constant_override("h_separation", 8)
-	var hi := StyleBoxFlat.new()
-	hi.bg_color = Color(UiDB.color("gold"), 0.6)
-	hi.set_corner_radius_all(4)
-	hi.set_content_margin_all(5)
-	var flat := hi.duplicate() as StyleBoxFlat
-	flat.bg_color = Color(0, 0, 0, 0)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var hi := _option_box(UiDB.color("gold"), 0.5)
+	var flat := _option_box(UiDB.color("gold"), 0.0)
 	var first := _options.is_empty()
-	b.add_theme_stylebox_override("normal", hi if first else flat)
-	b.add_theme_stylebox_override("hover", hi)
-	b.add_theme_stylebox_override("pressed", hi)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
-		b.add_theme_color_override(k, UiDB.color("text"))
+	UiKit.states(b, hi if first else flat, _option_box(UiDB.color("gold"), 0.9), _option_box(UiDB.color("gold_dk"), 0.6), flat)
+	UiKit.text_colors(b, UiDB.color("text"))
 	b.pressed.connect(on_press)
 	_box.add_child(b)
 	_options.append(b)
@@ -370,26 +371,6 @@ func _build_shop() -> void:
 	_shop_win = UiWindow.new("Toko", SHOP_SIZE)
 	add_child(_shop_win)
 	_shop_win.closed.connect(func() -> void: _cart.clear())
-	var x := 12.0
-	for pair in [["Beli", "buy"], ["Jual", "sell"]]:
-		var tab := PanelContainer.new()
-		tab.position = Vector2(x, 31)
-		tab.size = Vector2(70, 24)
-		tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var l := Label.new()
-		l.text = pair[0]
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.add_theme_font_size_override("font_size", UiKit.fs(12))
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tab.add_child(l)
-		var kind: String = pair[1]
-		tab.gui_input.connect(func(ev: InputEvent) -> void:
-			var mb := ev as InputEventMouseButton
-			if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-				set_shop_tab(kind))
-		_shop_win.add_child(tab)
-		_tab_heads[kind] = tab
-		x += 74.0
 	_money_label = UiKit.label(_shop_win, "", 11, "gold_dk", Vector2(150, 36))
 	_money_label.size = Vector2(168, 16)
 	_money_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -431,6 +412,15 @@ func _build_shop() -> void:
 	_checkout = UiKit.button(_shop_win, "Beli", "primary", checkout)
 	_checkout.position = Vector2(206, 312)
 	_checkout.size = Vector2(112, 28)
+	# The Beli / Jual tabs come after the checkout button, so the button stays the first "Beli" in the window.
+	var x := 12.0
+	for pair in [["Beli", "buy"], ["Jual", "sell"]]:
+		var kind: String = pair[1]
+		var tab := UiKit.tab(_shop_win, pair[0], set_shop_tab.bind(kind))
+		tab.position = Vector2(x, 31)
+		tab.size = Vector2(70, 24)
+		_tab_heads[kind] = tab
+		x += 74.0
 
 
 func set_shop_tab(kind: String) -> void:
@@ -498,9 +488,7 @@ func _render_shop() -> void:
 		return
 	_shop_win.set_title("Toko %s" % npc.display_name)
 	for kind: String in _tab_heads:
-		var tab: PanelContainer = _tab_heads[kind]
-		tab.add_theme_stylebox_override("panel", UiKit.box("tab_active" if kind == _shop_tab else "tab_inactive"))
-		(tab.get_child(0) as Label).add_theme_color_override("font_color", UiDB.color("text") if kind == _shop_tab else UiDB.color("muted"))
+		UiKit.set_tab_active(_tab_heads[kind], kind == _shop_tab)
 	_money_label.text = "%s Keping" % UiKit.format_number(_player.keping)
 	for c in _list_box.get_children():
 		_list_box.remove_child(c)
@@ -548,6 +536,7 @@ func _row(id: String, price_text: String) -> void:
 	hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hl.visible = _cart.has(id)
 	row.add_child(hl)
+	UiKit.hover_row(row)
 	var pic := TextureRect.new()
 	pic.texture = d.icon
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

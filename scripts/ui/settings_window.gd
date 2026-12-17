@@ -35,7 +35,9 @@ func _init(h: Hud) -> void:
 	hud = h
 	position = Vector2(454, 20)
 	for i in PAGES.size():
-		var tb := _button(PAGES[i], "normal", Vector2(i * 126.0, 0), Vector2(122, 26), show_page.bind(i))
+		var tb := UiKit.tab(content, PAGES[i], show_page.bind(i))
+		tb.position = Vector2(i * 126.0, 0)
+		tb.size = Vector2(122, 26)
 		tb.name = "Page%d" % i
 		page_buttons.append(tb)
 	_add_row(0, "resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
@@ -82,6 +84,8 @@ func show_page(i: int) -> void:
 	for key: String in sliders:
 		for c: Control in sliders[key].controls:
 			c.visible = i == 2
+	for j in page_buttons.size():
+		UiKit.set_tab_active(page_buttons[j], j == i)
 	_refresh()
 
 
@@ -97,7 +101,7 @@ func _button(text: String, kind: String, pos: Vector2, sz: Vector2, on_press: Ca
 ## The framed buttons are 33 px tall by their 9-slice margins; the little row and tab buttons get slimmer
 ## copies of the frames so a CTRL_H row really is CTRL_H tall (and the rows do not overlap).
 func _compact(b: Button) -> void:
-	for state in ["normal", "hover", "pressed", "disabled"]:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var sb := b.get_theme_stylebox(state).duplicate() as StyleBoxTexture
 		sb.content_margin_top = 1.0
 		sb.content_margin_bottom = 1.0

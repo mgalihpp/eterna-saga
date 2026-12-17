@@ -33,17 +33,12 @@ func mark_dirty() -> void:
 func build() -> void:
 	var x := 11.0
 	for i in TABS.size():
-		var b := Button.new()
-		b.text = TABS[i][1]
+		var b := UiKit.tab(self, TABS[i][1], set_tab.bind(TABS[i][0]))
 		b.position = Vector2(x, 29)
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", UiKit.fs(12))
-		var tab_w := b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(12)).x + 28.0
+		var tab_w := UiKit.tab_bold_font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.fs(12)).x + 28.0
 		b.size = Vector2(ceilf(tab_w), 24)
 		x += b.size.x + 6.0
-		b.pressed.connect(set_tab.bind(TABS[i][0]))
 		b.name = "Tab" + TABS[i][0]
-		add_child(b)
 		tab_buttons[TABS[i][0]] = b
 	_style_tabs()
 	slot_label = UiKit.label(self, "", 11, "muted", Vector2(380, 34))
@@ -83,14 +78,7 @@ func build() -> void:
 
 func _style_tabs() -> void:
 	for id: String in tab_buttons:
-		var b: Button = tab_buttons[id]
-		var frame := "tab_active" if id == tab else "tab_inactive"
-		for state in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(state, UiKit.box(frame))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.add_theme_color_override("font_color", UiDB.color("text") if id == tab else UiDB.color("muted"))
-		b.add_theme_color_override("font_hover_color", UiDB.color("text"))
-		b.add_theme_color_override("font_pressed_color", UiDB.color("text"))
+		UiKit.set_tab_active(tab_buttons[id], id == tab)
 
 
 func set_tab(id: String) -> void:

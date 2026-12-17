@@ -34,15 +34,10 @@ func _init(h: Hud) -> void:
 	pos_key = "Lontar Uji"
 	var x := 10.0
 	for i in PAGES.size():
-		var b := Button.new()
-		b.text = PAGES[i]
+		var b := UiKit.tab(self, PAGES[i], set_page.bind(i))
 		b.position = Vector2(x, 31)
 		b.size = Vector2(62, 26)
-		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_size_override("font_size", UiKit.fs(12))
-		b.pressed.connect(set_page.bind(i))
 		b.name = "Page" + PAGES[i]
-		add_child(b)
 		tab_buttons.append(b)
 		x += 66.0
 		var pg := Control.new()
@@ -69,12 +64,7 @@ func set_page(i: int) -> void:
 	page = clampi(i, 0, pages.size() - 1)
 	for j in pages.size():
 		pages[j].visible = j == page
-		var b := tab_buttons[j]
-		var frame := "tab_active" if j == page else "tab_inactive"
-		for state in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(state, UiKit.box(frame))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.add_theme_color_override("font_color", UiDB.color("text") if j == page else UiDB.color("muted"))
+		UiKit.set_tab_active(tab_buttons[j], j == page)
 	refresh()
 
 
@@ -250,6 +240,7 @@ func _build_items() -> void:
 	amount.value = 1
 	amount.position = Vector2(60, 262)
 	amount.size = Vector2(110, 28)
+	UiKit.style_spin(amount)
 	pages[4].add_child(amount)
 	_btn(4, "item:give", "Ambil", Vector2(236, 260), Vector2(96, 30), give_selected, "primary")
 	_fill_items()
@@ -289,14 +280,9 @@ func _build_world() -> void:
 	_label(5, "gear_title", "Perlengkapan", Vector2(0, 32), 12, "muted")
 	var x := 0.0
 	for g: String in Player.GEAR_TYPES:
-		var c := CheckBox.new()
-		c.text = g
+		var c := UiKit.check_box(pages[5], g)
 		c.position = Vector2(x, 50)
-		c.focus_mode = Control.FOCUS_NONE
-		c.add_theme_font_size_override("font_size", UiKit.fs(11))
-		c.add_theme_color_override("font_color", UiDB.color("text"))
 		c.toggled.connect(func(on: bool) -> void: Lontar.set_gear(player, g, on))
-		pages[5].add_child(c)
 		gear_checks[g] = c
 		x += 76.0
 	_label(5, "spawn_title", "Spawn", Vector2(0, 86), 12, "muted")
@@ -312,14 +298,11 @@ func _build_world() -> void:
 
 
 func _options(pg: int, items: Array, pos: Vector2, width: float) -> OptionButton:
-	var o := OptionButton.new()
-	o.focus_mode = Control.FOCUS_NONE
+	var o := UiKit.option_button(pages[pg])
 	o.position = pos
 	o.size = Vector2(width, 28)
-	o.add_theme_font_size_override("font_size", UiKit.fs(12))
 	for i in items:
 		o.add_item(str(i))
-	pages[pg].add_child(o)
 	return o
 
 
@@ -330,6 +313,7 @@ func _spin(pg: int, lo: int, hi: int, value: int, pos: Vector2) -> SpinBox:
 	s.value = value
 	s.position = pos
 	s.size = Vector2(82, 28)
+	UiKit.style_spin(s)
 	pages[pg].add_child(s)
 	return s
 

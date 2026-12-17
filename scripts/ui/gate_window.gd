@@ -49,6 +49,7 @@ func refresh() -> void:
 		fill.size = row.size
 		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(fill)
+		UiKit.hover_row(row)
 		var name_l := UiKit.label(row, str(d.name), 13, "text" if d.ready else "muted", Vector2(10, 4))
 		var sub := "kamu di sini" if d.here else ("belum ada petanya" if not d.ready else ("belum pernah ke sana" if not d.visited else "udah pernah ke sana"))
 		UiKit.label(row, sub, 11, "muted", Vector2(10, 22))

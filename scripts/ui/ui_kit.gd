@@ -91,27 +91,200 @@ static func outline(l: Label) -> Label:
 	return l
 
 
+## Every state a Button draws its text in. A key left out falls back to the default theme's near-white, which
+## vanishes on the cream frames (the hover-turns-white bug), so all of them are always set together.
+const TEXT_KEYS := ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]
+
+## Frame tints for the button states: a warm glow under the mouse, darker when held. Plum and gold get brighter
+## or darker copies of their own frame so they keep their colour.
+const HOVER_GLOW := Color(1.0, 0.94, 0.8)
+const BRIGHTER := Color(1.25, 1.22, 1.22)
+const DARKER := Color(0.8, 0.8, 0.8)
+
+
+## A frame's StyleBoxTexture drawn with a tint (cached per frame and tint).
+static func tinted(frame_name: String, tint: Color) -> StyleBoxTexture:
+	var key := "%s@%s" % [frame_name, tint.to_html()]
+	if not _boxes.has(key):
+		var s := box(frame_name).duplicate() as StyleBoxTexture
+		s.modulate_color = tint
+		_boxes[key] = s
+	return _boxes[key]
+
+
+## The same text colour in every state; disabled text is muted.
+static func text_colors(c: Control, col: Color, disabled := UiDB.color("muted")) -> void:
+	for k: String in TEXT_KEYS:
+		c.add_theme_color_override(k, col)
+	c.add_theme_color_override("font_disabled_color", disabled)
+
+
+## Styleboxes for normal, hover, pressed (also while hovered) and disabled; focus draws nothing.
+static func states(b: Control, normal: StyleBox, hover: StyleBox, pressed: StyleBox, disabled: StyleBox) -> void:
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_stylebox_override("hover_pressed", pressed)
+	b.add_theme_stylebox_override("disabled", disabled)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+
 ## kind: "normal", "primary" (plum, for Terapkan) or "gold".
 static func button(parent: Node, text: String, kind := "normal", on_press := Callable()) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.focus_mode = Control.FOCUS_NONE  # Keep the keyboard for the hotbar.
 	b.add_theme_font_size_override("font_size", fs(12))
-	var base := {"normal": "button_normal", "primary": "button_primary", "gold": "button_gold"}[kind] as String
-	b.add_theme_stylebox_override("normal", box(base))
-	b.add_theme_stylebox_override("hover", box("button_hover" if kind == "normal" else base))
-	b.add_theme_stylebox_override("pressed", box("button_pressed"))
-	b.add_theme_stylebox_override("disabled", box("button_disabled"))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	var text_color := UiDB.color("title") if kind == "primary" else UiDB.color("text")
-	b.add_theme_color_override("font_color", text_color)
-	b.add_theme_color_override("font_hover_color", text_color)
-	b.add_theme_color_override("font_pressed_color", text_color)
-	b.add_theme_color_override("font_disabled_color", UiDB.color("muted"))
+	style_button(b, kind)
 	if on_press.is_valid():
 		b.pressed.connect(on_press)
 	parent.add_child(b)
 	return b
+
+
+static func style_button(b: Button, kind := "normal") -> void:
+	b.focus_mode = Control.FOCUS_NONE  # Keep the keyboard for the hotbar.
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var off := box("button_disabled")
+	match kind:
+		"primary":
+			states(b, box("button_primary"), tinted("button_primary", BRIGHTER), tinted("button_primary", DARKER), off)
+			text_colors(b, UiDB.color("title"))
+		"gold":
+			states(b, box("button_gold"), tinted("button_gold", Color(1.1, 1.08, 1.08)), tinted("button_gold", Color(0.86, 0.86, 0.86)), off)
+			text_colors(b, UiDB.color("text"))
+		_:
+			states(b, box("button_normal"), tinted("button_hover", HOVER_GLOW), box("button_pressed"), off)
+			text_colors(b, UiDB.color("text"))
+
+
+## The UI font (Inter, letter-spaced) at bold weight: the active tab's label.
+static var _tab_bold: Font
+
+static func tab_bold_font() -> Font:
+	if _tab_bold == null:
+		var fv := (load("res://ui/fonts/ui_font.tres") as FontVariation).duplicate() as FontVariation
+		fv.variation_opentype = {2003265652: 760.0}  # "wght"
+		_tab_bold = fv
+	return _tab_bold
+
+
+## A window tab. Active: the light tab, bold, with a gold underline. Inactive: the tan tab that glows under the
+## mouse. Text is the dark ink in every state, so it reads on both.
+static func tab(parent: Node, text: String, on_press := Callable()) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_font_size_override("font_size", fs(12))
+	text_colors(b, UiDB.color("text"))
+	var accent := ColorRect.new()
+	accent.name = "TabAccent"
+	accent.color = UiDB.color("gold_dk")
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	accent.anchor_top = 1.0
+	accent.anchor_right = 1.0
+	accent.anchor_bottom = 1.0
+	accent.offset_left = 8.0
+	accent.offset_right = -8.0
+	accent.offset_top = -5.0
+	accent.offset_bottom = -2.0
+	b.add_child(accent)
+	set_tab_active(b, false)
+	if on_press.is_valid():
+		b.pressed.connect(on_press)
+	parent.add_child(b)
+	return b
+
+
+static func set_tab_active(b: Button, active: bool) -> void:
+	b.set_meta("tab_active", active)
+	var on := box("tab_active")
+	if active:
+		states(b, on, on, on, on)
+		b.add_theme_font_override("font", tab_bold_font())
+	else:
+		states(b, box("tab_inactive"), tinted("tab_active", HOVER_GLOW), on, box("tab_inactive"))
+		b.remove_theme_font_override("font")
+	(b.get_node("TabAccent") as CanvasItem).visible = active
+
+
+## A clickable list row lights up under the mouse (its labels keep their dark ink) and shows the hand.
+static func hover_row(row: Control) -> void:
+	row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var band := ColorRect.new()
+	band.name = "HoverBand"
+	band.color = Color(UiDB.color("panel_hi"), 0.85)
+	band.set_anchors_preset(Control.PRESET_FULL_RECT)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.visible = false
+	row.add_child(band)
+	row.move_child(band, 0)
+	row.mouse_entered.connect(func() -> void: band.visible = true)
+	row.mouse_exited.connect(func() -> void: band.visible = false)
+
+
+## A check box in dark ink (the default theme draws its label white).
+static func check_box(parent: Node, text: String) -> CheckBox:
+	var c := CheckBox.new()
+	c.text = text
+	c.focus_mode = Control.FOCUS_NONE
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	c.add_theme_font_size_override("font_size", fs(11))
+	var glow := StyleBoxFlat.new()
+	glow.bg_color = Color(UiDB.color("gold"), 0.35)
+	glow.set_corner_radius_all(4)
+	var none := StyleBoxEmpty.new()
+	states(c, none, glow, none, none)
+	c.add_theme_stylebox_override("hover_pressed", glow)
+	text_colors(c, UiDB.color("text"))
+	for k in ["checkbox_checked_color", "checkbox_unchecked_color"]:
+		c.add_theme_color_override(k, UiDB.color("text"))
+	parent.add_child(c)
+	return c
+
+
+## A drop-down drawn like a normal button, with the design's down arrow and a cream list.
+static func option_button(parent: Node) -> OptionButton:
+	var o := OptionButton.new()
+	o.add_theme_font_size_override("font_size", fs(12))
+	style_button(o)
+	o.add_theme_icon_override("arrow", UiDB.frame("skill_arrow_down"))
+	o.add_theme_color_override("modulate_arrow", UiDB.color("text"))
+	var pm := o.get_popup()
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = UiDB.color("panel_hi")
+	panel.border_color = UiDB.color("line2")
+	panel.set_border_width_all(1)
+	panel.set_corner_radius_all(4)
+	panel.set_content_margin_all(4)
+	var hi := StyleBoxFlat.new()
+	hi.bg_color = Color(UiDB.color("gold"), 0.55)
+	hi.set_corner_radius_all(3)
+	pm.add_theme_stylebox_override("panel", panel)
+	pm.add_theme_stylebox_override("hover", hi)
+	pm.add_theme_font_size_override("font_size", fs(12))
+	for k in ["font_color", "font_hover_color", "font_accelerator_color", "font_separator_color"]:
+		pm.add_theme_color_override(k, UiDB.color("text"))
+	pm.add_theme_color_override("font_disabled_color", UiDB.color("muted"))
+	parent.add_child(o)
+	return o
+
+
+## A number field on the inset frame in dark ink.
+static func style_spin(s: SpinBox) -> void:
+	var le := s.get_line_edit()
+	for st in ["normal", "focus", "read_only"]:
+		le.add_theme_stylebox_override(st, box("inset"))
+	le.add_theme_color_override("font_color", UiDB.color("text"))
+	le.add_theme_color_override("font_uneditable_color", UiDB.color("muted"))
+	le.add_theme_color_override("caret_color", UiDB.color("text"))
+	le.add_theme_color_override("selection_color", Color(UiDB.color("gold"), 0.5))
+	le.add_theme_color_override("font_selected_color", UiDB.color("text"))
+	for dir in ["up", "down"]:
+		s.add_theme_color_override(dir + "_icon_modulate", UiDB.color("text"))
+		s.add_theme_color_override(dir + "_hover_icon_modulate", UiDB.color("gold_dk"))
+		s.add_theme_color_override(dir + "_pressed_icon_modulate", UiDB.color("header"))
+		s.add_theme_color_override(dir + "_disabled_icon_modulate", UiDB.color("line2"))
 
 
 ## A 15 px icon button from a frame (btn_plus, btn_minus, btn_close ...); the _off frame shows when disabled.
