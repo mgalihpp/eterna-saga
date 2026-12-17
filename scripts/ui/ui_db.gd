@@ -59,20 +59,6 @@ static func title_font() -> Font:
 
 
 ## Overhead names: Inter Bold (the design page).
-static var _calm_font: Font
-
-## Body text of the NPC windows: Inter at the UI weight but without the extra letter spacing of the default
-## font, which looks gappy at small sizes.
-static func calm_font() -> Font:
-	if _calm_font == null:
-		var fv := FontVariation.new()
-		fv.base_font = load("res://ui/fonts/Inter-Variable.ttf")
-		fv.variation_opentype = {2003265652: 540.0}
-		fv.spacing_glyph = 0
-		_calm_font = fv
-	return _calm_font
-
-
 static var _name_font: Font
 
 static func name_font() -> Font:

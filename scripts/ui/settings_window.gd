@@ -31,15 +31,14 @@ var sliders: Dictionary = {}
 
 
 func _init(h: Hud) -> void:
-	super._init("Pengaturan", Vector2(396, 690))
+	super._init("Pengaturan", Vector2(396, 662))
 	hud = h
 	position = Vector2(454, 20)
 	for i in PAGES.size():
 		var tb := UiKit.tab(content, PAGES[i], show_page.bind(i))
-		tb.position = Vector2(i * 126.0, 0)
-		tb.size = Vector2(122, 26)
 		tb.name = "Page%d" % i
 		page_buttons.append(tb)
+	UiKit.layout_tabs(page_buttons, Vector2.ZERO, content.size.x)
 	_add_row(0, "resolution", "Resolusi", GameSettings.RESOLUTIONS, GameSettings.RESOLUTIONS.map(func(r: Vector2i) -> String: return "%dx%d" % [r.x, r.y]))
 	_add_row(0, "mode", "Mode layar", [0, 1, 2], GameSettings.MODES)
 	_add_row(0, "vsync", "VSync", [true, false], ["Nyala", "Mati"])
@@ -63,12 +62,15 @@ func _init(h: Hud) -> void:
 	_status = UiKit.label(content, "", 10, "muted", Vector2(0, y))
 	_status.size = Vector2(content.size.x, 14)
 	y += 22.0
-	apply_button = _button("Terapkan", "primary", Vector2(0, y), Vector2(170, BTN_H), apply_pending)
-	default_button = _button("Kembalikan default", "normal", Vector2(182, y), Vector2(178, BTN_H), restore_defaults)
-	_button("Reset posisi panel", "normal", Vector2(0, y + FOOT_H), Vector2(170, BTN_H), reset_panels)
-	_button("Ulangi tutorial", "normal", Vector2(182, y + FOOT_H), Vector2(178, BTN_H), replay_tours)
-	_button("Simpan game (F10)", "normal", Vector2(0, y + FOOT_H * 2.0), Vector2(170, BTN_H), func() -> void: hud.map.save_game(true))
-	_button("Lanjut main", "normal", Vector2(182, y + FOOT_H * 2.0), Vector2(178, BTN_H), close)
+	# Two equal columns across the content width, one gap apart.
+	var col := (content.size.x - UiKit.GAP) / 2.0
+	var x2 := col + UiKit.GAP
+	apply_button = _button("Terapkan", "primary", Vector2(0, y), Vector2(col, BTN_H), apply_pending)
+	default_button = _button("Kembalikan default", "normal", Vector2(x2, y), Vector2(col, BTN_H), restore_defaults)
+	_button("Reset posisi panel", "normal", Vector2(0, y + FOOT_H), Vector2(col, BTN_H), reset_panels)
+	_button("Ulangi tutorial", "normal", Vector2(x2, y + FOOT_H), Vector2(col, BTN_H), replay_tours)
+	_button("Simpan game (F10)", "normal", Vector2(0, y + FOOT_H * 2.0), Vector2(col, BTN_H), func() -> void: hud.map.save_game(true))
+	_button("Lanjut main", "normal", Vector2(x2, y + FOOT_H * 2.0), Vector2(col, BTN_H), close)
 	UiKit.label(content, "Build " + GameSettings.BUILD, 10, "muted", Vector2(0, y + FOOT_H * 3.0 + 4.0))
 	sync_from_settings()
 	show_page(0)
@@ -118,11 +120,13 @@ func _add_row(pg: int, key: String, text: String, options: Array, labels: Array)
 	var y := TOP + ROW_H * idx
 	var row := {"options": options, "labels": labels, "index": 0, "page": pg, "controls": []}
 	var name_l := UiKit.label(content, text, 12, "text", Vector2(0, y + 4))
-	row.prev = _button("‹", "normal", Vector2(172, y), Vector2(28, CTRL_H), step.bind(key, -1))
-	row.value_label = UiKit.label(content, "", 12, "text", Vector2(206, y + 4))
-	row.value_label.size = Vector2(122, 18)
+	# [<] value [>] ends flush with the content's right edge, like the tabs and footer buttons.
+	var right := content.size.x
+	row.prev = _button("‹", "normal", Vector2(right - 196, y), Vector2(28, CTRL_H), step.bind(key, -1))
+	row.value_label = UiKit.label(content, "", 12, "text", Vector2(right - 164, y + 4))
+	row.value_label.size = Vector2(132, 18)
 	row.value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	row.next = _button("›", "normal", Vector2(332, y), Vector2(28, CTRL_H), step.bind(key, 1))
+	row.next = _button("›", "normal", Vector2(right - 28, y), Vector2(28, CTRL_H), step.bind(key, 1))
 	row.controls = [name_l, row.prev, row.value_label, row.next]
 	rows[key] = row
 
@@ -138,12 +142,12 @@ func _add_volume_rows() -> void:
 		sl.max_value = 100
 		sl.step = 1
 		sl.position = Vector2(LABEL_W, y + 3)
-		sl.size = Vector2(158, 18)
+		sl.size = Vector2(content.size.x - LABEL_W - 56, 18)
 		sl.value_changed.connect(_on_volume.bind(key))
 		sl.drag_ended.connect(_on_volume_saved)
 		content.add_child(sl)
-		var val := UiKit.label(content, "100%", 12, "text", Vector2(322, y + 4))
-		val.size = Vector2(38, 18)
+		var val := UiKit.label(content, "100%", 12, "text", Vector2(content.size.x - 48, y + 4))
+		val.size = Vector2(48, 18)
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		sliders[key] = {"slider": sl, "value": val, "controls": [name_l, sl, val]}
 		i += 1

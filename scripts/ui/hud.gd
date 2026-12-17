@@ -287,14 +287,15 @@ func _refresh_party() -> void:
 			var row := Control.new()
 			row.custom_minimum_size = Vector2(190, 38)
 			var nm := UiKit.label(row, SkillDB.job_info(player.job).name + " (kamu)" if m == player else (m as Ally).display_name, 12, "text", Vector2(0, 0))
-			var hp := UiBar.new("bar_fill_hp", Vector2(150, 12))
-			hp.position = Vector2(0, 18)
+			var bar_w := party_win.content.size.x
+			var hp := UiBar.new("bar_fill_hp", Vector2(bar_w, 12))
+			hp.position = Vector2(0, 20)
 			row.add_child(hp)
-			var sp := UiBar.new("bar_fill_sp", Vector2(150, 12))
-			sp.position = Vector2(0, 30)
+			var sp := UiBar.new("bar_fill_sp", Vector2(bar_w, 12))
+			sp.position = Vector2(0, 20 + 12 + UiKit.GAP_XS)
 			sp.visible = m == player
 			row.add_child(sp)
-			row.custom_minimum_size.y = 46
+			row.custom_minimum_size.y = 56
 			_party_box.add_child(row)
 			_party_rows.append([m, hp, sp])
 		_party_hint.visible = members.size() == 1
@@ -934,14 +935,14 @@ func _build() -> void:
 	inventory_win.position = Vector2(665, 237)
 	skill_win.position = Vector2(233, 152)
 
-	party_win = UiWindow.new("Party", Vector2(226, 170))
+	party_win = UiWindow.new("Party", Vector2(226, 136))
 	party_win.position = Vector2(24, 181)
 	_root.add_child(party_win)
 	party_win.visible = false
 	_party_box = VBoxContainer.new()
 	_party_box.size = party_win.content.size - Vector2(0, 34)
 	party_win.content.add_child(_party_box)
-	_party_hint = UiKit.label(party_win.content, "Belum ada rekan.", 10, "muted", Vector2(0, 100))
+	_party_hint = UiKit.label(party_win.content, "Belum ada rekan.", 10, "muted", Vector2(0, 62))
 	options_win = SettingsWindow.new(self)
 	_root.add_child(options_win)
 	quest_win = QuestWindow.new(self)

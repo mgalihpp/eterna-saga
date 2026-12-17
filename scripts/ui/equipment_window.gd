@@ -6,6 +6,10 @@ extends UiWindow
 const LEFT := [["kepala_atas", "Kepala atas"], ["kepala_tengah", "Kepala tengah"], ["kepala_bawah", "Kepala bawah"], ["badan", "Badan"], ["jubah", "Jubah"]]
 const RIGHT := [["tangan_kanan", "Tangan kanan"], ["tangan_kiri", "Tangan kiri"], ["sepatu", "Sepatu"], ["aksesori_1", "Aksesori"], ["aksesori_2", "Aksesori"]]
 
+const SIZE_W := 400.0
+## Width of a slot's name under it ("Kepala tengah" fits at 12 px).
+const LABEL_W := 92.0
+
 var hud: Hud
 var slots := {}
 var summary: Label
@@ -16,7 +20,7 @@ var _dirty := true
 
 
 func _init(h: Hud) -> void:
-	super("Perlengkapan", Vector2(350, 330))
+	super("Perlengkapan", Vector2(SIZE_W, 336))
 	hud = h
 
 
@@ -26,25 +30,28 @@ func mark_dirty() -> void:
 
 func build() -> void:
 	var cols := [LEFT, RIGHT]
-	UiKit.nine(self, "inset", Vector2(111, 35), Vector2(128, 264))
+	var mid := SIZE_W / 2.0
+	UiKit.nine(self, "inset", Vector2(mid - 80, 36), Vector2(160, 288))
 	var burst := Burst.new()
-	burst.position = Vector2(175, 140)
+	burst.position = Vector2(mid, 150)
 	add_child(burst)
 	preview = TextureRect.new()
-	preview.position = Vector2(175 - 58, 62)
+	preview.position = Vector2(mid - 58, 72)
 	preview.size = Vector2(117, 173)
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(preview)
-	name_label = UiKit.label(self, "", 11, "text", Vector2(111, 274))
-	name_label.size = Vector2(128, 16)
+	name_label = UiKit.label(self, "", 11, "text", Vector2(mid - 76, 296))
+	name_label.size = Vector2(152, 18)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	for c in 2:
 		for i in cols[c].size():
 			var slot_id: String = cols[c][i][0]
 			var s := UiSlot.new()
-			s.position = Vector2(12 + c * 282, 34 + i * 52)
+			# Each slot sits centred over its name column, which starts one padding in from the frame.
+			var col_x := UiWindow.PAD + c * (SIZE_W - UiWindow.PAD * 2.0 - LABEL_W)
+			s.position = Vector2(col_x + (LABEL_W - 40) / 2.0, 36 + i * 58)
 			s.ref = slot_id
 			s.pressed.connect(_pressed.bind(slot_id))
 			s.hovered.connect(_hover.bind(slot_id))
@@ -54,11 +61,10 @@ func build() -> void:
 			s.drag_data = _drag
 			add_child(s)
 			slots[slot_id] = s
-			var l := UiKit.label(self, cols[c][i][1], 10, "muted", Vector2(clampf(s.position.x - 12, 8, 278), s.position.y + 40))
-			l.size = Vector2(64, 11)
-			l.add_theme_font_size_override("font_size", UiKit.fs(9))
+			var l := UiKit.label(self, cols[c][i][1], 10, "muted", Vector2(col_x, s.position.y + 41))
+			l.size = Vector2(LABEL_W, 14)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	summary = UiKit.label(self, "", 11, "muted", Vector2(12, 314))
+	summary = UiKit.label(self, "", 11, "muted", Vector2(UiWindow.PAD, 326))
 	summary.name = "Hint"
 
 

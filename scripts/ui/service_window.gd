@@ -24,7 +24,6 @@ func open_for(n: Npc) -> void:
 	npc = n
 	open()
 	refresh()
-	UiKit.calm_text(self)
 
 
 func button(text: String, pos: Vector2, sz: Vector2, on_press: Callable, kind := "normal") -> Button:

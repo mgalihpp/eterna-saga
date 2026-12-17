@@ -218,7 +218,6 @@ func _set_portrait() -> void:
 func _fit() -> void:
 	if _win == null or not _win.visible:
 		return
-	UiKit.calm_text(_box)
 	_box.reset_size()
 	var h := maxf(_box.get_combined_minimum_size().y, PORTRAIT.y)
 	_win.resize_window(Vector2(WIDTH, h + UiWindow.HEADER + 6.0 + UiWindow.PAD + 4.0))

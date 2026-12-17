@@ -53,7 +53,7 @@ func _init(h: Hud) -> void:
 	chance_label.size = Vector2(88, 20)
 	chance_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_chance_bar = ColorRect.new()
-	_chance_bar.color = Color.html("#2a1810")
+	_chance_bar.color = Color(UiDB.color("line"), 0.25)
 	_chance_bar.position = Vector2(14, 338)
 	_chance_bar.size = Vector2(372, 12)
 	_chance_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE

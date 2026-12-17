@@ -4,6 +4,17 @@ class_name UiKit
 
 static var _boxes: Dictionary = {}
 
+## One spacing scale for every window (design px at 1280x720, drawn x1.5 at 1080p): gaps between controls,
+## the window padding (UiWindow.PAD), and the standard heights of a tab, button and row.
+const GAP_XS := 4.0
+const GAP := 8.0
+const PAD := 12.0
+const TAB_H := 26.0
+const BTN_H := 28.0
+const ROW := 34.0
+## Side padding inside a tab or button frame around its text.
+const TAB_SIDES := 28.0
+
 ## Text sizes were drawn for a 1080p window; at 720p-900p the 9-11 px ones are unreadable. Every UI size goes
 ## through here, which lifts the small ones (9 -> 11, 10 -> 12, 11 -> 13, 12 -> 13, 13 -> 14).
 static func fs(n: int) -> int:
@@ -22,6 +33,11 @@ static func box(frame_name: String) -> StyleBoxTexture:
 		s.texture_margin_bottom = m[3]
 		s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
 		s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+		if frame_name.begins_with("button_"):
+			# The 8 px frame corners would make every button at least 33 tall, so a button sized BTN_H (28) grew
+			# by itself and ran into the one below. Text only needs 4 px above and below.
+			s.content_margin_top = 4.0
+			s.content_margin_bottom = 4.0
 		_boxes[frame_name] = s
 	return _boxes[frame_name]
 
@@ -74,14 +90,6 @@ static func label(parent: Node, text: String, size := 12, color_name := "text", 
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
 	return l
-
-
-## Gives the body text under `root` the calm font (labels and buttons that have no font of their own, so the title
-## font stays) and wraps nothing. Cheap: call it again after text was added.
-static func calm_text(root: Node) -> void:
-	for c in root.find_children("*", "Control", true, false):
-		if (c is Label or c is Button) and not c.has_theme_font_override("font"):
-			c.add_theme_font_override("font", UiDB.calm_font())
 
 
 ## Dark outline for text drawn over the map (outline 3, #1e1216).
@@ -196,6 +204,28 @@ static func tab(parent: Node, text: String, on_press := Callable()) -> Button:
 	return b
 
 
+## Width a tab needs for its text in the bold (active) font, its lock icon and the frame's side padding, so the
+## tab keeps one width whether it is active or not.
+static func tab_width(b: Button) -> float:
+	var w := tab_bold_font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x + TAB_SIDES
+	if b.icon != null:
+		w += b.icon.get_width() + GAP_XS
+	return ceilf(w)
+
+
+## Lays a row of tabs out from `pos`, GAP_XS apart, each as wide as its text needs (or `fill` wide when the row
+## should span a width evenly). Returns the x where the row ends.
+static func layout_tabs(tabs: Array, pos: Vector2, fill := 0.0) -> float:
+	var x := pos.x
+	var even := (fill - GAP_XS * (tabs.size() - 1)) / tabs.size() if fill > 0.0 else 0.0
+	for b: Button in tabs:
+		var w := maxf(even, tab_width(b)) if fill > 0.0 else tab_width(b)
+		b.position = Vector2(x, pos.y)
+		b.size = Vector2(w, TAB_H)
+		x += w + GAP_XS
+	return x - GAP_XS
+
+
 static func set_tab_active(b: Button, active: bool) -> void:
 	b.set_meta("tab_active", active)
 	var on := box("tab_active")
@@ -272,7 +302,17 @@ static func option_button(parent: Node) -> OptionButton:
 
 ## A number field on the inset frame in dark ink.
 static func style_spin(s: SpinBox) -> void:
-	var le := s.get_line_edit()
+	style_line_edit(s.get_line_edit())
+	for dir in ["up", "down"]:
+		s.add_theme_color_override(dir + "_icon_modulate", UiDB.color("text"))
+		s.add_theme_color_override(dir + "_hover_icon_modulate", UiDB.color("gold_dk"))
+		s.add_theme_color_override(dir + "_pressed_icon_modulate", UiDB.color("header"))
+		s.add_theme_color_override(dir + "_disabled_icon_modulate", UiDB.color("line2"))
+
+
+## A text field on the inset frame in dark ink, with a muted placeholder (the default theme draws it dark grey).
+static func style_line_edit(le: LineEdit) -> void:
+	le.add_theme_color_override("font_placeholder_color", UiDB.color("muted"))
 	for st in ["normal", "focus", "read_only"]:
 		le.add_theme_stylebox_override(st, box("inset"))
 	le.add_theme_color_override("font_color", UiDB.color("text"))
@@ -280,11 +320,6 @@ static func style_spin(s: SpinBox) -> void:
 	le.add_theme_color_override("caret_color", UiDB.color("text"))
 	le.add_theme_color_override("selection_color", Color(UiDB.color("gold"), 0.5))
 	le.add_theme_color_override("font_selected_color", UiDB.color("text"))
-	for dir in ["up", "down"]:
-		s.add_theme_color_override(dir + "_icon_modulate", UiDB.color("text"))
-		s.add_theme_color_override(dir + "_hover_icon_modulate", UiDB.color("gold_dk"))
-		s.add_theme_color_override(dir + "_pressed_icon_modulate", UiDB.color("header"))
-		s.add_theme_color_override(dir + "_disabled_icon_modulate", UiDB.color("line2"))
 
 
 ## A 15 px icon button from a frame (btn_plus, btn_minus, btn_close ...); the _off frame shows when disabled.

@@ -69,10 +69,10 @@ func build() -> void:
 	_build_detail()
 	pin_button = UiKit.button(self, "Pin ke hotbar", "normal", _pin)
 	pin_button.position = Vector2(12, 400)
-	pin_button.size = Vector2(104, 28)
+	pin_button.size = Vector2(112, 28)
 	job_button = UiKit.button(self, "Ganti job...", "gold", _job_button_pressed)
-	job_button.position = Vector2(122, 400)
-	job_button.size = Vector2(96, 28)
+	job_button.position = Vector2(132, 400)
+	job_button.size = Vector2(104, 28)
 	reset_button = UiKit.button(self, "Reset", "normal", _reset)
 	reset_button.position = Vector2(398, 400)
 	reset_button.size = Vector2(70, 28)
@@ -82,7 +82,7 @@ func build() -> void:
 	apply_button = UiKit.button(self, "Terapkan", "primary", _apply)
 	apply_button.position = Vector2(560, 400)
 	apply_button.size = Vector2(90, 28)
-	hint_label = UiKit.label(self, "", 11, "muted", Vector2(226, 406))
+	hint_label = UiKit.label(self, "", 11, "muted", Vector2(244, 406))
 	_rebuild()
 
 
@@ -157,8 +157,6 @@ func _rebuild() -> void:
 	for i in chain.size():
 		var j := chain[i]
 		var b := UiKit.tab(_tabs_box, SkillDB.job_info(j).name, show_job.bind(j))
-		b.position = Vector2(12 + i * 110, 32)
-		b.size = Vector2(106, 24)
 		b.name = "Tab_" + j
 		tab_buttons[j] = b
 		var g := Grid.new(self, j)
@@ -177,12 +175,12 @@ func _rebuild() -> void:
 			var lock := UiKit.tab(_tabs_box, SkillDB.job_info(kids[k]).name)
 			lock.icon = UiDB.frame("skill_lock")
 			lock.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			lock.position = Vector2(12 + (chain.size() + k) * 110, 32)
-			lock.size = Vector2(106, 24)
 			lock.disabled = true
 			var why := p.change_job_blocker(kids[k])
 			lock.tooltip_text = "Butuh job %s. %s" % [SkillDB.job_info(kids[k]).name, "Syarat ganti job: " + why if why != "" else "Syarat terpenuhi: tekan tombol Ganti job."]
 			lock.mouse_default_cursor_shape = Control.CURSOR_HELP
+	# Each tab as wide as its name (and lock) needs, so long job names never run into the next tab.
+	UiKit.layout_tabs(_tabs_box.get_children(), Vector2(UiWindow.PAD, 31))
 	show_job(p.job if grids.has(p.job) else chain[0])
 	if selected == "" or not nodes.has(selected):
 		selected = ""

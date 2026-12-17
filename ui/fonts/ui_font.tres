@@ -5,6 +5,5 @@
 [resource]
 base_font = ExtResource("1_inter")
 variation_opentype = {
-2003265652: 560.0
+2003265652: 550.0
 }
-spacing_glyph = 1
