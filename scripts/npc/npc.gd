@@ -36,6 +36,7 @@ var role := ""
 ## Facing of a sheet NPC, an index of Unit.DIR_NAMES (0 = south). It looks at you while you talk.
 var facing := 0
 var sprite: AnimatedSprite2D
+var _sheet_id := ""
 var _marker: Texture2D
 static var _blob: GradientTexture2D
 
@@ -51,8 +52,15 @@ func setup(npc_id: String, data: Dictionary, m: MovementMap) -> void:
 	role = data.role
 	name = "Npc_" + npc_id
 	position = m.cell_to_world(cell)
+	if data.job_sprite != "":
+		_build_frames(load(NpcDB.JOB_SHEET % [str(data.job_sprite).rsplit("_", true, 1)[0], data.job_sprite]))
+		face(maxi(Unit.DIR_NAMES.find(str(data.facing)), 0))
+		return
 	if data.sheet != "":
-		_build_sheet(data.sheet)
+		_sheet_id = data.sheet
+		_build_frames(load(NpcSpec.asset(data.sheet, "idle_s")))
+		_marker = load(NpcSpec.asset(data.sheet, "marker", 1))
+		face(maxi(Unit.DIR_NAMES.find(str(data.facing)), 0))
 		return
 	var tex: Texture2D = load(NpcDB.SPRITE_PATH % data.sprite)
 	var k := tex.get_width() / ART_WIDTH  # Import scale of the SVG.
@@ -64,14 +72,14 @@ func setup(npc_id: String, data: Dictionary, m: MovementMap) -> void:
 	add_child(sprite)
 
 
+## True for the four service NPCs with art of the npc/ pack (cut-in, portrait, marker).
 func is_sheet() -> bool:
-	return sprite != null
+	return _sheet_id != ""
 
 
 ## One AnimatedSprite2D with an animation per facing (idle_S ... idle_SE, 4 frames of 300 ms) cut from
 ## the NPC's idle sheet: rows are the 8 facings of Unit.DIR_NAMES, the feet point sits on the tile.
-func _build_sheet(sheet_id: String) -> void:
-	var tex: Texture2D = load(NpcSpec.asset(sheet_id, "idle_s"))
+func _build_frames(tex: Texture2D) -> void:
 	var frames := SpriteFrames.new()
 	frames.remove_animation("default")
 	for row in Unit.DIR_NAMES.size():
@@ -89,8 +97,6 @@ func _build_sheet(sheet_id: String) -> void:
 	sprite.centered = false
 	sprite.offset = -SHEET_CELL * SHEET_GROUND
 	add_child(sprite)
-	_marker = load(NpcSpec.asset(sheet_id, "marker", 1))
-	face(0)
 
 
 ## Turns to a facing (an index of Unit.DIR_NAMES) and keeps the idle loop going.
@@ -131,9 +137,10 @@ func hit(world_pos: Vector2, m: MovementMap) -> bool:
 ## Green name tag under the feet, like a monster's name but marking a friendly NPC.
 func _draw() -> void:
 	var font := UiDB.name_font()
-	var name_color := SHEET_NAME_COLOR if is_sheet() else NAME_COLOR
-	var title_color := SHEET_TITLE_COLOR if is_sheet() else TITLE_COLOR
-	if is_sheet():
+	var framed := sprite != null
+	var name_color := SHEET_NAME_COLOR if framed else NAME_COLOR
+	var title_color := SHEET_TITLE_COLOR if framed else TITLE_COLOR
+	if framed:
 		_draw_shadow_blob()
 		if _marker != null:
 			var top := -SHEET_CELL.y - MARKER_ABOVE

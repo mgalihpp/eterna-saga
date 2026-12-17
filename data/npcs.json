@@ -4,7 +4,10 @@
 		"title": "Penjaga Padang",
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sprite": "liora",
-		"cell": [4, 13],
+		"cell": [
+			4,
+			13
+		],
 		"lines": {
 			"greet": "Eh, ada pendatang baru! Aku Liora, yang jagain padang rumput ini. Santai aja, tapi jangan jalan jauh-jauh kalau HP lagi tipis ya.",
 			"offer": "Kebetulan banget kamu lewat. Aku lagi bikin ramuan, tapi daunnya habis. Bisa tolong cariin 5 Daun Bulbit? Nanti kukasih Keping, EXP, sama 2 Tonik Merah.",
@@ -16,7 +19,9 @@
 		"quest": {
 			"id": "bulbit_leaves",
 			"title": "Daun untuk Ramuan",
-			"from": ["bulbit"],
+			"from": [
+				"bulbit"
+			],
 			"need": {
 				"bulbit_leaf": 5
 			},
@@ -29,47 +34,176 @@
 			}
 		},
 		"shop": [
-			{"item": "red_tonic", "price": 40},
-			{"item": "red_potion", "price": 25},
-			{"item": "blue_potion", "price": 30},
-			{"item": "ember_shard", "price": 36},
-			{"item": "azure_prism", "price": 45},
-			{"item": "amber_prism", "price": 45},
-			{"item": "kindling_ink", "price": 60},
-			{"item": "tidewater_ink", "price": 60},
-			{"item": "galeleaf_ink", "price": 60},
-			{"item": "loam_ink", "price": 60},
-			{"item": "font_water_vial", "price": 75},
-			{"item": "azure_votive_shard", "price": 75},
-			{"item": "gleam_lacquer_tin", "price": 90},
-			{"item": "bloat_bottle", "price": 90},
-			{"item": "sprout_jar", "price": 90},
-			{"item": "slime_seed", "price": 120},
-			{"item": "cinderpot", "price": 60},
-			{"item": "snare_kit", "price": 54},
-			{"item": "crimson_shardstone", "price": 60},
-			{"item": "mixing_bowl", "price": 180},
-			{"item": "recipe_book", "price": 240},
-			{"item": "pocket_furnace", "price": 270},
-			{"item": "iron_ore", "price": 30},
-			{"item": "iron_bar", "price": 75},
-			{"item": "wood_branch", "price": 9},
-			{"item": "hardwood", "price": 24},
-			{"item": "ironwood", "price": 45},
-			{"item": "arrow", "price": 5},
-			{"item": "ramuan_hp_kecil", "price": 50},
-			{"item": "ramuan_hp_sedang", "price": 200},
-			{"item": "ramuan_hp_besar", "price": 600},
-			{"item": "ramuan_sp_kecil", "price": 150},
-			{"item": "ramuan_sp_sedang", "price": 500},
-			{"item": "ramuan_sp_besar", "price": 1500},
-			{"item": "penawar", "price": 60},
-			{"item": "belati_kuningan", "price": 300},
-			{"item": "buckler_kayu", "price": 180},
-			{"item": "topi_kelana", "price": 220},
-			{"item": "sepatu_kulit", "price": 150},
-			{"item": "zirah_ringan", "price": 700}
-		]
+			{
+				"item": "red_tonic",
+				"price": 40
+			},
+			{
+				"item": "red_potion",
+				"price": 25
+			},
+			{
+				"item": "blue_potion",
+				"price": 30
+			},
+			{
+				"item": "ember_shard",
+				"price": 36
+			},
+			{
+				"item": "azure_prism",
+				"price": 45
+			},
+			{
+				"item": "amber_prism",
+				"price": 45
+			},
+			{
+				"item": "kindling_ink",
+				"price": 60
+			},
+			{
+				"item": "tidewater_ink",
+				"price": 60
+			},
+			{
+				"item": "galeleaf_ink",
+				"price": 60
+			},
+			{
+				"item": "loam_ink",
+				"price": 60
+			},
+			{
+				"item": "font_water_vial",
+				"price": 75
+			},
+			{
+				"item": "azure_votive_shard",
+				"price": 75
+			},
+			{
+				"item": "gleam_lacquer_tin",
+				"price": 90
+			},
+			{
+				"item": "bloat_bottle",
+				"price": 90
+			},
+			{
+				"item": "sprout_jar",
+				"price": 90
+			},
+			{
+				"item": "slime_seed",
+				"price": 120
+			},
+			{
+				"item": "cinderpot",
+				"price": 60
+			},
+			{
+				"item": "snare_kit",
+				"price": 54
+			},
+			{
+				"item": "crimson_shardstone",
+				"price": 60
+			},
+			{
+				"item": "mixing_bowl",
+				"price": 180
+			},
+			{
+				"item": "recipe_book",
+				"price": 240
+			},
+			{
+				"item": "pocket_furnace",
+				"price": 270
+			},
+			{
+				"item": "iron_ore",
+				"price": 30
+			},
+			{
+				"item": "iron_bar",
+				"price": 75
+			},
+			{
+				"item": "wood_branch",
+				"price": 9
+			},
+			{
+				"item": "hardwood",
+				"price": 24
+			},
+			{
+				"item": "ironwood",
+				"price": 45
+			},
+			{
+				"item": "arrow",
+				"price": 5
+			},
+			{
+				"item": "ramuan_hp_kecil",
+				"price": 50
+			},
+			{
+				"item": "ramuan_hp_sedang",
+				"price": 200
+			},
+			{
+				"item": "ramuan_hp_besar",
+				"price": 600
+			},
+			{
+				"item": "ramuan_sp_kecil",
+				"price": 150
+			},
+			{
+				"item": "ramuan_sp_sedang",
+				"price": 500
+			},
+			{
+				"item": "ramuan_sp_besar",
+				"price": 1500
+			},
+			{
+				"item": "penawar",
+				"price": 60
+			},
+			{
+				"item": "belati_kuningan",
+				"price": 300
+			},
+			{
+				"item": "buckler_kayu",
+				"price": 180
+			},
+			{
+				"item": "topi_kelana",
+				"price": 220
+			},
+			{
+				"item": "sepatu_kulit",
+				"price": 150
+			},
+			{
+				"item": "zirah_ringan",
+				"price": 700
+			}
+		],
+		"also": {
+			"res://scenes/world/padang_embun.tscn": {
+				"cell": [
+					32,
+					6
+				],
+				"facing": "SE"
+			}
+		}
 	},
 	"kalaya": {
 		"name": "Kalaya",
@@ -77,9 +211,21 @@
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sheet": "kalaya",
 		"role": "tester",
-		"cell": [6, 13],
+		"cell": [
+			6,
+			13
+		],
 		"lines": {
 			"greet": "Lembar ceritamu kebuka di sini. Mau nulis ulang bagian mana?"
+		},
+		"also": {
+			"res://scenes/world/valcrest.tscn": {
+				"cell": [
+					46,
+					33
+				],
+				"facing": "SW"
+			}
 		}
 	},
 	"ratri": {
@@ -88,10 +234,69 @@
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sheet": "ratri",
 		"role": "service",
-		"cell": [3, 18],
+		"cell": [
+			3,
+			18
+		],
 		"lines": {
 			"greet": "Serikat Merpati siap! Titip barang, catat titik pulang, atau terbang ke tempat lain? Bilang aja."
-		}
+		},
+		"also": {
+			"res://scenes/world/valcrest.tscn": {
+				"cell": [
+					31,
+					33
+				],
+				"facing": "SW"
+			}
+		},
+		"world_teleport": [
+			{
+				"map": "valcrest",
+				"cell": [
+					39,
+					36
+				],
+				"label": "Alun-alun Valcrest",
+				"price": 600
+			},
+			{
+				"map": "padang_embun",
+				"cell": [
+					35,
+					4
+				],
+				"label": "Padang Embun",
+				"price": 400
+			},
+			{
+				"map": "hutan_getah",
+				"cell": [
+					4,
+					38
+				],
+				"label": "Hutan Getah",
+				"price": 800
+			},
+			{
+				"map": "lereng_sabak",
+				"cell": [
+					71,
+					38
+				],
+				"label": "Lereng Sabak",
+				"price": 1000
+			},
+			{
+				"map": "valcrest",
+				"cell": [
+					67,
+					14
+				],
+				"label": "Mulut Saluran (Valcrest)",
+				"price": 900
+			}
+		]
 	},
 	"dharu": {
 		"name": "Empu Dharu",
@@ -99,9 +304,21 @@
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sheet": "dharu",
 		"role": "refine",
-		"cell": [6, 19],
+		"cell": [
+			6,
+			19
+		],
 		"lines": {
 			"greet": "Hmm. Besi yang sabar jadi kuat, besi yang dipaksa jadi abu. Mau ditempa yang mana?"
+		},
+		"also": {
+			"res://scenes/world/valcrest.tscn": {
+				"cell": [
+					9,
+					49
+				],
+				"facing": "SW"
+			}
 		}
 	},
 	"kumis": {
@@ -110,9 +327,649 @@
 		"map": "res://scenes/test/grassland_test.tscn",
 		"sheet": "kumis",
 		"role": "enchant",
-		"cell": [3, 21],
+		"cell": [
+			3,
+			21
+		],
 		"lines": {
 			"greet": "Nyaa... sini, sini. Biar Mbah bisikin sedikit pesona ke barangmu. Hasilnya? Untung-untungan, hehe."
+		},
+		"also": {
+			"res://scenes/world/valcrest.tscn": {
+				"cell": [
+					25,
+					56
+				],
+				"facing": "SW"
+			}
 		}
+	},
+	"healer_sekar": {
+		"name": "Nyi Sekar",
+		"title": "Penyembuh Penginapan Lentera",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "votary_f",
+		"cell": [
+			27,
+			56
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Duduk dulu, Nak. Lukamu kubalut, terus kutiupin sedikit berkah biar langkahmu ringan."
+		},
+		"world_role": "healer",
+		"services": [
+			{
+				"heal_full": 0,
+				"max_base_level": 20
+			},
+			{
+				"buff": [
+					"blessing_lite",
+					"swift_step_lite"
+				],
+				"price": 0
+			}
+		]
+	},
+	"innkeeper_banyu": {
+		"name": "Pak Banyu",
+		"title": "Pemilik Penginapan Lentera",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "peddler_m",
+		"cell": [
+			29,
+			56
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Selamat datang di Lentera! Kasur empuk, sup hangat, lentera nyala terus semalaman."
+		},
+		"world_role": "innkeeper",
+		"services": [
+			{
+				"rest_full": 100
+			},
+			"rumor"
+		]
+	},
+	"arms_bagas": {
+		"name": "Bagas",
+		"title": "Toko Senjata dan Zirah",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "forgewright_m",
+		"cell": [
+			36,
+			53
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Pegang dulu, rasain beratnya. Senjata yang pas itu yang bikin kamu pede."
+		},
+		"shop": [
+			{
+				"item": "belati_kuningan",
+				"price": 40
+			},
+			{
+				"item": "buckler_kayu",
+				"price": 60
+			},
+			{
+				"item": "topi_kelana",
+				"price": 60
+			},
+			{
+				"item": "sepatu_kulit",
+				"price": 40
+			},
+			{
+				"item": "zirah_ringan",
+				"price": 160
+			}
+		],
+		"world_role": "shop_arms",
+		"services": [
+			{
+				"shop": [
+					"belati_kuningan",
+					"buckler_kayu",
+					"topi_kelana",
+					"sepatu_kulit",
+					"zirah_ringan"
+				]
+			}
+		]
+	},
+	"tool_wening": {
+		"name": "Wening",
+		"title": "Toko Perkakas",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "apothecary_f",
+		"cell": [
+			46,
+			55
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Ramuan, panah, perbekalan jalan, semua ada. Mau bawa apa hari ini?"
+		},
+		"shop": [
+			{
+				"item": "ramuan_hp_kecil",
+				"price": 50
+			},
+			{
+				"item": "ramuan_hp_sedang",
+				"price": 200
+			},
+			{
+				"item": "ramuan_sp_kecil",
+				"price": 150
+			},
+			{
+				"item": "penawar",
+				"price": 24
+			},
+			{
+				"item": "red_potion",
+				"price": 20
+			},
+			{
+				"item": "blue_potion",
+				"price": 20
+			},
+			{
+				"item": "arrow",
+				"price": 10
+			},
+			{
+				"item": "wood_branch",
+				"price": 12
+			},
+			{
+				"item": "cinderpot",
+				"price": 80
+			},
+			{
+				"item": "snare_kit",
+				"price": 72
+			}
+		],
+		"world_role": "shop_tool",
+		"services": [
+			{
+				"shop": [
+					"ramuan_hp_kecil",
+					"ramuan_hp_sedang",
+					"ramuan_sp_kecil",
+					"penawar",
+					"red_potion",
+					"blue_potion",
+					"arrow",
+					"wood_branch",
+					"cinderpot",
+					"snare_kit"
+				]
+			},
+			{
+				"trial_target": "peddler_crate"
+			}
+		]
+	},
+	"vanguard_master_garda": {
+		"name": "Ki Garda",
+		"title": "Kepala Balai Vanguard",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "vanguard_m",
+		"cell": [
+			10,
+			25
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Kaki kuat, perisai tegak. Siap lewati lorong rintangan? Jangan sampai jatuh!"
+		},
+		"world_role": "job_master_vanguard",
+		"services": [
+			{
+				"job_change": "vanguard",
+				"trial": "obstacle_run",
+				"need": "basic_training_9"
+			}
+		]
+	},
+	"votary_priestess_anjani": {
+		"name": "Suster Anjani",
+		"title": "Kapel Fajar",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "votary_f",
+		"cell": [
+			66,
+			27
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Fajar selalu datang buat yang sabar. Mau menempuh ziarah ke tiga pendeta?"
+		},
+		"world_role": "job_master_votary",
+		"services": [
+			{
+				"job_change": "votary",
+				"trial": "pilgrimage",
+				"stops": [
+					"pilgrim_padang_resi_tirta",
+					"pilgrim_hutan_resi_wana",
+					"pilgrim_lereng_resi_bayu_angin"
+				]
+			}
+		]
+	},
+	"envoy_arcanist_laras": {
+		"name": "Laras",
+		"title": "Duta Arcanist (Pos Duta)",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "arcanist_f",
+		"cell": [
+			44,
+			43
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Tiga botol, satu jawaban. Baca petunjukku baik-baik, terus campur reagennya."
+		},
+		"world_role": "envoy_arcanist",
+		"services": [
+			{
+				"job_change": "arcanist",
+				"trial": "reagent_puzzle",
+				"at": "envoy_pavilion"
+			}
+		]
+	},
+	"envoy_strider_bayu": {
+		"name": "Bayu",
+		"title": "Duta Strider (Pos Duta)",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "strider_m",
+		"cell": [
+			45,
+			43
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Ke Hutan Getah sana, kumpulin kulit kayu Stumpy. Nilainya minimal 25 ya!"
+		},
+		"world_role": "envoy_strider",
+		"services": [
+			{
+				"job_change": "strider",
+				"trial": "collect",
+				"item": "stumpy_bark",
+				"map": "hutan_getah",
+				"min_score": 25
+			}
+		]
+	},
+	"envoy_peddler_suto": {
+		"name": "Suto",
+		"title": "Duta Peddler (Pos Duta)",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "peddler_m",
+		"cell": [
+			46,
+			43
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Bayar iuran dulu, terus antar peti ini ke Toko Perkakas. Jangan dibuka lho!"
+		},
+		"world_role": "envoy_peddler",
+		"services": [
+			{
+				"job_change": "peddler",
+				"trial": "deliver",
+				"fee": 500,
+				"item": "sealed_crate",
+				"to_npc": "tool_wening"
+			}
+		]
+	},
+	"envoy_prowler_kirana": {
+		"name": "Kirana",
+		"title": "Duta Prowler (Pos Duta)",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "prowler_f",
+		"cell": [
+			47,
+			43
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Psst. Di Lereng Sabak ada Mushkin. Ambil sporanya tanpa ketahuan, bisa?"
+		},
+		"world_role": "envoy_prowler",
+		"services": [
+			{
+				"job_change": "prowler",
+				"trial": "steal",
+				"item": "mushkin_spore",
+				"map": "lereng_sabak"
+			}
+		]
+	},
+	"guard_s_1": {
+		"name": "Prajurit Wiro",
+		"title": "Penjaga Gerbang Selatan",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "vanguard_m",
+		"cell": [
+			36,
+			76
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Padang Embun di depan. Aman kok, asal jangan ganggu si Mossback."
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"guard_s_2": {
+		"name": "Prajurit Tantri",
+		"title": "Penjaga Gerbang Selatan",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "fledgling_f",
+		"cell": [
+			43,
+			76
+		],
+		"facing": "NW",
+		"lines": {
+			"greet": "Selamat jalan! Kalau capek, pulang aja ke alun-alun."
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"guard_e_1": {
+		"name": "Prajurit Damar",
+		"title": "Penjaga Gerbang Timur",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "vanguard_m",
+		"cell": [
+			76,
+			36
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Hutan Getah wangi getah, tapi Strummer-nya berisik. Hati-hati ya."
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"guard_e_2": {
+		"name": "Prajurit Sari",
+		"title": "Penjaga Gerbang Timur",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "vanguard_f",
+		"cell": [
+			76,
+			43
+		],
+		"facing": "NE",
+		"lines": {
+			"greet": "Jalan setapaknya lurus ke timur. Jangan nyasar di semak!"
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"guard_w_1": {
+		"name": "Prajurit Lodra",
+		"title": "Penjaga Gerbang Barat",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "vanguard_m",
+		"cell": [
+			3,
+			36
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Lereng Sabak anginnya kencang. Rumbat suka nyeruduk, siapin perisai."
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"guard_w_2": {
+		"name": "Prajurit Ayu",
+		"title": "Penjaga Gerbang Barat",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "fledgling_f",
+		"cell": [
+			3,
+			43
+		],
+		"facing": "NE",
+		"lines": {
+			"greet": "Naik tebing lewat tanjakan, jangan manjat batu. Licin!"
+		},
+		"world_role": "gate_guard",
+		"services": [
+			"directions"
+		]
+	},
+	"castle_guard_1": {
+		"name": "Pengawal Arya",
+		"title": "Pengawal Kastil",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "templar_m",
+		"cell": [
+			43,
+			16
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Kastil sedang tertutup untuk umum. Hormat pada mahkota, ya."
+		},
+		"world_role": "castle_guard",
+		"services": []
+	},
+	"castle_guard_2": {
+		"name": "Pengawal Rengganis",
+		"title": "Pengawal Kastil",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "templar_f",
+		"cell": [
+			43,
+			19
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Ada urusan dengan istana? Nanti ada pengumuman di papan kabar."
+		},
+		"world_role": "castle_guard",
+		"services": []
+	},
+	"sewer_watch_darto": {
+		"name": "Mas Darto",
+		"title": "Penjaga Mulut Saluran",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "outlaw_m",
+		"cell": [
+			66,
+			16
+		],
+		"facing": "NW",
+		"lines": {
+			"greet": "Bau, gelap, penuh Cicitan. Masih mau turun? Bawa obor sama penawar."
+		},
+		"world_role": "sewer_watch",
+		"services": [
+			"directions"
+		]
+	},
+	"child_ucok": {
+		"name": "Ucok",
+		"title": "Anak kota",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "fledgling_m",
+		"cell": [
+			41,
+			46
+		],
+		"facing": "S",
+		"lines": {
+			"greet": "Kak, Kak! Aku pernah lihat merpati Bu Ratri bawa surat segede bantal!"
+		},
+		"world_role": "flavour",
+		"services": []
+	},
+	"child_mimi": {
+		"name": "Mimi",
+		"title": "Anak kota",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "fledgling_f",
+		"cell": [
+			47,
+			38
+		],
+		"facing": "W",
+		"lines": {
+			"greet": "Jangan bilang-bilang ya, aku ngumpet dari ibuku di balik bangku."
+		},
+		"world_role": "flavour",
+		"services": []
+	},
+	"merchant_wulan": {
+		"name": "Bu Wulan",
+		"title": "Pedagang pasar",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "peddler_f",
+		"cell": [
+			35,
+			65
+		],
+		"facing": "SE",
+		"lines": {
+			"greet": "Lapak di jalan selatan rame tiap sore. Buka toko sendiri juga boleh, Nak."
+		},
+		"world_role": "flavour",
+		"services": []
+	},
+	"fisher_kakek_harjo": {
+		"name": "Kakek Harjo",
+		"title": "Pemancing kanal",
+		"map": "res://scenes/world/valcrest.tscn",
+		"job_sprite": "beastmaster_m",
+		"cell": [
+			62,
+			47
+		],
+		"facing": "NW",
+		"lines": {
+			"greet": "Di kanal ini ikannya pemalu. Sabar aja, kayak hidup."
+		},
+		"world_role": "flavour",
+		"services": []
+	},
+	"pilgrim_padang_resi_tirta": {
+		"name": "Resi Tirta",
+		"title": "Pendeta Ziarah",
+		"map": "res://scenes/world/padang_embun.tscn",
+		"job_sprite": "oracle_m",
+		"cell": [
+			24,
+			48
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Air kolam ini tenang. Ayo, tarik napas, lalu kucap tanda ziarahmu."
+		},
+		"world_role": "pilgrim_priest",
+		"services": [
+			{
+				"pilgrimage_stop": 1
+			}
+		]
+	},
+	"pilgrim_hutan_resi_wana": {
+		"name": "Resi Wana",
+		"title": "Pendeta Ziarah",
+		"map": "res://scenes/world/hutan_getah.tscn",
+		"job_sprite": "ascetic_f",
+		"cell": [
+			57,
+			20
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Dengar getah yang menetes? Itu doa hutan. Ini tanda ziarah keduamu."
+		},
+		"world_role": "pilgrim_priest",
+		"services": [
+			{
+				"pilgrimage_stop": 2
+			}
+		]
+	},
+	"tapper_pak_legi": {
+		"name": "Pak Legi",
+		"title": "Penyadap getah",
+		"map": "res://scenes/world/hutan_getah.tscn",
+		"job_sprite": "peddler_m",
+		"cell": [
+			31,
+			54
+		],
+		"facing": "NW",
+		"lines": {
+			"greet": "Getah pagi paling bening. Stumpy jangan ditebang sembarangan ya, mereka penghuni sini."
+		},
+		"world_role": "flavour",
+		"services": []
+	},
+	"pilgrim_lereng_resi_bayu_angin": {
+		"name": "Resi Bayu Angin",
+		"title": "Pendeta Ziarah",
+		"map": "res://scenes/world/lereng_sabak.tscn",
+		"job_sprite": "oracle_f",
+		"cell": [
+			45,
+			23
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Angin di lereng ini jujur. Kamu sampai juga, ini tanda terakhir."
+		},
+		"world_role": "pilgrim_priest",
+		"services": [
+			{
+				"pilgrimage_stop": 3
+			}
+		]
+	},
+	"shepherd_mak_ijah": {
+		"name": "Mak Ijah",
+		"title": "Gembala lereng",
+		"map": "res://scenes/world/lereng_sabak.tscn",
+		"job_sprite": "warden_f",
+		"cell": [
+			63,
+			34
+		],
+		"facing": "SW",
+		"lines": {
+			"greet": "Rumbat itu bukan dombaku! Jangan dekat-dekat kalau dia lagi nunduk."
+		},
+		"world_role": "flavour",
+		"services": []
 	}
 }

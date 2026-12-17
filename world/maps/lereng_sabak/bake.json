@@ -1,0 +1,161 @@
+{
+ "map": "lereng_sabak",
+ "size_cells": [
+  76,
+  76
+ ],
+ "image_size": [
+  4864,
+  2432
+ ],
+ "origin_world": [
+  -2432,
+  -16
+ ],
+ "note": "Place each chunk as Sprite2D (centered = false) at position pos (world px). Ground is drawn below the y-sorted Units node. Shadows of objects are baked in.",
+ "chunks": [
+  {
+   "file": "ground_0_0.png",
+   "pos": [
+    -2432,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_0.png",
+   "pos": [
+    -1408,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_0.png",
+   "pos": [
+    -384,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_0.png",
+   "pos": [
+    640,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_0.png",
+   "pos": [
+    1664,
+    -16
+   ],
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "file": "ground_0_1.png",
+   "pos": [
+    -2432,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_1.png",
+   "pos": [
+    -1408,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_1.png",
+   "pos": [
+    -384,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_1.png",
+   "pos": [
+    640,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_1.png",
+   "pos": [
+    1664,
+    1008
+   ],
+   "size": [
+    768,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_2.png",
+   "pos": [
+    -1408,
+    2032
+   ],
+   "size": [
+    1024,
+    384
+   ]
+  },
+  {
+   "file": "ground_2_2.png",
+   "pos": [
+    -384,
+    2032
+   ],
+   "size": [
+    1024,
+    384
+   ]
+  },
+  {
+   "file": "ground_3_2.png",
+   "pos": [
+    640,
+    2032
+   ],
+   "size": [
+    1024,
+    384
+   ]
+  }
+ ]
+}

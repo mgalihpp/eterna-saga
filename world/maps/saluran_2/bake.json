@@ -1,0 +1,106 @@
+{
+ "map": "saluran_2",
+ "size_cells": [
+  64,
+  64
+ ],
+ "image_size": [
+  4096,
+  2048
+ ],
+ "origin_world": [
+  -2048,
+  -16
+ ],
+ "note": "Place each chunk as Sprite2D (centered = false) at position pos (world px). Ground is drawn below the y-sorted Units node. Shadows of objects are baked in.",
+ "chunks": [
+  {
+   "file": "ground_0_0.png",
+   "pos": [
+    -2048,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_0.png",
+   "pos": [
+    -1024,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_0.png",
+   "pos": [
+    0,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_0.png",
+   "pos": [
+    1024,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_0_1.png",
+   "pos": [
+    -2048,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_1.png",
+   "pos": [
+    -1024,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_1.png",
+   "pos": [
+    0,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_1.png",
+   "pos": [
+    1024,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  }
+ ]
+}

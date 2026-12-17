@@ -98,6 +98,9 @@ func _ready() -> void:
 
 
 func teleport_to(target_cell: Vector2i) -> void:
+	var cam := get_node_or_null("Camera2D") as Camera2D
+	if cam != null:
+		cam.call_deferred("reset_smoothing")
 	cell = target_cell
 	path.clear()
 	_moving = false

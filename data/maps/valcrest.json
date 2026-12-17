@@ -1,0 +1,6371 @@
+{
+ "id": "valcrest",
+ "name": "Valcrest",
+ "type": "town",
+ "size": [
+  80,
+  80
+ ],
+ "level_range": null,
+ "bgm": "bgm_town",
+ "ambience": "amb_town_day",
+ "reverb": null,
+ "pvp": false,
+ "teleport_allowed": true,
+ "save_allowed": true,
+ "atmosphere": {
+  "lut": "grade_town",
+  "time_of_day": true,
+  "cloud_shadows": 0.25,
+  "haze": 0.08,
+  "fog_color": "#e8dcc4",
+  "light_shafts": false,
+  "weather": null,
+  "particles": [
+   "dust",
+   "petal",
+   "feather"
+  ],
+  "ambient_light": "#fff4e4",
+  "darkness": 0.0
+ },
+ "ground": {
+  "legend": {
+   "G": "grass_dark",
+   "c": "cobble",
+   "d": "dirt",
+   "f": "flower",
+   "g": "grass",
+   "k": "planks",
+   "p": "plaza",
+   "r": "road_stone",
+   "w": "water_canal"
+  },
+  "rows": [
+   "GGGggggggggggGGGGGGGGGGGGgggggggggggggggggggGGGGGGGGGGGGGGGGgggggggggggggggggggg",
+   "GGgggggggggggGGGGGGGGGGGgggggggggggggggggggggGGGGGGGGGGGGGGggggggggggggggggggggg",
+   "GgggggggggggggGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGwwwggggggggggggggggggg",
+   "gggggggggggggggggggggggGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGgggwwwggggggggggggggggggg",
+   "gggggggggggggggggggggggGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGgggwwwggggggggggggggggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwggggggggggggggggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwggggggggdgggggggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwgggdggggdgggggggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwgcccccccccccccggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwgcccccccccccccggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwgcccccccccccccggggg",
+   "gggggggggggggggggggggggppppppppppppppppppppppppppppppppgggwwwgggggggggggcccggggg",
+   "ggggggggggggggGggggggggppppppppppppppppppppppppppppppppGGGwwwgggggggggggcccggggg",
+   "ggggggdgggggGGGGgggggggppppppppppppppppppppppppppppppppGGGwwwgggcccccccccccggggg",
+   "ggggggdggggGGGGGggggggggggggggggggggggggggggggggggggggGGGGwwwgggcccccccccccggggg",
+   "ggggggdgggggdGGGdgggggggggggggggggggggggggggggggggggggGGGGwwwgggcccccccccccggggg",
+   "ggggggdgggggdGGGdggggggggggggggggppppppppppppppppppgggGGGGwwwgggggggggggcccggggg",
+   "ggggggccccccccccccccccccccccccccccpppppppppppppppppgggGGGGwwwgggggggggggcccggggg",
+   "ggggggccccccccccccccccccccccccccccpppppppppppppppppggGGGGGwwwGggggggggggcccGGGGg",
+   "GGggggccccccccccccccccccccccccccccpppppppppppppppppgGGGGGGwwwGGGGGGGGGGGcccGGGGG",
+   "GGGggggggggggggggGcccGGGGGGGgggggppppppppppppppppppGGGGGGGwwwGGGGGGGGGGGcccGGGGG",
+   "GGGGggggggddddddddcccGGGGGGGgggggppppppppppppppppppGGGdGGGwwwGGGGGGGGGGGcccGGGGG",
+   "GGGgggggggddddddddcccGGGGGGGgggggppppppppppppppppppGGGdGGGwwwGGGGGGGGGGGcccGGGGG",
+   "GGggggggggddddddddcccGGGGGGGGggggppppppppppppppppppggGdGGGwwwGGGGGGGGGGGcccGGGGg",
+   "ggggggggggddddddddcccggggggGGggggggggrrrrrrgggggggcccccccGwwwGGGGGGgggggcccggggg",
+   "ggggggggggddddddddcccggggggGGGgggggggrrrrrrgggggggcccccccGwwwGGGGgggggggcccggggg",
+   "ggggggggggddddddddcccgggggggGGgggggggrrrrrrgggggggcccccccgwwwgggggggggggcccggggg",
+   "ggggggggggddddddddcccgggggggGGgggggggrrrrrrggggdggggggggggwwwggggcccggggcccggggg",
+   "ggggggggggddddddddcccgggggggGGGggggggrrrrrrggggdggggggggggwwwgfffcccffffcccggggg",
+   "ggggggggggddddddddcccggggggGdGGggggggrrrrrrggggdggggggggggwwwgfffcccffffcccggggg",
+   "ggggggggggddddddddcccgggdggGdGppppppppppppppppppppggggggggwwwgfffcccffffcccggggg",
+   "ggggggggggddddddddcccgggdggGdGppppppppppppppppppppgggdgGGGwwwgfffcccffffcccggggg",
+   "ggggggggggddddddddcccgggdgGGdGppppppppppppppppppppgggdgGGGwwwgfffcccffffcccggggg",
+   "ggggggggggggggggggcccgggdGGGdGppppppppppppppppppppgggdGGGGwwwGfffcccffffcccggggg",
+   "GGggggggggggggggggcccgggdGGGdGppppppppppppppppppppgggdGGGGwwwGfffcccffffcccggggg",
+   "GGGgggggggggggggggcccggGdGGGdGppppppppppppppppppppgdgdGGGGwwwGfffcccffffcccggggg",
+   "GGggggggggggggggggcccggGdGGGdGppppppppppppppppppppgdgdGGGGwwwGgggcccGGGGcccggggg",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "rrrrrrrrrrrrrrrrrrcccrrrrrrrrrpppppppppppppppppppprrrrrrrrrrrrrrrrrrrrrrcccrrrrr",
+   "gggggggggggGGGGGGGcccGGgggggggppppppppppppppppppppgggggGGGwwwggggggGGGGGcccGGGGG",
+   "ggggggggggggggggggcccGggggggggppppppppppppppppppppggggggGGwwwgggggggGGGGcccGgggg",
+   "ggggggggggggggggggcccgggggggggppppppppppppppppppppggggggggwwwgggggggGGGGcccggggg",
+   "ggggggggggggggggggccccccccccccppppppppppppppppppppggggggggwwwgggggggggGgcccggggg",
+   "ggggggggggggggggggccccccccccccppppppppppppppppppppggggggggwwwgggggggggggcccggggg",
+   "ggggggggggggggggggccccccccccccppppppppppppppppppppggggggggwwwgggggggggggcccggggg",
+   "gggggggdddddggggggcccgggggggggppppppppppppppppppppggggggggwwwgggggggggggcccggggg",
+   "gggggggdddddggggggcccgggggggggggggggcrrrrrrcggggggggggggggwwwgggggggggggcccggggg",
+   "gggggggdddddggggggcccgggggggggggggggcrrrrrrcggggggggggggggwwwgggggggggggcccggggg",
+   "ggggggggggggggggggcccgggggggggggggggcrrrrrrcggggggggggggggwwwgggggggggggcccggggg",
+   "ggggggggggggggggggcccgggggggggggggggcrrrrrrcgggggggggdggggwwwgggggdggGdGcccggggg",
+   "ggggggggggggggggggcccgggggggGgggggggcrrrrrrcgggggggggdggggwwwgggggdggGdGcccggggg",
+   "ggggggggggggggggggcccggggGGGGGGgggggcrrrrrrcgggggggggdggggwwwgggggdgGGdGcccggggg",
+   "ggggggggdgggggggggcccggggGGGGGGgggggcrrrrrrcGggggggggdggggwwwgggggdgGGdGcccggggg",
+   "ggggggccccccccccccccccccccccccccccccccccccccccccccccccccckkkkkggdgdgdGdGcccggggg",
+   "ggggggccccccccccccccccccccccccccccccccccccccccccccccccccckkkkkcccccccccccccccggg",
+   "ggggggccccccccccccccccccccccccccccccccccccccccccccccccccckkkkkcccccccccccccccggg",
+   "ggggggccccccccccccccccccccccccccccccccccccccccccccccccccckkkkkcccccccccccccccggg",
+   "gggggGccccccccccccccccccccccccccccccccccccccccccccccccccckkkkkggggggggggcccggggg",
+   "ggggGGGGGGggggggggcccGGGGGGGGGggccccccccccccccccggggggggggwwwgggggggggggcccggggg",
+   "gggGGGGGGGggggggggcccGGGGGGGGgggccccccccccccccccggggggggggwwwgggggggggggcccggggg",
+   "ggggGGGGGGgggggdddcccGGGGGGGGGggccccccccccccccccggggggggggwwwgggggggggggcccggggg",
+   "ggggGGGGGGggggggggcccggggGGGGGggccccccccccccccccggggggggggwwwgggggggggggcccggggg",
+   "ggggggdGGgggggggggcccgggggGGGGGgccccccccccccccccggggggggggwwwggggggggGddcccGgggg",
+   "ggggggdgggggggggggcccgggggGGGGGgccccccccccccccccggggggggggwwwgggggggGGGGcccGGGGg",
+   "ggggggdgggggggggggcccgggggGGGGGgccccccccccccccccggggggggggwwwggggggGGGGGcccGGGGG",
+   "ggggggdgggggggggggcccgggggGGGGGgccccccccccccccccggggggggggwwwggggggGGGGGcccGGGGG",
+   "ggggggcccccccccccccccccccccccccccccccrrrrrrccccccccccccccgwwwggggggGGGGGcccGGGGG",
+   "ggggggcccccccccccccccccccccccccccccccrrrrrrccccccccccccccgwwwggggggGGGGGcccGGGGG",
+   "ggggggcccccccccccccccccccccccccccccccrrrrrrccccccccccccccgwwwggggggGGGGGcccggggg",
+   "gggggggggggggggggggggggggggGGgggccccccccccccccccggggggggggwwwgggggggGGGGgggggggg",
+   "ggggggggggggggggggggggggggggggggccccccccccccccccggggggggggwwwggggggggggggggggggg",
+   "ggggggggggggggggggggGGGGggggggggccccccccccccccccggggggggggwwwggggggggggggggggggg",
+   "gggggggggggggggggggGGGGGGgggggggccccccccccccccccggggggggggwwwggggggggggggggggggg",
+   "gggggggggggggggggggGGGGGGggggggggggggrrrrrrgggggggggggggggwwwggGgggggggggggggggg",
+   "gggggggggggggggggggGGGGGgggggggggggggrrrrrrggggggggggggggggggggGgggggggggggggggg",
+   "ggggggggggggggggggggGGGggggggggggggggrrrrrrggggggggggggggggggggGgggggggggggggggg"
+  ]
+ },
+ "collision": {
+  "legend": {
+   ".": "walk",
+   "#": "block",
+   "~": "water",
+   "^": "cliff"
+  },
+  "rows": [
+   "################################################################################",
+   "################################################################################",
+   "###..................#####################################~~~#...............###",
+   "##..#.#..........###.#####################################~~~#......###..#....##",
+   "##......###.#.#..###.#####################################~~~#.###..###.......##",
+   "##.###..###......###.#####################################~~~#.###..###.......##",
+   "##.###..###.####.....#####################################~~~#.###............##",
+   "##.###......####.....#####################################~~~#.........#......##",
+   "##......#.#.####..#..#####################################~~~#................##",
+   "##.#........####.....#####################################~~~#................##",
+   "##...###.........#...#####################################~~~#................##",
+   "##...###...........#.#####################################~~~#................##",
+   "##.#.###.#.###.###...#####################################~~~#.....#..........##",
+   "##.........###.###.#.#####################################~~~###..............##",
+   "##..#...#..###.###...#####################################~~~###..............##",
+   "##.................#.#####################################~~~###..............##",
+   "##...#..#.#..#.#.#...............#...######.......#......#~~~#......#.........##",
+   "##...................................######..............#~~~#................##",
+   "##...................................######..........###.#~~~#................##",
+   "##.................................#.######....#.....###.#~~~#................##",
+   "##.....................#.............................###.#~~~#.#######........##",
+   "##........###..###........###............................#~~~#.#######.....#..##",
+   "##.#######............###.###.......#......##..........#.#~~~#.#######........##",
+   "##.#######..#..#......###.###....#................#..#...#~~~#.#######........##",
+   "##.#######............###...................#.###........#~~~#.#######........##",
+   "##.#######....................................###........#~~~#.#######........##",
+   "##.#######......#..........###................###........#~~~#.#######......#.##",
+   "##.#######.............###.###..............#.....#......#~~~#................##",
+   "##.#######.............###.###................#.....###..#~~~#................##",
+   "##..........#..#.......###..........#......#.....#..###..#~~~#................##",
+   "##...............#............###...#......#........###..#~~~##.......#.......##",
+   "##.........#.........###.#....###..............#.........#~~~#................##",
+   "##........###..###...###...#..###............#..#.###....#~~~#................##",
+   "##..#................###..........................###.#..#~~~#................##",
+   "##.......................###........#......#......###....#~~~##.......#.......##",
+   "###......................###.............................#~~~#...............###",
+   "###...#.......#..#....#..###..#...#..........#...#..#.....~~~.......#........###",
+   "###..................................#####...............#####...............###",
+   ".....................................#####......................................",
+   ".....................................#####......................................",
+   ".....................................#####......................................",
+   ".....................................#####......................................",
+   "###......................................................#####...............###",
+   "###.......#...............#...#...#........#....#...#.....~~~.......#........###",
+   "###..#.######..###..........................####..#....#.#~~~#.###...........###",
+   "##.....#####...###......#...#..###..#....................#~~~#.###..###.......##",
+   "##.###.#####...###.............###................###..#.#~~~#.###..###.......##",
+   "##.###.#####...................###.#..............###....#~~~#......###.......##",
+   "##.###.#####..#.................#..........#....#.###..#.#~~~#..............#.##",
+   "##..........#.......................#......#.............#~~~#..####..........##",
+   "##....#.........#.......######......................###..#~~~#..####.###......##",
+   "##..#...................######..####........####..#.###..#~~~#..####.###......##",
+   "##............####......######..#####......#####....###..#~~~#..####.###......##",
+   "##.###.###.#..####......######..####........####.........#~~~#................##",
+   "##.###.###....####......######..####........####..###..#.#~~~#.###.###........##",
+   "##.###.###....####......######....................###....#~~~#.###.###........##",
+   "##..........#.....................................###..#..~~~..###.###.#....#.##",
+   "##.......................................................#####................##",
+   "##............................................................................##",
+   "##............................................................................##",
+   "##............................................................................##",
+   "##.......................................................#####................##",
+   "##.#.....#.####.......#.####.#.#.###.........##...###..#..~~~......#...#......##",
+   "##...###...####.#.......####.....##..........##.#.###....#~~~#................##",
+   "##...###...####.........####....#...........#.....###..#.#~~~#....####........##",
+   "##.#.###...####..#....#.####..#..##..........##..........#~~~#.#..####........##",
+   "##...............................##..........##..........#~~~#....####........##",
+   "##.#...###.###..........###.###....#...........#.###.###.#~~~#....####........##",
+   "##...#.###.###..#.......###.###..##.#......#.##..###.###.#~~~#................##",
+   "##.....###.###........#.###.###..##.........###..###.###.#~~~#................##",
+   "##.......................................................#~~~#...#..#.........##",
+   "##.......................................................#~~~#................##",
+   "##.......................................................#~~~#................##",
+   "##.###..###.###..#.###..###..###.##..........##...###.#..#~~~#...###...###....##",
+   "##.###..###.###....###..###..###.##..........##...###....#~~~#...###...###..#.##",
+   "##.###..###.###....###..###..###...#........#.....###..#.#~~~#.#.###...###....##",
+   "##...............#.......................................#~~~#................##",
+   "###................................###....###............#~~~#...............###",
+   "######################################....######################################",
+   "######################################....######################################"
+  ]
+ },
+ "objects": [
+  {
+   "asset": "town_tower",
+   "group": "landmarks",
+   "cell": [
+    0,
+    0
+   ]
+  },
+  {
+   "asset": "town_tower",
+   "group": "landmarks",
+   "cell": [
+    77,
+    0
+   ]
+  },
+  {
+   "asset": "town_tower",
+   "group": "landmarks",
+   "cell": [
+    0,
+    77
+   ]
+  },
+  {
+   "asset": "town_tower",
+   "group": "landmarks",
+   "cell": [
+    77,
+    77
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    3,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    7,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    9,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    11,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    13,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    15,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    17,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    19,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    21,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    23,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    25,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    27,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    29,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    31,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    33,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    35,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    37,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    39,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    41,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    43,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    45,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    47,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    49,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    51,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    53,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    55,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    57,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    59,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    63,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    65,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    67,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    69,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    71,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    73,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    75,
+    0
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    3,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    5,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    7,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    9,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    11,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    13,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    15,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    17,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    19,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    21,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    23,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    25,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    27,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    29,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    31,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    33,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    45,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    47,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    49,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    51,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    53,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    55,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    57,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x_ivy",
+   "group": "landmarks",
+   "cell": [
+    59,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    63,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    65,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    67,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    69,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    71,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    73,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_x",
+   "group": "landmarks",
+   "cell": [
+    75,
+    78
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    3
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    5
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    7
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    9
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    11
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    13
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    15
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    17
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    19
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    21
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    23
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    25
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    27
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    29
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    31
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    33
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    45
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    47
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    49
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    51
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    53
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    55
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    57
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    0,
+    59
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    61
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    63
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    65
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    67
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    69
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    71
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    73
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    0,
+    75
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    3
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    5
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    7
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    9
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    11
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    13
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    15
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    17
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    19
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    21
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    23
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    25
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    27
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    29
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    31
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    33
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    45
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    47
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    49
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    51
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    53
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    55
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    57
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    59
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    61
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    63
+   ]
+  },
+  {
+   "asset": "town_wall_y_ivy",
+   "group": "landmarks",
+   "cell": [
+    78,
+    65
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    67
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    69
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    71
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    73
+   ]
+  },
+  {
+   "asset": "town_wall_y",
+   "group": "landmarks",
+   "cell": [
+    78,
+    75
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    35,
+    77
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    42,
+    77
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    0,
+    35
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    0,
+    42
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    77,
+    35
+   ]
+  },
+  {
+   "asset": "gate_tower",
+   "group": "landmarks",
+   "cell": [
+    77,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    57,
+    37
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    57,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    57,
+    57
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    57,
+    61
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    58,
+    37
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    58,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    58,
+    57
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    58,
+    61
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    59,
+    37
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    59,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    59,
+    57
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    59,
+    61
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    60,
+    37
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    60,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    60,
+    57
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    60,
+    61
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    37
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    42
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    57
+   ]
+  },
+  {
+   "asset": "bridge_rail_x",
+   "group": "landmarks",
+   "cell": [
+    61,
+    61
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    2
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    2
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    3
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    3
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    4
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    4
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    5
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    5
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    6
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    6
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    7
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    7
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    8
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    8
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    9
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    9
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    10
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    10
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    11
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    11
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    12
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    12
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    13
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    14
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    15
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    16
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    16
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    17
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    17
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    18
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    18
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    19
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    19
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    20
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    20
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    21
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    21
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    22
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    22
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    23
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    23
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    24
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    24
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    25
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    25
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    26
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    26
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    27
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    27
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    28
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    28
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    29
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    29
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    30
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    30
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    31
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    31
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    32
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    32
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    33
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    33
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    34
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    34
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    35
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    35
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    44
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    44
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    45
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    45
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    46
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    46
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    47
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    47
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    48
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    48
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    49
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    49
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    50
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    50
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    51
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    51
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    52
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    52
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    53
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    53
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    54
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    54
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    55
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    55
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    63
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    63
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    64
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    64
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    65
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    65
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    66
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    66
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    67
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    67
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    68
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    68
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    69
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    69
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    70
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    70
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    71
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    71
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    72
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    72
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    73
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    73
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    74
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    74
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    75
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    75
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    76
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    76
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    57,
+    77
+   ]
+  },
+  {
+   "asset": "canal_wall_y",
+   "group": "landmarks",
+   "cell": [
+    61,
+    77
+   ]
+  },
+  {
+   "asset": "sewer_entrance",
+   "group": "landmarks",
+   "cell": [
+    61,
+    13
+   ]
+  },
+  {
+   "asset": "castle_gatehouse",
+   "group": "landmarks",
+   "cell": [
+    37,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    21,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    23,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    25,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    27,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    29,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    31,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    33,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    35,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    43,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    45,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    47,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    49,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    51,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    53,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_x",
+   "group": "landmarks",
+   "cell": [
+    55,
+    14
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    2
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    2
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    4
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    4
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    6
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    6
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    8
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    8
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    10
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    10
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    21,
+    12
+   ]
+  },
+  {
+   "asset": "castle_wall_y",
+   "group": "landmarks",
+   "cell": [
+    55,
+    12
+   ]
+  },
+  {
+   "asset": "castle_keep",
+   "group": "landmarks",
+   "cell": [
+    34,
+    3
+   ]
+  },
+  {
+   "asset": "castle_tower",
+   "group": "landmarks",
+   "cell": [
+    26,
+    6
+   ]
+  },
+  {
+   "asset": "castle_tower",
+   "group": "landmarks",
+   "cell": [
+    49,
+    6
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    24,
+    10
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    30,
+    11
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    46,
+    11
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    52,
+    10
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    29,
+    3
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    47,
+    3
+   ]
+  },
+  {
+   "asset": "banner_pole",
+   "group": "props",
+   "cell": [
+    33,
+    16
+   ]
+  },
+  {
+   "asset": "banner_pole",
+   "group": "props",
+   "cell": [
+    50,
+    16
+   ]
+  },
+  {
+   "asset": "banner_pole",
+   "group": "props",
+   "cell": [
+    33,
+    23
+   ]
+  },
+  {
+   "asset": "banner_pole",
+   "group": "props",
+   "cell": [
+    50,
+    23
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    22
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    44,
+    22
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    47,
+    19
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    35,
+    19
+   ]
+  },
+  {
+   "asset": "fountain",
+   "group": "landmarks",
+   "cell": [
+    37,
+    37
+   ]
+  },
+  {
+   "asset": "dovecote",
+   "group": "buildings",
+   "cell": [
+    30,
+    30
+   ]
+  },
+  {
+   "asset": "statue",
+   "group": "landmarks",
+   "cell": [
+    31,
+    45
+   ]
+  },
+  {
+   "asset": "notice_board",
+   "group": "props",
+   "cell": [
+    45,
+    32
+   ]
+  },
+  {
+   "asset": "envoy_pavilion",
+   "group": "buildings",
+   "cell": [
+    43,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    30,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    30,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    49,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    30
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    30
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    49
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    49
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    34,
+    36
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    34,
+    43
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    45,
+    36
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    36,
+    34
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    43,
+    34
+   ]
+  },
+  {
+   "asset": "bench",
+   "group": "props",
+   "cell": [
+    36,
+    45
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    47,
+    31
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    48,
+    32
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    32,
+    48
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    35,
+    47
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    41,
+    34
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    35,
+    41
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    44,
+    40
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    38,
+    44
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    33,
+    39
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    40,
+    31
+   ]
+  },
+  {
+   "asset": "vanguard_hall",
+   "group": "buildings",
+   "cell": [
+    3,
+    22
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    10,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    10,
+    32
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    11,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    11,
+    32
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    12,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    12,
+    32
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    15,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    15,
+    32
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    16,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    16,
+    32
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    17,
+    21
+   ]
+  },
+  {
+   "asset": "fence_x",
+   "group": "props",
+   "cell": [
+    17,
+    32
+   ]
+  },
+  {
+   "asset": "training_dummy",
+   "group": "props",
+   "cell": [
+    12,
+    23
+   ]
+  },
+  {
+   "asset": "training_dummy",
+   "group": "props",
+   "cell": [
+    15,
+    23
+   ]
+  },
+  {
+   "asset": "training_dummy",
+   "group": "props",
+   "cell": [
+    12,
+    29
+   ]
+  },
+  {
+   "asset": "training_dummy",
+   "group": "props",
+   "cell": [
+    15,
+    29
+   ]
+  },
+  {
+   "asset": "training_dummy",
+   "group": "props",
+   "cell": [
+    16,
+    26
+   ]
+  },
+  {
+   "asset": "weapon_rack",
+   "group": "props",
+   "cell": [
+    11,
+    31
+   ]
+  },
+  {
+   "asset": "weapon_rack",
+   "group": "props",
+   "cell": [
+    17,
+    30
+   ]
+  },
+  {
+   "asset": "smithy",
+   "group": "buildings",
+   "cell": [
+    7,
+    44
+   ]
+  },
+  {
+   "asset": "anvil",
+   "group": "props",
+   "cell": [
+    12,
+    49
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    6,
+    50
+   ]
+  },
+  {
+   "asset": "crates",
+   "group": "props",
+   "cell": [
+    12,
+    44
+   ]
+  },
+  {
+   "asset": "inn",
+   "group": "buildings",
+   "cell": [
+    24,
+    50
+   ]
+  },
+  {
+   "asset": "shop_arms",
+   "group": "buildings",
+   "cell": [
+    32,
+    51
+   ]
+  },
+  {
+   "asset": "shop_tool",
+   "group": "buildings",
+   "cell": [
+    44,
+    51
+   ]
+  },
+  {
+   "asset": "stall_b",
+   "group": "props",
+   "cell": [
+    33,
+    62
+   ]
+  },
+  {
+   "asset": "stall_a",
+   "group": "props",
+   "cell": [
+    45,
+    62
+   ]
+  },
+  {
+   "asset": "stall_a",
+   "group": "props",
+   "cell": [
+    33,
+    65
+   ]
+  },
+  {
+   "asset": "stall_b",
+   "group": "props",
+   "cell": [
+    45,
+    65
+   ]
+  },
+  {
+   "asset": "stall_b",
+   "group": "props",
+   "cell": [
+    33,
+    68
+   ]
+  },
+  {
+   "asset": "stall_a",
+   "group": "props",
+   "cell": [
+    45,
+    68
+   ]
+  },
+  {
+   "asset": "stall_a",
+   "group": "props",
+   "cell": [
+    33,
+    73
+   ]
+  },
+  {
+   "asset": "stall_b",
+   "group": "props",
+   "cell": [
+    45,
+    73
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    35,
+    62
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    35,
+    67
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    44,
+    64
+   ]
+  },
+  {
+   "asset": "crates",
+   "group": "props",
+   "cell": [
+    44,
+    69
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    35,
+    75
+   ]
+  },
+  {
+   "asset": "crates",
+   "group": "props",
+   "cell": [
+    44,
+    75
+   ]
+  },
+  {
+   "asset": "crates",
+   "group": "props",
+   "cell": [
+    32,
+    64
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    47,
+    67
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    38,
+    64
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    41,
+    67
+   ]
+  },
+  {
+   "asset": "pigeons",
+   "group": "props",
+   "cell": [
+    39,
+    74
+   ]
+  },
+  {
+   "asset": "chapel",
+   "group": "buildings",
+   "cell": [
+    63,
+    20
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    63,
+    29
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    64,
+    29
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    63,
+    32
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    64,
+    32
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    69,
+    29
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    70,
+    29
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    69,
+    32
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    70,
+    32
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    63,
+    35
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    64,
+    35
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    69,
+    35
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    70,
+    35
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    62,
+    30
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    70,
+    30
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    62,
+    34
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    70,
+    34
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    68,
+    16
+   ]
+  },
+  {
+   "asset": "sign_post",
+   "group": "props",
+   "cell": [
+    67,
+    12
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    52
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    52
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    68
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    68
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    6,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    10,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    14,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    22,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    26,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    52,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    52,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    68,
+    36
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    68,
+    43
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    22
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    36,
+    29
+   ]
+  },
+  {
+   "asset": "lamp_post",
+   "group": "props",
+   "cell": [
+    43,
+    29
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    38,
+    79
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    39,
+    79
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    40,
+    79
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    41,
+    79
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    79,
+    38
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    79,
+    39
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    79,
+    40
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    79,
+    41
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    38
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    39
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    40
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    41
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    64,
+    14
+   ]
+  },
+  {
+   "asset": "house_m_b",
+   "group": "buildings",
+   "cell": [
+    12,
+    6
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    5,
+    10
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    11,
+    12
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    8,
+    4
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    15,
+    12
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    22,
+    22
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    27,
+    26
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    26,
+    21
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    23,
+    27
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    25,
+    34
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    21,
+    31
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    17,
+    3
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    3,
+    5
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    50,
+    32
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    46,
+    24
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    52,
+    28
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    53,
+    18
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    52,
+    50
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    50,
+    46
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    49,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    53,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    50,
+    62
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    7,
+    53
+   ]
+  },
+  {
+   "asset": "house_m_b",
+   "group": "buildings",
+   "cell": [
+    14,
+    52
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    3,
+    53
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    5,
+    63
+   ]
+  },
+  {
+   "asset": "house_m_b",
+   "group": "buildings",
+   "cell": [
+    24,
+    62
+   ]
+  },
+  {
+   "asset": "house_m_b",
+   "group": "buildings",
+   "cell": [
+    11,
+    62
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    28,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    11,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    7,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    24,
+    67
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    19,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    3,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    12,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    24,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    8,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    29,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    3,
+    46
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    15,
+    44
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    50,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    50,
+    54
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    63,
+    4
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    68,
+    3
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    67,
+    54
+   ]
+  },
+  {
+   "asset": "house_m_a",
+   "group": "buildings",
+   "cell": [
+    64,
+    49
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    68,
+    45
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    69,
+    50
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    63,
+    44
+   ]
+  },
+  {
+   "asset": "house_s_b",
+   "group": "buildings",
+   "cell": [
+    63,
+    54
+   ]
+  },
+  {
+   "asset": "house_m_b",
+   "group": "buildings",
+   "cell": [
+    66,
+    64
+   ]
+  },
+  {
+   "asset": "house_s_a",
+   "group": "buildings",
+   "cell": [
+    65,
+    73
+   ]
+  },
+  {
+   "asset": "house_s_c",
+   "group": "buildings",
+   "cell": [
+    71,
+    73
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    4,
+    15
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    17,
+    7
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    7,
+    15
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    13,
+    3
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    9,
+    12
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    10,
+    8
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    4,
+    14
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    8,
+    14
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    8,
+    8
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    3,
+    12
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    16,
+    10
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    11,
+    10
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    7,
+    9
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    23,
+    20
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    22,
+    28
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    26,
+    31
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    25,
+    31
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    22,
+    35
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    17,
+    16
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    19,
+    15
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    12,
+    4
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    13,
+    16
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    10,
+    16
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    19,
+    11
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    15,
+    16
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    3,
+    9
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    19,
+    13
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    20,
+    3
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    6,
+    6
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    13,
+    2
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    7,
+    2
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    9,
+    13
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    48,
+    28
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    46,
+    28
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    54,
+    33
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    44,
+    24
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    50,
+    27
+   ]
+  },
+  {
+   "asset": "planter",
+   "group": "props",
+   "cell": [
+    44,
+    27
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    55,
+    30
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    52,
+    35
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    51,
+    27
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    52,
+    22
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    55,
+    22
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    52,
+    19
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    54,
+    47
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    49,
+    50
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    54,
+    45
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    55,
+    54
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    55,
+    44
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    50,
+    44
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    51,
+    52
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    53,
+    44
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    49,
+    53
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    54,
+    63
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    55,
+    62
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    48,
+    63
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    52,
+    66
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    11,
+    55
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    11,
+    53
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    2,
+    54
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    15,
+    67
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    4,
+    67
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    21,
+    64
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    29,
+    64
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    21,
+    68
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    31,
+    62
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    22,
+    62
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    3,
+    65
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    16,
+    63
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    17,
+    65
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    9,
+    62
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    3,
+    67
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    3,
+    62
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    29,
+    62
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    17,
+    69
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    14,
+    68
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    29,
+    66
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    28,
+    63
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    16,
+    75
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    17,
+    73
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    17,
+    74
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    2,
+    76
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    23,
+    44
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    28,
+    45
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    3,
+    50
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    5,
+    44
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    15,
+    49
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    14,
+    48
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    54,
+    74
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    54,
+    73
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    55,
+    56
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    56,
+    51
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    71,
+    7
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    67,
+    3
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    71,
+    56
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    62,
+    51
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    71,
+    49
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    67,
+    69
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    64,
+    69
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    71,
+    62
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    67,
+    62
+   ]
+  },
+  {
+   "asset": "hedge",
+   "group": "props",
+   "cell": [
+    63,
+    65
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    62,
+    63
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    75,
+    73
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    63,
+    75
+   ]
+  },
+  {
+   "asset": "flower_bed",
+   "group": "props",
+   "cell": [
+    70,
+    75
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    75,
+    25
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    75,
+    21
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    75,
+    47
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    76,
+    56
+   ]
+  },
+  {
+   "asset": "tree_round",
+   "group": "props",
+   "cell": [
+    16,
+    35
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    4,
+    33
+   ]
+  },
+  {
+   "asset": "tree_pine",
+   "group": "props",
+   "cell": [
+    73,
+    3
+   ]
+  }
+ ],
+ "decals": [
+  {
+   "asset": "chalk_marks",
+   "cell": [
+    11,
+    26
+   ]
+  },
+  {
+   "asset": "chalk_marks",
+   "cell": [
+    13,
+    25
+   ]
+  },
+  {
+   "asset": "chalk_marks",
+   "cell": [
+    14,
+    27
+   ]
+  },
+  {
+   "asset": "chalk_marks",
+   "cell": [
+    13,
+    29
+   ]
+  },
+  {
+   "asset": "flower_petals",
+   "cell": [
+    64,
+    28
+   ]
+  },
+  {
+   "asset": "flower_petals",
+   "cell": [
+    68,
+    31
+   ]
+  },
+  {
+   "asset": "flower_petals",
+   "cell": [
+    64,
+    33
+   ]
+  },
+  {
+   "asset": "flower_petals",
+   "cell": [
+    68,
+    34
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    62,
+    39
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    62,
+    44
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    56,
+    46
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    56,
+    52
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    62,
+    50
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    38,
+    76
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    39,
+    76
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    40,
+    76
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    41,
+    76
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    76,
+    38
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    3,
+    38
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    76,
+    39
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    3,
+    39
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    76,
+    40
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    3,
+    40
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    76,
+    41
+   ]
+  },
+  {
+   "asset": "footprints",
+   "cell": [
+    3,
+    41
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    39,
+    52
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    40,
+    55
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    39,
+    58
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    40,
+    61
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    39,
+    64
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    40,
+    67
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    39,
+    70
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    40,
+    73
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    39,
+    76
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    40,
+    79
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    4,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    10,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    16,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    22,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    52,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    58,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    64,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    70,
+    39
+   ]
+  },
+  {
+   "asset": "cart_tracks",
+   "cell": [
+    76,
+    39
+   ]
+  }
+ ],
+ "warps": [
+  {
+   "id": "gate_s",
+   "cells": [
+    [
+     38,
+     79
+    ],
+    [
+     39,
+     79
+    ],
+    [
+     40,
+     79
+    ],
+    [
+     41,
+     79
+    ]
+   ],
+   "to": "padang_embun",
+   "to_cell": [
+    35,
+    3
+   ],
+   "label": "Padang Embun",
+   "enabled": true
+  },
+  {
+   "id": "gate_e",
+   "cells": [
+    [
+     79,
+     38
+    ],
+    [
+     79,
+     39
+    ],
+    [
+     79,
+     40
+    ],
+    [
+     79,
+     41
+    ]
+   ],
+   "to": "hutan_getah",
+   "to_cell": [
+    3,
+    38
+   ],
+   "label": "Hutan Getah",
+   "enabled": true
+  },
+  {
+   "id": "gate_w",
+   "cells": [
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     41
+    ]
+   ],
+   "to": "lereng_sabak",
+   "to_cell": [
+    72,
+    38
+   ],
+   "label": "Lereng Sabak",
+   "enabled": true
+  },
+  {
+   "id": "sewer",
+   "cells": [
+    [
+     64,
+     14
+    ]
+   ],
+   "to": "saluran_1",
+   "to_cell": [
+    9,
+    10
+   ],
+   "label": "Saluran Bawah Valcrest",
+   "enabled": true
+  },
+  {
+   "id": "gate_n",
+   "cells": [
+    [
+     38,
+     0
+    ],
+    [
+     39,
+     0
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     41,
+     0
+    ]
+   ],
+   "to": "mirelle_road",
+   "to_cell": [
+    38,
+    70
+   ],
+   "label": "Jalan Mirelle",
+   "enabled": false
+  }
+ ],
+ "player_spawns": [
+  [
+   36,
+   36
+  ],
+  [
+   42,
+   36
+  ],
+  [
+   36,
+   42
+  ],
+  [
+   42,
+   42
+  ],
+  [
+   35,
+   39
+  ],
+  [
+   43,
+   39
+  ],
+  [
+   39,
+   35
+  ],
+  [
+   39,
+   43
+  ]
+ ],
+ "save_point": [
+  32,
+  34
+ ],
+ "npcs": [
+  {
+   "id": "ratri",
+   "cell": [
+    31,
+    33
+   ],
+   "facing": "SW",
+   "new": false
+  },
+  {
+   "id": "kalaya",
+   "cell": [
+    46,
+    33
+   ],
+   "facing": "SW",
+   "new": false
+  },
+  {
+   "id": "dharu",
+   "cell": [
+    9,
+    49
+   ],
+   "facing": "SW",
+   "new": false
+  },
+  {
+   "id": "kumis",
+   "cell": [
+    25,
+    56
+   ],
+   "facing": "SW",
+   "new": false
+  },
+  {
+   "id": "healer_sekar",
+   "cell": [
+    27,
+    56
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "innkeeper_banyu",
+   "cell": [
+    29,
+    56
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "arms_bagas",
+   "cell": [
+    36,
+    53
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "tool_wening",
+   "cell": [
+    46,
+    55
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "vanguard_master_garda",
+   "cell": [
+    10,
+    25
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "votary_priestess_anjani",
+   "cell": [
+    66,
+    27
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "envoy_arcanist_laras",
+   "cell": [
+    44,
+    43
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "envoy_strider_bayu",
+   "cell": [
+    45,
+    43
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "envoy_peddler_suto",
+   "cell": [
+    46,
+    43
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "envoy_prowler_kirana",
+   "cell": [
+    47,
+    43
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "guard_s_1",
+   "cell": [
+    36,
+    76
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "guard_s_2",
+   "cell": [
+    43,
+    76
+   ],
+   "facing": "NW",
+   "new": true
+  },
+  {
+   "id": "guard_e_1",
+   "cell": [
+    76,
+    36
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "guard_e_2",
+   "cell": [
+    76,
+    43
+   ],
+   "facing": "NE",
+   "new": true
+  },
+  {
+   "id": "guard_w_1",
+   "cell": [
+    3,
+    36
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "guard_w_2",
+   "cell": [
+    3,
+    43
+   ],
+   "facing": "NE",
+   "new": true
+  },
+  {
+   "id": "castle_guard_1",
+   "cell": [
+    43,
+    16
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "castle_guard_2",
+   "cell": [
+    43,
+    19
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "sewer_watch_darto",
+   "cell": [
+    66,
+    16
+   ],
+   "facing": "NW",
+   "new": true
+  },
+  {
+   "id": "child_ucok",
+   "cell": [
+    41,
+    46
+   ],
+   "facing": "S",
+   "new": true
+  },
+  {
+   "id": "child_mimi",
+   "cell": [
+    47,
+    38
+   ],
+   "facing": "W",
+   "new": true
+  },
+  {
+   "id": "merchant_wulan",
+   "cell": [
+    35,
+    65
+   ],
+   "facing": "SE",
+   "new": true
+  },
+  {
+   "id": "fisher_kakek_harjo",
+   "cell": [
+    62,
+    47
+   ],
+   "facing": "NW",
+   "new": true
+  }
+ ],
+ "monster_spawns": [],
+ "zones": [
+  {
+   "kind": "safe",
+   "rect": [
+    0,
+    0,
+    79,
+    79
+   ]
+  },
+  {
+   "kind": "music",
+   "rect": [
+    0,
+    0,
+    79,
+    79
+   ],
+   "bgm": "bgm_town"
+  },
+  {
+   "kind": "no_vending",
+   "rect": [
+    29,
+    29,
+    50,
+    50
+   ]
+  },
+  {
+   "kind": "no_vending",
+   "rect": [
+    36,
+    75,
+    43,
+    79
+   ]
+  },
+  {
+   "kind": "vending",
+   "rect": [
+    36,
+    50,
+    43,
+    74
+   ]
+  },
+  {
+   "kind": "vending",
+   "rect": [
+    32,
+    62,
+    47,
+    69
+   ]
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    30,
+    30,
+    49,
+    49
+   ],
+   "sound": "loop_fountain"
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    4,
+    42,
+    15,
+    53
+   ],
+   "sound": "loop_forge"
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    31,
+    58,
+    48,
+    76
+   ],
+   "sound": "loop_market"
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    55,
+    2,
+    63,
+    77
+   ],
+   "sound": "loop_canal"
+  }
+ ],
+ "lights": [
+  {
+   "cell": [
+    36,
+    78
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    78
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    1,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    1,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    78,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    78,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    22
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    44,
+    22
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    30,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    30,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    49,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    30
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    30
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    49
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    49
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    68,
+    16
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    52
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    52
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    68
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    68
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    6,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    10,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    14,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    22,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    26,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    52,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    52,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    68,
+    36
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    68,
+    43
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    22
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    36,
+    29
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    43,
+    29
+   ],
+   "kind": "lamp",
+   "color": "#ffc070"
+  },
+  {
+   "cell": [
+    9,
+    48
+   ],
+   "kind": "torch",
+   "color": "#ff8a3c"
+  },
+  {
+   "cell": [
+    38,
+    79
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    39,
+    79
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    40,
+    79
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    41,
+    79
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    79,
+    38
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    79,
+    39
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    79,
+    40
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    79,
+    41
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    38
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    39
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    40
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    41
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    64,
+    14
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  }
+ ],
+ "notes": "Valcrest, royal capital (proposal). Plaza 30-49 x 30-49, fountain centre (39,39). Castle grounds x 23-54, y 2-13 are decorative and closed (collision #); castle_gatehouse door is R per ART_CONTRACT, so the guards stand on the forecourt east of it at (43,16)/(43,19). Job change in this scope: Vanguard (Balai Vanguard, west), Votary (Kapel Fajar, east), Arcanist/Strider/Peddler/Prowler at Pos Duta (plaza SE). Second-job slots for later: Warden + Templar (Balai Vanguard upstairs), Oracle + Ascetic (Kapel Fajar cloister), Forgewright (next to the smithy, house lot 2-6 x 52-56), Apothecary (tool shop back room). North gate (gate_n) is a disabled placeholder warp for the Mirelle road behind the castle. Vending zones = the south road (plaza to S gate) and Pasar Selatan market square (32-47, 62-69) with stalls on both sides; no vending on the plaza or in the S gate mouth. Stairs/door faces follow the contract door rule: left face door -> [N//2, N], right face -> [N, N//2]."
+}

@@ -5,6 +5,8 @@
    "use": "Judul / layar login",
    "bpm": 76,
    "bars": 16,
+   "bar_beats": 4,
+   "beat_count": 64,
    "loop": true,
    "loop_offset": 0.0,
    "seconds": 50.53
@@ -14,6 +16,8 @@
    "use": "Kota awal (safe zone, NPC, toko)",
    "bpm": 108,
    "bars": 32,
+   "bar_beats": 4,
+   "beat_count": 128,
    "loop": true,
    "loop_offset": 0.0,
    "seconds": 71.11
@@ -23,6 +27,8 @@
    "use": "Padang rumput luar kota (test map)",
    "bpm": 132,
    "bars": 32,
+   "bar_beats": 4,
+   "beat_count": 128,
    "loop": true,
    "loop_offset": 0.0,
    "seconds": 58.18
@@ -32,6 +38,8 @@
    "use": "Dungeon / area battle",
    "bpm": 96,
    "bars": 32,
+   "bar_beats": 4,
+   "beat_count": 128,
    "loop": true,
    "loop_offset": 0.0,
    "seconds": 80.0
@@ -41,9 +49,33 @@
    "use": "Mini boss / MVP muncul (Mossback)",
    "bpm": 152,
    "bars": 32,
+   "bar_beats": 4,
+   "beat_count": 128,
    "loop": true,
    "loop_offset": 0.0,
    "seconds": 50.53
+  },
+  "bgm_field_forest": {
+   "file": "bgm/bgm_field_forest.ogg",
+   "use": "Field hutan Hutan Getah (Lv 7-14), 3/4",
+   "bpm": 138,
+   "bars": 48,
+   "bar_beats": 3,
+   "beat_count": 144,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 62.61
+  },
+  "bgm_field_highland": {
+   "file": "bgm/bgm_field_highland.ogg",
+   "use": "Field bukit Lereng Sabak (Lv 13-20)",
+   "bpm": 112,
+   "bars": 32,
+   "bar_beats": 4,
+   "beat_count": 128,
+   "loop": true,
+   "loop_offset": 0.0,
+   "seconds": 68.57
   }
  },
  "sfx": {
@@ -361,6 +393,126 @@
     "use": "Langkah di jalan batu kota (variasi 4)",
     "channels": 1,
     "seconds": 0.12
+   },
+   "footstep_wood_1": {
+    "file": "sfx/combat/footstep_wood_1.wav",
+    "use": "Langkah di papan kayu (jembatan, lantai kayu, dek) (variasi 1)",
+    "channels": 1,
+    "seconds": 0.179
+   },
+   "footstep_wood_2": {
+    "file": "sfx/combat/footstep_wood_2.wav",
+    "use": "Langkah di papan kayu (jembatan, lantai kayu, dek) (variasi 2)",
+    "channels": 1,
+    "seconds": 0.174
+   },
+   "footstep_wood_3": {
+    "file": "sfx/combat/footstep_wood_3.wav",
+    "use": "Langkah di papan kayu (jembatan, lantai kayu, dek) (variasi 3)",
+    "channels": 1,
+    "seconds": 0.174
+   },
+   "footstep_wood_4": {
+    "file": "sfx/combat/footstep_wood_4.wav",
+    "use": "Langkah di papan kayu (jembatan, lantai kayu, dek) (variasi 4)",
+    "channels": 1,
+    "seconds": 0.177
+   },
+   "footstep_dirt_1": {
+    "file": "sfx/combat/footstep_dirt_1.wav",
+    "use": "Langkah di tanah / jalan tanah / kerikil halus (variasi 1)",
+    "channels": 1,
+    "seconds": 0.158
+   },
+   "footstep_dirt_2": {
+    "file": "sfx/combat/footstep_dirt_2.wav",
+    "use": "Langkah di tanah / jalan tanah / kerikil halus (variasi 2)",
+    "channels": 1,
+    "seconds": 0.158
+   },
+   "footstep_dirt_3": {
+    "file": "sfx/combat/footstep_dirt_3.wav",
+    "use": "Langkah di tanah / jalan tanah / kerikil halus (variasi 3)",
+    "channels": 1,
+    "seconds": 0.157
+   },
+   "footstep_dirt_4": {
+    "file": "sfx/combat/footstep_dirt_4.wav",
+    "use": "Langkah di tanah / jalan tanah / kerikil halus (variasi 4)",
+    "channels": 1,
+    "seconds": 0.157
+   },
+   "footstep_water_1": {
+    "file": "sfx/combat/footstep_water_1.wav",
+    "use": "Langkah di air dangkal / genangan (variasi 1)",
+    "channels": 1,
+    "seconds": 0.276
+   },
+   "footstep_water_2": {
+    "file": "sfx/combat/footstep_water_2.wav",
+    "use": "Langkah di air dangkal / genangan (variasi 2)",
+    "channels": 1,
+    "seconds": 0.28
+   },
+   "footstep_water_3": {
+    "file": "sfx/combat/footstep_water_3.wav",
+    "use": "Langkah di air dangkal / genangan (variasi 3)",
+    "channels": 1,
+    "seconds": 0.276
+   },
+   "footstep_water_4": {
+    "file": "sfx/combat/footstep_water_4.wav",
+    "use": "Langkah di air dangkal / genangan (variasi 4)",
+    "channels": 1,
+    "seconds": 0.275
+   },
+   "footstep_sand_1": {
+    "file": "sfx/combat/footstep_sand_1.wav",
+    "use": "Langkah di pasir (variasi 1)",
+    "channels": 1,
+    "seconds": 0.188
+   },
+   "footstep_sand_2": {
+    "file": "sfx/combat/footstep_sand_2.wav",
+    "use": "Langkah di pasir (variasi 2)",
+    "channels": 1,
+    "seconds": 0.189
+   },
+   "footstep_sand_3": {
+    "file": "sfx/combat/footstep_sand_3.wav",
+    "use": "Langkah di pasir (variasi 3)",
+    "channels": 1,
+    "seconds": 0.189
+   },
+   "footstep_sand_4": {
+    "file": "sfx/combat/footstep_sand_4.wav",
+    "use": "Langkah di pasir (variasi 4)",
+    "channels": 1,
+    "seconds": 0.189
+   },
+   "footstep_mud_1": {
+    "file": "sfx/combat/footstep_mud_1.wav",
+    "use": "Langkah di lumpur / lantai saluran licin (variasi 1)",
+    "channels": 1,
+    "seconds": 0.3
+   },
+   "footstep_mud_2": {
+    "file": "sfx/combat/footstep_mud_2.wav",
+    "use": "Langkah di lumpur / lantai saluran licin (variasi 2)",
+    "channels": 1,
+    "seconds": 0.3
+   },
+   "footstep_mud_3": {
+    "file": "sfx/combat/footstep_mud_3.wav",
+    "use": "Langkah di lumpur / lantai saluran licin (variasi 3)",
+    "channels": 1,
+    "seconds": 0.3
+   },
+   "footstep_mud_4": {
+    "file": "sfx/combat/footstep_mud_4.wav",
+    "use": "Langkah di lumpur / lantai saluran licin (variasi 4)",
+    "channels": 1,
+    "seconds": 0.3
    }
   },
   "ambience": {
@@ -369,6 +521,111 @@
     "use": "Ambience padang rumput (angin + burung), loop di belakang BGM",
     "channels": 2,
     "seconds": 23.0,
+    "loop": true
+   },
+   "amb_town_day": {
+    "file": "sfx/ambience/amb_town_day.wav",
+    "use": "Kota siang: gumam keramaian, ketukan palu jauh, burung, gerobak sesekali",
+    "channels": 2,
+    "seconds": 32.0,
+    "loop": true
+   },
+   "amb_town_night": {
+    "file": "sfx/ambience/amb_town_night.wav",
+    "use": "Kota malam: jangkrik, anjing jauh, angin lembut",
+    "channels": 2,
+    "seconds": 28.0,
+    "loop": true
+   },
+   "amb_forest": {
+    "file": "sfx/ambience/amb_forest.wav",
+    "use": "Hutan: burung berlapis, daun ditiup angin, derit kayu sesekali, burung pelatuk",
+    "channels": 2,
+    "seconds": 32.0,
+    "loop": true
+   },
+   "amb_highland": {
+    "file": "sfx/ambience/amb_highland.wav",
+    "use": "Dataran tinggi berangin: angin kencang bersiul, panggilan burung jauh, desis rumput",
+    "channels": 2,
+    "seconds": 30.0,
+    "loop": true
+   },
+   "amb_sewer": {
+    "file": "sfx/ambience/amb_sewer.wav",
+    "use": "Saluran bawah tanah: aliran air, tetesan dengan gema, dengung rendah, cicit jauh",
+    "channels": 2,
+    "seconds": 28.0,
+    "loop": true
+   },
+   "loop_fountain": {
+    "file": "sfx/ambience/loop_fountain.wav",
+    "use": "Air mancur alun-alun (AudioStreamPlayer2D di prop fountain)",
+    "channels": 1,
+    "seconds": 8.0,
+    "loop": true
+   },
+   "loop_forge": {
+    "file": "sfx/ambience/loop_forge.wav",
+    "use": "Tungku pandai besi: napas puputan, bara berderak, dentang landasan sesekali",
+    "channels": 1,
+    "seconds": 10.0,
+    "loop": true
+   },
+   "loop_torch": {
+    "file": "sfx/ambience/loop_torch.wav",
+    "use": "Obor dinding / tiang (derak api)",
+    "channels": 1,
+    "seconds": 5.0,
+    "loop": true
+   },
+   "loop_warp": {
+    "file": "sfx/ambience/loop_warp.wav",
+    "use": "Portal warp: dengung magis lembut + kilau lonceng halus",
+    "channels": 1,
+    "seconds": 8.0,
+    "loop": true
+   },
+   "loop_canal": {
+    "file": "sfx/ambience/loop_canal.wav",
+    "use": "Kanal kota: air mengalir pelan (AudioStreamPlayer2D di sepanjang kanal)",
+    "channels": 1,
+    "seconds": 8.0,
+    "loop": true
+   },
+   "loop_drip": {
+    "file": "sfx/ambience/loop_drip.wav",
+    "use": "Tetesan air di dungeon / pohon getah: plink jarang + gema pendek",
+    "channels": 1,
+    "seconds": 8.0,
+    "loop": true
+   },
+   "loop_seal_hum": {
+    "file": "sfx/ambience/loop_seal_hum.wav",
+    "use": "Gerbang segel F3 (mati): dengung rendah bergetar",
+    "channels": 1,
+    "seconds": 8.0,
+    "loop": true
+   },
+   "loop_frogs": {
+    "file": "sfx/ambience/loop_frogs.wav",
+    "use": "Kolam Padang Embun: katak bersahutan + air tenang",
+    "channels": 1,
+    "seconds": 12.0,
+    "loop": true
+   },
+   "loop_windmill": {
+    "file": "sfx/ambience/loop_windmill.wav",
+    "use": "Kincir angin Lereng Sabak: derit kayu pelan + kibasan kain",
+    "channels": 1,
+    "seconds": 12.0,
+    "loop": true
+   },
+   "loop_market": {
+    "file": "sfx/ambience/loop_market.wav",
+    "use": "Pasar Valcrest: gumam penjual + denting koin (zona market)",
+    "channels": 1,
+    "seconds": 16.0,
     "loop": true
    }
   },
@@ -2520,6 +2777,38 @@
   },
   "title": {
    "bgm": "bgm_title"
+  },
+  "hutan_getah": {
+   "bgm": "bgm_field_forest",
+   "ambience": "amb_forest",
+   "footsteps": "per_surface"
+  },
+  "lereng_sabak": {
+   "bgm": "bgm_field_highland",
+   "ambience": "amb_highland",
+   "footsteps": "per_surface"
+  },
+  "valcrest": {
+   "bgm": "bgm_town",
+   "ambience": "amb_town_day",
+   "footsteps": "per_surface"
+  },
+  "padang_embun": {
+   "bgm": "bgm_field_grass",
+   "ambience": "amb_field_grass",
+   "footsteps": "per_surface"
+  },
+  "saluran_1": {
+   "bgm": "bgm_dungeon",
+   "ambience": "amb_sewer",
+   "footsteps": "per_surface",
+   "reverb": "sewer"
+  },
+  "saluran_2": {
+   "bgm": "bgm_dungeon",
+   "ambience": "amb_sewer",
+   "footsteps": "per_surface",
+   "reverb": "sewer"
   }
  },
  "boss_bgm_trigger": "Ganti ke bgm_boss saat Mossback (atau MVP lain) aggro/terlihat, crossfade 1.5 detik, balik ke BGM map saat dia mati."

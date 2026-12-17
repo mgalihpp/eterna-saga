@@ -9,9 +9,23 @@ const MAPS := {
 }
 
 
-## [{name, cost, map, visited, here, ready}] in the order of the spec.
+## [{name, cost, map, visited, here, ready, start}] in the order of the spec. On a world map (Valcrest and the
+## fields) the list is Ratri's world_teleport of npcs.json instead: the places of the world pack.
 static func destinations(p: Player) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	if p.map is WorldMap:
+		for row: Dictionary in NpcDB.get_npc("ratri").world_teleport:
+			var scene := WorldData.scene_of(str(row.map))
+			out.append({
+				"name": str(row.label),
+				"cost": int(row.price),
+				"map": scene,
+				"visited": scene in p.visited_maps,
+				"here": p.map.scene_file_path == scene,
+				"ready": true,
+				"start": WorldData.cell_of(row.cell),
+			})
+		return out
 	for row: Array in NpcSpec.functions("ratri").teleport.destinations_example:
 		var map: String = MAPS.get(row[0], {}).get("scene", "")
 		out.append({
@@ -21,6 +35,7 @@ static func destinations(p: Player) -> Array[Dictionary]:
 			"visited": map != "" and map in p.visited_maps,
 			"here": map != "" and p.map != null and p.map.scene_file_path == map,
 			"ready": map != "",
+			"start": MAPS.get(row[0], {}).get("start", Vector2i.ZERO),
 		})
 	return out
 
@@ -44,7 +59,7 @@ static func travel(p: Player, dest: Dictionary) -> Dictionary:
 		return {"ok": false, "why": why, "scene": ""}
 	p.keping -= int(dest.cost)
 	var scene: String = dest.map
-	var start: Vector2i = MAPS[dest.name].start
+	var start: Vector2i = dest.get("start", MAPS.get(dest.name, {}).get("start", Vector2i.ZERO))
 	p.stats_changed.emit()
 	if p.map.scene_file_path == scene:
 		p.path.clear()

@@ -1,0 +1,150 @@
+{
+ "map": "padang_embun",
+ "size_cells": [
+  72,
+  72
+ ],
+ "image_size": [
+  4608,
+  2304
+ ],
+ "origin_world": [
+  -2304,
+  -16
+ ],
+ "note": "Place each chunk as Sprite2D (centered = false) at position pos (world px). Ground is drawn below the y-sorted Units node. Shadows of objects are baked in.",
+ "chunks": [
+  {
+   "file": "ground_0_0.png",
+   "pos": [
+    -2304,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_0.png",
+   "pos": [
+    -1280,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_0.png",
+   "pos": [
+    -256,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_0.png",
+   "pos": [
+    768,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_0.png",
+   "pos": [
+    1792,
+    -16
+   ],
+   "size": [
+    512,
+    1024
+   ]
+  },
+  {
+   "file": "ground_0_1.png",
+   "pos": [
+    -2304,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_1.png",
+   "pos": [
+    -1280,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_1.png",
+   "pos": [
+    -256,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_1.png",
+   "pos": [
+    768,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_1.png",
+   "pos": [
+    1792,
+    1008
+   ],
+   "size": [
+    512,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_2.png",
+   "pos": [
+    -1280,
+    2032
+   ],
+   "size": [
+    1024,
+    256
+   ]
+  },
+  {
+   "file": "ground_2_2.png",
+   "pos": [
+    -256,
+    2032
+   ],
+   "size": [
+    1024,
+    256
+   ]
+  }
+ ]
+}

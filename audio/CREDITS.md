@@ -4,6 +4,7 @@ Suara karakter cowok/cewek dan vokal monster Mossback dan Chirpkin pakai rekaman
 Semua sumbernya CC0 1.0 (public domain): boleh dipakai komersial, diubah, dan disebarkan tanpa wajib kredit.
 Lisensi tiap sumber dicek langsung di halaman aslinya (OpenGameArt / Freesound) tanggal 16 Desember 2026.
 Tidak ada file Ragnarok Online atau game lain. Audio lain di folder ini disintesis dari nol (lihat STUDY.md).
+Semua 7 lagu BGM (termasuk `bgm_field_forest` dan `bgm_field_highland`, 17 Des 2026) dikomposisi asli not per not di `src/bgm.py` dan disintesis dari nol, tanpa sampel, tanpa melodi dari game lain.
 
 Kredit yang disarankan di layar credits game (tidak wajib):
 - Suara karakter: Cici Fyre, Brandon Song
@@ -67,7 +68,3 @@ Kredit yang disarankan di layar credits game (tidak wajib):
 Mossback skill (Seruduk Lumut, Awan Spora, Hentak Akar), Bulbit, Fluffle, dan Pebbloc tetap sintesis: itu efek atau makhluk fantasi (tanaman, bulu, batu) yang nggak punya padanan rekaman asli yang cocok.
 
 Bahan mentahnya ada di src/rec/ dan diolah oleh src/recorded.py. Bangun ulang: `python3 src/rebuild_rec.py`.
-
-## Suara UI lembut (diganti)
-
-Suara UI yang dulu mirip lonceng (buka/tutup window, notify, beli, jual, ambil item, stat/skill naik, terima quest, klik, dialog) diganti dengan nada sinus lembut buatan sendiri (sintesis, bebas hak): attack 4-14 ms, pendek (0,05-0,4 dtk), frekuensi di atas ~2,4 kHz dipotong, lebih pelan dari klik lama. Level up, job up, dan quest selesai tetap file asli tapi dipotong di atas ~3 kHz dan diturunkan.

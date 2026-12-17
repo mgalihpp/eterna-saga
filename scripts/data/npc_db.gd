@@ -11,6 +11,8 @@ class_name NpcDB
 
 const PATH := "res://data/npcs.json"
 const SPRITE_PATH := "res://assets/sprites/npc/%s.svg"
+## Townsfolk without art of their own stand in the idle sheet of a job ("arcanist_f": job, gender) from the player sprites.
+const JOB_SHEET := "res://assets/sprites/player/%s/%s_idle.png"
 ## Lines every NPC with a quest must have, one per quest state.
 const QUEST_LINES := ["greet", "offer", "hint", "progress", "ready", "done"]
 
@@ -25,13 +27,23 @@ static func has_npc(id: String) -> bool:
 	return _all().has(id)
 
 
-## Ids of the NPCs standing on the given scene, in file order.
+## Ids of the NPCs standing on the given scene, in file order. An NPC may stand on more maps ("also": scene -> cell, facing).
 static func ids_on(map_path: String) -> Array:
 	var out: Array = []
 	for id in _all():
-		if _all()[id].map == map_path:
+		if _all()[id].map == map_path or _all()[id].also.has(map_path):
 			out.append(id)
 	return out
+
+
+## The NPC's data as it stands on one map: cell and facing of that map.
+static func placed(id: String, map_path: String) -> Dictionary:
+	var d: Dictionary = get_npc(id).duplicate()
+	var at: Dictionary = d.also.get(map_path, {})
+	if not at.is_empty():
+		d.cell = Vector2i(int(at.cell[0]), int(at.cell[1]))
+		d.facing = str(at.get("facing", d.facing))
+	return d
 
 
 ## False for an NPC that does not stand in this build (Kalaya outside debug builds and tester mode).
@@ -52,10 +64,17 @@ static func minimap_head(id: String) -> Texture2D:
 	return _sheet_art(id, "minimap_head", 2)
 
 
+## Loaded sheet art by path: the minimap asks for the heads every frame.
+static var _art: Dictionary = {}
+
+
 static func _sheet_art(id: String, key: String, index: int) -> Texture2D:
 	if not has_npc(id) or get_npc(id).sheet == "":
 		return null
-	return load(NpcSpec.asset(get_npc(id).sheet, key, index))
+	var path := NpcSpec.asset(get_npc(id).sheet, key, index)
+	if not _art.has(path):
+		_art[path] = load(path)
+	return _art[path]
 
 
 static func has_quest(quest_id: String) -> bool:
@@ -82,7 +101,11 @@ static func _all() -> Dictionary:
 static func _parse(id: String, r: Dictionary) -> Dictionary:
 	var sprite := str(r.get("sprite", ""))
 	var sheet := str(r.get("sheet", ""))
-	if sheet != "":
+	var job_sprite := str(r.get("job_sprite", ""))
+	if job_sprite != "":
+		if not ResourceLoader.exists(JOB_SHEET % [job_sprite.rsplit("_", true, 1)[0], job_sprite]):
+			push_error("NpcDB: %s has a missing job sprite '%s'" % [id, job_sprite])
+	elif sheet != "":
 		for key in ["idle_s", "cut_in", "portrait", "minimap_head", "marker"]:
 			if not ResourceLoader.exists(NpcSpec.asset(sheet, key)):
 				push_error("NpcDB: %s has a missing %s art for sheet '%s'" % [id, key, sheet])
@@ -107,8 +130,17 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 			push_error("NpcDB: %s charges no price for '%s'" % [id, entry.item])
 			continue
 		shop.append({"item": str(entry.item), "price": int(entry.price)})
+	var also: Dictionary = r.get("also", {})
+	for scene: String in also:
+		if also[scene].get("cell", []).size() != 2:
+			push_error("NpcDB: %s needs a cell for %s" % [id, scene])
+			also[scene] = {"cell": [0, 0]}
 	return {
 		"id": id,
+		"job_sprite": job_sprite,
+		"facing": str(r.get("facing", "S")),
+		"also": also,
+		"world_teleport": r.get("world_teleport", []),
 		"name": str(r.get("name", id)),
 		"title": str(r.get("title", "")),
 		"map": str(r.get("map", "")),

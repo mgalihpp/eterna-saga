@@ -25,6 +25,13 @@ func _run() -> void:
 	AutoAttack.cfg_path = "user://test_auto_attack.cfg"
 	_delete_save()
 	await _new_map()
+	if "world" in OS.get_cmdline_user_args():
+		# godot --headless --path . -s res://tests/run_tests.gd -- world : only the world pack checks.
+		await load("res://tests/world_tests.gd").new().run(self)
+		_delete_save()
+		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
+		quit(_fails)
+		return
 	if "audio" in OS.get_cmdline_user_args():
 		# godot --headless --path . -s res://tests/run_tests.gd -- audio : only the audio checks.
 		await load("res://tests/audio_tests.gd").new().run(self)
@@ -82,6 +89,7 @@ func _run() -> void:
 	await load("res://tests/audio_tests.gd").new().run(self)
 	await load("res://tests/auto_attack_tests.gd").new().run(self, self)
 	await load("res://tests/pregame_tests.gd").new().run(self)
+	await load("res://tests/world_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
@@ -290,7 +298,7 @@ func _test_new_monster_data() -> void:
 ## Every item shows an atlas icon (bag, shop, ground, hotbar), never the plain color box.
 func _test_item_icons() -> void:
 	var atlas: Image = (load("res://ui/icons/items/items_atlas_64.png") as Texture2D).get_image()
-	check(atlas.get_size() == Vector2i(640, 576), "item icons: the atlas is 640x576 (89 icons)")
+	check(atlas.get_size() == Vector2i(640, 640), "item icons: the atlas is 640x640 (97 icons)")
 	var ids := ItemDB.all_ids()
 	var missing: Array[String] = []
 	var blank: Array[String] = []
@@ -316,7 +324,7 @@ func _test_item_icons() -> void:
 				break
 		if not seen:
 			blank.append(id)
-	check(ids.size() == 89, "item icons: 89 items (%d)" % ids.size())
+	check(ids.size() == 97, "item icons: 97 items (%d)" % ids.size())
 	check(missing.is_empty(), "item icons: every item has an atlas icon, no color box (%s)" % [missing])
 	check(blank.is_empty(), "item icons: no icon is an empty atlas cell (%s)" % [blank])
 	check(dupes.is_empty(), "item icons: no two items share an icon (%s)" % [dupes])

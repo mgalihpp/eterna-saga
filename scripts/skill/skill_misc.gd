@@ -115,7 +115,7 @@ static func _warp(c: SkillCaster, sd: Dictionary, lv: int, cell: Vector2i) -> vo
 static func random_cell(p: Player, radius: int) -> Vector2i:
 	for _i in 200:
 		var at := p.cell + Vector2i(randi_range(-radius, radius), randi_range(-radius, radius))
-		if at != p.cell and p.map.is_walkable(at) and at.x >= 0 and at.y >= 0 and at.x < MovementMap.MAP_SIZE.x and at.y < MovementMap.MAP_SIZE.y and not _occupied(p, at):
+		if at != p.cell and p.map.is_walkable(at) and at.x >= 0 and at.y >= 0 and at.x < p.map.map_size.x and at.y < p.map.map_size.y and not _occupied(p, at):
 			return at
 	return p.cell
 

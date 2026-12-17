@@ -1,0 +1,1146 @@
+{
+ "map": "Midvaria",
+ "image_size": [
+  1920,
+  1080
+ ],
+ "cell_px": 80,
+ "cell_origin": [
+  40,
+  20
+ ],
+ "note": "rect = [x, y, w, h] in the 1920x1080 world map image. Field/town cells sit on an 80 px lattice (cell [c, r] -> x = 40 + 80c, y = 20 + 80r). Dungeon floors are small chips near their entrance. Status scope1 = built in the first scope; later = planned. Names, levels and layout are proposals.",
+ "nodes": [
+  {
+   "id": "valcrest",
+   "name": "Valcrest",
+   "type": "town",
+   "rect": [
+    920,
+    500,
+    80,
+    80
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "lereng_sabak",
+    "hutan_getah",
+    "padang_embun",
+    "jalan_mirelle",
+    "saluran_1"
+   ],
+   "cell": [
+    11,
+    6
+   ],
+   "note": "ibukota, kastil"
+  },
+  {
+   "id": "brightwater",
+   "name": "Brightwater",
+   "type": "town",
+   "rect": [
+    760,
+    500,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "lereng_sabak",
+    "pesisir_brightwater"
+   ],
+   "cell": [
+    9,
+    6
+   ],
+   "note": "kota satelit, arena PvP"
+  },
+  {
+   "id": "mirelle",
+   "name": "Mirelle",
+   "type": "town",
+   "rect": [
+    920,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "bukit_gandum",
+    "bukit_menara"
+   ],
+   "cell": [
+    11,
+    3
+   ],
+   "note": "menara sihir di danau"
+  },
+  {
+   "id": "hollowpine",
+   "name": "Hollowpine",
+   "type": "town",
+   "rect": [
+    1160,
+    500,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "jalan_hollowpine",
+    "hutan_kabut",
+    "lembah_pinus",
+    "hutan_lumut"
+   ],
+   "cell": [
+    14,
+    6
+   ],
+   "note": "hutan pinus, kuil kayu"
+  },
+  {
+   "id": "port_tidewell",
+   "name": "Port Tidewell",
+   "type": "town",
+   "rect": [
+    920,
+    740,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "jalan_tidewell"
+   ],
+   "cell": [
+    11,
+    9
+   ],
+   "note": "pelabuhan dagang"
+  },
+  {
+   "id": "sunmarr",
+   "name": "Sunmarr",
+   "type": "town",
+   "rect": [
+    440,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "bukit_pasir",
+    "lembah_makam"
+   ],
+   "cell": [
+    5,
+    4
+   ],
+   "note": "kota oasis gurun"
+  },
+  {
+   "id": "padang_embun",
+   "name": "Padang Embun",
+   "type": "field",
+   "rect": [
+    920,
+    580,
+    80,
+    80
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "valcrest",
+    "jalan_tidewell",
+    "kebun_anggur",
+    "padang_lebah"
+   ],
+   "cell": [
+    11,
+    7
+   ],
+   "level": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "hutan_getah",
+   "name": "Hutan Getah",
+   "type": "field",
+   "rect": [
+    1000,
+    500,
+    80,
+    80
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "valcrest",
+    "jalan_hollowpine",
+    "padang_lebah"
+   ],
+   "cell": [
+    12,
+    6
+   ],
+   "level": [
+    7,
+    14
+   ]
+  },
+  {
+   "id": "lereng_sabak",
+   "name": "Lereng Sabak",
+   "type": "field",
+   "rect": [
+    840,
+    500,
+    80,
+    80
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "valcrest",
+    "brightwater",
+    "kaki_sabak",
+    "kebun_anggur"
+   ],
+   "cell": [
+    10,
+    6
+   ],
+   "level": [
+    13,
+    20
+   ]
+  },
+  {
+   "id": "jalan_mirelle",
+   "name": "Jalan Mirelle",
+   "type": "field",
+   "rect": [
+    920,
+    420,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "valcrest",
+    "bukit_gandum"
+   ],
+   "cell": [
+    11,
+    5
+   ]
+  },
+  {
+   "id": "bukit_gandum",
+   "name": "Bukit Gandum",
+   "type": "field",
+   "rect": [
+    920,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "tepi_danau",
+    "jalan_mirelle",
+    "mirelle",
+    "wilayah_mahkota"
+   ],
+   "cell": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "tepi_danau",
+   "name": "Tepi Danau",
+   "type": "field",
+   "rect": [
+    840,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "kaki_sabak",
+    "bukit_gandum"
+   ],
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "kaki_sabak",
+   "name": "Kaki Sabak",
+   "type": "field",
+   "rect": [
+    840,
+    420,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "lereng_sabak",
+    "pesisir_brightwater",
+    "tepi_danau"
+   ],
+   "cell": [
+    10,
+    5
+   ]
+  },
+  {
+   "id": "pesisir_brightwater",
+   "name": "Pesisir Terang",
+   "type": "field",
+   "rect": [
+    760,
+    420,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "brightwater",
+    "celah_angin",
+    "kaki_sabak"
+   ],
+   "cell": [
+    9,
+    5
+   ]
+  },
+  {
+   "id": "celah_angin",
+   "name": "Celah Angin",
+   "type": "field",
+   "rect": [
+    760,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "pesisir_brightwater",
+    "gerbang_gurun"
+   ],
+   "cell": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "gerbang_gurun",
+   "name": "Gerbang Gurun",
+   "type": "field",
+   "rect": [
+    680,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "celah_angin",
+    "gurun_merah"
+   ],
+   "cell": [
+    8,
+    4
+   ]
+  },
+  {
+   "id": "gurun_merah",
+   "name": "Gurun Merah",
+   "type": "field",
+   "rect": [
+    600,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "gerbang_gurun",
+    "bukit_pasir"
+   ],
+   "cell": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "bukit_pasir",
+   "name": "Bukit Pasir",
+   "type": "field",
+   "rect": [
+    520,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "gurun_merah",
+    "sunmarr"
+   ],
+   "cell": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "lembah_makam",
+   "name": "Lembah Makam",
+   "type": "field",
+   "rect": [
+    440,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "sunmarr",
+    "makam_sunmarr_1"
+   ],
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "wilayah_mahkota",
+   "name": "Wilayah Mahkota",
+   "type": "field",
+   "rect": [
+    1000,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "bukit_gandum"
+   ],
+   "cell": [
+    12,
+    4
+   ],
+   "kind": "siege"
+  },
+  {
+   "id": "bukit_menara",
+   "name": "Bukit Menara",
+   "type": "field",
+   "rect": [
+    1000,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "mirelle",
+    "padang_sunyi"
+   ],
+   "cell": [
+    12,
+    3
+   ]
+  },
+  {
+   "id": "padang_sunyi",
+   "name": "Padang Sunyi",
+   "type": "field",
+   "rect": [
+    1080,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "bukit_menara",
+    "rawa_abu"
+   ],
+   "cell": [
+    13,
+    3
+   ]
+  },
+  {
+   "id": "rawa_abu",
+   "name": "Rawa Abu",
+   "type": "field",
+   "rect": [
+    1160,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "padang_sunyi",
+    "lembah_ashenhold",
+    "kabut_tebal"
+   ],
+   "cell": [
+    14,
+    3
+   ]
+  },
+  {
+   "id": "lembah_ashenhold",
+   "name": "Lembah Ashen",
+   "type": "field",
+   "rect": [
+    1240,
+    260,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "rawa_abu",
+    "benteng_ashenhold_1"
+   ],
+   "cell": [
+    15,
+    3
+   ]
+  },
+  {
+   "id": "jalan_hollowpine",
+   "name": "Jalan Hollowpine",
+   "type": "field",
+   "rect": [
+    1080,
+    500,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "hutan_getah",
+    "hollowpine"
+   ],
+   "cell": [
+    13,
+    6
+   ]
+  },
+  {
+   "id": "hutan_kabut",
+   "name": "Hutan Kabut",
+   "type": "field",
+   "rect": [
+    1160,
+    420,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "hollowpine",
+    "kabut_tebal"
+   ],
+   "cell": [
+    14,
+    5
+   ]
+  },
+  {
+   "id": "kabut_tebal",
+   "name": "Kabut Tebal",
+   "type": "field",
+   "rect": [
+    1160,
+    340,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "rawa_abu",
+    "hutan_kabut",
+    "labirin_kabut_1"
+   ],
+   "cell": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "lembah_pinus",
+   "name": "Lembah Pinus",
+   "type": "field",
+   "rect": [
+    1240,
+    500,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "hollowpine",
+    "tebing_timur"
+   ],
+   "cell": [
+    15,
+    6
+   ]
+  },
+  {
+   "id": "tebing_timur",
+   "name": "Tebing Timur",
+   "type": "field",
+   "rect": [
+    1320,
+    500,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "lembah_pinus"
+   ],
+   "cell": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "hutan_lumut",
+   "name": "Hutan Lumut",
+   "type": "field",
+   "rect": [
+    1160,
+    580,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "hollowpine",
+    "gua_hollowpine_1"
+   ],
+   "cell": [
+    14,
+    7
+   ]
+  },
+  {
+   "id": "jalan_tidewell",
+   "name": "Jalan Tidewell",
+   "type": "field",
+   "rect": [
+    920,
+    660,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "padang_embun",
+    "port_tidewell",
+    "pantai_karang",
+    "ladang_sabana"
+   ],
+   "cell": [
+    11,
+    8
+   ]
+  },
+  {
+   "id": "pantai_karang",
+   "name": "Pantai Karang",
+   "type": "field",
+   "rect": [
+    1000,
+    660,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "jalan_tidewell",
+    "padang_lebah",
+    "tanjung_camar"
+   ],
+   "cell": [
+    12,
+    8
+   ]
+  },
+  {
+   "id": "padang_lebah",
+   "name": "Padang Lebah",
+   "type": "field",
+   "rect": [
+    1000,
+    580,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "padang_embun",
+    "hutan_getah",
+    "pantai_karang"
+   ],
+   "cell": [
+    12,
+    7
+   ]
+  },
+  {
+   "id": "tanjung_camar",
+   "name": "Tanjung Camar",
+   "type": "field",
+   "rect": [
+    1080,
+    660,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "pantai_karang"
+   ],
+   "cell": [
+    13,
+    8
+   ]
+  },
+  {
+   "id": "kebun_anggur",
+   "name": "Kebun Anggur",
+   "type": "field",
+   "rect": [
+    840,
+    580,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "padang_embun",
+    "lereng_sabak",
+    "ladang_sabana"
+   ],
+   "cell": [
+    10,
+    7
+   ]
+  },
+  {
+   "id": "ladang_sabana",
+   "name": "Ladang Sabana",
+   "type": "field",
+   "rect": [
+    840,
+    660,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "jalan_tidewell",
+    "kebun_anggur",
+    "rawa_bakau"
+   ],
+   "cell": [
+    10,
+    8
+   ]
+  },
+  {
+   "id": "rawa_bakau",
+   "name": "Rawa Bakau",
+   "type": "field",
+   "rect": [
+    760,
+    660,
+    80,
+    80
+   ],
+   "status": "later",
+   "neighbours": [
+    "ladang_sabana"
+   ],
+   "cell": [
+    9,
+    8
+   ]
+  },
+  {
+   "id": "saluran_1",
+   "name": "Saluran Bawah Valcrest F1",
+   "type": "dungeon",
+   "rect": [
+    1013,
+    446,
+    24,
+    24
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "valcrest",
+    "saluran_2"
+   ],
+   "group": "saluran",
+   "floor": 1
+  },
+  {
+   "id": "saluran_2",
+   "name": "Saluran Bawah Valcrest F2",
+   "type": "dungeon",
+   "rect": [
+    1040,
+    446,
+    24,
+    24
+   ],
+   "status": "scope1",
+   "neighbours": [
+    "saluran_1",
+    "saluran_3"
+   ],
+   "group": "saluran",
+   "floor": 2
+  },
+  {
+   "id": "saluran_3",
+   "name": "Saluran Bawah Valcrest F3",
+   "type": "dungeon",
+   "rect": [
+    1013,
+    473,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "saluran_2",
+    "saluran_4"
+   ],
+   "group": "saluran",
+   "floor": 3
+  },
+  {
+   "id": "saluran_4",
+   "name": "Saluran Bawah Valcrest F4",
+   "type": "dungeon",
+   "rect": [
+    1040,
+    473,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "saluran_3"
+   ],
+   "group": "saluran",
+   "floor": 4
+  },
+  {
+   "id": "gua_hollowpine_1",
+   "name": "Gua Hollowpine F1",
+   "type": "dungeon",
+   "rect": [
+    1243,
+    606,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "hutan_lumut",
+    "gua_hollowpine_2"
+   ],
+   "group": "gua_hollowpine",
+   "floor": 1
+  },
+  {
+   "id": "gua_hollowpine_2",
+   "name": "Gua Hollowpine F2",
+   "type": "dungeon",
+   "rect": [
+    1270,
+    606,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "gua_hollowpine_1",
+    "gua_hollowpine_3"
+   ],
+   "group": "gua_hollowpine",
+   "floor": 2
+  },
+  {
+   "id": "gua_hollowpine_3",
+   "name": "Gua Hollowpine F3",
+   "type": "dungeon",
+   "rect": [
+    1297,
+    606,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "gua_hollowpine_2",
+    "gua_hollowpine_4"
+   ],
+   "group": "gua_hollowpine",
+   "floor": 3
+  },
+  {
+   "id": "gua_hollowpine_4",
+   "name": "Gua Hollowpine F4",
+   "type": "dungeon",
+   "rect": [
+    1243,
+    633,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "gua_hollowpine_3",
+    "gua_hollowpine_5"
+   ],
+   "group": "gua_hollowpine",
+   "floor": 4
+  },
+  {
+   "id": "gua_hollowpine_5",
+   "name": "Gua Hollowpine F5",
+   "type": "dungeon",
+   "rect": [
+    1270,
+    633,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "gua_hollowpine_4"
+   ],
+   "group": "gua_hollowpine",
+   "floor": 5
+  },
+  {
+   "id": "makam_sunmarr_1",
+   "name": "Makam Sunmarr F1",
+   "type": "dungeon",
+   "rect": [
+    363,
+    298,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "lembah_makam",
+    "makam_sunmarr_2"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 1
+  },
+  {
+   "id": "makam_sunmarr_2",
+   "name": "Makam Sunmarr F2",
+   "type": "dungeon",
+   "rect": [
+    390,
+    298,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "makam_sunmarr_1",
+    "makam_sunmarr_3"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 2
+  },
+  {
+   "id": "makam_sunmarr_3",
+   "name": "Makam Sunmarr F3",
+   "type": "dungeon",
+   "rect": [
+    417,
+    298,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "makam_sunmarr_2",
+    "makam_sunmarr_4"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 3
+  },
+  {
+   "id": "makam_sunmarr_4",
+   "name": "Makam Sunmarr F4",
+   "type": "dungeon",
+   "rect": [
+    363,
+    325,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "makam_sunmarr_3",
+    "makam_sunmarr_5"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 4
+  },
+  {
+   "id": "makam_sunmarr_5",
+   "name": "Makam Sunmarr F5",
+   "type": "dungeon",
+   "rect": [
+    390,
+    325,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "makam_sunmarr_4",
+    "makam_sunmarr_6"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 5
+  },
+  {
+   "id": "makam_sunmarr_6",
+   "name": "Makam Sunmarr F6",
+   "type": "dungeon",
+   "rect": [
+    417,
+    325,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "makam_sunmarr_5"
+   ],
+   "group": "makam_sunmarr",
+   "floor": 6
+  },
+  {
+   "id": "labirin_kabut_1",
+   "name": "Labirin Hutan Kabut F1",
+   "type": "dungeon",
+   "rect": [
+    1243,
+    366,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "kabut_tebal",
+    "labirin_kabut_2"
+   ],
+   "group": "labirin_kabut",
+   "floor": 1
+  },
+  {
+   "id": "labirin_kabut_2",
+   "name": "Labirin Hutan Kabut F2",
+   "type": "dungeon",
+   "rect": [
+    1270,
+    366,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "labirin_kabut_1",
+    "labirin_kabut_3"
+   ],
+   "group": "labirin_kabut",
+   "floor": 2
+  },
+  {
+   "id": "labirin_kabut_3",
+   "name": "Labirin Hutan Kabut F3",
+   "type": "dungeon",
+   "rect": [
+    1297,
+    366,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "labirin_kabut_2"
+   ],
+   "group": "labirin_kabut",
+   "floor": 3
+  },
+  {
+   "id": "benteng_ashenhold_1",
+   "name": "Benteng Ashenhold F1",
+   "type": "dungeon",
+   "rect": [
+    1336,
+    308,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "lembah_ashenhold",
+    "benteng_ashenhold_2"
+   ],
+   "group": "benteng_ashenhold",
+   "floor": 1
+  },
+  {
+   "id": "benteng_ashenhold_2",
+   "name": "Benteng Ashenhold F2",
+   "type": "dungeon",
+   "rect": [
+    1363,
+    308,
+    24,
+    24
+   ],
+   "status": "later",
+   "neighbours": [
+    "benteng_ashenhold_1"
+   ],
+   "group": "benteng_ashenhold",
+   "floor": 2
+  }
+ ]
+}

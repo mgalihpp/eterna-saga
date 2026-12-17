@@ -306,5 +306,309 @@
 				"amount": 3
 			}
 		]
+	},
+	"stumpy": {
+		"name": "Stumpy",
+		"level": 8,
+		"hp": 190,
+		"atk": [
+			13,
+			17
+		],
+		"def": 6,
+		"hit": 20,
+		"flee": 6,
+		"attack_delay_ms": 1700,
+		"ms_per_tile": 480,
+		"exp": 46,
+		"job_exp": 31,
+		"color": "#8a6a4a",
+		"element": "spora",
+		"element_level": 1,
+		"race": "plant",
+		"sprite": "stumpy",
+		"size": "medium",
+		"drops": [
+			{
+				"item": "stumpy_bark",
+				"chance": 55
+			},
+			{
+				"item": "red_tonic",
+				"chance": 25
+			},
+			{
+				"item": "moss_shroom",
+				"chance": 6
+			}
+		],
+		"aggressive": false,
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"strummer": {
+		"name": "Strummer",
+		"level": 11,
+		"hp": 250,
+		"atk": [
+			16,
+			21
+		],
+		"def": 5,
+		"hit": 28,
+		"flee": 24,
+		"attack_delay_ms": 1300,
+		"ms_per_tile": 240,
+		"exp": 68,
+		"job_exp": 46,
+		"color": "#b0702e",
+		"element": "angin",
+		"element_level": 1,
+		"race": "insect",
+		"sprite": "strummer",
+		"size": "small",
+		"drops": [
+			{
+				"item": "strummer_wing",
+				"chance": 50
+			},
+			{
+				"item": "red_tonic",
+				"chance": 25
+			}
+		],
+		"aggressive": false,
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"mushkin": {
+		"name": "Mushkin",
+		"level": 14,
+		"hp": 380,
+		"atk": [
+			20,
+			26
+		],
+		"def": 10,
+		"hit": 30,
+		"flee": 12,
+		"attack_delay_ms": 1600,
+		"ms_per_tile": 460,
+		"exp": 96,
+		"job_exp": 64,
+		"color": "#8c7aa8",
+		"element": "spora",
+		"element_level": 2,
+		"race": "plant",
+		"sprite": "mushkin",
+		"size": "medium",
+		"drops": [
+			{
+				"item": "mushkin_spore",
+				"chance": 45
+			},
+			{
+				"item": "moss_shroom",
+				"chance": 20
+			},
+			{
+				"item": "blue_potion",
+				"chance": 5
+			}
+		],
+		"aggressive": false,
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"duskwing": {
+		"name": "Duskwing",
+		"level": 15,
+		"hp": 330,
+		"atk": [
+			24,
+			30
+		],
+		"def": 4,
+		"hit": 40,
+		"flee": 38,
+		"attack_delay_ms": 1200,
+		"ms_per_tile": 200,
+		"exp": 104,
+		"job_exp": 70,
+		"color": "#5e3c72",
+		"element": "ghost",
+		"element_level": 1,
+		"race": "brute",
+		"sprite": "duskwing",
+		"size": "small",
+		"aggressive": true,
+		"aggro_range": 6,
+		"leash": 10,
+		"drops": [
+			{
+				"item": "duskwing_membrane",
+				"chance": 45
+			},
+			{
+				"item": "red_tonic",
+				"chance": 20
+			}
+		],
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"cicitan": {
+		"name": "Cicitan",
+		"level": 13,
+		"hp": 300,
+		"atk": [
+			20,
+			25
+		],
+		"def": 7,
+		"hit": 34,
+		"flee": 26,
+		"attack_delay_ms": 1250,
+		"ms_per_tile": 220,
+		"exp": 84,
+		"job_exp": 58,
+		"color": "#8a7a6a",
+		"element": "netral",
+		"element_level": 1,
+		"race": "brute",
+		"sprite": "cicitan",
+		"size": "small",
+		"aggressive": true,
+		"assist": true,
+		"aggro_range": 5,
+		"leash": 9,
+		"drops": [
+			{
+				"item": "cicitan_cap",
+				"chance": 45
+			},
+			{
+				"item": "red_tonic",
+				"chance": 25
+			},
+			{
+				"item": "blue_potion",
+				"chance": 4
+			}
+		],
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"lendut": {
+		"name": "Lendut",
+		"level": 16,
+		"hp": 480,
+		"atk": [
+			22,
+			29
+		],
+		"def": 3,
+		"hit": 30,
+		"flee": 6,
+		"attack_delay_ms": 1700,
+		"ms_per_tile": 520,
+		"exp": 118,
+		"job_exp": 80,
+		"color": "#7a9a4e",
+		"element": "arus",
+		"element_level": 2,
+		"race": "formless",
+		"sprite": "lendut",
+		"size": "medium",
+		"aggressive": true,
+		"aggro_range": 4,
+		"leash": 8,
+		"drops": [
+			{
+				"item": "lendut_goo",
+				"chance": 55
+			},
+			{
+				"item": "blue_potion",
+				"chance": 6
+			}
+		],
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"rumbat": {
+		"name": "Rumbat",
+		"level": 18,
+		"hp": 620,
+		"atk": [
+			30,
+			38
+		],
+		"def": 16,
+		"hit": 44,
+		"flee": 18,
+		"attack_delay_ms": 1500,
+		"ms_per_tile": 300,
+		"exp": 150,
+		"job_exp": 100,
+		"color": "#e6dcc4",
+		"element": "batu",
+		"element_level": 1,
+		"race": "brute",
+		"sprite": "rumbat",
+		"size": "medium",
+		"aggressive": true,
+		"aggro_range": 5,
+		"leash": 10,
+		"knockback_on_hit": 1,
+		"drops": [
+			{
+				"item": "rumbat_horn",
+				"chance": 40
+			},
+			{
+				"item": "red_tonic",
+				"chance": 30
+			}
+		],
+		"respawn_sec": 0,
+		"boss": false
+	},
+	"kumbang_tembaga": {
+		"name": "Kumbang Tembaga",
+		"level": 21,
+		"hp": 760,
+		"atk": [
+			34,
+			43
+		],
+		"def": 24,
+		"hit": 50,
+		"flee": 14,
+		"attack_delay_ms": 1600,
+		"ms_per_tile": 360,
+		"exp": 196,
+		"job_exp": 132,
+		"color": "#b8743a",
+		"element": "batu",
+		"element_level": 2,
+		"race": "insect",
+		"sprite": "kumbang_tembaga",
+		"size": "medium",
+		"aggressive": true,
+		"aggro_range": 5,
+		"leash": 10,
+		"drops": [
+			{
+				"item": "tembaga_shell",
+				"chance": 40
+			},
+			{
+				"item": "blue_potion",
+				"chance": 8
+			}
+		],
+		"respawn_sec": 0,
+		"boss": false
 	}
 }

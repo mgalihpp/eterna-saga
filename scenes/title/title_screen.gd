@@ -7,7 +7,7 @@ extends Control
 const DIR := "res://ui/title/"
 ## Used when project.godot has no application/config/version.
 const VERSION := "0.1.0"
-const GAME_SCENE := "res://scenes/test/grassland_test.tscn"
+const GAME_SCENE := "res://scenes/world/valcrest.tscn"
 ## Mulai Baru: login, server, character select and creation (scenes/pregame) before the map.
 const PREGAME_SCENE := "res://scenes/pregame/pregame.tscn"
 const DESIGN := Vector2(1920, 1080)
@@ -28,6 +28,12 @@ const ITEMS := [
 const MAP_NAMES := {
 	"res://scenes/test/grassland_test.tscn": "Padang Embun",
 	"res://scenes/test/movement_test.tscn": "Lapangan Latihan",
+	"res://scenes/world/valcrest.tscn": "Valcrest",
+	"res://scenes/world/padang_embun.tscn": "Padang Embun",
+	"res://scenes/world/hutan_getah.tscn": "Hutan Getah",
+	"res://scenes/world/lereng_sabak.tscn": "Lereng Sabak",
+	"res://scenes/world/saluran_1.tscn": "Saluran Bawah F1",
+	"res://scenes/world/saluran_2.tscn": "Saluran Bawah F2",
 }
 const CARD_POS := Vector2(730, 430)
 const CARD_PAD := 28.0

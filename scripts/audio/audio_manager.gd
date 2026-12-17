@@ -35,7 +35,18 @@ const MOB_VOICE := {"jelloo": "bulbit", "grubby": "pebbloc", "hopkin": "fluffle"
 const SCENE_MAPS := {
 	"res://scenes/test/grassland_test.tscn": "test_grass_field",
 	"res://scenes/test/movement_test.tscn": "dungeon",
+	"res://scenes/world/valcrest.tscn": "valcrest",
+	"res://scenes/world/padang_embun.tscn": "padang_embun",
+	"res://scenes/world/hutan_getah.tscn": "hutan_getah",
+	"res://scenes/world/lereng_sabak.tscn": "lereng_sabak",
+	"res://scenes/world/saluran_1.tscn": "saluran_1",
+	"res://scenes/world/saluran_2.tscn": "saluran_2",
 }
+## The reverb bus of the sewer (Saluran Bawah): footsteps, hits, skills and monster sounds are sent here there.
+const SEWER_BUS := "Sewer"
+const SEWER_CATS := ["combat", "monster", "skill", "status"]
+## Seconds an ambience takes to change into another one (the town's day into its night).
+const AMBIENCE_FADE_SEC := 4.0
 ## Parts of a map with their own map id (cells are map cells): the town gate has the town's music and stone steps.
 const MAP_ZONES := {
 	"test_grass_field": [{"rect": Rect2i(0, 9, 8, 12), "id": "town"}],
@@ -60,7 +71,11 @@ static var _world_pool: Array[AudioStreamPlayer2D] = []
 static var _music: Array[AudioStreamPlayer] = []
 static var _active := 0
 static var host: Node
-static var _ambience: AudioStreamPlayer
+static var _ambience: Array[AudioStreamPlayer] = []
+static var _amb_active := 0
+static var _amb_tweens: Array[Tween] = [null, null]
+## The song a music zone of a world map asks for ("" outside such zones).
+static var world_bgm := ""
 static var _cast_loop: AudioStreamPlayer
 static var _tweens: Array[Tween] = [null, null]
 static var _bags: Dictionary = {}
@@ -99,10 +114,12 @@ static func setup(h: Node) -> void:
 		m.volume_db = -80.0
 		host.add_child(m)
 		_music.append(m)
-	_ambience = AudioStreamPlayer.new()
-	_ambience.bus = "Ambience"
-	_ambience.volume_db = -80.0
-	host.add_child(_ambience)
+	for i in 2:
+		var a := AudioStreamPlayer.new()
+		a.bus = "Ambience"
+		a.volume_db = -80.0
+		host.add_child(a)
+		_ambience.append(a)
 	_cast_loop = AudioStreamPlayer.new()
 	_cast_loop.bus = "SFX"
 	host.add_child(_cast_loop)
@@ -138,6 +155,21 @@ static func ensure_buses() -> void:
 			var i := AudioServer.bus_count - 1
 			AudioServer.set_bus_name(i, b)
 			AudioServer.set_bus_send(i, "Master")
+	if AudioServer.get_bus_index(SEWER_BUS) == -1:
+		AudioServer.add_bus()
+		var s := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(s, SEWER_BUS)
+		AudioServer.set_bus_send(s, "SFX")
+		var r := AudioEffectReverb.new()
+		r.room_size = 0.75
+		r.damping = 0.6
+		r.wet = 0.28
+		r.dry = 1.0
+		r.predelay_msec = 60.0
+		r.predelay_feedback = 0.35
+		r.spread = 0.8
+		r.hipass = 0.1
+		AudioServer.add_bus_effect(s, r)
 
 
 ## Slider volumes (GameSettings, 0..100) and the "sound" switch go to the buses.
@@ -150,6 +182,9 @@ static func apply_settings() -> void:
 		var lin := clampf(float(vols[b]) / 100.0, 0.0, 1.0)
 		AudioServer.set_bus_volume_db(i, float(BUS_DB[b]) + (linear_to_db(lin) if lin > 0.0 else -80.0))
 		AudioServer.set_bus_mute(i, lin <= 0.0 or (b == "Master" and not GameSettings.sound))
+		if b == "SFX" and AudioServer.get_bus_index(SEWER_BUS) != -1:
+			# The Sewer bus sends into SFX, so only the reverb itself is its own.
+			AudioServer.set_bus_volume_db(AudioServer.get_bus_index(SEWER_BUS), 0.0)
 
 
 ## The dB a bus is set to at a slider percent (what apply_settings does), for tests and the settings window.
@@ -175,11 +210,35 @@ static func stream_of(id: String) -> AudioStream:
 	if s == null:
 		return null
 	if s is AudioStreamWAV:
-		(s as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if bool(catalog[id].loop) else AudioStreamWAV.LOOP_DISABLED
+		var w := s as AudioStreamWAV
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD if bool(catalog[id].loop) else AudioStreamWAV.LOOP_DISABLED
+		if bool(catalog[id].loop):
+			w.loop_begin = 0
+			w.loop_end = _samples(w)
 	elif s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = bool(music[id].loop)
 	streams[id] = s
 	return s
+
+
+static func _samples(w: AudioStreamWAV) -> int:
+	var bytes := 1 if w.format == AudioStreamWAV.FORMAT_8_BITS else 2
+	return w.data.size() / (bytes * (2 if w.stereo else 1))
+
+
+## A looped sound at a fixed place of a world map (a WorldLoops voice just started): counted like any played id.
+static func note_loop(id: String) -> void:
+	_count(id)
+
+
+## The stream of a looping effect (WorldLoops plays it on its own 2D player), or null.
+static func loop_stream(id: String) -> AudioStream:
+	return stream_of(id) if catalog.has(id) and bool(catalog[id].loop) else null
+
+
+## True while the map is the sewer: its sounds get the Sewer reverb.
+static func in_sewer() -> bool:
+	return map != null and str(map.get("reverb")) == "sewer"
 
 
 ## Loads every file of the manifest; returns the ids that failed.
@@ -257,7 +316,10 @@ static func play_at(id: String, at: Variant = null, bus := "") -> void:
 		if not p.playing:
 			p.global_position = pos
 			p.set_meta("cat", cat)
-			_start(p, s, bus if bus != "" else str(CATEGORY_BUS.get(cat, "SFX")), id)
+			var to := bus if bus != "" else str(CATEGORY_BUS.get(cat, "SFX"))
+			if bus == "" and cat in SEWER_CATS and in_sewer():
+				to = SEWER_BUS
+			_start(p, s, to, id)
 			return
 
 
@@ -348,29 +410,45 @@ static func _fade_out(p: AudioStreamPlayer, slot: int) -> void:
 static func play_ambience(id: String) -> void:
 	if id == _ambience_id:
 		return
+	var swap := _ambience_id != "" and id != ""
 	_ambience_id = id
 	if id != "" and catalog.has(id):
 		_count(id)
 	if host == null:
 		return
+	var old := _ambience[_amb_active]
+	var sec := AMBIENCE_FADE_SEC if swap else FADE_SEC
 	if id == "" or not catalog.has(id):
-		var t := host.create_tween()
-		t.tween_property(_ambience, "volume_db", -80.0, FADE_SEC)
-		t.tween_callback(_ambience.stop)
+		_amb_fade(old, _amb_active, -80.0, sec, true)
 		return
 	var s := stream_of(id)
 	if s == null:
 		return
-	_ambience.stream = s
-	_ambience.volume_db = -80.0
-	_ambience.play()
-	host.create_tween().tween_property(_ambience, "volume_db", 0.0, FADE_SEC)
+	_amb_fade(old, _amb_active, -80.0, sec, true)
+	_amb_active = 1 - _amb_active
+	var nxt := _ambience[_amb_active]
+	nxt.stream = s
+	nxt.volume_db = -80.0
+	nxt.play()
+	_amb_fade(nxt, _amb_active, 0.0, sec, false)
+
+
+static func _amb_fade(p: AudioStreamPlayer, slot: int, db: float, sec: float, stop_after: bool) -> void:
+	if _amb_tweens[slot] != null and _amb_tweens[slot].is_valid():
+		_amb_tweens[slot].kill()
+	var t := host.create_tween()
+	t.tween_property(p, "volume_db", db, sec)
+	if stop_after:
+		t.tween_callback(p.stop)
+	_amb_tweens[slot] = t
 
 
 ## What the music should be right now: the boss track while a boss hunts the player, else the zone's or the map's.
 static func wanted_music() -> String:
 	if not _live_bosses().is_empty():
 		return "bgm_boss"
+	if world_bgm != "":
+		return world_bgm
 	return str(manifest.get("maps", {}).get(zone_id if zone_id != "" else map_id, {}).get("bgm", ""))
 
 
@@ -381,6 +459,7 @@ static func _refresh_music() -> void:
 static func title_screen() -> void:
 	map_id = "title"
 	zone_id = ""
+	world_bgm = ""
 	_bosses.clear()
 	play_ambience("")
 	_refresh_music()
@@ -392,6 +471,7 @@ static func enter_map(m: Node, p: Player) -> void:
 	player = p
 	map_id = str(SCENE_MAPS.get(m.scene_file_path, "test_grass_field"))
 	zone_id = ""
+	world_bgm = ""
 	_bosses.clear()
 	if p != null:
 		listener = p.position
@@ -403,6 +483,12 @@ static func enter_map(m: Node, p: Player) -> void:
 
 
 static func _update_zone(c: Vector2i) -> void:
+	if map != null and map.has_method("music_at"):
+		var b: String = map.music_at(c)
+		if b != world_bgm:
+			world_bgm = b
+			_refresh_music()
+		return
 	var z := ""
 	for part: Dictionary in MAP_ZONES.get(map_id, []):
 		if (part.rect as Rect2i).has_point(c):
@@ -414,6 +500,9 @@ static func _update_zone(c: Vector2i) -> void:
 
 ## The surface of the cell the player stands on: "grass" or "stone" (the manifest's map footsteps).
 static func surface() -> String:
+	var info: Dictionary = manifest.get("maps", {}).get(map_id, {})
+	if str(info.get("footsteps", "")) == "per_surface" and map != null and player != null and map.has_method("surface_at_cell"):
+		return map.surface_at_cell(player.cell)
 	return str(manifest.get("maps", {}).get(zone_id if zone_id != "" else map_id, {}).get("footsteps", "grass"))
 
 

@@ -2285,6 +2285,118 @@
     64,
     64
    ]
+  },
+  "stumpy_bark": {
+   "name": "Kulit Stumpy",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    576,
+    512,
+    64,
+    64
+   ]
+  },
+  "strummer_wing": {
+   "name": "Sayap Strummer",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    0,
+    576,
+    64,
+    64
+   ]
+  },
+  "mushkin_spore": {
+   "name": "Spora Mushkin",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    64,
+    576,
+    64,
+    64
+   ]
+  },
+  "duskwing_membrane": {
+   "name": "Selaput Duskwing",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    128,
+    576,
+    64,
+    64
+   ]
+  },
+  "cicitan_cap": {
+   "name": "Tutup Tembaga Penyok",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    192,
+    576,
+    64,
+    64
+   ]
+  },
+  "lendut_goo": {
+   "name": "Lendir Lendut",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    256,
+    576,
+    64,
+    64
+   ]
+  },
+  "rumbat_horn": {
+   "name": "Tanduk Rumbat",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    320,
+    576,
+    64,
+    64
+   ]
+  },
+  "tembaga_shell": {
+   "name": "Cangkang Tembaga",
+   "tab": "item",
+   "rarity": 0,
+   "weight": 2,
+   "equip_slot": null,
+   "note": "drop of the world maps pack",
+   "atlas_64": [
+    384,
+    576,
+    64,
+    64
+   ]
   }
  },
  "status_icons": {

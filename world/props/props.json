@@ -1,0 +1,1166 @@
+{
+ "stall_a": {
+  "label": "Lapak Buah",
+  "file": "stall_a.png",
+  "file2x": "stall_a@2x.png",
+  "anchor": [
+   75,
+   155
+  ],
+  "size": [
+   147,
+   191
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "stall_b": {
+  "label": "Lapak Kain dan Jimat",
+  "file": "stall_b.png",
+  "file2x": "stall_b@2x.png",
+  "anchor": [
+   75,
+   155
+  ],
+  "size": [
+   147,
+   191
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "lamp_post": {
+  "label": "Tiang Lentera",
+  "file": "lamp_post.png",
+  "file2x": "lamp_post@2x.png",
+  "anchor": [
+   36,
+   149
+  ],
+  "size": [
+   72,
+   169
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [
+   {
+    "at": [
+     -1.6,
+     -115.2
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.9,
+    "radius": 150
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -130.0
+    ],
+    "kind": "mote"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "bench": {
+  "label": "Bangku Taman",
+  "file": "bench.png",
+  "file2x": "bench@2x.png",
+  "anchor": [
+   36,
+   56
+  ],
+  "size": [
+   72,
+   76
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "barrel": {
+  "label": "Tong Kayu",
+  "file": "barrel.png",
+  "file2x": "barrel@2x.png",
+  "anchor": [
+   36,
+   56
+  ],
+  "size": [
+   72,
+   76
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "crates": {
+  "label": "Tumpukan Peti",
+  "file": "crates.png",
+  "file2x": "crates@2x.png",
+  "anchor": [
+   36,
+   75
+  ],
+  "size": [
+   72,
+   95
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "planter": {
+  "label": "Pot Tanaman",
+  "file": "planter.png",
+  "file2x": "planter@2x.png",
+  "anchor": [
+   36,
+   50
+  ],
+  "size": [
+   72,
+   70
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.15,
+  "surface": null,
+  "anim": null
+ },
+ "banner_pole": {
+  "label": "Tiang Panji",
+  "file": "banner_pole.png",
+  "file2x": "banner_pole@2x.png",
+  "anchor": [
+   36,
+   180
+  ],
+  "size": [
+   72,
+   200
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.35,
+  "surface": null,
+  "anim": null
+ },
+ "notice_board": {
+  "label": "Papan Kabar",
+  "file": "notice_board.png",
+  "file2x": "notice_board@2x.png",
+  "anchor": [
+   36,
+   104
+  ],
+  "size": [
+   72,
+   124
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "training_dummy": {
+  "label": "Boneka Latihan",
+  "file": "training_dummy.png",
+  "file2x": "training_dummy@2x.png",
+  "anchor": [
+   36,
+   90
+  ],
+  "size": [
+   72,
+   110
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "weapon_rack": {
+  "label": "Rak Senjata",
+  "file": "weapon_rack.png",
+  "file2x": "weapon_rack@2x.png",
+  "anchor": [
+   36,
+   117
+  ],
+  "size": [
+   72,
+   137
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "hedge": {
+  "label": "Pagar Tanaman",
+  "file": "hedge.png",
+  "file2x": "hedge@2x.png",
+  "anchor": [
+   39,
+   60
+  ],
+  "size": [
+   76,
+   81
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.1,
+  "surface": null,
+  "anim": null
+ },
+ "flower_bed": {
+  "label": "Petak Bunga",
+  "file": "flower_bed.png",
+  "file2x": "flower_bed@2x.png",
+  "anchor": [
+   36,
+   31
+  ],
+  "size": [
+   72,
+   51
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.25,
+  "surface": "grass",
+  "anim": null
+ },
+ "sign_post": {
+  "label": "Tiang Penunjuk Arah",
+  "file": "sign_post.png",
+  "file2x": "sign_post@2x.png",
+  "anchor": [
+   36,
+   103
+  ],
+  "size": [
+   72,
+   123
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "fence_x": {
+  "label": "Pagar Kayu",
+  "file": "fence_x.png",
+  "file2x": "fence_x@2x.png",
+  "anchor": [
+   36,
+   55
+  ],
+  "size": [
+   72,
+   75
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "fence_y": {
+  "label": "Pagar Kayu",
+  "file": "fence_y.png",
+  "file2x": "fence_y@2x.png",
+  "anchor": [
+   36,
+   55
+  ],
+  "size": [
+   72,
+   75
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "anvil": {
+  "label": "Landasan Tempa",
+  "file": "anvil.png",
+  "file2x": "anvil@2x.png",
+  "anchor": [
+   36,
+   63
+  ],
+  "size": [
+   72,
+   83
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -50.0
+    ],
+    "kind": "spark"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "well": {
+  "label": "Sumur Warga",
+  "file": "well.png",
+  "file2x": "well@2x.png",
+  "anchor": [
+   68,
+   146
+  ],
+  "size": [
+   136,
+   182
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "haycart": {
+  "label": "Gerobak Jerami",
+  "file": "haycart.png",
+  "file2x": "haycart@2x.png",
+  "anchor": [
+   68,
+   96
+  ],
+  "size": [
+   136,
+   132
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "pigeons": {
+  "label": "Merpati",
+  "file": "pigeons.png",
+  "file2x": "pigeons@2x.png",
+  "anchor": [
+   36,
+   23
+  ],
+  "size": [
+   72,
+   43
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -10.0
+    ],
+    "kind": "feather"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": "stone",
+  "anim": {
+   "frames": 4,
+   "ms": 180
+  }
+ },
+ "warp_portal": {
+  "label": "Gerbang Kelopak",
+  "file": "warp_portal.png",
+  "file2x": "warp_portal@2x.png",
+  "anchor": [
+   46,
+   120
+  ],
+  "size": [
+   91,
+   145
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [
+   {
+    "at": [
+     0.0,
+     -30.0
+    ],
+    "color": "#ffd98a",
+    "kind": "magic",
+    "energy": 0.9,
+    "radius": 160
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -10.0
+    ],
+    "kind": "mote"
+   }
+  ],
+  "sound": "loop_warp",
+  "fade": false,
+  "sway": 0,
+  "surface": "stone",
+  "anim": {
+   "frames": 8,
+   "ms": 90
+  }
+ },
+ "tree_sap": {
+  "label": "Pohon Getah",
+  "file": "tree_sap.png",
+  "file2x": "tree_sap@2x.png",
+  "anchor": [
+   68,
+   222
+  ],
+  "size": [
+   136,
+   258
+  ],
+  "foot": 2,
+  "blocks": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -156.7
+    ],
+    "kind": "leaf"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.45,
+  "surface": null,
+  "anim": null
+ },
+ "tree_sap_tap": {
+  "label": "Pohon Getah Bersadap",
+  "file": "tree_sap_tap.png",
+  "file2x": "tree_sap_tap@2x.png",
+  "anchor": [
+   68,
+   222
+  ],
+  "size": [
+   136,
+   258
+  ],
+  "foot": 2,
+  "blocks": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -156.7
+    ],
+    "kind": "leaf"
+   },
+   {
+    "at": [
+     -12.4,
+     -20.9
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.45,
+  "surface": null,
+  "anim": null
+ },
+ "tree_oak": {
+  "label": "Pohon Ek Tua",
+  "file": "tree_oak.png",
+  "file2x": "tree_oak@2x.png",
+  "anchor": [
+   107,
+   205
+  ],
+  "size": [
+   212,
+   257
+  ],
+  "foot": 3,
+  "blocks": [
+   [
+    1,
+    1
+   ]
+  ],
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -137.1
+    ],
+    "kind": "leaf"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.35,
+  "surface": null,
+  "anim": null
+ },
+ "log_fallen": {
+  "label": "Batang Tumbang",
+  "file": "log_fallen.png",
+  "file2x": "log_fallen@2x.png",
+  "anchor": [
+   68,
+   54
+  ],
+  "size": [
+   136,
+   90
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "mushroom_cluster": {
+  "label": "Rumpun Jamur",
+  "file": "mushroom_cluster.png",
+  "file2x": "mushroom_cluster@2x.png",
+  "anchor": [
+   36,
+   28
+  ],
+  "size": [
+   72,
+   48
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -13.1
+    ],
+    "kind": "spore"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": "grass",
+  "anim": null
+ },
+ "fern": {
+  "label": "Pakis",
+  "file": "fern.png",
+  "file2x": "fern@2x.png",
+  "anchor": [
+   38,
+   37
+  ],
+  "size": [
+   75,
+   57
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.6,
+  "surface": "grass",
+  "anim": null
+ },
+ "stump_old": {
+  "label": "Tunggul Tua",
+  "file": "stump_old.png",
+  "file2x": "stump_old@2x.png",
+  "anchor": [
+   36,
+   42
+  ],
+  "size": [
+   72,
+   62
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "slate_rock_s": {
+  "label": "Batu Sabak Kecil",
+  "file": "slate_rock_s.png",
+  "file2x": "slate_rock_s@2x.png",
+  "anchor": [
+   36,
+   34
+  ],
+  "size": [
+   72,
+   54
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "slate_rock_m": {
+  "label": "Batu Sabak Sedang",
+  "file": "slate_rock_m.png",
+  "file2x": "slate_rock_m@2x.png",
+  "anchor": [
+   68,
+   63
+  ],
+  "size": [
+   136,
+   99
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "slate_rock_l": {
+  "label": "Batu Sabak Besar",
+  "file": "slate_rock_l.png",
+  "file2x": "slate_rock_l@2x.png",
+  "anchor": [
+   100,
+   104
+  ],
+  "size": [
+   200,
+   156
+  ],
+  "foot": 3,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "slate_cliff": {
+  "label": "Tebing Sabak",
+  "file": "slate_cliff.png",
+  "file2x": "slate_cliff@2x.png",
+  "anchor": [
+   70,
+   194
+  ],
+  "size": [
+   139,
+   230
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "tree_windswept": {
+  "label": "Pohon Condong Angin",
+  "file": "tree_windswept.png",
+  "file2x": "tree_windswept@2x.png",
+  "anchor": [
+   68,
+   156
+  ],
+  "size": [
+   175,
+   192
+  ],
+  "foot": 2,
+  "blocks": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     35.9,
+     -117.6
+    ],
+    "kind": "leaf"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.55,
+  "surface": null,
+  "anim": null
+ },
+ "cairn": {
+  "label": "Tumpukan Batu Penanda",
+  "file": "cairn.png",
+  "file2x": "cairn@2x.png",
+  "anchor": [
+   36,
+   69
+  ],
+  "size": [
+   72,
+   89
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "windmill_ruin": {
+  "label": "Reruntuhan Kincir Angin",
+  "file": "windmill_ruin.png",
+  "file2x": "windmill_ruin@2x.png",
+  "anchor": [
+   132,
+   207
+  ],
+  "size": [
+   264,
+   275
+  ],
+  "foot": 4,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "tall_grass": {
+  "label": "Rumput Tinggi",
+  "file": "tall_grass.png",
+  "file2x": "tall_grass@2x.png",
+  "anchor": [
+   36,
+   38
+  ],
+  "size": [
+   72,
+   58
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.8,
+  "surface": "grass",
+  "anim": null
+ },
+ "wildflower": {
+  "label": "Bunga Liar",
+  "file": "wildflower.png",
+  "file2x": "wildflower@2x.png",
+  "anchor": [
+   36,
+   32
+  ],
+  "size": [
+   72,
+   52
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.6,
+  "surface": "grass",
+  "anim": null
+ },
+ "reed": {
+  "label": "Gelagah",
+  "file": "reed.png",
+  "file2x": "reed@2x.png",
+  "anchor": [
+   36,
+   61
+  ],
+  "size": [
+   72,
+   81
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -32.7
+    ],
+    "kind": "firefly"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.65,
+  "surface": "mud",
+  "anim": null
+ },
+ "sap_vat": {
+  "label": "Gerobak Getah",
+  "file": "sap_vat.png",
+  "file2x": "sap_vat@2x.png",
+  "anchor": [
+   68,
+   83
+  ],
+  "size": [
+   136,
+   119
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "tree_round": {
+  "label": "Pohon Rindang",
+  "file": "tree_round.png",
+  "file2x": "tree_round@2x.png",
+  "anchor": [
+   85,
+   171
+  ],
+  "size": [
+   168,
+   207
+  ],
+  "foot": 2,
+  "blocks": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     0.0,
+     -107.8
+    ],
+    "kind": "leaf"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0.45,
+  "surface": null,
+  "anim": null
+ },
+ "tree_pine": {
+  "label": "Cemara",
+  "file": "tree_pine.png",
+  "file2x": "tree_pine@2x.png",
+  "anchor": [
+   37,
+   135
+  ],
+  "size": [
+   73,
+   155
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.3,
+  "surface": null,
+  "anim": null
+ },
+ "bush": {
+  "label": "Semak",
+  "file": "bush.png",
+  "file2x": "bush@2x.png",
+  "anchor": [
+   36,
+   28
+  ],
+  "size": [
+   72,
+   48
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0.35,
+  "surface": "grass",
+  "anim": null
+ },
+ "boulder": {
+  "label": "Batu Besar",
+  "file": "boulder.png",
+  "file2x": "boulder@2x.png",
+  "anchor": [
+   68,
+   36
+  ],
+  "size": [
+   136,
+   72
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": null,
+  "anim": null
+ },
+ "rocks": {
+  "label": "Batu Kecil",
+  "file": "rocks.png",
+  "file2x": "rocks@2x.png",
+  "anchor": [
+   36,
+   20
+  ],
+  "size": [
+   72,
+   40
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "surface": "stone",
+  "anim": null
+ }
+}

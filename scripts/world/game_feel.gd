@@ -32,7 +32,9 @@ func setup(m: MovementMap) -> void:
 	camera = player.get_node_or_null("Camera2D")
 	grade = m.color_grade() if m.has_method("color_grade") else Color.WHITE
 	map.add_child(modulate_node)
-	_build_particles()
+	# A world map has its own sky particles (WorldSky); the test maps get the leaves and the dust here.
+	if not (m.has_method("own_particles") and m.own_particles()):
+		_build_particles()
 	apply_settings()
 
 
@@ -83,10 +85,11 @@ func apply_settings() -> void:
 		camera.position_smoothing_speed = 9.0
 		if not GameSettings.shake:
 			camera.offset = Vector2.ZERO
-	leaves.emitting = GameSettings.particles
-	dust.emitting = GameSettings.particles
-	leaves.visible = GameSettings.particles
-	dust.visible = GameSettings.particles
+	if leaves != null:
+		leaves.emitting = GameSettings.particles
+		dust.emitting = GameSettings.particles
+		leaves.visible = GameSettings.particles
+		dust.visible = GameSettings.particles
 	modulate_node.visible = GameSettings.grading
 	if not GameSettings.grading:
 		modulate_node.color = Color.WHITE
@@ -119,7 +122,8 @@ func _process(delta: float) -> void:
 	_time += delta
 	clock = fposmod(clock + delta / DAY_SEC, 1.0)
 	if GameSettings.grading:
-		modulate_node.color = tint_at(clock) * grade
+		var by_day: bool = not (map.has_method("has_daylight") and not map.has_daylight())
+		modulate_node.color = (tint_at(clock) if by_day else Color.WHITE) * grade
 	if camera != null and GameSettings.shake and _shake > 0.0:
 		_shake = maxf(_shake - delta, 0.0)
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * SHAKE_PX * (_shake / SHAKE_SEC)

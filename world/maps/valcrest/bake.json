@@ -1,0 +1,161 @@
+{
+ "map": "valcrest",
+ "size_cells": [
+  80,
+  80
+ ],
+ "image_size": [
+  5120,
+  2560
+ ],
+ "origin_world": [
+  -2560,
+  -16
+ ],
+ "note": "Place each chunk as Sprite2D (centered = false) at position pos (world px). Ground is drawn below the y-sorted Units node. Shadows of objects are baked in.",
+ "chunks": [
+  {
+   "file": "ground_0_0.png",
+   "pos": [
+    -2560,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_0.png",
+   "pos": [
+    -1536,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_0.png",
+   "pos": [
+    -512,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_0.png",
+   "pos": [
+    512,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_0.png",
+   "pos": [
+    1536,
+    -16
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_0_1.png",
+   "pos": [
+    -2560,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_1.png",
+   "pos": [
+    -1536,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_2_1.png",
+   "pos": [
+    -512,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_3_1.png",
+   "pos": [
+    512,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_4_1.png",
+   "pos": [
+    1536,
+    1008
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "file": "ground_1_2.png",
+   "pos": [
+    -1536,
+    2032
+   ],
+   "size": [
+    1024,
+    512
+   ]
+  },
+  {
+   "file": "ground_2_2.png",
+   "pos": [
+    -512,
+    2032
+   ],
+   "size": [
+    1024,
+    512
+   ]
+  },
+  {
+   "file": "ground_3_2.png",
+   "pos": [
+    512,
+    2032
+   ],
+   "size": [
+    1024,
+    512
+   ]
+  }
+ ]
+}

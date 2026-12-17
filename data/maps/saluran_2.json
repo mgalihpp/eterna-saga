@@ -1,0 +1,5765 @@
+{
+ "id": "saluran_2",
+ "name": "Saluran Bawah Valcrest F2",
+ "type": "dungeon",
+ "size": [
+  64,
+  64
+ ],
+ "level_range": [
+  18,
+  25
+ ],
+ "bgm": "bgm_dungeon",
+ "ambience": "amb_sewer",
+ "reverb": "sewer",
+ "pvp": false,
+ "teleport_allowed": true,
+ "save_allowed": false,
+ "atmosphere": {
+  "lut": "grade_sewer",
+  "time_of_day": false,
+  "cloud_shadows": 0.0,
+  "haze": 0.2,
+  "fog_color": "#2a3428",
+  "light_shafts": false,
+  "weather": "drip",
+  "particles": [
+   "drip",
+   "mote"
+  ],
+  "ambient_light": "#8a9a88",
+  "darkness": 0.68
+ },
+ "ground": {
+  "legend": {
+   "-": null,
+   "f": "sewer_floor",
+   "k": "planks",
+   "m": "sewer_moss",
+   "z": "sludge_water"
+  },
+  "rows": [
+   "----------------------------------------------------------------",
+   "----------------------------------------------------------------",
+   "-------------------------ffffffffffffffffffffff-----------------",
+   "---fffffffffffffff-------fmmmmmmmmmffffffffffff-----------------",
+   "---fmmmfffmmmmmmff-------fmmmmmmmmfffffffffffff-----------------",
+   "---fmmmmmmmmmmmfff-------fmmmmmmmmffffffmmfffff----fffffffffff--",
+   "---fmmmmmmmmmmmfffffffffffmmmmmffffffffmmmmmmmf----fffmmmmmfff--",
+   "---fmmmmmmmmmmmffffmmmfffffmmmfzzzzkkzzzzmmmmmf----fffmmmmmfff--",
+   "---fmmmmmmmmmmmffffmmmfffffmmmfzzzzkkzzzzmmmmmffffffffmmmmmfff--",
+   "---fmmmmmmmmmmmffzzzzkzzzzfmmmfzzzzkkzzzzmmmmmmmmmmfffmmmmmfff--",
+   "---fmmmmmmmmmmmmmmmmmmmmffmmmmmzzzzkkzzzzmmmmmmmmmmmmmmmmmmmmf--",
+   "---fmmmfffffffmmmmmmmmmmmmmmmmmzzzzkkzzzzmmmmmzzzzkzmmmmmmmmmf--",
+   "---fmmmfffffffmmmfffffffffmmfmmzzzzkkzzzzmmmmmmmfmmmmmmmmmmmmf--",
+   "---fmmmfffffffmmmf-------fmmfmmzzzzkkzzzzmmmmmmmfmmmmmmmmmmmmf--",
+   "---fmmmfffffffmmmf-------fmfffmzzzzkkzzzzmmmmmffffffmmmmmmmmmf--",
+   "---fffffmmzfffffff-------fmfffmmmmmmmmmmmmmmmmf----fffffffmmmf--",
+   "-------fmmzfff-----------fmfffmmmmmmmmmmmmmmmmf----fffffffmmmf--",
+   "-------fmmzmmf-----------fmmffmmmmmmmmmmmmmmmmf----fffffffmmmf--",
+   "-------fmmzmmf-----------fmmmmmfffmmmmmmmmmmmmf----ffffmmmmmmf--",
+   "-------fmmkmmf-----------ffffffffffmmzmmfffffff----fffmmmmmmmf--",
+   "-------fmmzmmf--------------------fmmzmmf----------fffmmmmmmmf--",
+   "-------fmmzmmf--------------------fmmzmmf----------fffmmmmmmmf--",
+   "-------ffmzmmf--------------------fmmzmmf----------fffmmmmmmmf--",
+   "-------fffzmmf--------------------fmmkmmf----------fffmmzmmfff--",
+   "---fffffffzmmffffffff-------------fmmzmmf------------fmmzmmf----",
+   "---fmmmfffmmmmmmfffff-------------fmmzmmf------------fmmzmmf----",
+   "---fffffffmmmmmffffff--------ffffffmmzmmfffffff------fmmzmmf----",
+   "---fffffffmmmmmffffff--------fmmmmmmmmmmmmmmmmf------fmmkmmf----",
+   "---fffffffmmmmfffffff--------fmmmmmmmmmmmmmmmmf------fmmzmmf----",
+   "---fffffmmmmmmmffffff--------fmmmmmmmmmmmmmmmmf------fmmzmmf----",
+   "---fmmmmmmmmmmmmmmffffffffffffmmmmmmmmmmmmmmmmf------fmmzmmf----",
+   "---fmmmmmmmmmmmmmmfffffmmmfffffmmzzzzzzzzzzmmmf--fffffmmzmmfff--",
+   "---fmmmmmmmmmmmmmmmfffmmmmffffffmzzzzzzzzzzmmmf--fmffffffmmmmf--",
+   "---fmmmmmmmmmmmmmmmfzzzzkzzzzzfmmzzzzzzzzzzmmmf--fmfffffmmmmmf--",
+   "---fmmmmmmmmmmmmmmmfffmmmmmmmmmmmkkkkkkkkkkmmmffffmmfmmmmmmmmf--",
+   "---fmmmmmmmmmmmmmmmmfmmmmmmmmmmmmkkkkkkkkkkmmmmzmmmmmmmmmmmmff--",
+   "---fmmmmfmmmmmmmmmmmffffffffffmmmzzzzzzzzzzmfmmzmmmmmmmmmmmfff--",
+   "---fmmmmmmmmmmmmmmmmf--------fmmmzzzzzzzzzzmmmmzmmmmmmmmmmmfff--",
+   "---fmmmmmmmmmmmmmmmmf--------fmmmzzzzzzzzzzmmmmzmmmmmmmmmmmmmf--",
+   "---fmmmmmmmfffffffmmf--------ffmmmmmmmmmmmmmmmmkmmmmfmmmmmmmmf--",
+   "---fmmmmmmmfffffffmmf--------fffmmmmmmmmmmmmmmffffmmffmmmmmmmf--",
+   "---fmmmmmmmfffffffmmf--------ffmmmmmmmmmmmmmmmf--fmmfmmmmmmmmf--",
+   "---fmmmmmmmmmmmfffmmf--------fmmmmmmmmmmmmmmmmf--fmmmmmmmmmmmf--",
+   "---fffffffmmzmmffffff--------fffffffmmmmmffffff--fmmmmmmmmmmmf--",
+   "---------fmmzmmf-------------------fmmmmmf-------fmmmmmmmmmmmf--",
+   "---------fmmzmmf-------------------fzzzzkf-------fffffffffffff--",
+   "---------fmmzmmf-------------------fmmmmmf----------------------",
+   "---------fmmkmmf----------ffffffffffmmmfffffff------------------",
+   "---------fmmzmmf----------fmmmmmmmmmmmffffffmf------------------",
+   "-----fffffmmzmmfffffffff--fmmmmmmmmmmmmfffffff------------------",
+   "-----ffmmmmmmmmmmmmmmmmf--fmmmmmmmmmmmmmmmffff------------------",
+   "-----fmmmmmmmmmmmmmmmmmf--fmmmmmmmmmmmmmmmmfff--fffffffffffff---",
+   "-----fmmmmmmmmmmmmmmmmmfffffmmmmmmmmmmmmmmmfff--fmmmmmmmfffff---",
+   "-----fmmmmmmmmmmmmmmmmmfzfmmmmmmmmmmmmmmmmmffffffmmmmmmmmmfff---",
+   "-----fmmmmmmmmmmmmmmmmmfzfmmmmmmmmmmmmmmmmmmmmzmmmmmmmmmmmmmf---",
+   "-----fmmmmmfffffffmmmmffzfmmmmmmmmmmmmmmmmmmmmzmmmmmmmmmmmmmf---",
+   "-----fmmmmmffffffffmmmffzfmmmmmmmmmmmmmmmmmmmmzmmmmmmmmmmmmmf---",
+   "-----fmmmmmfffffffmmmmffkfmmmmmmmmmmmmmmmmmmmmzmmmmmmmmmmmmmf---",
+   "-----fmmmmmfffmmmmmmmmmffffmmmmmmmmmmmmmmmmmmmkmmmmfffmmmmmmf---",
+   "-----fmmmmmmmmmmmmmmmmmf--ffffmmmmmmmmmmmmmmmffffmffffffffmmf---",
+   "-----fmmffmmmmmmmmmmmmmf--ffffmmmmmmmmmmmmmmmf--fmffffffffmmf---",
+   "-----fffffffffffffffffff--ffffffffffffffffffff--fffffffffffff---",
+   "----------------------------------------------------------------",
+   "----------------------------------------------------------------"
+  ]
+ },
+ "collision": {
+  "legend": {
+   ".": "walk",
+   "#": "block",
+   "~": "water",
+   "^": "cliff"
+  },
+  "rows": [
+   "################################################################",
+   "################################################################",
+   "################################################################",
+   "##########################....................##################",
+   "####....##.......#########....................##################",
+   "####....##.......#########..#..............#..##################",
+   "####.............#########....................######.........###",
+   "####...........................~~~~..~~~~.....######.........###",
+   "####........................#..~~~~..~~~~..#..######.........###",
+   "####...........#.~~~~.~~~~.....~~~~..~~~~....................###",
+   "####...........................~~~~..~~~~....................###",
+   "####........#...............#..~~~~..~~~~..#..~~~~.~.........###",
+   "####.............#########.....~~~~..~~~~.............#......###",
+   "####.............#########.....~~~~..~~~~....................###",
+   "####.............#########..#..~~~~..~~~~..#..######.........###",
+   "########..~..#############....................######.........###",
+   "########..~..#############....................######.#.......###",
+   "########..~..#############..#....#.........#..######.........###",
+   "########..~..#############...........#........######.........###",
+   "########.....######################..~..############.........###",
+   "########..~..######################..~..############.........###",
+   "########..~..######################..~..############.........###",
+   "########..~..######################..~..############.........###",
+   "########..~..######################.....##############..~..#####",
+   "########..~..######################..~..##############..~..#####",
+   "####................###############..~..##############..~..#####",
+   "####................###############..~..##############..~..#####",
+   "####.....#..........##########................########.....#####",
+   "####.............#..##########.#............#.########..~..#####",
+   "####................##########................########..~..#####",
+   "####................##########....#...........########..~..#####",
+   "####...........................#.~~~~~~~~~~.#.########..~..#####",
+   "####.............................~~~~~~~~~~...####...........###",
+   "####................~~~~.~~~~~...~~~~~~~~~~...####...........###",
+   "######.........................#............#.####...........###",
+   "#######........................................~.............###",
+   "########............##########...~~~~~~~~~~....~...........#.###",
+   "#########...........##########.#.~~~~~~~~~~.#..~.............###",
+   "########............##########...~~~~~~~~~~....~.............###",
+   "####................##########...............................###",
+   "####................##########.#...#........#.####......#....###",
+   "####................##########................####...........###",
+   "####................##########................####...........###",
+   "##########..~..#####################.....#########...........###",
+   "##########..~..#####################.....#########...........###",
+   "##########..~..#####################~~~~.#######################",
+   "##########..~..#####################.....#######################",
+   "##########.....#####################.....#######################",
+   "##########..~..############........##........###################",
+   "##########..~..############........##........###################",
+   "######.................####..................###################",
+   "######.................####..................###################",
+   "######..........#......####..#...............####...........####",
+   "######..................~....................####..#........####",
+   "######............#.....~.....................~.............####",
+   "######..................~.....................~.............####",
+   "######..................~....#..#..#..#..#....~........#....####",
+   "######........................................~.............####",
+   "######.................####.................................####",
+   "######.................####.....#............####...........####",
+   "######.................####..................####...........####",
+   "################################################################",
+   "################################################################",
+   "################################################################"
+  ]
+ },
+ "objects": [
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    25,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    26,
+    2
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    27,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    28,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    29,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    30,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    31,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    32,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    33,
+    2
+   ]
+  },
+  {
+   "asset": "dgrate_x",
+   "group": "dungeon",
+   "cell": [
+    34,
+    2
+   ]
+  },
+  {
+   "asset": "dgrate_x",
+   "group": "dungeon",
+   "cell": [
+    35,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    36,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    37,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    38,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    39,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    40,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    41,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    42,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    43,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    44,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    45,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    2
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    3,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    7,
+    3
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    8,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    9,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    10,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    11,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    12,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    13,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    14,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    15,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    16,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    3
+   ]
+  },
+  {
+   "asset": "dpipe_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    3
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    4
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    4
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    4
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    51,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    52,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    53,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    54,
+    5
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    55,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    56,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    57,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    58,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    59,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    60,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    5
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    3,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    17,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    18,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    19,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    20,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    21,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    22,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    23,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    24,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    25,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    51,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    6
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    7
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    7
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    7
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    7
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    46,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    47,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    48,
+    8
+   ]
+  },
+  {
+   "asset": "dgrate_x",
+   "group": "dungeon",
+   "cell": [
+    49,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    50,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    51,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    8
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    9
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    9
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    10
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    10
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    11
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    11
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    3,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    18,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    19,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    21,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    22,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    24,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    25,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    12
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    13
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    13
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    13
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    13
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    47,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    48,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    49,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    50,
+    14
+   ]
+  },
+  {
+   "asset": "dpipe_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    14
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    3,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    4,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    5,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    6,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    14,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    16,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    15
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    16
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    25,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    17
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    7,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    25,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    51,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    18
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    25,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    26,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    27,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    28,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    29,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    30,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    31,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    32,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    33,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    42,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    43,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    44,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    19
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    20
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    21
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    51,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    22
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    7,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    51,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    52,
+    23
+   ]
+  },
+  {
+   "asset": "dgrate_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    23
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    3,
+    24
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    4,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    5,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    6,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    7,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    13,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    14,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    15,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    16,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    17,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    18,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    19,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    34,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    53,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    24
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    34,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    25
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    29,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    30,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    31,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    32,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    33,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    34,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    40,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    41,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    42,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    43,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    44,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    45,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    26
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    27
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    28
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    53,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    29
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    3,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    20,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    21,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    22,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    23,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    24,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    25,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    26,
+    30
+   ]
+  },
+  {
+   "asset": "dgrate_x",
+   "group": "dungeon",
+   "cell": [
+    27,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    28,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    29,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    53,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    30
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    49,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    50,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    51,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    52,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    53,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    59,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    60,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    31
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    32
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    32
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    32
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    32
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    33
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    33
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    33
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    33
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    46,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    47,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    48,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    49,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    34
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    35
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    35
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    3,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    21,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    22,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    24,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    25,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    26,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    27,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    28,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    29,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    36
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    37
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    37
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    37
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    37
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    38
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    38
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    38
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    38
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    39
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    39
+   ]
+  },
+  {
+   "asset": "dpipe_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    39
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    39
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    47,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    48,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    40
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    3,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    29,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    41
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    3,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    29,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    49,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    42
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    3,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    4,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    5,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    6,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    7,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    8,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    9,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    16,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    18,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    19,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    29,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    30,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    31,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    32,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    33,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    34,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    35,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    42,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    43,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    44,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    43
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    9,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    35,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    49,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    44
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    9,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    35,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    49,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    50,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    51,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    52,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    53,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    54,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    55,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    56,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    57,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    58,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    61,
+    45
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    9,
+    46
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    46
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    35,
+    46
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    46
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    9,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    26,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    27,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    28,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    29,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    30,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    31,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    32,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    33,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    34,
+    47
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    35,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    41,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    42,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    43,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    44,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    47
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    9,
+    48
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    48
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    26,
+    48
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    48
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    5,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    6,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    7,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    8,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    9,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    15,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    16,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    17,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    18,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    19,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    20,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    21,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    22,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    26,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    49
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    50
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    50
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    26,
+    50
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    50
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    26,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_corner",
+   "group": "dungeon",
+   "cell": [
+    48,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    49,
+    51
+   ]
+  },
+  {
+   "asset": "dgrate_x",
+   "group": "dungeon",
+   "cell": [
+    50,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    51,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    52,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    53,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    54,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    55,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    56,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    57,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    58,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    59,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    51
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    23,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    24,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    25,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    26,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    48,
+    52
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    52
+   ]
+  },
+  {
+   "asset": "dpipe_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    53
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    45,
+    53
+   ]
+  },
+  {
+   "asset": "dpipe_x",
+   "group": "dungeon",
+   "cell": [
+    46,
+    53
+   ]
+  },
+  {
+   "asset": "dwall_x",
+   "group": "dungeon",
+   "cell": [
+    47,
+    53
+   ]
+  },
+  {
+   "asset": "dwall_x_torch",
+   "group": "dungeon",
+   "cell": [
+    48,
+    53
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    53
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    5,
+    54
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    54
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    55
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    55
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    56
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    56
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    57
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    57
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    24,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    25,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    26,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    58
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    5,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_y",
+   "group": "dungeon",
+   "cell": [
+    26,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    46,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    47,
+    59
+   ]
+  },
+  {
+   "asset": "dpipe_y",
+   "group": "dungeon",
+   "cell": [
+    48,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    59
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    5,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    26,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_y_torch",
+   "group": "dungeon",
+   "cell": [
+    48,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_y_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    60
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    5,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    6,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    7,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    8,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    9,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    10,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    11,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    12,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    13,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    14,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    15,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    16,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    17,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    18,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    19,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    20,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    21,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    22,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    23,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    26,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    27,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    28,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    29,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    30,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    31,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    32,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    33,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    34,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    35,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    36,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    37,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    38,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    39,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    40,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    41,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    42,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    43,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    44,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    45,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    48,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    49,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    50,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    51,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    52,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    53,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    54,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    55,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    56,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    57,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    58,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    59,
+    61
+   ]
+  },
+  {
+   "asset": "dwall_x_low",
+   "group": "dungeon",
+   "cell": [
+    60,
+    61
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    28,
+    5
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    28,
+    8
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    28,
+    11
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    28,
+    14
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    28,
+    17
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    43,
+    5
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    43,
+    8
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    43,
+    11
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    43,
+    14
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    43,
+    17
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    31,
+    28
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    31,
+    31
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    31,
+    34
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    31,
+    37
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    31,
+    40
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    44,
+    28
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    44,
+    31
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    44,
+    34
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    44,
+    37
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    44,
+    40
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    29,
+    56
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    32,
+    56
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    35,
+    56
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    38,
+    56
+   ]
+  },
+  {
+   "asset": "dpillar",
+   "group": "dungeon",
+   "cell": [
+    41,
+    56
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    9,
+    36
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    8,
+    39
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    10,
+    38
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    7,
+    40
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    11,
+    37
+   ]
+  },
+  {
+   "asset": "stairs_up",
+   "group": "dungeon",
+   "cell": [
+    8,
+    4
+   ]
+  },
+  {
+   "asset": "sealed_gate",
+   "group": "dungeon",
+   "cell": [
+    35,
+    48
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    9,
+    6
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    13,
+    10
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    10,
+    8
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    6,
+    5
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    15,
+    13
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    12,
+    12
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    9,
+    12
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    7,
+    11
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    15,
+    9
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    12,
+    11
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    40,
+    18
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    29,
+    9
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    31,
+    5
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    35,
+    4
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    27,
+    4
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    27,
+    14
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    35,
+    3
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    33,
+    17
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    37,
+    18
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    54,
+    6
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    57,
+    14
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    59,
+    21
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    56,
+    18
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    57,
+    7
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    52,
+    16
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    60,
+    6
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    54,
+    12
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    53,
+    16
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    5,
+    25
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    19,
+    39
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    11,
+    30
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    11,
+    27
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    13,
+    40
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    17,
+    36
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    6,
+    33
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    9,
+    27
+   ]
+  },
+  {
+   "asset": "rotten_barrel",
+   "group": "dungeon",
+   "cell": [
+    17,
+    28
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    44,
+    32
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    34,
+    41
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    38,
+    39
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    45,
+    37
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    45,
+    36
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    31,
+    38
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    32,
+    34
+   ]
+  },
+  {
+   "asset": "dcrates",
+   "group": "dungeon",
+   "cell": [
+    34,
+    30
+   ]
+  },
+  {
+   "asset": "dcrates",
+   "group": "dungeon",
+   "cell": [
+    35,
+    40
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    58,
+    32
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    57,
+    39
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    59,
+    35
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    53,
+    36
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    58,
+    44
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    52,
+    39
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    59,
+    40
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    56,
+    40
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    59,
+    36
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    12,
+    56
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    14,
+    50
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    19,
+    54
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    15,
+    58
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    7,
+    57
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    19,
+    52
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    11,
+    52
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    16,
+    52
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    18,
+    54
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    34,
+    58
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    40,
+    52
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    41,
+    52
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    43,
+    50
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    40,
+    50
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    41,
+    51
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    36,
+    59
+   ]
+  },
+  {
+   "asset": "dcrates",
+   "group": "dungeon",
+   "cell": [
+    29,
+    52
+   ]
+  },
+  {
+   "asset": "dcrates",
+   "group": "dungeon",
+   "cell": [
+    32,
+    59
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    59,
+    53
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    53,
+    59
+   ]
+  },
+  {
+   "asset": "bones",
+   "group": "dungeon",
+   "cell": [
+    50,
+    54
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    55,
+    55
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    50,
+    52
+   ]
+  },
+  {
+   "asset": "debris",
+   "group": "dungeon",
+   "cell": [
+    56,
+    57
+   ]
+  },
+  {
+   "asset": "rat_nest",
+   "group": "dungeon",
+   "cell": [
+    58,
+    59
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    55,
+    56
+   ]
+  },
+  {
+   "asset": "sludge_drum",
+   "group": "dungeon",
+   "cell": [
+    51,
+    53
+   ]
+  }
+ ],
+ "decals": [
+  {
+   "asset": "puddle",
+   "cell": [
+    39,
+    32
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    60,
+    15
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    57,
+    21
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    33,
+    34
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    32,
+    41
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    43,
+    60
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    39,
+    24
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    31,
+    27
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    40,
+    4
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    33,
+    3
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    14,
+    33
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    58,
+    59
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    13,
+    52
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    52,
+    39
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    57,
+    43
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    59,
+    34
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    34,
+    51
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    32,
+    38
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    55,
+    25
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    51,
+    34
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    44,
+    48
+   ]
+  },
+  {
+   "asset": "stain",
+   "cell": [
+    30,
+    10
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    59,
+    32
+   ]
+  },
+  {
+   "asset": "puddle",
+   "cell": [
+    44,
+    33
+   ]
+  }
+ ],
+ "warps": [
+  {
+   "id": "up",
+   "cells": [
+    [
+     9,
+     6
+    ]
+   ],
+   "to": "saluran_1",
+   "to_cell": [
+    55,
+    53
+   ],
+   "label": "Saluran F1",
+   "enabled": true
+  },
+  {
+   "id": "sealed",
+   "cells": [
+    [
+     36,
+     50
+    ]
+   ],
+   "to": "saluran_3",
+   "to_cell": [
+    10,
+    10
+   ],
+   "label": "Saluran F3 (tersegel)",
+   "enabled": false
+  }
+ ],
+ "player_spawns": [
+  [
+   9,
+   10
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   9,
+   11
+  ]
+ ],
+ "save_point": null,
+ "npcs": [],
+ "monster_spawns": [
+  {
+   "id": "lendut",
+   "count": 12,
+   "area": [
+    4,
+    25,
+    45,
+    60
+   ],
+   "respawn_sec": [
+    20,
+    40
+   ]
+  },
+  {
+   "id": "kumbang_tembaga",
+   "count": 12,
+   "area": [
+    26,
+    3,
+    60,
+    44
+   ],
+   "respawn_sec": [
+    25,
+    45
+   ]
+  },
+  {
+   "id": "cicitan",
+   "count": 10,
+   "area": [
+    4,
+    4,
+    25,
+    42
+   ],
+   "respawn_sec": [
+    15,
+    30
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "kind": "music",
+   "rect": [
+    0,
+    0,
+    63,
+    63
+   ],
+   "bgm": "bgm_dungeon"
+  },
+  {
+   "kind": "safe",
+   "rect": [
+    4,
+    4,
+    16,
+    12
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "cell": [
+    9,
+    6
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    9,
+    5
+   ],
+   "kind": "magic",
+   "color": "#c8d8ff"
+  },
+  {
+   "cell": [
+    36,
+    49
+   ],
+   "kind": "magic",
+   "color": "#ffd27a"
+  }
+ ],
+ "notes": "Older, mossier F2. Two cisterns with pillar rows and plank walkways over sludge basins. Collapsed rubble in the west hall (4-8, 34-38). Sealed sun-lock gate to F3 (disabled warp) on the south hall's north wall at (35,48); the hall in front of it is where the F3/MVP floor will open."
+}

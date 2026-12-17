@@ -33,6 +33,7 @@ func run(runner: Object) -> void:
 	await _test_voice_events()
 	await _test_skill_events()
 	await _test_music_and_boss()
+	await load("res://tests/world_tests.gd").new().run_audio(r)
 	_test_everything_used()
 
 
@@ -40,7 +41,7 @@ func run(runner: Object) -> void:
 
 func _test_pack() -> void:
 	var m: Dictionary = AudioManager.manifest
-	check(AudioManager.catalog.size() == 153 and AudioManager.music.size() == 5, "audio: the manifest lists 153 effects and 5 songs (%d, %d)" % [AudioManager.catalog.size(), AudioManager.music.size()])
+	check(AudioManager.catalog.size() == 188 and AudioManager.music.size() == 7, "audio: the manifest lists 188 effects and 7 songs (%d, %d)" % [AudioManager.catalog.size(), AudioManager.music.size()])
 	var bad := AudioManager.preload_all()
 	check(bad.is_empty(), "audio: every file of the manifest loads %s" % [bad])
 	var wrong: Array[String] = []
@@ -53,8 +54,8 @@ func _test_pack() -> void:
 		var o := AudioManager.stream_of(id)
 		if not o is AudioStreamOggVorbis or not (o as AudioStreamOggVorbis).loop:
 			wrong.append(id)
-	check(wrong.is_empty(), "audio: effects are WAV (looping only amb_field_grass and sk_cast_loop), songs are OGG with loop on %s" % [wrong])
-	check(AudioManager.catalog.keys().filter(func(k: String) -> bool: return AudioManager.catalog[k].loop).size() == 2, "audio: exactly two effects loop")
+	check(wrong.is_empty(), "audio: effects are WAV (looping: the ambiences and loops), songs are OGG with loop on %s" % [wrong])
+	check(AudioManager.catalog.keys().filter(func(k: String) -> bool: return AudioManager.catalog[k].loop).size() == 17, "audio: 17 effects loop (amb_field_grass, sk_cast_loop and the 15 ambience loops of the world pack)")
 	# Files on disk and the manifest agree both ways.
 	var on_disk := {}
 	for dir in ["bgm"]:

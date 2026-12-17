@@ -1,0 +1,4582 @@
+{
+ "id": "lereng_sabak",
+ "name": "Lereng Sabak",
+ "type": "field",
+ "size": [
+  76,
+  76
+ ],
+ "level_range": [
+  13,
+  20
+ ],
+ "bgm": "bgm_field_highland",
+ "bgm_fallback": "bgm_field_grass",
+ "ambience": "amb_highland",
+ "reverb": null,
+ "pvp": false,
+ "teleport_allowed": true,
+ "save_allowed": false,
+ "atmosphere": {
+  "lut": "grade_highland",
+  "time_of_day": true,
+  "cloud_shadows": 0.45,
+  "haze": 0.15,
+  "fog_color": "#b8c4cc",
+  "light_shafts": false,
+  "weather": "drizzle",
+  "particles": [
+   "dust",
+   "leaf"
+  ],
+  "ambient_light": "#e8eef4",
+  "darkness": 0.0
+ },
+ "ground": {
+  "legend": {
+   "d": "dirt",
+   "g": "grass",
+   "s": "slate_gravel",
+   "y": "grass_dry"
+  },
+  "rows": [
+   "ggggggggggggggggggyyysssgggssyyyyyyyyyyyyyssssssgggyyyysssyyyygggggyyyyysyyy",
+   "ggggggggggggggggggyyysssgggssyyyyyysyyyyyyssssssgggyyyyysyyyyygggggyyyyyssyy",
+   "gggggggggggggggggyyyyssgggggssyyysssssyyyyssssssgyyyyyyyyyyyyygggggyyyyyssyy",
+   "gggggggggggggggggyyyysggggggggssssssssyyyyssssssyyyyyyyyyyyyyygggggyyyysssyy",
+   "gggggggggggggggyyyggggggggggggssssssssssssssssssyyyyyyyyyyyyyggggggyyyyssssy",
+   "ggggggggggggggyyyyggggggggggggssssssssssssssssssyyyyyyyyyyyggggggggyyyyssssy",
+   "ggggggggggggggsssgggggggggggggssssssssssssssssssssyyyyyggggggggggggyyyysssss",
+   "gggggggggggggggssgggggggggggggsssssssssssssssssssssysssssssggggggggyyyysssss",
+   "gggggggggggggggsgggggggggggggssssssssssssssssssssssysssssssggggggggyyyysssss",
+   "gggggggggggggggggggggggggggggssssssssssssssssssssssysssssssggggggggyyyysssss",
+   "gggggggggggggggggggggggggggggssssssssssssssssssssssysssssssgggggggyyyyyyyyyy",
+   "gggggggggggggggggggggggggggggssssssssssyyssssssssssysssssssggyyyyyyyyyyyyyyy",
+   "gggggggggggggggggggggggggggggssssssssyyyyyyssssssssssssssssyyyyyyyyyyyyyyyyy",
+   "ggggggggggggggggggggggggyyygggssssssssyyyyyssssssssssssssssyyyyyyyyyyyyyyyyy",
+   "yyyyssssgggggggggggggggyyyyyggssssssssyyyyyyssssssssyyyygyyyyyyysyyyyyygggyy",
+   "yyyyssssgggggggggggggggyyyyyggssssssssyyyyyyssssssssyyyyyyyyyyssssyyyygggggy",
+   "yyyysggsgggggggggggggggyyyyyggssssssssyyyyyyssssssssyyyyyyyyyysssssyyygggggy",
+   "yyyggggggggggggggggggggyyyyyggssssssssyyyyyyssssssssyyyyyyyyyyssssyyyygggggy",
+   "yyygggggggggggggggggggggyyyyyyssssssssyyyyysssssssssssyyyyyyyyyssyyyyyygggyy",
+   "yyygggggggggggggggggggggyyyyyysssssssyyyysssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "yyygggggsssssyyyydddggggyyyyyyssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "yysgggggsssssyyyyydddggggyyyyyssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "ysggggggsssssyyyyggdddggggyyyyssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "ggggggggsssssggggggdddggggyyysssssssssssssssssssssssssyyyyyyyyygggyyyyyyyyyy",
+   "ggggggggssssgggggggdddggggyyysssssssssssssssssssssssssyyyyyyyyggggyyyyyyssss",
+   "gggggggsssssggggggddddgggggyysssssssssssssssssssssssssyyyyyyyyygggyyyyyyyyyy",
+   "ggggggggsssgggggggdddyggggggyysssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyyy",
+   "ggggggggggggggggggdddyggggggyyysssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyggggggggggggggdddyggggggyyyyyyyyyyyyyyyyyyyyssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyggggggggggggydddyggggggyyyyyyyyyyyyyyyyyyyysssssssssssyyyyyyyyyyyyyyyyy",
+   "yyyyygggggggggggsydddygggggggyyyyyyyyyyyyyyyyyyyssssssssssssyyyyyyyyyyyyyyyy",
+   "yyyyyygggggggggggddddygggggggggyyyyyyyyyyyggggggsssssssssssssyyyyyyyyyyyyyyy",
+   "yyyyyygggggggggggdddyyggggggggggggggggggggggggggssssssssssssssyyyyyyyyyyyyyy",
+   "ggggyyyggggggggggdddyggggggggggyyysssgggggggssssssssssssssssssyyyyyyyyyyyyyy",
+   "ggggyyyggggggggggdddgggggggggyyyyysssyyyyyygssssssssssysssssssssssyyyyyyyyyy",
+   "ggggyyyggggggggggdddggggggggyyyyyysssyyyyyyssssssssssssssssssssssssyyyyyyyyy",
+   "ggggyyyggggggggggddddgggggggyyyyyysssyyyyyyysssssssssssssssssssssssssyyyyyyy",
+   "ddddddddggggggggggdddygggggyyyyyyyyyyyyyyyyyssssssssssdddddddddddddddddddddd",
+   "dddddddddgggggggggdddyyyyyyyyyyyssyyyyyyyyyyyyyysssssddddddddddddddddddddddd",
+   "ddddddddddgggsssssdddyyyyyyyyysssssyyyyyyyyyyyyyyysddddddddddddddddddddddddd",
+   "sssyyddddddggsssssdddyyyyyyyyyssssssyyyyyyyyyyyyyddddddddssysssssssssssssssy",
+   "sssyyyddddddgsssssddddyyyyyyyyssssssyyyyyyyyyyyydddddddssssyssssssssssssssyy",
+   "ssyyyyyddddddssssssdddyyyyyyyyyssssyyyyyyyyyyyddddddddyyyyyyysssssssssyyyyyy",
+   "yyyyyyyydddddddsssgdddggggyyyyyyyyyyyyyyyyyyddddddddsyyyyyyyyyssssssyyyyyyyy",
+   "yyyyyyyyggddddddsggdddgggggyyyyyyyssssssssydddddddssyyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyggdddddddggddddgggggyyyyyyssssssssdddddddsssyyyyyyyyyyyyyyyyyyyyyyyy",
+   "yyyyyyyyggggddddddggdddgggggyyyyyysssssssddddddyyysyyyyyyyyyyyyyyyyygggggggg",
+   "gyyyyyyygggggddddddddddgggggyyyyyysssssdddddddyyyyyyyyyyyygggggggggggggggggg",
+   "ggyyyygggggggsdddddddddgggggyyyyyyssssddddddsyyyyyyyyyyyyggggggggggggggggggg",
+   "ygggggggggggsssddddddddggggggyyyysssdddddddssyyyyyyyyyyyyggggggggggggggggggg",
+   "ggggggggggggyssssdddddddgggggyyyyssdddddddsssyyyyyyyyyyyyyyyyyyyyyyggggggggg",
+   "yggggggggggyyyysssddddddddggssssssdddddddssssyyyyyyyyyyyyyyyyyyyyyyyyggggggg",
+   "yygggggggyyyyyyyyyyddddddddddssssddddddsssssssyyyyyyyyyyyyyyyyyyyyyyyygggggg",
+   "ssgggggggyyyyyyyyyyyddddddddddddddddddssssssssssyyyyyyyyyyyyyyysssyyyygggggg",
+   "ssgggggggyyyyyyyyyggggyddddddddddddddyssssssssssyyyyyyyyyyyyyssssssyyygggggy",
+   "ssgggggggyyyyygggggggggysyddddddddddyysssssssssssyyyyyyyyyyyysssssssyygggggy",
+   "ssggggggyyyyyggggggggggyyyyyssdddddyyysssssssssssyyyyyyyyyyyysssssssyygggggy",
+   "sssgggggyyyyyygggggggggyyyyysssssssyyyssssssssssyyyyyyyyyyyyysssssssyygggggy",
+   "sssgggggyyyyygggggggggggggyyyyyyyyyyyyyyysssssssyyyyyyyyyyyyyssssssyyygggggy",
+   "sssgggggyyyyyggggggggggggggyyyyyyyysssyyyyssssssssyyyyyyyyyyyysssssyyyggggyy",
+   "ssygggggggyyyggggggggggggggsyyyyyyssssyyyysssssssssyyyyyyyyyyyyysyyyyyygggyy",
+   "yyygggggggyyyggggggggggggggsyyyyyysssssyyysssssssssyyyyyyyyyyyyyyyyyyyygggyy",
+   "yyyyyggggggyygggggggggggggggsyyyysssssssssssssssssssyyyyyyyyyyyyyyyyyyyygyyy",
+   "gggygggggggyysssssgggggggsggggssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "gggygggggggyyssssssggggssssgggssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "gggggggggggyyssssssggggssssgssssssssssssssssssssssssssyyyyyyyyyyyyyyyyyyyyyy",
+   "gggggggggggyyssssssggggssssgssssssssssssssssyyssssssssyyyyyyyyyyyyyyyyyygyyy",
+   "ggggggggggggyssssssggggyyyygsssssssssssssssyysssssssssyyyyyyyyyyyyyyyyyggyyy",
+   "gggggggggggggsssssgggggyyyygsssssssssssyyyyyysssssssssyyyyyyyyyyyyyyyyygggyy",
+   "ggggggggggggggssssgggggyyyyysssssssssssyyyyyyssssssssssyyyyssssssssyyyggggyy",
+   "ggggggggggggggsssgggggggggggssssssssssyyyyyyyssssssssssssssssssssssyyyggggyy",
+   "ggggggggggggggsssgggggggggggssssssssssyyyyyyssssssssssssssssssssssssyygggggy",
+   "ggggggggggggggsssgggggggggggggssssssssyyyyyyssssssssssssssssssssssssyygggggy",
+   "gggggggggggggggsgggggggggggggggggsssssyyyyyyssssssssssssssssssssssssyygggggy",
+   "gggggggggggggggggggggggggggggggggyssssyyyyssssssssssssssssssssssssssyyygggyy",
+   "gggggggggggggggggggggggggggggyyyyyssssyyyyssssssssssssyyyyssssssssssyyyygyyy"
+  ]
+ },
+ "collision": {
+  "legend": {
+   ".": "walk",
+   "#": "block",
+   "~": "water",
+   "^": "cliff"
+  },
+  "rows": [
+   "###############################^^^^#################^^^^####################",
+   "###############################^^^^#################^^^^####################",
+   "##.#.......##.........###.......^^^^#####.#####..###.^^^^.##.....##....#####",
+   "##.#.###.#.#..#...###.....#.###.^^^^####...###..####.^^^^.##...#.###.##...##",
+   "##....##...........##..#....###...^^###....###...###...^^........###.##...##",
+   "##.#........^^^^............###...^^###..........###...^^........###.....###",
+   "##.......^^.^^^^.^^.............^^^^..................^^^^...............###",
+   "###......^^......^^.....##......^^^^.......#..........^^^^................##",
+   "###....^^..........^^...##........^^......................................##",
+   "###.#..^^..........^^.............^^..........................#...........##",
+   "###..^^..........#...^^...##..#...^^.............#........................##",
+   "#####^^....####......^^...##......^^..#.............................###...##",
+   "#####......####..................^^.................................###...##",
+   "#####^^....####....#.^^..........^^.................................###...##",
+   "##...^^....####......^^........^^^^....................^^^^.......#.......##",
+   "##.............................^^^^....................^^^^..............###",
+   "##...^^........................^^^^.......#..............^^..............###",
+   "##...^^...#....................^^^^...........#..........^^.............####",
+   "##.#...^^............#...................................^^.............####",
+   "##.....^^..................##.......##...#...............^^.............####",
+   "##.#.....^^................##....#..##......#.........^^^^...........##...##",
+   "##.......^^...........................................^^^^.......###.##...##",
+   "##............................................#..#....^^^^...#...###.....###",
+   "##....................................................^^^^.......###......##",
+   "##............#............................#........#..^^...............#.##",
+   "##.#...................................................^^.................##",
+   "##.###.......................^^.................#....^^^^.................##",
+   "##.###..#.......#............^^...........#..........^^^^........##......###",
+   "######.................##...^^......................^^^^....###..##......###",
+   "###....................##...^^......................^^^^....###..........###",
+   "##......#...................^^.................#...^^^^.....###.........#.##",
+   "##.#........................^^........#............^^^^...................##",
+   "##.##.#....................^^........................^^....#..............##",
+   "##.##.................##...^^.................#....#.^^...................##",
+   "......................##...^^............#......................###.........",
+   "...........................^^........................#..........###.........",
+   "..........................^^.......##...........##..............###.....#...",
+   "..........#...............^^.......##.........#.##..........................",
+   "......................#...^^................................................",
+   "..........................^^........#.......................................",
+   "..........................^^...............................#....#...........",
+   "..........................^^................................................",
+   "........................^^^^......#..............................##.........",
+   "..#.....................^^^^.....................................##.........",
+   "##..............#.......^^^^...........#...........^^...#................###",
+   "##......................^^^^.......................^^.....................##",
+   "##..#.....................^^.....................^^^^..........###.....#..##",
+   "###.......................^^.....................^^^^......#...###........##",
+   "####........#............^^^^.......................^^..#......###.......###",
+   "####.....................^^^^.......................^^...................###",
+   "#####...............................................^^....................##",
+   "##.##.......................................#.......^^....................##",
+   "##.............#...................................^^^^...................##",
+   "##.....##..........................................^^^^.........###.##..#.##",
+   "##.#...##.........#.......................###........^^.#.......###.##....##",
+   "##.............#..........................###........^^.........###.......##",
+   "###......................#................###.........^^...............##.##",
+   "####...##.............................................^^...............##.##",
+   "###....##.......#.................#.................^^^^....#.............##",
+   "##..#......................#..................#..#..^^^^..................##",
+   "###.........#........#.........^^......#.............^^^^...............####",
+   "###..............##....##......^^....................^^^^...............####",
+   "##...............##....##...#..^^.......................^^...............###",
+   "##.#...........................^^.......................^^...............###",
+   "##.#..#.....##................^^^^......................^^.....##.###.....##",
+   "##..........##................^^^^..................##..^^.....##.###....###",
+   "##.......................................#..#.....#.##.^^^^.##....###.....##",
+   "##.....................#...............................^^^^.##............##",
+   "##........#...#......................##................^^^^...............##",
+   "##................................#..##................^^^^...............##",
+   "##.#...................................................^^^^..............###",
+   "##.............................................#.......^^^^..............###",
+   "##....#....##.......###.....###.^^^^.............##......^^.....#........###",
+   "##...#...#.##....#..###.....###.^^^^.#.#...#####.####....^^...#.......#..###",
+   "################################^^^^###################^^^^#################",
+   "################################^^^^###################^^^^#################"
+  ]
+ },
+ "objects": [
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    0
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    52,
+    0
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    2
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    2
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    4
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    56,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    14
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    14
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    16
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    18
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    56,
+    20
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    20
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    56,
+    22
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    22
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    24
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    26
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    26
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    28
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    52,
+    28
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    30
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    51,
+    30
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    32
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    51,
+    44
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    51,
+    46
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    49,
+    46
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    52,
+    48
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    52,
+    50
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    52
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    51,
+    52
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    54
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    56
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    54,
+    58
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    52,
+    58
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    60
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    53,
+    60
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    56,
+    62
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    56,
+    64
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    66
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    66
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    68
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    68
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    70
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    70
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    72
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    57,
+    74
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    55,
+    74
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    33,
+    0
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    31,
+    0
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    2
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    32,
+    2
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    4
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    32,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    8
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    10
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    33,
+    12
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    33,
+    14
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    31,
+    14
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    33,
+    16
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    31,
+    16
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    29,
+    26
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    28,
+    28
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    28,
+    30
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    27,
+    32
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    27,
+    34
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    36
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    38
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    40
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    42
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    24,
+    42
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    44
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    24,
+    44
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    26,
+    46
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    27,
+    48
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    25,
+    48
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    31,
+    60
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    31,
+    62
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    32,
+    64
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    30,
+    64
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    72
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    32,
+    72
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    34,
+    74
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    32,
+    74
+   ]
+  },
+  {
+   "asset": "windmill_ruin",
+   "group": "props",
+   "cell": [
+    11,
+    11
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    21,
+    13
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    9,
+    20
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    7,
+    18
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    5,
+    16
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    5,
+    13
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    5,
+    10
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    7,
+    8
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    9,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    12,
+    5
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    14,
+    5
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    17,
+    6
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    19,
+    8
+   ]
+  },
+  {
+   "asset": "slate_cliff",
+   "group": "props",
+   "cell": [
+    21,
+    10
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    10,
+    17
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    44,
+    20
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    46,
+    22
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    72,
+    60
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    25,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    37,
+    74
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    3,
+    45
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    74,
+    69
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    74,
+    54
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    72,
+    30
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    0,
+    45
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    36,
+    1
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    73,
+    62
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    2,
+    62
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    63,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    0,
+    56
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    11
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    72,
+    21
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    17,
+    1
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    1,
+    67
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    45
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    28,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    43,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    73,
+    27
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    46,
+    2
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    74,
+    7
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    2,
+    19
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    73,
+    11
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    0,
+    52
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    71,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    2,
+    50
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    72,
+    17
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    2,
+    1
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    73,
+    58
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    57
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    64,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    28,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    13,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    0,
+    31
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    72,
+    53
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    11,
+    74
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    46,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    3,
+    50
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    0,
+    8
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    41,
+    1
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    73,
+    5
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    73,
+    15
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    48,
+    75
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    17,
+    73
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    0,
+    18
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    6,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    22,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    73,
+    48
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    61,
+    0
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    64,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    2,
+    48
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    73,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    36,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    58,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    50,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    74,
+    24
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    19,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    74,
+    52
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    65,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    0,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    1,
+    55
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    64
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    72,
+    64
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    2,
+    11
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    1,
+    28
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    69,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    11,
+    1
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    47
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    69,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    49,
+    3
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    47,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    49,
+    73
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    36,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    3,
+    32
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    1,
+    53
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    29,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    54
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    20,
+    72
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    4,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    19,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    1,
+    60
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    18
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    1,
+    16
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    73,
+    70
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    0,
+    64
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    15,
+    74
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    2,
+    47
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    62
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    49,
+    72
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    22,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    11,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    33
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    5,
+    74
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    75,
+    56
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    62,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    40,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    42,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    2,
+    7
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    2,
+    69
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    65,
+    1
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    50,
+    72
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    3,
+    26
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    11,
+    3
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    74,
+    65
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    9,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    49,
+    0
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    3,
+    8
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    73,
+    44
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    1,
+    25
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    31
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    9,
+    73
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    3,
+    25
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    18,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    28,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    39,
+    3
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    0,
+    65
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    2,
+    4
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    74,
+    2
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    39,
+    74
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    38,
+    72
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    73,
+    9
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    43,
+    73
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    58,
+    0
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    14,
+    3
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    3,
+    58
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    0,
+    50
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    8,
+    2
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    60,
+    28
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    68,
+    11
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    64,
+    53
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    65,
+    21
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    66,
+    64
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    64,
+    34
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    63,
+    46
+   ]
+  },
+  {
+   "asset": "slate_rock_l",
+   "group": "props",
+   "cell": [
+    42,
+    54
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    17,
+    61
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    65,
+    27
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    7,
+    57
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    22,
+    33
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    37,
+    68
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    23,
+    28
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    52,
+    65
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    69,
+    20
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    65,
+    42
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    48,
+    36
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    24,
+    7
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    36,
+    19
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    7,
+    53
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    71,
+    56
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    63,
+    64
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    35,
+    36
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    68,
+    53
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    12,
+    64
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    27,
+    19
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    60,
+    66
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    26,
+    10
+   ]
+  },
+  {
+   "asset": "slate_rock_m",
+   "group": "props",
+   "cell": [
+    23,
+    61
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    49,
+    22
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    28,
+    62
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    25,
+    56
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    16,
+    44
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    27,
+    59
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    59,
+    32
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    12,
+    60
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    36,
+    39
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    71,
+    46
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    62,
+    9
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    51,
+    33
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    21,
+    60
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    41,
+    34
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    43,
+    7
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    44,
+    51
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    56,
+    48
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    41,
+    19
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    2,
+    43
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    14,
+    24
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    10,
+    37
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    72,
+    24
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    22,
+    38
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    6,
+    64
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    6,
+    32
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    56,
+    44
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    64,
+    40
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    59,
+    40
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    38,
+    11
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    61,
+    22
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    42,
+    27
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    43,
+    24
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    52,
+    24
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    50,
+    66
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    72,
+    36
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    53,
+    35
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    34,
+    58
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    46,
+    33
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    46,
+    17
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    15,
+    55
+   ]
+  },
+  {
+   "asset": "slate_rock_s",
+   "group": "props",
+   "cell": [
+    56,
+    54
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    13,
+    67
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    32,
+    19
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    14,
+    51
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    43,
+    65
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    45,
+    58
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    7,
+    29
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    40,
+    65
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    18,
+    12
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    11,
+    47
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    7,
+    26
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    38,
+    59
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    48,
+    9
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    46,
+    29
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    45,
+    36
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    17,
+    53
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    20,
+    17
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    58,
+    46
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    9,
+    67
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    46,
+    70
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    65,
+    13
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    48,
+    58
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    22,
+    66
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    47,
+    25
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    37,
+    30
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    33,
+    68
+   ]
+  },
+  {
+   "asset": "tree_windswept",
+   "group": "props",
+   "cell": [
+    59,
+    57
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    16,
+    27
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    39,
+    44
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    30,
+    10
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    34,
+    42
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    42,
+    16
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    16,
+    58
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    48,
+    47
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    74,
+    42
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    69,
+    46
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    12,
+    8
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    67,
+    11
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    3,
+    55
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    5,
+    68
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    34,
+    59
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    35,
+    48
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    67,
+    32
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    27,
+    17
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    8,
+    50
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    68,
+    58
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    13,
+    57
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    56,
+    28
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    2,
+    41
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    6,
+    5
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    3,
+    34
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    16,
+    71
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    41,
+    8
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    21,
+    31
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    16,
+    5
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    49,
+    13
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    37,
+    55
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    64,
+    29
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    59,
+    5
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    51,
+    66
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    66,
+    46
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    16,
+    39
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    9,
+    10
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    18,
+    72
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    7,
+    36
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    19,
+    70
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    45,
+    11
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    12,
+    21
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    48,
+    8
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    69,
+    60
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    30,
+    21
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    69,
+    31
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    31,
+    40
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    70,
+    19
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    45,
+    9
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    12,
+    23
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    12,
+    19
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    65,
+    29
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    71,
+    19
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    45,
+    20
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    53,
+    19
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    13,
+    35
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    40,
+    62
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    68,
+    24
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    69,
+    56
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    14,
+    27
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    31,
+    18
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    42,
+    72
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    41,
+    40
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    41,
+    4
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    50,
+    19
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    58,
+    10
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    40,
+    6
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    3,
+    42
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    23,
+    60
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    61,
+    24
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    27,
+    67
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    15,
+    30
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    28,
+    69
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    36,
+    47
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    17,
+    55
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    13,
+    10
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    31,
+    2
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    24,
+    30
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    62,
+    35
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    26,
+    62
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    39,
+    2
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    30,
+    35
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    26,
+    60
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    5,
+    12
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    42,
+    13
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    9,
+    22
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    44,
+    48
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    64,
+    8
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    19,
+    59
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    25,
+    50
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    7,
+    25
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    38,
+    65
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    20,
+    12
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    53,
+    18
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    4,
+    22
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    41,
+    30
+   ]
+  },
+  {
+   "asset": "tall_grass",
+   "group": "props",
+   "cell": [
+    5,
+    25
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    67,
+    46
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    46,
+    53
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    37,
+    67
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    12,
+    9
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    70,
+    45
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    5,
+    46
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    16,
+    21
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    35,
+    39
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    8,
+    46
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    14,
+    10
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    4,
+    71
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    6,
+    70
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    69,
+    63
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    25,
+    25
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    33,
+    36
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    22,
+    16
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    26,
+    23
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    69,
+    14
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    13,
+    34
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    57,
+    59
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    36,
+    34
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    34,
+    25
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    32,
+    66
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    22,
+    6
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    70,
+    36
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    58,
+    24
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    65,
+    31
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    41,
+    73
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    10,
+    23
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    52,
+    61
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    29,
+    65
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    33,
+    47
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    37,
+    42
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    27,
+    8
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    58,
+    64
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    66,
+    52
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    73,
+    51
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    42,
+    71
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    26,
+    17
+   ]
+  },
+  {
+   "asset": "rocks",
+   "group": "props",
+   "cell": [
+    73,
+    67
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    68,
+    46
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    40,
+    52
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    40,
+    4
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    42,
+    4
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    46,
+    27
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    38,
+    6
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    73,
+    13
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    13,
+    59
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    41,
+    61
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    39,
+    27
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    41,
+    72
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    75,
+    36
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    8,
+    59
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    71,
+    69
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    35,
+    47
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    35,
+    67
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    42,
+    68
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    53,
+    63
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    59,
+    72
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    74,
+    34
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    53,
+    16
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    66,
+    26
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    40,
+    59
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    71,
+    27
+   ]
+  },
+  {
+   "asset": "wildflower",
+   "group": "props",
+   "cell": [
+    12,
+    28
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    75,
+    36
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    75,
+    37
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    75,
+    38
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    75,
+    39
+   ]
+  }
+ ],
+ "decals": [
+  {
+   "asset": "crack",
+   "cell": [
+    10,
+    54
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    32,
+    54
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    57,
+    29
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    7,
+    67
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    30,
+    37
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    4,
+    42
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    15,
+    4
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    17,
+    70
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    13,
+    21
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    43,
+    13
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    25,
+    30
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    59,
+    52
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    61,
+    4
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    60,
+    28
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    10,
+    40
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    39,
+    35
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    63,
+    4
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    36,
+    57
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    20,
+    34
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    55,
+    30
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    12,
+    49
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    19,
+    30
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    47,
+    23
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    5,
+    45
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    51,
+    40
+   ]
+  },
+  {
+   "asset": "crack",
+   "cell": [
+    65,
+    19
+   ]
+  }
+ ],
+ "warps": [
+  {
+   "id": "east",
+   "cells": [
+    [
+     75,
+     36
+    ],
+    [
+     75,
+     37
+    ],
+    [
+     75,
+     38
+    ],
+    [
+     75,
+     39
+    ]
+   ],
+   "to": "valcrest",
+   "to_cell": [
+    3,
+    39
+   ],
+   "label": "Valcrest",
+   "enabled": true
+  },
+  {
+   "id": "west",
+   "cells": [
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     39
+    ]
+   ],
+   "to": "brightwater",
+   "to_cell": [
+    70,
+    40
+   ],
+   "label": "Brightwater",
+   "enabled": false
+  }
+ ],
+ "player_spawns": [
+  [
+   72,
+   38
+  ],
+  [
+   72,
+   37
+  ],
+  [
+   71,
+   39
+  ],
+  [
+   70,
+   38
+  ]
+ ],
+ "save_point": null,
+ "npcs": [
+  {
+   "id": "pilgrim_lereng_resi_bayu_angin",
+   "cell": [
+    45,
+    23
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "shepherd_mak_ijah",
+   "cell": [
+    63,
+    34
+   ],
+   "facing": "SW",
+   "new": true
+  }
+ ],
+ "monster_spawns": [
+  {
+   "id": "mushkin",
+   "count": 14,
+   "area": [
+    34,
+    40,
+    52,
+    70
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "rumbat",
+   "count": 10,
+   "area": [
+    6,
+    24,
+    28,
+    62
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "duskwing",
+   "count": 4,
+   "area": [
+    48,
+    2,
+    62,
+    30
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "duskwing",
+   "count": 4,
+   "area": [
+    24,
+    60,
+    38,
+    74
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "kind": "music",
+   "rect": [
+    0,
+    0,
+    75,
+    75
+   ],
+   "bgm": "bgm_field_highland"
+  },
+  {
+   "kind": "safe",
+   "rect": [
+    69,
+    34,
+    75,
+    43
+   ]
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    4,
+    4,
+    22,
+    22
+   ],
+   "sound": "loop_windmill"
+  }
+ ],
+ "lights": [
+  {
+   "cell": [
+    75,
+    36
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    75,
+    37
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    75,
+    38
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    75,
+    39
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  }
+ ],
+ "notes": "Windy slate hills west of Valcrest. Two cliff bands (x~54 and x~30) with ramps where the path crosses; cliffs are '^' (block walking, not ranged attacks). Windmill hill NW inside a cliff ring open to the SE. Pilgrim cairn (Resi Bayu Angin) on the middle terrace (45,22): Votary pilgrimage stop 3. Prowler trial: steal a mushkin_spore from Mushkin here. Drizzle is occasional (proposal). bgm_field_highland is a new key (fallback bgm_field_grass)."
+}

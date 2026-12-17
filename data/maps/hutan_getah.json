@@ -1,0 +1,8038 @@
+{
+ "id": "hutan_getah",
+ "name": "Hutan Getah",
+ "type": "field",
+ "size": [
+  76,
+  76
+ ],
+ "level_range": [
+  7,
+  14
+ ],
+ "bgm": "bgm_field_forest",
+ "bgm_fallback": "bgm_field_grass",
+ "ambience": "amb_forest",
+ "reverb": null,
+ "pvp": false,
+ "teleport_allowed": true,
+ "save_allowed": false,
+ "atmosphere": {
+  "lut": "grade_forest",
+  "time_of_day": true,
+  "cloud_shadows": 0.15,
+  "haze": 0.25,
+  "fog_color": "#c8c890",
+  "light_shafts": true,
+  "weather": null,
+  "particles": [
+   "leaf",
+   "spore",
+   "firefly"
+  ],
+  "ambient_light": "#f0f0d0",
+  "darkness": 0.0
+ },
+ "ground": {
+  "legend": {
+   "F": "forest_floor",
+   "G": "grass_dark",
+   "d": "dirt",
+   "m": "moss",
+   "w": "water_canal"
+  },
+  "rows": [
+   "mmmmmmFFFFFFFFFGGGGGFFFmmmmmmFFFFFFFFFFFmmmmmFFFGFFFFmmmFFFGGGFFFFFFFFFFFFmm",
+   "mmmmmFFFFFFFFFFGGGGGFFFmmmmmFFFFFFFFFFFFmmmmmFFFFFFFFmmmFFFFGFFFFFFFFFFFFmmm",
+   "mmmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmm",
+   "mmmmmFFFFFFFGGFFFFFFFFFFFFFFFFFFFFFGGFFFmmmmmmFFFFFFFFFFFFFFFFFFFFFFmmmmmmmm",
+   "mmmmmFFFFFFGGGFFFFFFFFFFFFFFFFFFFFGGGGFFFmmmmmmmmmFFFFFFFFFmmmmmFFFFmmmmmmmm",
+   "mmmmmFFFFFFGGGFFFFFFFFFFFFFFFFFFFGGGGGFFFFmmmmmmmmmFFFFFFFmmmmmmmFFmmmmmmmmF",
+   "mmmmmFFFFFFGGGFFFFFFFFFFFFFFFFFFGGGGGGFFFFFFmmmmmmmFFFFFFFmmmmmmmFFmmmmmmmmF",
+   "mmmmFFFFFFFGGGFFFFFFFFFFFFFFFFFFFGGGGFFFFFFFmmmmmmmFFFFFFFmmmmmmmFFmmmmmmmmF",
+   "mmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmFFFFFFFmmmmmmmFFmmmmmmmmm",
+   "mmmFFFFFFFFFFFFFFFwFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmmmm",
+   "mmFFFFFFFFFFFFFwwwwwwwFGGGFFFFFFFFmmmmmmFFFFFFFFFFFmmmmmmFFFFFFFFFFmmmmmmmmm",
+   "FFFFFGGGFFFmmmwwwwwwwwwGGGGFFFFFFmmmmmmmmFFFFFFFFFFmmmmmmmFFFFFFFFFmmmmmmmmm",
+   "FFFFFGGGFFFmmwwwwwwwwwwwGGGFFFFFFmmmmmmmmFFFFFFFFFFmmmmmmmFFFFFFFFFmmmmmmmmm",
+   "FFFFFGGGFFFmmmwwwwwwwwwGGGGFFFFFFmmmmmmmmFFFFFFFFFFmmmmmmFFFFFFFFFFFmmmmmmmm",
+   "FFFFFFGFFFFFFFFwwwwwwwFFGFFFFFFFFmmmmmmmmFFFFFFFFFFmmmmmGFFFFFFFFFFFFmmmmmmm",
+   "mFFFFFFFFFFFFFFFFFwFFFFFFFFFFFmmmmmmmmmmmFFFFmmmmmmmmGmGGmGGFFFFFFFFFFmmmmmm",
+   "mmFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmmmmmmmmmmmmmmmmmmmGmGGmGGmGFFFFFFFFFFmmmmm",
+   "mmFFFFFFFFGGGGFFFFFFFFFFFFFmmmmmmmmmmmmmmmmmmmmmmmmmmGGmGGmGGFFFFFFFFFFFFmmm",
+   "mmFFFFFFFFGGGGGFFFFFFFFFFFFmmmmmmmmmmmmmmmmmmmmmmmmmGGmGGmGGmFFFFFFFFFFFFmmm",
+   "mmFFFFFFFFGGGGFFFFFFFFFFFFFmmmmmmmmmmmmmmmmmmmmmmmmGGmGGmGGmGGFFFFFFFFFFmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmFFFFFmmmmmmmmmmmmFmGGmGGmGGFFFFFFFFFFmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmmmmFFFGGmGdmGGmFFFFFFFFFmmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmFFFFFFGmGdddGmGmFFFFFFFFmmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmFFFFFFFFGGdddmGmmmFFFFFFFmmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmFFFFFFFGGGdddFmmmmFFFFFFFmmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmFFFFFFFFGGdddFmmmmFFFFFFFmmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmFFFFFFFFFdddFFFFFFFFFFFFFmmmmm",
+   "FFFFFFFFFFFFFFFFFFFFFFFmmmmFFFFFFFFFFFmmmmmmmmmFFFFFFFFdddFFFFFFFFFFFFFFFFFF",
+   "mmmmmmmmmmmmmmFFFFFFFFmmmmdddddFFmmmmmmmmmmmmmmmmmmmmmmdddFFFFFFGGGGFFFFFFFF",
+   "mmmmmmmmmmmmmmmFFFFFFmdddddddddddddmmmmmmmmmmmmmmmmmmmmdddFFGGGGGGGGGFFFFFFF",
+   "mmmmmmmmmmmmmmmFFFFdddddddddddddddddddmmmmmmmmmmmmmmmmmdddFGGGGGGGGGGFFFFFFF",
+   "mmmmmmmmmmmmmmmFddddddddddddmdddddddddddmmmmmmmmmmmmmmmdddFFGGGGGGGGGFFFFFFF",
+   "mmmmmmmmmmmmmmmddddddddddmmmmmmmdddddddddmmmmmmmmmmmmmmdddFFFFFFGGGGGFFFFFFF",
+   "FFFFmmmmmmmmmmddddddddmmmmmmmmmmmmmddddddmmmmmmmmFFFFFFdddFFFFFFFGGGGFFFFFFF",
+   "FFFFFmGmmmmmmddddddFFFmmmmmmmmmmmmFFFdddddFFFFFFFFFFFFdddFFmmmFFFFGGGFFFFFFF",
+   "GGFFmGGmGmmdddddddFFFFmmmmmmmmmmmFFFFFddddFFFFFFFFFFFGdddFmmmmmFFFFFFFFFFFFF",
+   "GGFmGGmGGmddddddFFFFFFmmmmmmmmmmmFFFFFdddddFFFFFFFFFGGdddFmmmmmFFFFFFFFFFFFF",
+   "dddddddddddddddFFFFFFFmmmmmmmmmmFFFFFFFddddFFFFFFFFFFdddFFmmmmmFFFFFFFFFFFFF",
+   "ddddddddddddddmFFFFFFFmmmmmmmFFFFFFFFFddddddFFFFFFFFFdddFFFmmmFFFFFFFFFFFFFF",
+   "dddddddddddddmmFFFFFFFFmmmmFFFFFFFFFFddddddddFFFFFFFFdddFFFFFFFFFFFFFFFFFFFF",
+   "FFFGGmGGmGmmmmmFFFFFFFFFFFFFFFFFFFFFddddddddddFFFFFmdddmFFdddddddddddddddddd",
+   "mmmmmGGmGmmmmmmFFFFFFFFFFFFFFFFFFFFddddFGdddddddmmmmdddddddddddddddddddddddd",
+   "mmmmmmmmmmmmmmmFFFFFFFFFFFFFFFFFFFddddFFGGdddddddmmmdddddddddddddddddddddddd",
+   "mmmmmmmmmmmmmmmFFFFFFFFFFFFFFFFFFddddFFFGGGGdddddddddddddddddFFFFFmmmmmmmmdd",
+   "FFFFFFFFmmmmmmmFFFFFFFFFFFFFFFFFFdddFFFFFFFFFdddddddddddddFFFFFFFFmmmmmmmmFF",
+   "FFFFFFFFFmmmmmmFFFFFFFFmmmFFFFFFddddFFFFFFFFFFFdddddddddFFFFFFFFFFFFFFFmmFFF",
+   "FFFFFFFFFFmmmmmmFFFFFFmmmmmFFFGddddFFFFFFFmFFFFFdddddFFFFFFFFFFFFFFFFFFFFFFF",
+   "GGGGGGGGFFmmmmmmFFFFFFmmmmmGmGGdddFFFFFFmmmmFFFGGGGFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "GGGGGGGGFFmmmmmmFFFFFmmmmmGmGGddddGFFFFFmmmmmFFGGGGFFFFFFFFFmmFFFFFFFFFFFFFF",
+   "GGGGGGGGFFmmmmmmFFFFFFmmmGmGGddddGGmFFFFmmmmmFFGGGGFFFFFFFFFmmFFFFFFFFFFFFFF",
+   "GGGGFFFFFFmmmmmFFFFFFFFmmmGGmdddGGmGFFFFmmmmmFFGGGGFFFFFFFFFFFFmmmmmFFFFFFFF",
+   "GFFFFFFFFmmmmmmFFFFFFFFFFGGmGGdGGmGGFFFFmmmmmFFGGGGGFFFFFFFFFFFmmmmmmFFFFFFF",
+   "FFFFFFFFmmmmmmmFFFFFFFFFGGmGGmGGmGGmGFFFmmmmmFFGGGGGGFFFFFFFFFFmmmmmmFFFFFFF",
+   "FFFFFmmmmmmmmmmFFFFFFGGGGmGGmGGmGGmGFFFmmmmmmFFGGGGGGGGGFFFFFFFmmmmmmFFFFFFF",
+   "FFFFmmmmmmmmmmmFFFFFGGGGGGGmGGmGGmGGFFFmmmmmmFFGGGGGGGGGFFFFFFFmmmmmmFFFFFFF",
+   "FFFFmmmmmmmmmmmFFFFFFFGGGGmGGmGGmGGmFFFFmmmmmFFFGGGGGGGGFFFFFFFmmmmmmFFFFFFF",
+   "FFFFFmmmmmmmmmmFFFFFFFFFFFGGmGGmGGmFFFFFmmmmmFFFFFFFFFFFFFFFFFFmmmmmmFFFFFFF",
+   "FFFFFFFmmmmmmmFFFFFFFFFFFFFmGGmGGmFFFFFFFmmmFFFFFFFFFFFFFFFFFFFFmmmmmFFFFFFF",
+   "mmFFFFFFFFFFFFFFFFFFFmmmmmFFFFGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "mmmFFFFFFFFFFFFFFmmmmmmmmmmFFGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "mmmmFFFFFFFFFFFFFmmmmmmmmmmFFGGGGFFFFFFFFFFFFFFFFFFmmmmFFFFFFFFFFFFFFFFFFFFF",
+   "mmmFFFFFFFFFFFFFFmmmmmmmmmmFFGGGGFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "mmFFFFFFFFFFFFFFmmmmmmmmmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmFFFFFFFFF",
+   "mFFFFFFFFFFFmmmmmmmmmmmmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmmFFFF",
+   "FFFFFGGFFFFmmmmmmFFFFFFFFFFFmmmmFFFGGGFFFFFFFFFFFFFFFFFFFFFGGFFFmmmmmmmmmFFF",
+   "FFFFFGGGFFFmmmmmmFFFFFFFFFFmmmmmmFFGGGGFFFFFFFFFFFFFFGGGGGGGGFFFmmmmmmmmmmFF",
+   "FFFFGGGGFFFmmmmmmFFFFFFFFFFmmmmmmFFGGGGFFFFFFFFFFFFFFGGGGGGGGFFFmmmmmmmmmmFF",
+   "FFFFGGGGFFFmmmmmmFFFFFFFFFFmmmmmmFFGGGGFFFFFFFFFFFFFFFGGGGGGGFFFmmmmmmmmmmFF",
+   "FFFFFGGFFFmmmmmmFFFFFFFFFFFmmmmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmmmmmmFFFF",
+   "FFFFFFFFFFmmmmmmFFFFFFFFFFFmmmmmmmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmmmFFFFFFFF",
+   "FFFFFFFFFmmmmmmmFFFFFFFFFFFmmmmmmmFFFFFFFFFFFFFFFFFFmmmmmmFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFmmmmmmFFFFFFFFFFFFmmmmmmmmFFFFFFFFFFFFFFFFFmmmmmmmmmmFFFFFFFFFFFFFm",
+   "FFFFFFFFFmmmmmmFFFFFFFFFFFFmmmmmmmmFFFFFFFFFFFFFFFFmmmmmmmmmmmFFFFFFFFFFFFFm",
+   "FFFFFFFFmmmmmmmFFFFFFFFFFFFmmmmmmmmmFFFFFFFFFFFFFFFFmmmmmmmmmmFFFFFFFFFFFFFm",
+   "FFFFFFFFmmmmmmmFFFFFFFFFFFFFmmmmmmmmmmFFFFFFFFFFFFFFmmmmmmmmmmmFFFFFFFFFFFmm",
+   "FFFFFmmmmmmmmmmFFFFFFFFFFFFFmmmmmmmmmmmFFFFFFFFFFFFFFmmmmmmmmmmmmmmmmmmmmmmm"
+  ]
+ },
+ "collision": {
+  "legend": {
+   ".": "walk",
+   "#": "block",
+   "~": "water",
+   "^": "cliff"
+  },
+  "rows": [
+   "############################################################################",
+   "############################################################################",
+   "##........#............#........#.................#................#..#..###",
+   "##......#....#...............#.......#.................#..#....#..........##",
+   "##..............#..#...#.........#.......#..#.#..#..........#....#........##",
+   "###..#.#.....#.......#.........#....#..............#..#..#.....#.......#..##",
+   "##........#.................#..........#....##....................#.#.....##",
+   "##...............#.......#.......#..........##.#..........#.#.........#...##",
+   "##.#.#.......#.#...#..#........#....#.....#........#..#........#...#......##",
+   "##.......#........~........#......#....#.....#.#...........#............#.##",
+   "###............~~~~~~~..#..............................#..................##",
+   "##...#......#.~~~~~~~~~.......#...#.......#..#...............#.#..#.......##",
+   "##......#....~~~~~~~~~~~..............#............#......................##",
+   "##............~~~~~~~~~..#..#....#..........#..#........#.#......#....#.#.##",
+   "##.#........#..~~~~~~~........#.....#.#..#.........#.#....................##",
+   "##...#..#.#.......~....#..#...................................#..#.#..#...##",
+   "##...................#........#..#..#..#.....#............................##",
+   "##.......#..#.#...#.......#...............#.....#..#.....#............#.#.##",
+   "###.....................#.....#...#...........................#...........##",
+   "##...#.#.............#.................#.#..#......................#..#.#.##",
+   "##.......#......#.#........#..#..#..#..........#..........................##",
+   "##.....................#.#.......................#.#................#.....##",
+   "##...#........#.....#.........#........#...#..#...............#...#.....#.##",
+   "##........#.................#....#...#....................................##",
+   "##...............#......#.................#..........#....................##",
+   "##......#.#..#.....#.........................#.#..#.....#..#...#......#.#.##",
+   "##.#.#...............#.....#..#..#.#..............................#.......##",
+   "##.....................#..................#...#..........#..#.#.#...#...#.##",
+   "##.............#.....#...........#...#..........#.....#...................##",
+   "##.#..#..#.#.....#.#...............................#......................##",
+   "##......................................#...#................#...#...#....##",
+   "##.#...........#...............................#..#..#.#.#.#............#.##",
+   "##.......................................#..#........................#....##",
+   "##.#....#...#.............#.#.#.......................#..#....#...#.......##",
+   "##...#..................#..........#.......#..............................##",
+   ".........#.................#....#.............#..#...#.......#....#..#...###",
+   "..#..................#..#............#..................#.................##",
+   ".................#.............#..#......#.......#...........#..#.........##",
+   ".....................................#........#....#...#...#.......#..#...#.",
+   ".....................#.......#.........#.....................#..............",
+   "..............#.........#......#...............#............................",
+   "#.#.............#.#.......#.......#...............#.........................",
+   "............#........#...............#...#..........#.......................",
+   "##....#...#....#.............#...#..........................................",
+   "##...............#......#..#.........#.........................#....#..#....",
+   "###...#.#....#.......#..........#........#................................#.",
+   "##.........#...............#.#.....#........#.#.............#.......#.....##",
+   "##...#..........#..#..#.##......................#.....#.#.....##......#..###",
+   "##......................##...........#......#...............#.##.#........##",
+   "##.#.....#.#..#.....#..................#..#.....#...#..#...........#.#..#.##",
+   "##..............#......#.........#........................................##",
+   "##..#...............#........##......#..#.....#...#........#.....#..##....##",
+   "##......#....#...............##............#..........#......#......##.#.###",
+   "##.#...........#..#.#..#.........#.....#.....#............................##",
+   "##....#....#.............##....................#..#..#.#..#.#.....#.#...#.##",
+   "##.#.....................##................#..............................##",
+   "##...#...#.....#.#...#.#...............#........................#..#......##",
+   "##.......................#...............#.....#......#..#.#.#.......#....##",
+   "##.#..#...#..#.......#.............#.#............#..............#.......###",
+   "##..............#..#.........#..#......#......#....................#......##",
+   "##..#......#...............#......#.#.......#....#....##.#.#.....#....#..###",
+   "##..................#....#......#......#..#...#.....#.##.......#..........##",
+   "###....#..#.#.....#....#.....#....#..............................#........##",
+   "##.............#....#....#.....#....#.#.#..#......#.......#........#..#...##",
+   "##...#..#.#.......#....#...#......#..........#.........#.....#..#.........##",
+   "##.#.....................#...#..................#....#.............#......##",
+   "##.............#.....#.........#.#.#....#.................#......#.....#..##",
+   "##..#..#...#.#...#.........#................#......#....#.................##",
+   "##......................#.....#.......#.#.............#.........#.....#..###",
+   "##......#..#..#...#..#.....#....#...#.....#..#..#...........#......#......##",
+   "##...#.......................#..........#................#................##",
+   "##......................#..#..........#........................#.......#..##",
+   "##........#.#.#.....#.#...................#..#.#.....#.#.#.......#.#.....###",
+   "##.#...#.................#....#...#...#.#......................#......#...##",
+   "############################################################################",
+   "############################################################################"
+  ]
+ },
+ "objects": [
+  {
+   "asset": "sap_vat",
+   "group": "props",
+   "cell": [
+    29,
+    51
+   ]
+  },
+  {
+   "asset": "barrel",
+   "group": "props",
+   "cell": [
+    33,
+    50
+   ]
+  },
+  {
+   "asset": "crates",
+   "group": "props",
+   "cell": [
+    33,
+    53
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    25,
+    54
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    38,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    36,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    31,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    26,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    22,
+    55
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    22,
+    49
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    26,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    31,
+    44
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    36,
+    47
+   ]
+  },
+  {
+   "asset": "cairn",
+   "group": "props",
+   "cell": [
+    57,
+    17
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    55,
+    18
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    58,
+    18
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    56,
+    21
+   ]
+  },
+  {
+   "asset": "reed",
+   "group": "props",
+   "cell": [
+    13,
+    11
+   ]
+  },
+  {
+   "asset": "reed",
+   "group": "props",
+   "cell": [
+    23,
+    12
+   ]
+  },
+  {
+   "asset": "reed",
+   "group": "props",
+   "cell": [
+    17,
+    15
+   ]
+  },
+  {
+   "asset": "reed",
+   "group": "props",
+   "cell": [
+    20,
+    9
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    74
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    33,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    55,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    57
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    4,
+    46
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    72
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    2,
+    43
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    60,
+    72
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    73,
+    66
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    53,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    75,
+    36
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    1,
+    61
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    0,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    1
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    59,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    34
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    41,
+    74
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    1
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    6,
+    4
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    0,
+    1
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    55
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    60,
+    73
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    5,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    1,
+    9
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    0,
+    70
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    0,
+    50
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    30
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    22
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    73,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    74,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    33,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    13
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    16,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    12,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    73,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    71,
+    75
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    0,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    8
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    6,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    1
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    73,
+    48
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    20,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    24,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    19
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    58,
+    1
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    52,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    45,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    5,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    54,
+    74
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    12,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    74
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    3,
+    66
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    73,
+    14
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    17,
+    73
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    4,
+    24
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    17
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    26,
+    0
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    0,
+    66
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    12,
+    73
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    69,
+    1
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    48,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    27,
+    74
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    71,
+    70
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    70,
+    74
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    0,
+    29
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    71,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    74,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    73,
+    37
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    32,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    72
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    57,
+    1
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    31,
+    1
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    17,
+    1
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    4,
+    63
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    75,
+    34
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    36,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    4
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    34
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    47,
+    73
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    7
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    13
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    39,
+    0
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    60,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    30,
+    4
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    49,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    33
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    52,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    53,
+    4
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    2,
+    69
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    3,
+    59
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    68,
+    74
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    5,
+    2
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    37,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    11,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    72,
+    64
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    73
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    52,
+    2
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    35,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    71,
+    16
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    56,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    73,
+    65
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    3,
+    50
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    20,
+    74
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    4,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    72
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    18,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    4,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    1
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    50,
+    73
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    74,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    1,
+    75
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    28
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    71,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    25,
+    74
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    50,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    1
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    35,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    27,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    28,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    57,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    54,
+    2
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    5
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    74
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    71,
+    18
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    59,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    1,
+    17
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    31,
+    74
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    20
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    0,
+    27
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    30,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    4,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    1,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    27,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    75,
+    9
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    51,
+    0
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    41,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    28,
+    72
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    40,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    14,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    0,
+    56
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    73
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    63,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    0
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    54,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    68,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    73,
+    5
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    74,
+    27
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    59,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    73
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    50,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    44,
+    15
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    66,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    18,
+    28
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    32,
+    65
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    58,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    46
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    12,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    8,
+    19
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    60,
+    63
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    59,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    59
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    66,
+    64
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    65,
+    5
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    22,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    43,
+    66
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    60,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    64
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    41,
+    7
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    17,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    37,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    19,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    19,
+    50
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    40,
+    18
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    34,
+    65
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    64,
+    50
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    7,
+    51
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    48,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    56,
+    30
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    56,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    34,
+    33
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    13,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    52,
+    30
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    41,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    55
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    16,
+    23
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    45,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    57
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    40,
+    44
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    46,
+    8
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    38,
+    38
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    32,
+    19
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    60,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    43,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    67,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    14,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    57
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    29,
+    10
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    50,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    13,
+    39
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    29,
+    25
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    54,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    25,
+    14
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    37,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    18
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    52,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    20,
+    65
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    53,
+    7
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    32,
+    22
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    58,
+    8
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    14
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    31,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    13,
+    71
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    56,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    47,
+    48
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    40,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    55
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    48,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    70,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    58,
+    50
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    1,
+    35
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    35,
+    19
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    66,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    10,
+    45
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    35,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    51,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    29,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    15,
+    58
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    60,
+    29
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    63
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    68,
+    31
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    5,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    12,
+    7
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    46,
+    12
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    67,
+    20
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    53,
+    56
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    13,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    58
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    10,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    70,
+    51
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    25,
+    16
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    20,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    67,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    23
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    50,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    36,
+    27
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    16,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    28,
+    38
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    15
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    11,
+    41
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    9,
+    63
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    46
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    72,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    7,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    17,
+    19
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    23,
+    17
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    26,
+    19
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    60
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    51,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    34,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    57,
+    65
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    40,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    14,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    32,
+    27
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    27,
+    5
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    24
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    50,
+    20
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    37
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    14,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    58,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    52,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    47,
+    64
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    17,
+    40
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    26,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    20
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    19,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    65,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    56,
+    59
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    13,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    32,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    35,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    54,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    33,
+    36
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    8,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    59,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    30,
+    36
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    39,
+    65
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    54,
+    9
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    52,
+    23
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    43,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    60,
+    51
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    45,
+    50
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    67,
+    26
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    20,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    53,
+    27
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    66,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    39,
+    50
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    35,
+    15
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    66,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    24,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    68,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    47,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    26,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    16,
+    28
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    38,
+    15
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    51,
+    41
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    16,
+    66
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    54,
+    53
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    7,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    5,
+    53
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    32,
+    15
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    28,
+    69
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    16,
+    36
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    55
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    65,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    47,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    14,
+    42
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    55,
+    46
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    41,
+    68
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    10,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    35,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    7,
+    63
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    11,
+    32
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    8,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    61,
+    32
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    16,
+    55
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    49,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    20
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    49,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    50,
+    28
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    14,
+    65
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    53,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    33,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    42,
+    33
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    65,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    14
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    30,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    16,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    1,
+    40
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    28,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    6,
+    66
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    17
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    19,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    65,
+    34
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    26,
+    63
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    14,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    6,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    11,
+    61
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    47,
+    27
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    53
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    54,
+    48
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    21,
+    46
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    9,
+    42
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    58,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    63,
+    26
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    37,
+    70
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    68,
+    34
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    7,
+    44
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    5,
+    44
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    2,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    61,
+    26
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    7,
+    11
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    54
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    12,
+    44
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    59,
+    47
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    26,
+    66
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    43
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    26,
+    8
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    39,
+    29
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    30,
+    65
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    44,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    14
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    19
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    22
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    33,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    27,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    53,
+    32
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    43,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    14,
+    55
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    50,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    60,
+    10
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    61,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    53,
+    51
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    50
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    58,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    70
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    10,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    50,
+    11
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    64,
+    29
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    67,
+    5
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    53,
+    46
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    36,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    40
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    17,
+    63
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    68,
+    56
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    12,
+    57
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    19,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    17,
+    68
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    22,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    41,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    11,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    69,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    15,
+    49
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    63,
+    36
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    69,
+    37
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    46,
+    19
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    46,
+    39
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    73,
+    44
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    65
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    30,
+    39
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    27
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    62,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    18,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    33,
+    63
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    55,
+    35
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    42,
+    54
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    10,
+    59
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    63,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    63,
+    55
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    41,
+    23
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    47,
+    46
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    35
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    11,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    23,
+    9
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    57,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    31,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    32,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    39,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    65,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    69,
+    14
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    57,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    19
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    69,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    24,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    61,
+    14
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    10,
+    28
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    19,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    28,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    35,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    4,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    43,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    29,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    5
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    43,
+    31
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    44,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    44,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    61,
+    17
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    32,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    8,
+    48
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    46,
+    30
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    46,
+    6
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    60,
+    38
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    22,
+    14
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    52,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    43,
+    47
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    34,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    63,
+    63
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    31,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    39,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    48,
+    20
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    56,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    59,
+    6
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    50,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    57
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    37,
+    11
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    64,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    21,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    15
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    58,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    33,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    62,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    39,
+    69
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    26,
+    70
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    20,
+    35
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    59,
+    68
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    44,
+    63
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    25,
+    40
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    5,
+    28
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    23,
+    35
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    38,
+    21
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    42,
+    51
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    20,
+    38
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    54,
+    63
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    69,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    57,
+    62
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    28,
+    42
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    8,
+    8
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    50,
+    66
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    38,
+    8
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    15,
+    46
+   ]
+  },
+  {
+   "asset": "tree_oak",
+   "group": "props",
+   "cell": [
+    40,
+    41
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    22
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    59,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    56,
+    56
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    32,
+    42
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    12,
+    66
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    41
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    41,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    14,
+    27
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    21,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    4,
+    69
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    67
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    56,
+    69
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    42,
+    62
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    18,
+    58
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    25,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    5,
+    42
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    66,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    41
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    65,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    29,
+    13
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    33,
+    40
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    35,
+    68
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    39
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    69,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    44
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    67,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    52,
+    64
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    6,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    44,
+    10
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    68,
+    29
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    17,
+    52
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    43,
+    59
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    72
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    41,
+    60
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    19,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    11,
+    16
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    26,
+    43
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    7,
+    32
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    38,
+    5
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    7,
+    2
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    45,
+    34
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    36,
+    50
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    26,
+    25
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    41,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    42,
+    21
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    20,
+    18
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    62,
+    70
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    55,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    13,
+    48
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    64,
+    47
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    18,
+    3
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    23,
+    33
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    71
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    27,
+    22
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    40,
+    36
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    2,
+    64
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    9,
+    14
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    70,
+    4
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    30,
+    7
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    8,
+    55
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    17,
+    61
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    57,
+    53
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    70,
+    65
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    18,
+    46
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    12,
+    51
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    49,
+    40
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    43,
+    29
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    34,
+    45
+   ]
+  },
+  {
+   "asset": "tree_sap",
+   "group": "props",
+   "cell": [
+    55,
+    24
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    8,
+    28
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    27,
+    12
+   ]
+  },
+  {
+   "asset": "tree_sap_tap",
+   "group": "props",
+   "cell": [
+    44,
+    8
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    62,
+    47
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    24,
+    47
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    54,
+    60
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    68,
+    51
+   ]
+  },
+  {
+   "asset": "log_fallen",
+   "group": "props",
+   "cell": [
+    44,
+    6
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    8,
+    15
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    34,
+    9
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    34,
+    18
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    19,
+    25
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    29,
+    65
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    65,
+    60
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    40,
+    73
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    0,
+    41
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    45,
+    53
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    49,
+    37
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    71,
+    71
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    11,
+    67
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    2,
+    5
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    41,
+    32
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    29,
+    46
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    38,
+    63
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    61,
+    37
+   ]
+  },
+  {
+   "asset": "stump_old",
+   "group": "props",
+   "cell": [
+    56,
+    67
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    72
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    58,
+    55
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    15,
+    38
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    50,
+    47
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    40,
+    7
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    64
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    72,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    12
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    50,
+    52
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    62,
+    19
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    42,
+    35
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    65,
+    70
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    68,
+    2
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    21,
+    50
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    17,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    28,
+    24
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    55,
+    6
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    44,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    44,
+    62
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    22
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    17,
+    2
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    67,
+    17
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    17,
+    4
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    43
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    61,
+    55
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    34,
+    39
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    6,
+    31
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    34,
+    68
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    10,
+    35
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    73,
+    10
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    16
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    26,
+    2
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    50,
+    48
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    6,
+    10
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    67,
+    34
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    16,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    24,
+    15
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    27,
+    58
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    64,
+    11
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    38,
+    25
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    52,
+    6
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    22,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    59,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    62,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    20,
+    20
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    13
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    70,
+    45
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    4,
+    29
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    6,
+    70
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    33,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    64,
+    21
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    19,
+    15
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    15
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    32,
+    33
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    41,
+    67
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    18,
+    5
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    18
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    41
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    36,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    73,
+    11
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    41,
+    20
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    55,
+    62
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    30
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    38,
+    57
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    33,
+    46
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    9,
+    33
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    73
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    48,
+    22
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    28,
+    35
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    23,
+    45
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    20,
+    54
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    47,
+    58
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    56,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    64,
+    53
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    60,
+    24
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    7,
+    54
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    69,
+    5
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    61,
+    66
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    55,
+    70
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    67,
+    28
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    68,
+    8
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    22,
+    10
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    13,
+    60
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    13,
+    56
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    71,
+    57
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    57,
+    38
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    45,
+    67
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    35,
+    35
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    12,
+    63
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    64,
+    23
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    57,
+    51
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    72,
+    14
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    43,
+    17
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    31,
+    14
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    13,
+    28
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    64,
+    22
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    15
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    43,
+    36
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    30,
+    60
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    49,
+    22
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    68,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    2,
+    20
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    53,
+    41
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    69,
+    53
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    27
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    62,
+    50
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    14,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    14,
+    9
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    17,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    11,
+    44
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    39,
+    20
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    41,
+    58
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    57,
+    37
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    21,
+    34
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    5,
+    16
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    49,
+    65
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    24,
+    50
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    70,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    57,
+    47
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    67
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    3
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    13,
+    46
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    55,
+    26
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    69,
+    9
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    51,
+    23
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    26,
+    5
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    28,
+    45
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    12,
+    12
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    49,
+    47
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    69,
+    71
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    55,
+    8
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    22
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    42,
+    32
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    37,
+    60
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    3,
+    47
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    48,
+    25
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    36,
+    11
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    22,
+    66
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    8,
+    50
+   ]
+  },
+  {
+   "asset": "fern",
+   "group": "props",
+   "cell": [
+    30,
+    34
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    29,
+    60
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    68,
+    62
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    63,
+    57
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    25,
+    9
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    72,
+    61
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    66,
+    20
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    7,
+    23
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    49,
+    68
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    7,
+    48
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    55,
+    33
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    66,
+    60
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    31,
+    22
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    38,
+    62
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    20,
+    46
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    9,
+    3
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    73,
+    24
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    48,
+    55
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    11,
+    22
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    35,
+    70
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    61,
+    25
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    42,
+    6
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    24,
+    11
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    15,
+    21
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    35,
+    28
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    69,
+    28
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    38,
+    3
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    60,
+    13
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    8,
+    60
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    32,
+    18
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    41,
+    54
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    61,
+    24
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    7,
+    71
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    44,
+    58
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    70,
+    34
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    72,
+    63
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    30,
+    35
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    26,
+    27
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    24,
+    41
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    56,
+    66
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    17,
+    58
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    36,
+    10
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    37,
+    24
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    49,
+    12
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    22,
+    19
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    56,
+    7
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    64,
+    39
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    56,
+    2
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    41,
+    50
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    48,
+    33
+   ]
+  },
+  {
+   "asset": "mushroom_cluster",
+   "group": "props",
+   "cell": [
+    13,
+    62
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    70,
+    54
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    65,
+    2
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    48,
+    72
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    52,
+    63
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    24,
+    19
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    22,
+    9
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    11,
+    40
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    57,
+    52
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    37,
+    55
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    62,
+    52
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    17,
+    5
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    49,
+    73
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    71,
+    32
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    25,
+    2
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    37,
+    66
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    42,
+    64
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    11,
+    27
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    19,
+    6
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    14,
+    51
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    32,
+    8
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    68,
+    19
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    28,
+    25
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    71,
+    7
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    67,
+    36
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    58,
+    67
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    72,
+    5
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    6,
+    25
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    58,
+    4
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    20,
+    2
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    8,
+    59
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    32,
+    10
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    45,
+    48
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    28,
+    46
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    13,
+    23
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    14,
+    38
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    26,
+    37
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    68,
+    70
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    52,
+    26
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    66,
+    27
+   ]
+  },
+  {
+   "asset": "bush",
+   "group": "props",
+   "cell": [
+    56,
+    3
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    36
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    37
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    38
+   ]
+  },
+  {
+   "asset": "warp_portal",
+   "group": "props",
+   "cell": [
+    0,
+    39
+   ]
+  }
+ ],
+ "decals": [
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    18,
+    24
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    65,
+    15
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    66,
+    16
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    39,
+    69
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    63,
+    49
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    22,
+    33
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    32,
+    38
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    43,
+    9
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    17,
+    35
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    47,
+    54
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    19,
+    22
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    47,
+    52
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    30,
+    50
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    56,
+    60
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    53,
+    69
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    66,
+    40
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    65,
+    21
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    20,
+    29
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    13,
+    17
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    61,
+    9
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    37,
+    29
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    12,
+    20
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    42,
+    16
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    32,
+    53
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    59,
+    18
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    41,
+    4
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    33,
+    10
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    52,
+    15
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    34,
+    41
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    11,
+    7
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    11,
+    67
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    30,
+    56
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    52,
+    13
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    26,
+    39
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    39,
+    39
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    53,
+    32
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    11,
+    5
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    38,
+    18
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    23,
+    43
+   ]
+  },
+  {
+   "asset": "leaf_litter",
+   "cell": [
+    62,
+    17
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    10,
+    70
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    56,
+    56
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    15,
+    59
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    38,
+    21
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    45,
+    7
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    38,
+    17
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    10,
+    41
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    47,
+    67
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    68,
+    31
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    28,
+    25
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    51,
+    33
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    52,
+    6
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    39,
+    59
+   ]
+  },
+  {
+   "asset": "moss_patch",
+   "cell": [
+    52,
+    59
+   ]
+  }
+ ],
+ "warps": [
+  {
+   "id": "west",
+   "cells": [
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     39
+    ]
+   ],
+   "to": "valcrest",
+   "to_cell": [
+    76,
+    39
+   ],
+   "label": "Valcrest",
+   "enabled": true
+  },
+  {
+   "id": "east",
+   "cells": [
+    [
+     75,
+     40
+    ],
+    [
+     75,
+     41
+    ],
+    [
+     75,
+     42
+    ],
+    [
+     75,
+     43
+    ]
+   ],
+   "to": "hollowpine_road",
+   "to_cell": [
+    3,
+    40
+   ],
+   "label": "Jalan Hollowpine",
+   "enabled": false
+  }
+ ],
+ "player_spawns": [
+  [
+   3,
+   38
+  ],
+  [
+   3,
+   37
+  ],
+  [
+   4,
+   39
+  ],
+  [
+   5,
+   38
+  ]
+ ],
+ "save_point": null,
+ "npcs": [
+  {
+   "id": "pilgrim_hutan_resi_wana",
+   "cell": [
+    57,
+    20
+   ],
+   "facing": "SW",
+   "new": true
+  },
+  {
+   "id": "tapper_pak_legi",
+   "cell": [
+    31,
+    54
+   ],
+   "facing": "NW",
+   "new": true
+  }
+ ],
+ "monster_spawns": [
+  {
+   "id": "stumpy",
+   "count": 8,
+   "area": [
+    8,
+    16,
+    36,
+    30
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "stumpy",
+   "count": 8,
+   "area": [
+    44,
+    6,
+    70,
+    30
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "strummer",
+   "count": 14,
+   "area": [
+    44,
+    48,
+    70,
+    70
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  },
+  {
+   "id": "fluffle",
+   "count": 6,
+   "area": [
+    6,
+    44,
+    22,
+    66
+   ],
+   "respawn_sec": [
+    10,
+    20
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "kind": "music",
+   "rect": [
+    0,
+    0,
+    75,
+    75
+   ],
+   "bgm": "bgm_field_forest"
+  },
+  {
+   "kind": "safe",
+   "rect": [
+    0,
+    34,
+    6,
+    43
+   ]
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    22,
+    44,
+    38,
+    60
+   ],
+   "sound": "loop_drip"
+  },
+  {
+   "kind": "audio",
+   "rect": [
+    11,
+    7,
+    25,
+    17
+   ],
+   "sound": "loop_canal"
+  }
+ ],
+ "lights": [
+  {
+   "cell": [
+    0,
+    36
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    37
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    38
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  },
+  {
+   "cell": [
+    0,
+    39
+   ],
+   "kind": "magic",
+   "color": "#ffe6a0"
+  }
+ ],
+ "notes": "Sap forest east of Valcrest. Trail W->E; tapper's clearing (30,52) with sap_vat and tapped trees (Pak Legi, flavour). Shrine glade NE (56,19): Votary pilgrimage stop 2 (Resi Wana). Strider trial: collect stumpy_bark from Stumpy here (two Stumpy areas). bgm_field_forest is a new key (fallback bgm_field_grass)."
+}

@@ -8,6 +8,7 @@ extends Node2D
 ## Dark tiles are blocked.
 
 const TILE_SIZE := Vector2(64, 32)
+## Size of the test maps; a map that is bigger or smaller sets map_size before its own _ready calls super().
 const MAP_SIZE := Vector2i(30, 30)
 const START_CELL := Vector2i(5, 5)
 const NO_CELL := Vector2i(-1, -1)
@@ -30,6 +31,8 @@ const AUTO_RING := Color("#f2c14e")
 @onready var player: Player = $Units/Player
 @onready var hud: Hud = $HUD
 
+## Cells of this map (MAP_SIZE unless the map says otherwise).
+var map_size := MAP_SIZE
 var astar := AStarGrid2D.new()
 ## Ground markers (boss skill warnings): above the tiles, below every unit.
 var decals := Node2D.new()
@@ -51,7 +54,7 @@ var _pending_skill: Dictionary = {}
 
 
 func _ready() -> void:
-	astar.region = Rect2i(Vector2i.ZERO, MAP_SIZE)
+	astar.region = Rect2i(Vector2i.ZERO, map_size)
 	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	astar.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
@@ -179,7 +182,7 @@ func _on_loose_monster_died(unit: Unit) -> void:
 
 func add_npc(npc_id: String) -> Npc:
 	var npc := Npc.new()
-	npc.setup(npc_id, NpcDB.get_npc(npc_id), self)
+	npc.setup(npc_id, NpcDB.placed(npc_id, scene_file_path), self)
 	units.add_child(npc)
 	astar.set_point_solid(npc.cell)
 	return npc
@@ -501,6 +504,11 @@ func _on_player_step_finished(c: Vector2i) -> void:
 		target_cell = NO_CELL
 
 
+## True where monsters neither spawn nor chase the player (the arrival area of a field, the whole of a town). Maps override.
+func is_safe(_c: Vector2i) -> bool:
+	return false
+
+
 ## Colour grade of this map, multiplied over the day-night tint (maps override).
 func color_grade() -> Color:
 	return Color.WHITE
@@ -551,8 +559,8 @@ func _draw() -> void:
 
 ## Flat colored tiles with a grid; dark tiles are blocked. Maps with real ground art override this.
 func paint_ground(canvas: CanvasItem) -> void:
-	for y in MAP_SIZE.y:
-		for x in MAP_SIZE.x:
+	for y in map_size.y:
+		for x in map_size.x:
 			var c := Vector2i(x, y)
 			var poly := _diamond(c)
 			if astar.is_point_solid(c):

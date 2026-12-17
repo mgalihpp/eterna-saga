@@ -322,8 +322,8 @@ func _build_world() -> void:
 	var tp_y_at := UiKit.ROW * 5 + UiKit.GAP
 	_row_label(5, "tp_title", "Teleport", tp_y_at, 12, "muted")
 	var half := (col - UiKit.GAP * 2.0) / 2.0
-	tp_x = _spin(5, 0, MovementMap.MAP_SIZE.x - 1, 15, Vector2(LBL, tp_y_at), half)
-	tp_y = _spin(5, 0, MovementMap.MAP_SIZE.y - 1, 15, Vector2(LBL + half + UiKit.GAP * 2.0, tp_y_at), half)
+	tp_x = _spin(5, 0, player.map.map_size.x - 1, 15, Vector2(LBL, tp_y_at), half)
+	tp_y = _spin(5, 0, player.map.map_size.y - 1, 15, Vector2(LBL + half + UiKit.GAP * 2.0, tp_y_at), half)
 	_btn(5, "teleport", "Teleport", Vector2(right, tp_y_at), Vector2(col, UiKit.BTN_H), teleport)
 
 

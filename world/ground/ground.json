@@ -1,0 +1,835 @@
+{
+ "grass": {
+  "kind": "tile",
+  "file": "tiles/grass.png",
+  "file2x": "tiles/grass@2x.png",
+  "svg": "tiles/grass.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "grass",
+  "label": "Rumput",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "grass_dark": {
+  "kind": "tile",
+  "file": "tiles/grass_dark.png",
+  "file2x": "tiles/grass_dark@2x.png",
+  "svg": "tiles/grass_dark.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "grass",
+  "label": "Rumput teduh",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "grass_dry": {
+  "kind": "tile",
+  "file": "tiles/grass_dry.png",
+  "file2x": "tiles/grass_dry@2x.png",
+  "svg": "tiles/grass_dry.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "grass",
+  "label": "Rumput kering",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "flower": {
+  "kind": "tile",
+  "file": "tiles/flower.png",
+  "file2x": "tiles/flower@2x.png",
+  "svg": "tiles/flower.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "grass",
+  "label": "Rumput berbunga",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "dirt": {
+  "kind": "tile",
+  "file": "tiles/dirt.png",
+  "file2x": "tiles/dirt@2x.png",
+  "svg": "tiles/dirt.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "dirt",
+  "label": "Tanah",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "cobble": {
+  "kind": "tile",
+  "file": "tiles/cobble.png",
+  "file2x": "tiles/cobble@2x.png",
+  "svg": "tiles/cobble.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Batu bulat",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "plaza": {
+  "kind": "tile",
+  "file": "tiles/plaza.png",
+  "file2x": "tiles/plaza@2x.png",
+  "svg": "tiles/plaza.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Lantai alun-alun",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "road_stone": {
+  "kind": "tile",
+  "file": "tiles/road_stone.png",
+  "file2x": "tiles/road_stone@2x.png",
+  "svg": "tiles/road_stone.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Jalan batu",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "forest_floor": {
+  "kind": "tile",
+  "file": "tiles/forest_floor.png",
+  "file2x": "tiles/forest_floor@2x.png",
+  "svg": "tiles/forest_floor.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "dirt",
+  "label": "Lantai hutan",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "moss": {
+  "kind": "tile",
+  "file": "tiles/moss.png",
+  "file2x": "tiles/moss@2x.png",
+  "svg": "tiles/moss.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "grass",
+  "label": "Lumut",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "slate_gravel": {
+  "kind": "tile",
+  "file": "tiles/slate_gravel.png",
+  "file2x": "tiles/slate_gravel@2x.png",
+  "svg": "tiles/slate_gravel.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Kerikil sabak",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "sand": {
+  "kind": "tile",
+  "file": "tiles/sand.png",
+  "file2x": "tiles/sand@2x.png",
+  "svg": "tiles/sand.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "sand",
+  "label": "Pasir",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "planks": {
+  "kind": "tile",
+  "file": "tiles/planks.png",
+  "file2x": "tiles/planks@2x.png",
+  "svg": "tiles/planks.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "wood",
+  "label": "Papan kayu",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "mud": {
+  "kind": "tile",
+  "file": "tiles/mud.png",
+  "file2x": "tiles/mud@2x.png",
+  "svg": "tiles/mud.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "mud",
+  "label": "Lumpur",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "sewer_floor": {
+  "kind": "tile",
+  "file": "tiles/sewer_floor.png",
+  "file2x": "tiles/sewer_floor@2x.png",
+  "svg": "tiles/sewer_floor.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Lantai saluran",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "sewer_moss": {
+  "kind": "tile",
+  "file": "tiles/sewer_moss.png",
+  "file2x": "tiles/sewer_moss@2x.png",
+  "svg": "tiles/sewer_moss.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "stone",
+  "label": "Lantai saluran berlumut",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": null
+ },
+ "water_canal": {
+  "kind": "tile",
+  "file": "tiles/water_canal.png",
+  "file2x": "tiles/water_canal@2x.png",
+  "svg": "tiles/water_canal.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "water",
+  "label": "Air kanal",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": "water"
+ },
+ "sludge_water": {
+  "kind": "tile",
+  "file": "tiles/sludge_water.png",
+  "file2x": "tiles/sludge_water@2x.png",
+  "svg": "tiles/sludge_water.svg",
+  "size": [
+   128,
+   128
+  ],
+  "surface": "mud",
+  "label": "Air lumpur",
+  "seamless": true,
+  "uv": "world px / 128",
+  "shader": "water"
+ },
+ "cloud_shadow_512": {
+  "kind": "overlay",
+  "file": "overlays/cloud_shadow_512.png",
+  "size": [
+   512,
+   512
+  ],
+  "tileable": true,
+  "use": "cloud_shadows.gdshader (shadow_tex)",
+  "note": "alpha = shadow amount, rgb = plum shadow tint"
+ },
+ "haze_512": {
+  "kind": "overlay",
+  "file": "overlays/haze_512.png",
+  "size": [
+   512,
+   512
+  ],
+  "tileable": true,
+  "use": "haze.gdshader (haze_tex)",
+  "note": "white, alpha = density"
+ },
+ "water_noise_256": {
+  "kind": "overlay",
+  "file": "overlays/water_noise_256.png",
+  "size": [
+   256,
+   256
+  ],
+  "tileable": true,
+  "use": "water.gdshader (noise_tex)",
+  "note": "R/G/B = three tileable noise layers (import: no sRGB, repeat on)"
+ },
+ "light_shaft": {
+  "kind": "overlay",
+  "file": "overlays/light_shaft.png",
+  "size": [
+   120,
+   600
+  ],
+  "anchor": [
+   60,
+   560
+  ],
+  "note": "additive or mix sprite, warm cream; anchor = where the beam meets the ground"
+ },
+ "vignette_1920": {
+  "kind": "overlay",
+  "file": "overlays/vignette_1920.png",
+  "size": [
+   1920,
+   1080
+  ],
+  "note": "full screen TextureRect in a CanvasLayer above the world, below the HUD"
+ },
+ "firefly": {
+  "kind": "particle",
+  "file": "particles/firefly.png",
+  "file2x": "particles/firefly@2x.png",
+  "size": [
+   16,
+   16
+  ],
+  "anchor": [
+   8,
+   8
+  ],
+  "note": "additive, slow wander, blink",
+  "blend": "add"
+ },
+ "dust": {
+  "kind": "particle",
+  "file": "particles/dust.png",
+  "file2x": "particles/dust@2x.png",
+  "size": [
+   8,
+   8
+  ],
+  "anchor": [
+   4,
+   4
+  ],
+  "note": "motes in sunlight / kicked up by steps",
+  "blend": "mix"
+ },
+ "leaf": {
+  "kind": "particle",
+  "file": "particles/leaf.png",
+  "file2x": "particles/leaf@2x.png",
+  "size": [
+   16,
+   16
+  ],
+  "anchor": [
+   8,
+   8
+  ],
+  "note": "falling, rotate + sway",
+  "blend": "mix"
+ },
+ "petal": {
+  "kind": "particle",
+  "file": "particles/petal.png",
+  "file2x": "particles/petal@2x.png",
+  "size": [
+   12,
+   12
+  ],
+  "anchor": [
+   6,
+   6
+  ],
+  "note": "flower fields, slow drift",
+  "blend": "mix"
+ },
+ "spore": {
+  "kind": "particle",
+  "file": "particles/spore.png",
+  "file2x": "particles/spore@2x.png",
+  "size": [
+   12,
+   12
+  ],
+  "anchor": [
+   6,
+   6
+  ],
+  "note": "mushrooms / Mossback, rises slowly",
+  "blend": "mix"
+ },
+ "drip": {
+  "kind": "particle",
+  "file": "particles/drip.png",
+  "file2x": "particles/drip@2x.png",
+  "size": [
+   8,
+   16
+  ],
+  "anchor": [
+   4,
+   8
+  ],
+  "note": "sewer ceilings, gravity, splash on landing",
+  "blend": "mix"
+ },
+ "splash": {
+  "kind": "particle",
+  "file": "particles/splash.png",
+  "file2x": "particles/splash@2x.png",
+  "size": [
+   24,
+   16
+  ],
+  "anchor": [
+   12,
+   8
+  ],
+  "note": "short 3-frame-ish burst, scale up + fade",
+  "blend": "mix"
+ },
+ "feather": {
+  "kind": "particle",
+  "file": "particles/feather.png",
+  "file2x": "particles/feather@2x.png",
+  "size": [
+   24,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ],
+  "note": "birds / Chirpkin, flutter down",
+  "blend": "mix"
+ },
+ "smoke": {
+  "kind": "particle",
+  "file": "particles/smoke.png",
+  "file2x": "particles/smoke@2x.png",
+  "size": [
+   32,
+   32
+  ],
+  "anchor": [
+   16,
+   16
+  ],
+  "note": "chimneys / forges, rise + grow + fade",
+  "blend": "mix"
+ },
+ "spark": {
+  "kind": "particle",
+  "file": "particles/spark.png",
+  "file2x": "particles/spark@2x.png",
+  "size": [
+   12,
+   12
+  ],
+  "anchor": [
+   6,
+   6
+  ],
+  "note": "additive, forge/torch, fast + gravity",
+  "blend": "add"
+ },
+ "rain_streak": {
+  "kind": "particle",
+  "file": "particles/rain_streak.png",
+  "file2x": "particles/rain_streak@2x.png",
+  "size": [
+   4,
+   24
+  ],
+  "anchor": [
+   2,
+   12
+  ],
+  "note": "rotate ~15 deg, fast",
+  "blend": "mix"
+ },
+ "snow": {
+  "kind": "particle",
+  "file": "particles/snow.png",
+  "file2x": "particles/snow@2x.png",
+  "size": [
+   10,
+   10
+  ],
+  "anchor": [
+   5,
+   5
+  ],
+  "note": "slow fall + sway",
+  "blend": "mix"
+ },
+ "mote": {
+  "kind": "particle",
+  "file": "particles/mote.png",
+  "file2x": "particles/mote@2x.png",
+  "size": [
+   12,
+   12
+  ],
+  "anchor": [
+   6,
+   6
+  ],
+  "note": "magic / shrines, additive, gentle float",
+  "blend": "add"
+ },
+ "footprints": {
+  "kind": "decal",
+  "file": "decals/footprints.png",
+  "file2x": "decals/footprints@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Jejak kaki",
+  "note": "walk path along grid +x; flip_h for the other diagonal",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "crack": {
+  "kind": "decal",
+  "file": "decals/crack.png",
+  "file2x": "decals/crack@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Retakan",
+  "note": "stone floors, plaza, sewer",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "moss_patch": {
+  "kind": "decal",
+  "file": "decals/moss_patch.png",
+  "file2x": "decals/moss_patch@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Tambalan lumut",
+  "note": "stone/sewer edges, shaded spots",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "puddle": {
+  "kind": "decal",
+  "file": "decals/puddle.png",
+  "file2x": "decals/puddle@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Genangan",
+  "note": "after rain, sewer, mud; pair with water shader optional",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "leaf_litter": {
+  "kind": "decal",
+  "file": "decals/leaf_litter.png",
+  "file2x": "decals/leaf_litter@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Serasah daun",
+  "note": "under trees, forest paths",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "stain": {
+  "kind": "decal",
+  "file": "decals/stain.png",
+  "file2x": "decals/stain@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Noda",
+  "note": "market, tavern doors, sewer grime",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "scorch": {
+  "kind": "decal",
+  "file": "decals/scorch.png",
+  "file2x": "decals/scorch@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Bekas hangus",
+  "note": "forge yard, fire skills, campfires",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "chalk_marks": {
+  "kind": "decal",
+  "file": "decals/chalk_marks.png",
+  "file2x": "decals/chalk_marks@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Coretan kapur",
+  "note": "children play spot in town (hopscotch + sun doodle)",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "cart_tracks": {
+  "kind": "decal",
+  "file": "decals/cart_tracks.png",
+  "file2x": "decals/cart_tracks@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Bekas roda",
+  "note": "roads and gates, along grid +x",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "flower_petals": {
+  "kind": "decal",
+  "file": "decals/flower_petals.png",
+  "file2x": "decals/flower_petals@2x.png",
+  "size": [
+   128,
+   64
+  ],
+  "anchor": [
+   64,
+   32
+  ],
+  "foot": 2,
+  "blocks": "none",
+  "label": "Kelopak bunga",
+  "note": "around flower beds, festival plaza",
+  "z": "above ground, below y-sorted sprites"
+ },
+ "grade_neutral": {
+  "kind": "lut",
+  "file": "luts/grade_neutral.png",
+  "size": [
+   256,
+   16
+  ],
+  "layout": "16 slices of 16x16 along x: pixel(b*16 + r, g)",
+  "use": "grade.gdshader (lut); import: filter linear, no mipmaps, no sRGB/HDR conversion"
+ },
+ "grade_town": {
+  "kind": "lut",
+  "file": "luts/grade_town.png",
+  "size": [
+   256,
+   16
+  ],
+  "layout": "16 slices of 16x16 along x: pixel(b*16 + r, g)",
+  "use": "grade.gdshader (lut); import: filter linear, no mipmaps, no sRGB/HDR conversion"
+ },
+ "grade_forest": {
+  "kind": "lut",
+  "file": "luts/grade_forest.png",
+  "size": [
+   256,
+   16
+  ],
+  "layout": "16 slices of 16x16 along x: pixel(b*16 + r, g)",
+  "use": "grade.gdshader (lut); import: filter linear, no mipmaps, no sRGB/HDR conversion"
+ },
+ "grade_highland": {
+  "kind": "lut",
+  "file": "luts/grade_highland.png",
+  "size": [
+   256,
+   16
+  ],
+  "layout": "16 slices of 16x16 along x: pixel(b*16 + r, g)",
+  "use": "grade.gdshader (lut); import: filter linear, no mipmaps, no sRGB/HDR conversion"
+ },
+ "grade_sewer": {
+  "kind": "lut",
+  "file": "luts/grade_sewer.png",
+  "size": [
+   256,
+   16
+  ],
+  "layout": "16 slices of 16x16 along x: pixel(b*16 + r, g)",
+  "use": "grade.gdshader (lut); import: filter linear, no mipmaps, no sRGB/HDR conversion"
+ },
+ "shader_water": {
+  "kind": "shader",
+  "file": "../shaders/water.gdshader",
+  "on": "CanvasItem that draws the water cells (Polygon2D / custom _draw with UV = world px / 128, texture = water_canal or sludge_water)",
+  "uniforms": [
+   "noise_tex (water_noise_256)",
+   "flow_map + use_flow_map",
+   "flow_direction",
+   "flow_speed",
+   "flow_strength",
+   "noise_scale",
+   "shallow_color",
+   "deep_color",
+   "depth_strength",
+   "ripple_color",
+   "ripple_strength",
+   "ripple_density",
+   "ripple_speed",
+   "ripple_width",
+   "ripple_coverage",
+   "distortion",
+   "edge_mask + edge_mask_rect + use_edge_mask",
+   "foam_color",
+   "foam_width",
+   "foam_speed"
+  ]
+ },
+ "shader_cloud_shadows": {
+  "kind": "shader",
+  "file": "../shaders/cloud_shadows.gdshader",
+  "on": "ColorRect/Sprite2D covering the map above the ground (world space) or a full-screen ColorRect in a CanvasLayer with camera_offset set each frame",
+  "uniforms": [
+   "shadow_tex (cloud_shadow_512)",
+   "strength",
+   "speed",
+   "direction",
+   "scale",
+   "camera_offset"
+  ]
+ },
+ "shader_haze": {
+  "kind": "shader",
+  "file": "../shaders/haze.gdshader",
+  "on": "full-screen ColorRect (CanvasLayer) or map-sized rect; mix blend",
+  "uniforms": [
+   "haze_tex (haze_512)",
+   "haze_color",
+   "strength",
+   "speed",
+   "direction",
+   "scale",
+   "band_top",
+   "band_bottom",
+   "band_soft",
+   "camera_offset"
+  ]
+ },
+ "shader_sway": {
+  "kind": "shader",
+  "file": "../shaders/sway.gdshader",
+  "on": "Sprite2D props with sway > 0 (trees, bushes, grass, banners)",
+  "uniforms": [
+   "strength (px at the top)",
+   "speed",
+   "gust_strength",
+   "gust_speed",
+   "wind_direction",
+   "bend_power",
+   "use_uv_height",
+   "bottom_y",
+   "height_px"
+  ]
+ },
+ "shader_grade": {
+  "kind": "shader",
+  "file": "../shaders/grade.gdshader",
+  "on": "full-screen ColorRect in a CanvasLayer above the world, below the HUD",
+  "uniforms": [
+   "lut (grade_*.png)",
+   "intensity",
+   "lut_size"
+  ]
+ }
+}

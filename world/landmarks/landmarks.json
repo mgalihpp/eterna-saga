@@ -1,0 +1,717 @@
+{
+ "town_wall_x": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "town_wall_x.png",
+  "file2x": "town_wall_x@2x.png",
+  "anchor": [
+   68,
+   125
+  ],
+  "size": [
+   136,
+   162
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kota",
+  "surface": null,
+  "joins": {
+   "axis": "x",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "town_wall_y": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "town_wall_y.png",
+  "file2x": "town_wall_y@2x.png",
+  "anchor": [
+   68,
+   125
+  ],
+  "size": [
+   136,
+   162
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kota",
+  "surface": null,
+  "joins": {
+   "axis": "y",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "town_wall_x_ivy": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "town_wall_x_ivy.png",
+  "file2x": "town_wall_x_ivy@2x.png",
+  "anchor": [
+   68,
+   125
+  ],
+  "size": [
+   136,
+   162
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kota (Sulur)",
+  "surface": null,
+  "joins": {
+   "axis": "x",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "town_wall_y_ivy": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "town_wall_y_ivy.png",
+  "file2x": "town_wall_y_ivy@2x.png",
+  "anchor": [
+   68,
+   125
+  ],
+  "size": [
+   136,
+   162
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kota (Sulur)",
+  "surface": null,
+  "joins": {
+   "axis": "y",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "castle_wall_x": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "castle_wall_x.png",
+  "file2x": "castle_wall_x@2x.png",
+  "anchor": [
+   68,
+   200
+  ],
+  "size": [
+   136,
+   236
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kastil",
+  "surface": null,
+  "joins": {
+   "axis": "x",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "castle_wall_y": {
+  "foot": 2,
+  "lights": [],
+  "emitters": [],
+  "file": "castle_wall_y.png",
+  "file2x": "castle_wall_y@2x.png",
+  "anchor": [
+   68,
+   200
+  ],
+  "size": [
+   136,
+   236
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Tembok Kastil",
+  "surface": null,
+  "joins": {
+   "axis": "y",
+   "tile": "place pieces side by side every 2 cells along the axis"
+  }
+ },
+ "town_tower": {
+  "foot": 3,
+  "lights": [],
+  "emitters": [],
+  "file": "town_tower.png",
+  "file2x": "town_tower@2x.png",
+  "anchor": [
+   100,
+   284
+  ],
+  "size": [
+   200,
+   336
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Menara Tembok Kota"
+ },
+ "gate_tower": {
+  "foot": 3,
+  "lights": [
+   {
+    "at": [
+     -72.6,
+     -120.9
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     18.2,
+     -93.7
+    ],
+    "color": "#ffc868",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     0.0,
+     -43.6
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.85,
+    "radius": 150
+   }
+  ],
+  "emitters": [],
+  "file": "gate_tower.png",
+  "file2x": "gate_tower@2x.png",
+  "anchor": [
+   100,
+   281
+  ],
+  "size": [
+   200,
+   334
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Menara Gerbang",
+  "gate": "a town gate = 4 walkable cells between two gate_towers"
+ },
+ "castle_tower": {
+  "foot": 3,
+  "lights": [
+   {
+    "at": [
+     -25.1,
+     -177.2
+    ],
+    "color": "#ffc868",
+    "kind": "window",
+    "energy": 0.4,
+    "radius": 70
+   }
+  ],
+  "emitters": [],
+  "file": "castle_tower.png",
+  "file2x": "castle_tower@2x.png",
+  "anchor": [
+   100,
+   433
+  ],
+  "size": [
+   200,
+   486
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Menara Kastil"
+ },
+ "castle_gatehouse": {
+  "foot": 6,
+  "lights": [
+   {
+    "at": [
+     47.0,
+     -46.1
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.85,
+    "radius": 150
+   },
+   {
+    "at": [
+     107.8,
+     -76.5
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.85,
+    "radius": 150
+   }
+  ],
+  "emitters": [],
+  "file": "castle_gatehouse.png",
+  "file2x": "castle_gatehouse@2x.png",
+  "anchor": [
+   196,
+   331
+  ],
+  "size": [
+   392,
+   432
+  ],
+  "blocks": "all",
+  "door": {
+   "face": "right",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Gerbang Kastil Valcrest",
+  "joins": {
+   "axis": "y",
+   "wall_line_local_u": 0,
+   "note": "castle_wall_y pieces take gatehouse columns du 2..3 at both ends"
+  }
+ },
+ "castle_keep": {
+  "foot": 10,
+  "lights": [
+   {
+    "at": [
+     -196.8,
+     -63.2
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     -49.6,
+     10.4
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     196.8,
+     -63.2
+    ],
+    "color": "#ffc868",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     49.6,
+     10.4
+    ],
+    "color": "#ffc868",
+    "kind": "window",
+    "energy": 0.6,
+    "radius": 70
+   },
+   {
+    "at": [
+     -75.2,
+     -168.4
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.7,
+    "radius": 110
+   },
+   {
+    "at": [
+     75.2,
+     -168.4
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.7,
+    "radius": 110
+   },
+   {
+    "at": [
+     -33.3,
+     -267.1
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.4,
+    "radius": 70
+   },
+   {
+    "at": [
+     0.0,
+     -261.7
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.4,
+    "radius": 70
+   },
+   {
+    "at": [
+     33.3,
+     -267.1
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.4,
+    "radius": 70
+   },
+   {
+    "at": [
+     -237.5,
+     -151.7
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.5,
+    "radius": 70
+   },
+   {
+    "at": [
+     225.9,
+     -151.7
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.5,
+    "radius": 70
+   },
+   {
+    "at": [
+     -5.8,
+     -35.8
+    ],
+    "color": "#ffd27a",
+    "kind": "window",
+    "energy": 0.5,
+    "radius": 70
+   }
+  ],
+  "emitters": [],
+  "file": "castle_keep.png",
+  "file2x": "castle_keep@2x.png",
+  "anchor": [
+   324,
+   531
+  ],
+  "size": [
+   648,
+   696
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Kastil Valcrest",
+  "enterable": false
+ },
+ "fountain": {
+  "foot": 5,
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     34.6,
+     1.8
+    ],
+    "kind": "splash"
+   },
+   {
+    "at": [
+     0.0,
+     7.4
+    ],
+    "kind": "splash"
+   },
+   {
+    "at": [
+     -34.6,
+     1.8
+    ],
+    "kind": "splash"
+   }
+  ],
+  "file": "fountain.png",
+  "file2x": "fountain@2x.png",
+  "anchor": [
+   164,
+   170
+  ],
+  "size": [
+   328,
+   254
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": "loop_fountain",
+  "fade": false,
+  "sway": 0,
+  "anim": {
+   "frames": 6,
+   "ms": 120
+  },
+  "label": "Air Mancur Fajar",
+  "surface": null
+ },
+ "statue": {
+  "foot": 3,
+  "lights": [
+   {
+    "at": [
+     29.0,
+     -220.0
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.75,
+    "radius": 140
+   }
+  ],
+  "emitters": [],
+  "file": "statue.png",
+  "file2x": "statue@2x.png",
+  "anchor": [
+   100,
+   243
+  ],
+  "size": [
+   200,
+   296
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Tugu Pendiri"
+ },
+ "sewer_entrance": {
+  "foot": 3,
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     16.6,
+     -69.7
+    ],
+    "kind": "drip"
+   },
+   {
+    "at": [
+     2.2,
+     -74.5
+    ],
+    "kind": "drip"
+   }
+  ],
+  "file": "sewer_entrance.png",
+  "file2x": "sewer_entrance@2x.png",
+  "anchor": [
+   102,
+   155
+  ],
+  "size": [
+   202,
+   208
+  ],
+  "blocks": "all",
+  "door": {
+   "face": "right",
+   "cell": [
+    3,
+    1
+   ]
+  },
+  "sound": "loop_drip",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Mulut Saluran Valcrest",
+  "warp": "door cell is the warp to Saluran F1"
+ },
+ "guard_post": {
+  "foot": 2,
+  "lights": [
+   {
+    "at": [
+     -3.2,
+     -50.1
+    ],
+    "color": "#ffd27a",
+    "kind": "lamp",
+    "energy": 0.85,
+    "radius": 150
+   }
+  ],
+  "emitters": [],
+  "file": "guard_post.png",
+  "file2x": "guard_post@2x.png",
+  "anchor": [
+   68,
+   146
+  ],
+  "size": [
+   136,
+   182
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Pos Jaga"
+ },
+ "bridge_rail_x": {
+  "foot": 1,
+  "lights": [],
+  "emitters": [],
+  "file": "bridge_rail_x.png",
+  "file2x": "bridge_rail_x@2x.png",
+  "anchor": [
+   36,
+   54
+  ],
+  "size": [
+   72,
+   74
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Pagar Jembatan"
+ },
+ "bridge_rail_y": {
+  "foot": 1,
+  "lights": [],
+  "emitters": [],
+  "file": "bridge_rail_y.png",
+  "file2x": "bridge_rail_y@2x.png",
+  "anchor": [
+   36,
+   54
+  ],
+  "size": [
+   72,
+   74
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Pagar Jembatan"
+ },
+ "canal_wall_x": {
+  "foot": 1,
+  "lights": [],
+  "emitters": [],
+  "file": "canal_wall_x.png",
+  "file2x": "canal_wall_x@2x.png",
+  "anchor": [
+   36,
+   44
+  ],
+  "size": [
+   72,
+   64
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tepi Kanal"
+ },
+ "canal_wall_y": {
+  "foot": 1,
+  "lights": [],
+  "emitters": [],
+  "file": "canal_wall_y.png",
+  "file2x": "canal_wall_y@2x.png",
+  "anchor": [
+   36,
+   44
+  ],
+  "size": [
+   72,
+   64
+  ],
+  "blocks": "all",
+  "door": null,
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tepi Kanal"
+ }
+}

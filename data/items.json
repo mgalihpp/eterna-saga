@@ -926,5 +926,69 @@
 		"weight": 1,
 		"desc": "Bahan langka.",
 		"sell": 5
+	},
+	"stumpy_bark": {
+		"name": "Kulit Stumpy",
+		"type": "etc",
+		"color": "#8a6a4a",
+		"sell": 8,
+		"desc": "Bahan kerajinan, dicari Duta Strider",
+		"ui_icon": "stumpy_bark"
+	},
+	"strummer_wing": {
+		"name": "Sayap Strummer",
+		"type": "etc",
+		"color": "#d09040",
+		"sell": 12,
+		"desc": "Bahan kerajinan",
+		"ui_icon": "strummer_wing"
+	},
+	"mushkin_spore": {
+		"name": "Spora Mushkin",
+		"type": "etc",
+		"color": "#b49ad8",
+		"sell": 15,
+		"desc": "Bahan ramuan, dicari Duta Prowler",
+		"ui_icon": "mushkin_spore"
+	},
+	"duskwing_membrane": {
+		"name": "Selaput Duskwing",
+		"type": "etc",
+		"color": "#4a3a78",
+		"sell": 16,
+		"desc": "Bahan kerajinan",
+		"ui_icon": "duskwing_membrane"
+	},
+	"cicitan_cap": {
+		"name": "Tutup Tembaga Penyok",
+		"type": "etc",
+		"color": "#c07a40",
+		"sell": 12,
+		"desc": "Bisa dijual",
+		"ui_icon": "cicitan_cap"
+	},
+	"lendut_goo": {
+		"name": "Lendir Lendut",
+		"type": "etc",
+		"color": "#8aa858",
+		"sell": 14,
+		"desc": "Bahan ramuan",
+		"ui_icon": "lendut_goo"
+	},
+	"rumbat_horn": {
+		"name": "Tanduk Rumbat",
+		"type": "etc",
+		"color": "#a8a49a",
+		"sell": 22,
+		"desc": "Bahan senjata",
+		"ui_icon": "rumbat_horn"
+	},
+	"tembaga_shell": {
+		"name": "Cangkang Tembaga",
+		"type": "etc",
+		"color": "#b8743a",
+		"sell": 30,
+		"desc": "Bahan zirah",
+		"ui_icon": "tembaga_shell"
 	}
 }

@@ -9,6 +9,10 @@ var auto: AutoAttack
 var zoom := 1
 var _t := 0.0
 var _terrain: Control
+## The terrain is drawn into this viewport once per view; the minimap then shows its picture (thousands of circles
+## would otherwise be replayed every frame, 25 000 draw calls on a 80x80 town).
+var _terrain_vp: SubViewport
+var _terrain_pic: TextureRect
 var _terrain_key: Array = []
 
 
@@ -19,12 +23,24 @@ func _init(m: MovementMap, side: float) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_terrain_vp = SubViewport.new()
+	_terrain_vp.size = Vector2i(size)
+	_terrain_vp.disable_3d = true
+	_terrain_vp.transparent_bg = false
+	_terrain_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_terrain_vp)
 	_terrain = TerrainLayer.new()
 	_terrain.mm = self
 	_terrain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_terrain.size = size
-	add_child(_terrain)
-	_terrain.show_behind_parent = true
+	_terrain_vp.add_child(_terrain)
+	_terrain_pic = TextureRect.new()
+	_terrain_pic.texture = _terrain_vp.get_texture()
+	_terrain_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_terrain_pic.size = size
+	_terrain_pic.stretch_mode = TextureRect.STRETCH_SCALE
+	add_child(_terrain_pic)
+	_terrain_pic.show_behind_parent = true
 
 
 ## The ground and trees, drawn only when the view moves.
@@ -51,10 +67,13 @@ func zoom_out() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	if map != null and is_instance_valid(map.player):
-		var key := [map.player.cell, zoom]
+		# The terrain only changes when the visible part of the map moves: at zoom 1 never (the whole map shows),
+		# so a step does not redraw thousands of circles.
+		var key := [Vector2i((_view().origin as Vector2).floor()), zoom]
 		if key != _terrain_key:
 			_terrain_key = key
 			_terrain.queue_redraw()
+			_terrain_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	# Terrain is drawn only when the view changes; the markers four times a second.
 	if _t >= 0.25:
 		_t = 0.0
@@ -83,15 +102,15 @@ static func _noise(x: int, y: int) -> float:
 func paint_terrain(cv: CanvasItem) -> void:
 	if map == null or not is_instance_valid(map.player):
 		return
-	var cells := Vector2(MovementMap.MAP_SIZE)
+	var cells := Vector2(map.map_size)
 	var view := cells / float(zoom)
 	var center := Vector2(map.player.cell)
 	var origin := (center - view / 2.0).clamp(Vector2.ZERO, cells - view)
 	var px := size.x / view.x
 	var x0 := maxi(int(floor(origin.x)) - 1, 0)
 	var y0 := maxi(int(floor(origin.y)) - 1, 0)
-	var x1 := mini(int(ceil(origin.x + view.x)) + 1, MovementMap.MAP_SIZE.x)
-	var y1 := mini(int(ceil(origin.y + view.y)) + 1, MovementMap.MAP_SIZE.y)
+	var x1 := mini(int(ceil(origin.x + view.x)) + 1, map.map_size.x)
+	var y1 := mini(int(ceil(origin.y + view.y)) + 1, map.map_size.y)
 	cv.draw_rect(Rect2(Vector2.ZERO, size), GRASS)
 	var dirt: Array[Vector2] = []
 	var trees: Array[Vector3] = []
@@ -120,7 +139,7 @@ func paint_terrain(cv: CanvasItem) -> void:
 
 
 func _view() -> Dictionary:
-	var cells := Vector2(MovementMap.MAP_SIZE)
+	var cells := Vector2(map.map_size)
 	var view := cells / float(zoom)
 	var center := Vector2(map.player.cell)
 	var origin := (center - view / 2.0).clamp(Vector2.ZERO, cells - view)

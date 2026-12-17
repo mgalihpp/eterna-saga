@@ -6,6 +6,8 @@ extends CanvasLayer
 ## cast bar. Windows you open and drag: Status (Alt+A), Tas (Alt+E), Perlengkapan (Alt+Q), Skill (Alt+S),
 ## plus the NPC dialog and shop. The death screen shows while the player is down.
 
+## Canvas layer of the HUD; the dim of a fainted character sits one below it.
+const HUD_LAYER := 12
 const MAX_LOG := 40
 const SLOTS := 9
 const SETS := 4
@@ -970,10 +972,11 @@ func _build() -> void:
 
 
 func _build_death_screen() -> Control:
-	layer = 2
+	layer = HUD_LAYER
 	# The map dims (desaturated, darker, vignette) on a canvas layer below the HUD, so the panels stay bright.
+	# The world maps put their cloud shadows, haze and colour grade on layers 3-5, between the world and this one.
 	_dim_layer = CanvasLayer.new()
-	_dim_layer.layer = 1
+	_dim_layer.layer = HUD_LAYER - 1
 	_dim_layer.visible = false
 	add_child(_dim_layer)
 	var dim := ColorRect.new()

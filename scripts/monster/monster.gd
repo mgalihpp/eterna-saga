@@ -223,6 +223,9 @@ func _think_ai(delta: float) -> void:
 	if target != null and not is_alive_target(target):
 		target = null
 		path.clear()
+	if target != null and target == map.player and map.is_safe(map.player.cell):
+		target = null
+		path.clear()
 	if target != null and leash > 0 and _tiles_from_home() > leash:
 		target = null
 		path.clear()
@@ -235,7 +238,7 @@ func _think_ai(delta: float) -> void:
 		return
 	if _calm > 0.0:
 		return  # Running away; let the flee walk finish.
-	if aggressive and is_alive_target(map.player) and in_range(map.player, aggro_range):
+	if aggressive and is_alive_target(map.player) and in_range(map.player, aggro_range) and not map.is_safe(map.player.cell):
 		target = map.player
 		_chase_cell = Vector2i(-999, -999)
 		map.spawn_text(position + Vector2(0, head_y - 8.0), "!", Color(1, 0.3, 0.2), 1.4)

@@ -1,0 +1,741 @@
+{
+ "dwall_x": {
+  "file": "dwall_x.png",
+  "file2x": "dwall_x@2x.png",
+  "anchor": [
+   38,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v",
+  "run": "x",
+  "note": "place on a room's north edge (grid y = min - 1), runs along grid x; room-facing face is +v (left face, screen bottom-left)",
+  "surface": null,
+  "label": "Dinding Bata Saluran"
+ },
+ "dwall_y": {
+  "file": "dwall_y.png",
+  "file2x": "dwall_y@2x.png",
+  "anchor": [
+   37,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+u",
+  "run": "y",
+  "note": "place on a room's west edge (grid x = min - 1), runs along grid y; room-facing face is +u (right face, screen bottom-right)",
+  "surface": null,
+  "label": "Dinding Bata Saluran"
+ },
+ "dwall_corner": {
+  "file": "dwall_corner.png",
+  "file2x": "dwall_corner@2x.png",
+  "anchor": [
+   37,
+   179
+  ],
+  "size": [
+   74,
+   200
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v,+u",
+  "note": "north-west inner corner where dwall_x and dwall_y runs meet; also a convex corner pillar",
+  "label": "Sudut Dinding Saluran",
+  "surface": null
+ },
+ "dwall_x_low": {
+  "file": "dwall_x_low.png",
+  "file2x": "dwall_x_low@2x.png",
+  "anchor": [
+   38,
+   50
+  ],
+  "size": [
+   76,
+   72
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v (outer face, toward the camera)",
+  "run": "x",
+  "note": "south edge (grid y = max + 1), runs along grid x; 28 px high so it never hides players",
+  "label": "Dinding Rendah Saluran",
+  "surface": null
+ },
+ "dwall_y_low": {
+  "file": "dwall_y_low.png",
+  "file2x": "dwall_y_low@2x.png",
+  "anchor": [
+   37,
+   50
+  ],
+  "size": [
+   76,
+   72
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+u (outer face, toward the camera)",
+  "run": "y",
+  "note": "east edge (grid x = max + 1), runs along grid y; 28 px high so it never hides players",
+  "label": "Dinding Rendah Saluran",
+  "surface": null
+ },
+ "dwall_x_torch": {
+  "file": "dwall_x_torch.png",
+  "file2x": "dwall_x_torch@2x.png",
+  "anchor": [
+   40,
+   172
+  ],
+  "size": [
+   78,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [
+   {
+    "at": [
+     -20.8,
+     -113.6
+    ],
+    "color": "#ffb45a",
+    "kind": "torch",
+    "energy": 1.0,
+    "radius": 180
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     -20.8,
+     -127.6
+    ],
+    "kind": "spark"
+   },
+   {
+    "at": [
+     -20.8,
+     -132.6
+    ],
+    "kind": "smoke"
+   }
+  ],
+  "sound": "loop_torch",
+  "fade": false,
+  "sway": 0,
+  "anim": {
+   "frames": 4,
+   "ms": 130
+  },
+  "face": "+v",
+  "run": "x",
+  "note": "drop-in for dwall_x in a run",
+  "label": "Obor Dinding",
+  "surface": null
+ },
+ "dwall_y_torch": {
+  "file": "dwall_y_torch.png",
+  "file2x": "dwall_y_torch@2x.png",
+  "anchor": [
+   37,
+   172
+  ],
+  "size": [
+   78,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [
+   {
+    "at": [
+     20.8,
+     -113.6
+    ],
+    "color": "#ffb45a",
+    "kind": "torch",
+    "energy": 1.0,
+    "radius": 180
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     20.8,
+     -127.6
+    ],
+    "kind": "spark"
+   },
+   {
+    "at": [
+     20.8,
+     -132.6
+    ],
+    "kind": "smoke"
+   }
+  ],
+  "sound": "loop_torch",
+  "fade": false,
+  "sway": 0,
+  "anim": {
+   "frames": 4,
+   "ms": 130
+  },
+  "face": "+u",
+  "run": "y",
+  "note": "drop-in for dwall_y in a run",
+  "label": "Obor Dinding",
+  "surface": null
+ },
+ "dgrate_x": {
+  "file": "dgrate_x.png",
+  "file2x": "dgrate_x@2x.png",
+  "anchor": [
+   38,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     -16.6,
+     -21.7
+    ],
+    "kind": "drip"
+   },
+   {
+    "at": [
+     -17.0,
+     8.1
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": "loop_drip",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v",
+  "run": "x",
+  "note": "drop-in for dwall_x; drain at the foot of the wall",
+  "label": "Kisi Saluran",
+  "surface": null
+ },
+ "dpipe_x": {
+  "file": "dpipe_x.png",
+  "file2x": "dpipe_x@2x.png",
+  "anchor": [
+   38,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     -23.0,
+     -37.5
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": "loop_drip",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v",
+  "run": "x",
+  "note": "drop-in for dwall_x; rusty outflow pipe",
+  "label": "Pipa Pembuangan",
+  "surface": null
+ },
+ "dgrate_y": {
+  "file": "dgrate_y.png",
+  "file2x": "dgrate_y@2x.png",
+  "anchor": [
+   37,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     16.6,
+     -21.7
+    ],
+    "kind": "drip"
+   },
+   {
+    "at": [
+     17.0,
+     8.1
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": "loop_drip",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+u",
+  "run": "y",
+  "note": "drop-in for dwall_y; drain at the foot of the wall",
+  "label": "Kisi Saluran",
+  "surface": null
+ },
+ "dpipe_y": {
+  "file": "dpipe_y.png",
+  "file2x": "dpipe_y@2x.png",
+  "anchor": [
+   37,
+   172
+  ],
+  "size": [
+   76,
+   194
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     23.0,
+     -37.5
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": "loop_drip",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+u",
+  "run": "y",
+  "note": "drop-in for dwall_y; rusty outflow pipe",
+  "label": "Pipa Pembuangan",
+  "surface": null
+ },
+ "dpillar": {
+  "file": "dpillar.png",
+  "file2x": "dpillar@2x.png",
+  "anchor": [
+   36,
+   187
+  ],
+  "size": [
+   74,
+   208
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": true,
+  "sway": 0,
+  "anim": null,
+  "label": "Pilar Bata Tua",
+  "surface": null
+ },
+ "bones": {
+  "file": "bones.png",
+  "file2x": "bones@2x.png",
+  "anchor": [
+   36,
+   23
+  ],
+  "size": [
+   74,
+   44
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "surface": "stone",
+  "label": "Tulang Berserakan"
+ },
+ "debris": {
+  "file": "debris.png",
+  "file2x": "debris@2x.png",
+  "anchor": [
+   36,
+   28
+  ],
+  "size": [
+   74,
+   50
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "surface": "stone",
+  "label": "Puing Bata"
+ },
+ "rotten_barrel": {
+  "file": "rotten_barrel.png",
+  "file2x": "rotten_barrel@2x.png",
+  "anchor": [
+   36,
+   67
+  ],
+  "size": [
+   74,
+   88
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     -11.0,
+     -20.0
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Tong Busuk",
+  "surface": null
+ },
+ "dcrates": {
+  "file": "dcrates.png",
+  "file2x": "dcrates@2x.png",
+  "anchor": [
+   36,
+   91
+  ],
+  "size": [
+   74,
+   112
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Peti Lembap",
+  "surface": null
+ },
+ "cobweb_x": {
+  "file": "cobweb_x.png",
+  "file2x": "cobweb_x@2x.png",
+  "anchor": [
+   36,
+   148
+  ],
+  "size": [
+   74,
+   170
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+v",
+  "decal": true,
+  "z_index": 1,
+  "note": "wall decal: place on the SAME cell as a dwall_x piece, draw just above it (z_index +1)",
+  "label": "Sarang Laba-laba",
+  "surface": "stone"
+ },
+ "cobweb_y": {
+  "file": "cobweb_y.png",
+  "file2x": "cobweb_y@2x.png",
+  "anchor": [
+   36,
+   148
+  ],
+  "size": [
+   74,
+   170
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "face": "+u",
+  "decal": true,
+  "z_index": 1,
+  "note": "wall decal: place on the SAME cell as a dwall_y piece, draw just above it (z_index +1)",
+  "label": "Sarang Laba-laba",
+  "surface": "stone"
+ },
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "file2x": "stairs_down@2x.png",
+  "anchor": [
+   68,
+   108
+  ],
+  "size": [
+   138,
+   146
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     6.4,
+     -23.2
+    ],
+    "kind": "mote"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "door": {
+   "face": "left",
+   "cell": [
+    1,
+    2
+   ]
+  },
+  "warp": true,
+  "note": "cellar stairwell: sunken steps at the front run down under a vaulted hood whose dark arched mouth faces the door (+v); warp at the door cell",
+  "label": "Tangga Turun",
+  "surface": null
+ },
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "file2x": "stairs_up@2x.png",
+  "anchor": [
+   69,
+   213
+  ],
+  "size": [
+   138,
+   250
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [
+   {
+    "at": [
+     24.0,
+     -132.0
+    ],
+    "color": "#e8eedc",
+    "kind": "sun",
+    "energy": 0.6,
+    "radius": 140
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     22.4,
+     -141.2
+    ],
+    "kind": "mote"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "door": {
+   "face": "left",
+   "cell": [
+    1,
+    2
+   ]
+  },
+  "warp": true,
+  "note": "steps rise toward -v to a daylit arch; warp at the door cell",
+  "label": "Tangga Naik",
+  "surface": null
+ },
+ "sealed_gate": {
+  "file": "sealed_gate.png",
+  "file2x": "sealed_gate@2x.png",
+  "anchor": [
+   69,
+   187
+  ],
+  "size": [
+   138,
+   224
+  ],
+  "foot": 2,
+  "blocks": "all",
+  "lights": [
+   {
+    "at": [
+     -33.6,
+     -49.2
+    ],
+    "color": "#f6dc8a",
+    "kind": "magic",
+    "energy": 0.45,
+    "radius": 110
+   }
+  ],
+  "emitters": [
+   {
+    "at": [
+     -33.6,
+     -49.2
+    ],
+    "kind": "mote"
+   }
+  ],
+  "sound": "loop_seal_hum",
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "door": {
+   "face": "left",
+   "cell": [
+    1,
+    2
+   ]
+  },
+  "face": "+v",
+  "note": "sun-lock sealed door to floor 3; fits a north (dwall_x) run, face flush with the wall faces",
+  "label": "Gerbang Segel Matahari",
+  "surface": null
+ },
+ "sludge_drum": {
+  "file": "sludge_drum.png",
+  "file2x": "sludge_drum@2x.png",
+  "anchor": [
+   36,
+   55
+  ],
+  "size": [
+   74,
+   76
+  ],
+  "foot": 1,
+  "blocks": "all",
+  "lights": [],
+  "emitters": [
+   {
+    "at": [
+     -8.0,
+     -2.0
+    ],
+    "kind": "drip"
+   }
+  ],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "label": "Drum Lumpur Bocor",
+  "surface": null
+ },
+ "rat_nest": {
+  "file": "rat_nest.png",
+  "file2x": "rat_nest@2x.png",
+  "anchor": [
+   36,
+   20
+  ],
+  "size": [
+   74,
+   42
+  ],
+  "foot": 1,
+  "blocks": "none",
+  "lights": [],
+  "emitters": [],
+  "sound": null,
+  "fade": false,
+  "sway": 0,
+  "anim": null,
+  "surface": "dirt",
+  "label": "Sarang Tikus"
+ }
+}

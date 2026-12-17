@@ -18,6 +18,10 @@ Yang kita ambil buat Eterna Saga:
 | bgm_field_grass | field ceria (Tread on the ground / Peaceful Forest) | A mayor | 132 BPM | ocarina + lead, piano offbeat, bass, drum ringan |
 | bgm_dungeon | dungeon gelap (Payon Cave / Under the ground) | D minor | 96 BPM | strings rendah, ocarina, pad, bell, tom |
 | bgm_boss | MVP / mini boss | E minor | 152 BPM | brass + lead, strings 16-an, synth stab, drum rock |
+| bgm_field_forest | field hutan (Hutan Getah, Lv 7-14): adem, agak misterius tapi tetap jalan-jalan | E dorian | 138 BPM, 3/4 | flute + biola/cello, harpa, marimba kayu, pizzicato bass, perkusi tangan, glock kunang-kunang |
+| bgm_field_highland | field bukit berangin (Lereng Sabak, Lv 13-20): luas, berani, petualangan | C mixolydian | 112 BPM | horn (brass) + flute, strings, drone C-G kayak bagpipe, gitar chop, bass gallop, snare march, timpani |
+
+Kenapa 3 lagu field dibikin beda (17 Des 2026): di RO tiap daerah field punya lagu sendiri, jadi pemain langsung "ngerasa" pindah daerah walau monsternya mirip. Field kita dibedain lewat 4 hal sekaligus: kunci/mode (A mayor ceria, E dorian adem, C mixolydian luas), birama (4/4 vs 3/4), tempo (132, 138, 112), dan instrumen utama (ocarina+piano, flute+harpa+marimba, horn+strings+drone). Yang disamain biar tetap kerasa satu game: mesin suara yang sama di `src/dsp.py`, frase 8 bar, reverb ringan, loudness -18 LUFS, dan loop panjang 1 menitan.
 
 ## 2. Cara RO nyimpen dan muter suara
 
