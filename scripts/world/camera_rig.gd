@@ -9,7 +9,8 @@ extends Node
 ## A short right click with no drag is still just a click (it cancels a waiting skill, as before).
 ##
 ## The art is baked from one fixed isometric angle: the ground, shadows and ground effects turn with the camera
-## for real, but houses, trees, units and items are pictures. They are billboards, turned back upright (and
+## for real, and so do the buildings, walls, fences and other pieces that belong to the ground plan (they keep their
+## place on it, and lean with it). Trees, lamps, units, items and popups are single pictures standing up. They are billboards, turned back upright (and
 ## un-tilted) around their feet every time the view changes, and their 8-direction frame is picked relative to the
 ## camera, so a character that walks "down the map" keeps showing the side that really faces the viewer. Because
 ## the pictures cannot show their far sides, the turn is limited to +-YAW_MAX degrees; zoom and tilt have limits too.
@@ -211,7 +212,7 @@ func _billboard_all() -> void:
 ## is about the node's own origin (the feet), so it stays where it is on the ground.
 func billboard(n: Node) -> void:
 	var d := n as Node2D
-	if d == null or not (d is Unit or d is Npc or d is GroundItem or d is FloatingText or (d is Sprite2D and d.has_meta("asset"))):
+	if d == null or not (d is Unit or d is Npc or d is GroundItem or d is FloatingText or (d is Sprite2D and d.has_meta("billboard"))):
 		return
 	if not d.has_meta("bb_base"):
 		d.set_meta("bb_base", d.scale)

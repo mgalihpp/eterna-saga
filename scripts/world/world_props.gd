@@ -25,6 +25,10 @@ const FADE_BUCKET := 256
 const FADE_BUCKET_REACH := 2
 const FADE_CHECK_SEC := 0.05
 const NIGHT_LIGHT_BELOW := 0.75
+## Props that are part of the ground plan (they have a footprint or run along it): they turn with the ground when the
+## camera turns, like buildings, walls and dungeon pieces. Every other prop is a single thing standing up (a tree, a lamp,
+## a barrel) and is stood back upright by the camera.
+const GROUND_BOUND := ["fence_x", "fence_y", "hedge", "stall_a", "stall_b", "well", "haycart", "slate_cliff", "windmill_ruin", "sap_vat", "bench", "log_fallen", "slate_rock_s", "slate_rock_m", "slate_rock_l", "flower_bed", "warp_portal", "tall_grass", "wildflower", "reed", "fern", "mushroom_cluster"]
 ## Colour, radius (px) and energy of a light the map gives by cell.
 const MAP_LIGHTS := {
 	"lamp": {"radius": 150.0, "energy": 0.8},
@@ -91,6 +95,8 @@ func add(group: String, asset: String, cell: Vector2i) -> Sprite2D:
 	s.z_index = int(meta.get("z_index", 0))
 	s.name = "%s_%d_%d" % [asset, cell.x, cell.y]
 	s.set_meta("asset", asset)
+	if group == "props" and not asset in GROUND_BOUND:
+		s.set_meta("billboard", true)
 	map.units.add_child(s)
 	placed[asset] = int(placed.get(asset, 0)) + 1
 	if anim is Dictionary:

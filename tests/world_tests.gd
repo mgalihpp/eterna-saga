@@ -599,12 +599,18 @@ func _test_camera() -> void:
 	check(tr.x.is_equal_approx(Vector2(z, 0)) and tr.y.is_equal_approx(Vector2(0, z)), "camera: the player is drawn upright and undistorted at any view (%s %s)" % [tr.x, tr.y])
 	var prop: Sprite2D = null
 	for n in m.units.get_children():
-		if n is Sprite2D and n.has_meta("asset"):
+		if n is Sprite2D and n.has_meta("billboard"):
 			prop = n
 			break
 	var pt: Transform2D = prop.get_global_transform_with_canvas()
 	var k: float = (prop.get_meta("bb_base") as Vector2).x
 	check(pt.x.is_equal_approx(Vector2(z * k, 0)) and pt.y.is_equal_approx(Vector2(0, z * k)), "camera: art pieces stand upright too")
+	var house: Sprite2D = null
+	for n in m.units.get_children():
+		if n is Sprite2D and n.has_meta("asset") and not n.has_meta("billboard") and (n as Sprite2D).texture.get_height() > 150:
+			house = n
+			break
+	check(house != null and house.rotation == 0.0 and house.scale == house.scale.abs() and is_equal_approx(house.scale.x, house.scale.y), "camera: buildings and walls keep their place on the ground: they turn with it, they are not stood up")
 	var foe := m.spawn_monster("bulbit", m.player.cell + Vector2i(2, 2))
 	await r.process_frame
 	var ft := m.spawn_text(m.player.position, "5")
