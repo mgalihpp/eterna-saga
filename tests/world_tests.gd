@@ -443,16 +443,44 @@ func _test_art() -> void:
 	var m := await _load("valcrest")
 	check(m.props.anims.size() >= 10, "art: pigeons, the fountain and portals play animation strips (%d)" % m.props.anims.size())
 	check(not m.props.fades.is_empty(), "art: tall pieces fade when the player walks behind them (%d)" % m.props.fades.size())
-	var f: Dictionary = m.props.fades[0]
-	var rect: Rect2i = f.rect
-	m.player.teleport_to(rect.position + Vector2i(1, 0))
+	var f: Dictionary = {}
+	var behind := Vector2.ZERO
+	for cand: Dictionary in m.props.fades:
+		var rc: Rect2 = cand.rect
+		var p := rc.position + Vector2(rc.size.x * 0.5, rc.size.y * 0.55)
+		if m.props._covers(cand, p) and (cand.sprite as Sprite2D).position.y > p.y + 30.0:
+			f = cand
+			behind = p + Vector2(0, 22)
+			break
+	check(not f.is_empty(), "art: a tall piece can be stood behind")
+	check(GameSettings.defaults().occlusion == true and GameSettings.FEEL_KEYS.has("occlusion"), "art: see-through pieces are on by default and saved with the other feel settings")
+	GameSettings.occlusion = true
+	m.player.position = behind
 	for i in 40:
 		await r.process_frame
-	check(m.props.faded_alpha(f.sprite) < 0.9, "art: a piece fades out while the player stands behind it (%.2f)" % m.props.faded_alpha(f.sprite))
-	m.player.teleport_to(Vector2i(39, 45))
+	var a_hidden: float = m.props.faded_alpha(f.sprite)
+	check(a_hidden < 0.4 and a_hidden >= WorldProps.FADED_ALPHA - 0.001, "art: a piece fades to about 30%% while the player stands behind it (%.2f)" % a_hidden)
+	check(m.props.covering(m.player).has(f), "art: the cover test names the piece in front of the player")
+	m.player.position = behind + Vector2(0, 400)
 	for i in 60:
 		await r.process_frame
 	check(m.props.faded_alpha(f.sprite) >= 0.99, "art: and comes back when the player walks on")
+	GameSettings.occlusion = false
+	m.player.position = behind
+	for i in 40:
+		await r.process_frame
+	check(m.props.faded_alpha(f.sprite) >= 0.99, "art: with the switch off nothing fades")
+	GameSettings.occlusion = true
+	m.player.position = behind
+	for i in 20:
+		await r.process_frame
+	var foe := Unit.new()
+	foe.position = behind
+	check(m.props.covering(foe).has(f), "art: any unit behind a piece is covered by it (a fought monster fades it too)")
+	foe.free()
+	m.player.teleport_to(Vector2i(39, 45))
+	for i in 60:
+		await r.process_frame
 	check(m.props.lights.size() > 100, "art: windows and lamps are lights (%d)" % m.props.lights.size())
 	m.player.teleport_to(Vector2i(40, 40))
 	for i in 40:

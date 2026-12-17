@@ -15,7 +15,7 @@ const BUILD := "2026-12-16 jobtrace"
 ## Volume sliders (Pengaturan > Volume), percent per bus; the bus names are AudioManager.BUSES.
 const VOLUME_KEYS := ["vol_master", "vol_bgm", "vol_sfx", "vol_ui", "vol_voice", "vol_ambience"]
 
-const FEEL_KEYS := ["hitstop", "shake", "smooth_cam", "squash", "grading", "particles", "wind", "bloom", "sound"]
+const FEEL_KEYS := ["hitstop", "shake", "smooth_cam", "squash", "grading", "particles", "wind", "bloom", "occlusion", "sound"]
 
 static var path := "user://settings.cfg"
 static var resolution := Vector2i(1920, 1080)
@@ -38,6 +38,8 @@ static var grading := true
 static var particles := true
 static var wind := true
 static var bloom := true
+## Pieces standing between the camera and the player (or the monster being fought) turn see-through.
+static var occlusion := true
 static var sound := true
 static var vol_master := 100
 static var vol_bgm := 100
@@ -52,11 +54,11 @@ static var tours_seen: Array = []
 
 
 static func defaults() -> Dictionary:
-	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "sound": true, "vol_master": 100, "vol_bgm": 100, "vol_sfx": 100, "vol_ui": 100, "vol_voice": 100, "vol_ambience": 100}
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "occlusion": true, "sound": true, "vol_master": 100, "vol_bgm": 100, "vol_sfx": 100, "vol_ui": 100, "vol_voice": 100, "vol_ambience": 100}
 
 
 static func values() -> Dictionary:
-	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "sound": sound, "vol_master": vol_master, "vol_bgm": vol_bgm, "vol_sfx": vol_sfx, "vol_ui": vol_ui, "vol_voice": vol_voice, "vol_ambience": vol_ambience}
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "occlusion": occlusion, "sound": sound, "vol_master": vol_master, "vol_bgm": vol_bgm, "vol_sfx": vol_sfx, "vol_ui": vol_ui, "vol_voice": vol_voice, "vol_ambience": vol_ambience}
 
 
 ## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
@@ -87,6 +89,7 @@ static func set_values(d: Dictionary) -> void:
 	particles = bool(d.get("particles", true))
 	wind = bool(d.get("wind", true))
 	bloom = bool(d.get("bloom", true))
+	occlusion = bool(d.get("occlusion", true))
 	sound = bool(d.get("sound", true))
 	vol_master = _percent(d.get("vol_master", 100))
 	vol_bgm = _percent(d.get("vol_bgm", 100))
@@ -172,6 +175,7 @@ static func load_file() -> bool:
 		"particles": cf.get_value("feel", "particles", true),
 		"wind": cf.get_value("feel", "wind", true),
 		"bloom": cf.get_value("feel", "bloom", true),
+		"occlusion": cf.get_value("feel", "occlusion", true),
 		"sound": cf.get_value("feel", "sound", true),
 		"vol_master": cf.get_value("audio", "vol_master", 100),
 		"vol_bgm": cf.get_value("audio", "vol_bgm", 100),

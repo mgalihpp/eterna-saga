@@ -48,6 +48,7 @@ func _init(h: Hud) -> void:
 	_add_row(1, "smooth", "Filter tekstur", [true, false], ["Halus", "Tajam"])
 	_add_row(1, "skill_fx", "Efek skill", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "shadows", "Bayangan", [true, false], ["Nyala", "Mati"])
+	_add_row(0, "occlusion", "Tembus pandang", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "bloom", "Cahaya efek skill", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "hitstop", "Jeda saat kena", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "shake", "Getar layar (crit)", [true, false], ["Nyala", "Mati"])

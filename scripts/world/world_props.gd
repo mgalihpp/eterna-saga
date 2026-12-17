@@ -12,9 +12,18 @@ const LIGHT_RANGE := 1300.0
 const EMITTER_RANGE := 900.0
 const LIGHT_POOL := 24
 const EMITTER_POOL := 20
-const FADE_RANGE := 600.0
-const FADED_ALPHA := 0.45
-const FADE_SPEED := 4.0
+## A piece that stands in front of the player and covers him fades to this alpha, in about 0.15 s.
+const FADED_ALPHA := 0.3
+const FADE_SPEED := 4.7
+## Only pieces at least this tall (px on screen) can cover a unit.
+const FADE_MIN_HEIGHT := 56.0
+## Where on a unit's body the cover test looks, above its feet (px): the chest and the head.
+const COVER_POINTS: Array[float] = [-22.0, -52.0]
+## Pieces are bucketed by their foot on a grid this big (px).
+const FADE_BUCKET := 256
+## How far (buckets) around a unit pieces are looked at.
+const FADE_BUCKET_REACH := 2
+const FADE_CHECK_SEC := 0.05
 const NIGHT_LIGHT_BELOW := 0.75
 ## Colour, radius (px) and energy of a light the map gives by cell.
 const MAP_LIGHTS := {
@@ -28,8 +37,13 @@ const DAYLIGHT_OFF := ["window", "lamp"]
 var map: WorldMap
 ## Sprites that play a strip: [Sprite2D, frames, ms].
 var anims: Array = []
-## Sprites that fade: {sprite, rect (cells), alpha}.
+## Pieces tall enough to cover a unit: {sprite, rect (world px), alpha, mask (opaque pixels), k}.
 var fades: Array = []
+var _fade_buckets: Dictionary = {}
+## Pieces that are see-through or turning so, back to opaque once nothing covers a unit behind them.
+var _fade_active: Array = []
+var _fade_clock := 0.0
+var _masks: Dictionary = {}
 ## Light sources: {pos, color, radius, energy, kind}.
 var lights: Array[Dictionary] = []
 ## Particle emitters: {pos, kind}.
@@ -85,8 +99,7 @@ func add(group: String, asset: String, cell: Vector2i) -> Sprite2D:
 	if sway > 0.0:
 		s.set_meta("world_sway", snappedf(sway * 6.0 / k, 0.1))
 		s.add_to_group("wind_props")
-	if bool(meta.get("fade", false)):
-		fades.append({"sprite": s, "rect": Rect2i(cell.x - foot, cell.y - foot, foot * 2 + 1, foot + 1), "alpha": 1.0})
+	_register_cover(s, tex, k, anim is Dictionary, str(meta.get("blocks", "")))
 	for l: Dictionary in meta.get("lights", []):
 		lights.append({
 			"pos": s.position + Vector2(float(l.at[0]), float(l.at[1])),
@@ -183,23 +196,98 @@ func _animate() -> void:
 			s.frame = int(ms / float(a[2])) % int(a[1])
 
 
+## Remembers a tall piece so it can fade when it stands between the camera and a unit: its drawn rectangle on the
+## map, and which of its pixels are opaque (so the empty corners of a tree's picture never fade anything).
+func _register_cover(s: Sprite2D, tex: Texture2D, k: float, animated: bool, blocks: String) -> void:
+	if animated or tex == null or s.get_meta("asset", "") == "warp_portal":
+		return
+	var size := tex.get_size() * k
+	if size.y < FADE_MIN_HEIGHT:
+		return
+	var rect := Rect2(s.position + s.offset * s.scale, size)
+	var f := {"sprite": s, "rect": rect, "alpha": 1.0, "mask": _mask_of(tex), "k": k, "wants": false}
+	fades.append(f)
+	var key := _bucket_of(s.position)
+	if not _fade_buckets.has(key):
+		_fade_buckets[key] = []
+	(_fade_buckets[key] as Array).append(f)
+
+
+func _bucket_of(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / FADE_BUCKET), floori(p.y / FADE_BUCKET))
+
+
+func _mask_of(tex: Texture2D) -> Image:
+	if not _masks.has(tex):
+		var img := tex.get_image()
+		if img != null and img.is_compressed():
+			img.decompress()
+		_masks[tex] = img
+	return _masks[tex]
+
+
+## Is the point drawn over by an opaque pixel of this piece?
+func _covers(f: Dictionary, p: Vector2) -> bool:
+	var rect: Rect2 = f.rect
+	if not rect.has_point(p):
+		return false
+	var mask: Image = f.mask
+	if mask == null:
+		return true
+	var local := (p - rect.position) / float(f.k)
+	var x := clampi(int(local.x), 0, mask.get_width() - 1)
+	var y := clampi(int(local.y), 0, mask.get_height() - 1)
+	return mask.get_pixel(x, y).a > 0.16
+
+
+## The pieces that cover a unit's body from the camera (they stand in front of it and draw over it).
+func covering(unit: Node2D) -> Array:
+	var out: Array = []
+	if unit == null or not is_instance_valid(unit):
+		return out
+	var b := _bucket_of(unit.position)
+	for dx in range(-FADE_BUCKET_REACH, FADE_BUCKET_REACH + 1):
+		for dy in range(-FADE_BUCKET_REACH, FADE_BUCKET_REACH + 1):
+			var list: Variant = _fade_buckets.get(b + Vector2i(dx, dy))
+			if list == null:
+				continue
+			for f: Dictionary in list:
+				var s: Sprite2D = f.sprite
+				if s.position.y <= unit.position.y:
+					continue
+				for h in COVER_POINTS:
+					if _covers(f, unit.position + Vector2(0, h)):
+						out.append(f)
+						break
+	return out
+
+
 func _fade(delta: float) -> void:
 	if fades.is_empty() or map.player == null:
 		return
-	var pc := map.player.cell
-	var pp := map.player.position
-	for f: Dictionary in fades:
+	_fade_clock -= delta
+	if _fade_clock <= 0.0:
+		_fade_clock = FADE_CHECK_SEC
+		for f: Dictionary in _fade_active:
+			f.wants = false
+		if GameSettings.occlusion:
+			var units: Array = [map.player]
+			var t: Unit = map.player.target
+			if t != null and is_instance_valid(t) and not t.dead:
+				units.append(t)
+			for u in units:
+				for f: Dictionary in covering(u):
+					f.wants = true
+					if not _fade_active.has(f):
+						_fade_active.append(f)
+	for i in range(_fade_active.size() - 1, -1, -1):
+		var f: Dictionary = _fade_active[i]
 		var s: Sprite2D = f.sprite
-		if s.position.distance_to(pp) > FADE_RANGE:
-			if float(f.alpha) < 1.0:
-				f.alpha = 1.0
-				s.modulate.a = 1.0
-			continue
-		var want := FADED_ALPHA if (f.rect as Rect2i).has_point(pc) else 1.0
-		var a := move_toward(float(f.alpha), want, delta * FADE_SPEED)
-		if a != float(f.alpha):
-			f.alpha = a
-			s.modulate.a = a
+		var a := move_toward(float(f.alpha), FADED_ALPHA if f.wants else 1.0, delta * FADE_SPEED)
+		f.alpha = a
+		s.modulate.a = a
+		if a >= 1.0 and not f.wants:
+			_fade_active.remove_at(i)
 
 
 ## The alpha of the fading piece at `asset` standing nearest to a cell (tests).
