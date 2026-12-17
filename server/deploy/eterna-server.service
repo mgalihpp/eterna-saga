@@ -1,0 +1,22 @@
+[Unit]
+Description=Eterna Saga game server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=eterna
+Group=eterna
+WorkingDirectory=/opt/eterna
+EnvironmentFile=/opt/eterna/.env
+ExecStart=/opt/eterna/eterna-server
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
