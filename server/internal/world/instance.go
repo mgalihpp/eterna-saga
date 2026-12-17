@@ -224,6 +224,28 @@ func (in *Instance) notifyKnowers(e *Entity, pkt *pb.Packet) {
 	}
 }
 
+// Teleport puts the entity on `to` at once (respawn, a gate jump) and stops its walk. Everyone who sees it is told.
+func (in *Instance) Teleport(id uint32, to gamedata.Cell, now int64) error {
+	e := in.ents[id]
+	if e == nil {
+		return ErrNoEntity
+	}
+	e.refill(now)
+	if e.tokens < 1 {
+		return ErrTooFast
+	}
+	e.tokens--
+	if !in.Map.Walkable(to) {
+		return ErrBlocked
+	}
+	in.unplace(e)
+	e.Pos, e.path, e.stopping, e.busyUntil = to, nil, false, now
+	in.place(e)
+	in.refreshAll()
+	in.notifyKnowers(e, &pb.Packet{Body: &pb.Packet_EntityStop{EntityStop: &pb.EntityStop{Id: e.ID, X: int32(to.X), Y: int32(to.Y)}}})
+	return nil
+}
+
 // Tick advances every walking entity by the time that has passed, then refreshes who sees whom.
 func (in *Instance) Tick(now int64) {
 	moved := false
@@ -268,7 +290,7 @@ func (in *Instance) visible(e *Entity, radius int) []*Entity {
 				continue
 			}
 			for _, o := range in.cells[gy*in.gw+gx] {
-				if o != e && cheb(o.Pos, e.Pos) <= radius {
+				if o != e && Cheb(o.Pos, e.Pos) <= radius {
 					out = append(out, o)
 				}
 			}
@@ -278,7 +300,7 @@ func (in *Instance) visible(e *Entity, radius int) []*Entity {
 	return out
 }
 
-func cheb(a, b gamedata.Cell) int {
+func Cheb(a, b gamedata.Cell) int {
 	dx, dy := absInt(a.X-b.X), absInt(a.Y-b.Y)
 	if dx > dy {
 		return dx
@@ -312,7 +334,7 @@ func (in *Instance) refresh(v *Entity) {
 		if _, ok := v.known[id]; ok {
 			continue
 		}
-		if cheb(o.Pos, v.Pos) <= AppearRadius {
+		if Cheb(o.Pos, v.Pos) <= AppearRadius {
 			v.known[id] = struct{}{}
 			v.Sender.Send(&pb.Packet{Body: &pb.Packet_EntityAppear{EntityAppear: &pb.EntityAppear{Entity: o.proto(true)}}})
 		}

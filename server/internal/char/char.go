@@ -417,3 +417,6 @@ func (s *Service) Touch(ctx context.Context, charID int64) error {
 	_, err := s.pool.Exec(ctx, `UPDATE characters SET last_played=now() WHERE id=$1`, charID)
 	return err
 }
+
+// PoolForTest exposes the pool to tests of other packages.
+func (s *Service) PoolForTest() *pgxpool.Pool { return s.pool }

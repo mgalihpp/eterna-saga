@@ -46,6 +46,7 @@ message Packet {
     EntityStop entity_stop = 45;
     WarpRequest warp_request = 46;
     MapChange map_change = 47;
+    TeleportRequest teleport_request = 48;
     // misc
     Ping ping = 50;
     Pong pong = 51;
@@ -203,6 +204,9 @@ message EntityVanish { uint32 id = 1; }
 message EntityMove { uint32 id = 1; int32 x = 2; int32 y = 3; repeated Cell path = 4; uint32 server_ms = 5; }
 message EntityStop { uint32 id = 1; int32 x = 2; int32 y = 3; }
 message WarpRequest { string warp_id = 1; }
+// The client asks to be put somewhere (respawn, Pigeon Gate, a save point jump). Until combat and quests run on
+// the server this is checked only for the map, a walkable cell and a rate limit. The answer is a MapChange.
+message TeleportRequest { string map = 1; int32 x = 2; int32 y = 3; string reason = 4; }
 // The character is now on `map` at (x, y); the client loads that scene and `nearby` fills it.
 message MapChange { string map = 1; int32 x = 2; int32 y = 3; repeated Entity nearby = 4; }
 

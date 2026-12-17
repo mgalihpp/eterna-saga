@@ -104,7 +104,7 @@ func TestPathOnRealValcrestIsAlwaysWalkable(t *testing.T) {
 			n++
 			prev := from
 			for _, c := range p {
-				if !v.Walkable(c) || cheb(prev, c) != 1 {
+				if !v.Walkable(c) || Cheb(prev, c) != 1 {
 					t.Fatalf("bad step %v -> %v", prev, c)
 				}
 				prev = c
