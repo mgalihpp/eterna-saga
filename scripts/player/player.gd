@@ -44,6 +44,19 @@ const WEAPON_TYPES: Array[String] = [
 ]
 ## Gear the skill data asks for (gear_req).
 const GEAR_TYPES: Array[String] = ["arrows", "shield", "falcon", "cart", "mount"]
+## Gear that counts as carried while its item is in the bag (ammo is never equipped).
+const GEAR_ITEMS := {"arrows": "arrow"}
+## Names the skill messages show for gear and weapon types.
+const GEAR_LABELS := {
+	"arrows": "anak panah di tas", "shield": "perisai terpasang", "falcon": "elang",
+	"cart": "gerobak", "mount": "tunggangan",
+}
+const WEAPON_LABELS := {
+	"unarmed": "tangan kosong", "dagger": "belati", "sword_1h": "pedang satu tangan",
+	"sword_2h": "pedang dua tangan", "spear": "tombak", "axe": "kapak", "mace": "gada",
+	"staff": "tongkat", "book": "buku", "bow": "busur", "knuckle": "knuckle", "katar": "katar",
+	"whip": "cambuk", "instrument": "alat musik",
+}
 ## Passive keys that feed mod() straight: passive key -> [mod key it adds to, gear it needs ("" = none)].
 const PASSIVE_KEYS := {
 	"flee": ["flee", ""], "hit": ["hit", ""], "dex": ["dex", ""], "str": ["str", ""], "int": ["int", ""],
@@ -344,7 +357,16 @@ func skill_cast(id: String) -> Dictionary:
 
 
 func has_gear(name: String) -> bool:
-	return gear.get(name, false)
+	return gear.get(name, false) or (GEAR_ITEMS.has(name) and inventory.count(GEAR_ITEMS[name]) > 0)
+
+
+static func gear_label(name: String) -> String:
+	return GEAR_LABELS.get(name, name)
+
+
+## "busur" or "belati atau pedang satu tangan".
+static func weapon_label(types: Array) -> String:
+	return " atau ".join(types.map(func(t: String) -> String: return WEAPON_LABELS.get(t, t)))
 
 
 func set_gear(name: String, on: bool) -> void:

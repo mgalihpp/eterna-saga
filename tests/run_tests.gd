@@ -73,6 +73,7 @@ func _run() -> void:
 	await _test_keping_quest_save()
 	await load("res://tests/npc_tests.gd").new().run(self)
 	await load("res://tests/skill_handler_tests.gd").new().run(self)
+	load("res://tests/skill_requirement_tests.gd").new().run(self)
 	await load("res://tests/motion_tests.gd").new().run(self)
 	await load("res://tests/ui_tests.gd").new().run(self)
 	await load("res://tests/skill_flow_tests.gd").new().run(self)
@@ -871,7 +872,7 @@ func _test_skill_rules() -> void:
 	player.job = "vanguard"
 	player.skill_levels["vg_longhaft_lunge"] = 1
 	player.sp = player.max_sp
-	check(player.caster.blocker("vg_longhaft_lunge").contains("spear"), "rules: a spear skill refuses a dagger")
+	check(player.caster.blocker("vg_longhaft_lunge").contains("tombak"), "rules: a spear skill refuses a dagger")
 	player.equip_weapon("spear")
 	check(player.caster.blocker("vg_longhaft_lunge") == "", "rules: the same skill is fine with a spear")
 	player.job = "prowler"
@@ -882,7 +883,7 @@ func _test_skill_rules() -> void:
 	check(player.caster.blocker("pw_viper_kiss") == "", "rules: Viper Kiss is fine with a dagger")
 	player.job = "templar"
 	player.skill_levels["tp_rampart_slam"] = 1
-	check(player.caster.blocker("tp_rampart_slam").contains("shield"), "rules: gear_req blocks Rampart Slam without a shield")
+	check(player.caster.blocker("tp_rampart_slam").contains("perisai"), "rules: gear_req blocks Rampart Slam without a shield")
 	player.set_gear("shield", true)
 	check(player.caster.blocker("tp_rampart_slam") == "", "rules: Rampart Slam is fine with a shield")
 	player.set_gear("shield", false)

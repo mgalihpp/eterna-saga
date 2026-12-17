@@ -376,4 +376,4 @@ func refresh() -> void:
 	(labels["keping"] as Label).text = "%s Keping" % UiKit.format_number(player.keping)
 	(labels["item_name"] as Label).text = ItemDB.get_item(selected_item).name if selected_item != "" else "Pilih barang"
 	for g: String in gear_checks:
-		(gear_checks[g] as CheckBox).set_pressed_no_signal(player.has_gear(g))
+		(gear_checks[g] as CheckBox).set_pressed_no_signal(player.gear.get(g, false))

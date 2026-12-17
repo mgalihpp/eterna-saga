@@ -38,7 +38,7 @@ static func problem(c: SkillCaster, sd: Dictionary, lv: int) -> String:
 	if sd.id == "lm_codex_field" and p.weapon_buff_element() == ElementDB.NEUTRAL:
 		return "senjata netral: pasang Inscription ke diri sendiri dulu"
 	if sd.id in PERFORMANCE_IDS and not p.weapon_type in ["instrument", "whip"] and lv > 0:
-		return "butuh instrument atau whip"
+		return "butuh alat musik atau cambuk"
 	return ""
 
 
@@ -551,7 +551,7 @@ static func plague_explode(target: Unit, b: Buff) -> void:
 ## holding the other kind of weapon.
 static func ensemble_problem(p: Player, _sd: Dictionary) -> String:
 	if partner_of(p) == null:
-		return "butuh kawan Troubadour di sebelahmu, satu pegang instrument, satu whip"
+		return "butuh kawan Troubadour di sebelahmu, satu pegang alat musik, satu cambuk"
 	return ""
 
 

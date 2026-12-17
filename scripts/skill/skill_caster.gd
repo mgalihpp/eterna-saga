@@ -97,12 +97,14 @@ func blocker(id: String) -> String:
 	if is_casting():
 		return "masih merapal skill"
 	var turning_off: bool = s.type == "toggle" and player.has_buff(id)
-	var weapon: String = _weapon_problem(s)
-	if weapon != "":
-		return weapon
-	for gear: String in s.gear_req:
-		if not player.has_gear(gear):
-			return "%s butuh %s" % [s.name, gear]
+	# A toggle that is on can always be switched off, whatever is held or carried now.
+	if not turning_off:
+		var weapon: String = _weapon_problem(s)
+		if weapon != "":
+			return weapon
+		for gear: String in s.gear_req:
+			if not player.has_gear(gear):
+				return "%s butuh %s" % [s.name, Player.gear_label(gear)]
 	if global_ms > 0.0:
 		return "skill masih delay"
 	if cooldown_left(id) > 0.0:
@@ -131,9 +133,9 @@ func sp_cost_of(id: String, lv: int) -> int:
 
 func _weapon_problem(s: Dictionary) -> String:
 	if not s.weapon_req.is_empty() and not player.weapon_type in s.weapon_req:
-		return "%s butuh senjata: %s" % [s.name, ", ".join(s.weapon_req)]
+		return "%s butuh senjata: %s (sekarang %s)" % [s.name, Player.weapon_label(s.weapon_req), Player.weapon_label([player.weapon_type])]
 	if player.weapon_type in s.weapon_forbid:
-		return "%s tidak bisa dengan %s" % [s.name, player.weapon_type]
+		return "%s tidak bisa dengan %s" % [s.name, Player.weapon_label([player.weapon_type])]
 	return ""
 
 

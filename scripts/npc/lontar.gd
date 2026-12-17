@@ -26,6 +26,8 @@ static func set_job(p: Player, job: String) -> bool:
 	p.job_exp = 0
 	p._load_sheets()
 	p.recalc()
+	# Like a real job change: the job's own weapon goes in hand, so its skills work at once.
+	p.equip_job_weapon()
 	p.stats_changed.emit()
 	return true
 
