@@ -43,6 +43,8 @@ var reason_key := ""
 var resume_left := 0.0
 ## The monster auto picked last (the target frame shows the Auto tag while it is the player's target).
 var target: Monster
+## The monster the player clicked while auto ran: it is fought first and never skipped.
+var focus: Monster
 ## Seconds the range ring stays up after auto starts.
 var ring_left := 0.0
 var _wander_t := 0.0
@@ -186,6 +188,8 @@ func hunted(id: String) -> bool:
 
 func set_hunted(id: String, on: bool) -> void:
 	monsters[id] = on
+	if on and settings.skip_boss and _is_boss_id(id) and map != null and map.hud != null:
+		map.hud.add_message("%s dicentang: Auto menyerangnya walau Lewati bos nyala." % str(MonsterDB.get_monster(id).get("name", id)))
 	save()
 	changed.emit()
 
@@ -271,6 +275,7 @@ func start() -> void:
 	_shunned.clear()
 	_announced.clear()
 	_told_empty.clear()
+	focus = null
 	AudioManager.ui("ui_skill_up")
 	map.hud.add_message("Auto Serang nyala: %s, %s." % [settings.target_mode, range_label().to_lower()])
 	changed.emit()
@@ -307,6 +312,7 @@ func _release() -> void:
 		player.target = null
 		player.path.clear()
 	target = null
+	focus = null
 	player.swing_enabled = true
 
 
@@ -315,10 +321,35 @@ func manual_input() -> void:
 	if state == "on" or state == "paused":
 		if state == "on":
 			target = null
+			focus = null
 			player.swing_enabled = true
 		state = "paused"
 		resume_left = RESUME_SEC
 		changed.emit()
+
+
+## The player clicked a monster while auto runs: auto stays on and fights that one now, boss or not.
+func focus_on(m: Monster) -> void:
+	if not is_running() or m == null or not is_instance_valid(m) or m.dead or not m.targetable_by(player):
+		return
+	state = "on"
+	resume_left = 0.0
+	var fresh := focus != m
+	focus = m
+	_take(m)
+	if fresh:
+		map.hud.add_message("Auto fokus ke %s." % m.display_name)
+	changed.emit()
+
+
+func _take(m: Monster) -> void:
+	target = m
+	_no_hit_t = 0.0
+	_target_hp = m.hp
+	var id := m.get_instance_id()
+	if not _counted.has(id):
+		_counted[id] = true
+		m.died.connect(_on_target_died)
 
 
 ## Pulang ke titik simpan needs a wing in the bag or Ratri on this map.
@@ -430,11 +461,18 @@ func in_hunt_range(c: Vector2i) -> bool:
 
 ## Why auto leaves this monster alone ("" = it may hunt it).
 func skip_reason(m: Monster) -> String:
-	if settings.skip_boss and (m.boss or is_mvp(m)):
+	if m == focus:
+		return ""
+	if _boss_skipped(m):
 		return "MVP" if is_mvp(m) else "bos kecil"
 	if not hunted(m.id):
 		return "gak dicentang"
 	return ""
+
+
+## Lewati bos holds for a boss the player did not tick by hand.
+func _boss_skipped(m: Monster) -> bool:
+	return settings.skip_boss and (m.boss or is_mvp(m)) and not hunted(m.id)
 
 
 ## The monster auto should fight now, or null. Monsters hitting the player come first (retaliate),
@@ -442,14 +480,18 @@ func skip_reason(m: Monster) -> String:
 func pick_target() -> Monster:
 	var pool: Array[Monster] = []
 	var first: Array[Monster] = []
+	if focus != null and is_instance_valid(focus) and not focus.dead and focus.targetable_by(player):
+		return focus
+	focus = null
 	for m in alive_monsters():
 		if _shunned.has(m.get_instance_id()) and _shunned[m.get_instance_id()] > elapsed:
 			continue
-		var boss_skip: bool = settings.skip_boss and (m.boss or is_mvp(m))
-		if boss_skip or not m.targetable_by(player):
+		if not m.targetable_by(player):
 			continue
 		if settings.retaliate_first and m.target == player:
 			first.append(m)
+			continue
+		if _boss_skipped(m):
 			continue
 		if settings.assist_party and _party_target(m):
 			first.append(m)
@@ -509,6 +551,8 @@ func _hunt(delta: float) -> void:
 		_target_hp = target.hp
 		if _no_hit_t >= float(spec().settings.Skill.switch_target.seconds):
 			_shunned[target.get_instance_id()] = elapsed + 10.0
+			if target == focus:
+				focus = null
 			target = null
 	if target == null:
 		var item := _loot_item()
@@ -520,12 +564,7 @@ func _hunt(delta: float) -> void:
 			return
 		target = pick_target()
 		if target != null:
-			_no_hit_t = 0.0
-			_target_hp = target.hp
-			var id := target.get_instance_id()
-			if not _counted.has(id):
-				_counted[id] = true
-				target.died.connect(_on_target_died)
+			_take(target)
 	if target == null:
 		_wander(delta)
 		return

@@ -204,8 +204,14 @@ func _test_mossback() -> void:
 	var other := _monster("bulbit", Vector2i(16, 10))
 	suite.check(auto.skip_reason(boss) == "bos kecil" and auto.pick_target() == other, "auto: Mossback is skipped (bos kecil) even when it is the nearest")
 	boss.target = p
-	suite.check(auto.pick_target() == other, "auto: a Mossback hitting you is still skipped")
+	suite.check(auto.pick_target() == boss, "auto: a Mossback hitting you is fought back (Bales dulu), though Lewati bos is on")
+	auto.settings.retaliate_first = false
+	suite.check(auto.pick_target() == other, "auto: without Bales dulu a hitting Mossback is still skipped")
+	auto.settings.retaliate_first = true
 	boss.target = null
+	auto.monsters["mossback"] = true
+	suite.check(auto.skip_reason(boss) == "" and auto.pick_target() == boss, "auto: ticking Mossback by hand beats Lewati bos")
+	auto.monsters["mossback"] = false
 	suite.check(not AutoAttack.is_mvp(boss) and auto.stop_check().key == "", "auto: Mossback is no MVP: it does not stop auto")
 	auto.settings.skip_boss = false
 	auto.monsters["mossback"] = true
@@ -219,6 +225,22 @@ func _test_mossback() -> void:
 		await t.process_frame
 	auto._announce_skips()
 	suite.check(_chat().contains("Mossback dilewati auto (bos kecil)."), "auto: chat says Mossback dilewati auto (bos kecil).")
+	# Clicking the boss while auto runs makes it the target at once, with no skip message.
+	map.hud._log.clear()
+	auto._announced.clear()
+	auto.focus_on(boss)
+	suite.check(auto.state == "on" and auto.target == boss and auto.pick_target() == boss and auto.skip_reason(boss) == "", "auto: clicking Mossback while auto runs focuses it, even unchecked")
+	auto._announce_skips()
+	suite.check(not _chat().contains("Mossback dilewati"), "auto: a focused Mossback is not announced as skipped")
+	auto.manual_input()
+	suite.check(auto.focus == null and auto.skip_reason(boss) == "bos kecil", "auto: a click elsewhere drops the focus")
+	# A boss ticked by hand is not announced as skipped.
+	auto.monsters["mossback"] = true
+	auto._announced.clear()
+	map.hud._log.clear()
+	auto._announce_skips()
+	suite.check(not _chat().contains("dilewati"), "auto: a ticked Mossback is not announced as skipped")
+	auto.monsters["mossback"] = false
 	auto.turn_off()
 	_free_alive()
 

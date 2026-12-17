@@ -461,6 +461,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			player.attack(m)
 			if skill_targeting:
 				player.use_skill(_pending_skill)
+			elif hud != null and hud.auto != null:
+				hud.auto.focus_on(m)
 		elif npc != null and not skill_targeting:
 			target_cell = NO_CELL
 			player.talk_to(npc)
