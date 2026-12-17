@@ -1,0 +1,91 @@
+{
+ "grey_stops": {
+  "line": 0.08,
+  "shade": 0.36,
+  "base": 0.62,
+  "light": 0.88
+ },
+ "colors": [
+  {
+   "id": "kayu",
+   "label": "Cokelat Kayu",
+   "base": "#7a4a2e",
+   "shade": "#683c35",
+   "light": "#b6967c",
+   "line": "#442426",
+   "ramp": "hair/ramps/hair_kayu.png"
+  },
+  {
+   "id": "arang",
+   "label": "Hitam Arang",
+   "base": "#3a2e34",
+   "shade": "#402a39",
+   "light": "#938780",
+   "line": "#2f1b28",
+   "ramp": "hair/ramps/hair_arang.png"
+  },
+  {
+   "id": "madu",
+   "label": "Pirang Madu",
+   "base": "#e0b45a",
+   "shade": "#a77d50",
+   "light": "#eed194",
+   "line": "#644634",
+   "ramp": "hair/ramps/hair_madu.png"
+  },
+  {
+   "id": "bata",
+   "label": "Merah Bata",
+   "base": "#b4482e",
+   "shade": "#8c3a35",
+   "light": "#d6957c",
+   "line": "#562326",
+   "ramp": "hair/ramps/hair_bata.png"
+  },
+  {
+   "id": "perak",
+   "label": "Perak Kabut",
+   "base": "#c9c6d2",
+   "shade": "#99889b",
+   "light": "#e1dbd6",
+   "line": "#5d4c5a",
+   "ramp": "hair/ramps/hair_perak.png"
+  },
+  {
+   "id": "senja",
+   "label": "Biru Senja",
+   "base": "#4a6aa8",
+   "shade": "#4a4f80",
+   "light": "#9ba8bf",
+   "line": "#342e4d",
+   "ramp": "hair/ramps/hair_senja.png"
+  },
+  {
+   "id": "lumut",
+   "label": "Hijau Lumut",
+   "base": "#5e8a4a",
+   "shade": "#566346",
+   "light": "#a6ba8c",
+   "line": "#3b382f",
+   "ramp": "hair/ramps/hair_lumut.png"
+  },
+  {
+   "id": "sakura",
+   "label": "Merah Muda",
+   "base": "#e48aa0",
+   "shade": "#a9637c",
+   "light": "#f0babb",
+   "line": "#66384a",
+   "ramp": "hair/ramps/hair_sakura.png"
+  },
+  {
+   "id": "anggur",
+   "label": "Ungu Anggur",
+   "base": "#7a4a8e",
+   "shade": "#683c70",
+   "light": "#b696b1",
+   "line": "#442445",
+   "ramp": "hair/ramps/hair_anggur.png"
+  }
+ ]
+}

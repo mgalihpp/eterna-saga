@@ -81,6 +81,7 @@ func _run() -> void:
 	await load("res://tests/skill_flow_tests.gd").new().run(self)
 	await load("res://tests/audio_tests.gd").new().run(self)
 	await load("res://tests/auto_attack_tests.gd").new().run(self, self)
+	await load("res://tests/pregame_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)

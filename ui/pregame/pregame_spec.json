@@ -1,0 +1,3379 @@
+{
+ "name": "Eterna Saga pre-game UI (login, register, server, character select, character creation, loading)",
+ "version": "1.0",
+ "made": "2026-12-17",
+ "install_to": "res://ui/pregame/",
+ "base_resolution": [
+  1920,
+  1080
+ ],
+ "scale_note": "Every number is in 1920x1080 design units, the same base and stretch rules as res://ui/title/ (game runs windowed 1920x1080).",
+ "proposal_note": "Values listed in `proposals` are suggestions to tune; everything else is the design.",
+ "proposals": {
+  "character_slots_per_account_per_server": 5,
+  "name_rules": {
+   "min": 4,
+   "max": 16,
+   "allowed": "letters A-Z a-z, digits 0-9, single spaces between words",
+   "regex": "^[A-Za-z0-9]+( [A-Za-z0-9]+)*$",
+   "unique": "per server, case-insensitive"
+  },
+  "account_id_rules": {
+   "min": 4,
+   "max": 16,
+   "regex": "^[a-z0-9_]{4,16}$"
+  },
+  "password_rules": {
+   "min": 8,
+   "max": 64,
+   "strong_hint": "at least 8 characters with a letter and a digit"
+  },
+  "servers_in_mockups": [
+   {
+    "id": "embun",
+    "name": "Embun",
+    "region": "Asia Tenggara"
+   },
+   {
+    "id": "fajar",
+    "name": "Fajar",
+    "region": "Asia Tenggara"
+   },
+   {
+    "id": "senja",
+    "name": "Senja",
+    "region": "Asia Tenggara"
+   },
+   {
+    "id": "rembulan",
+    "name": "Rembulan",
+    "region": "Asia Timur"
+   }
+  ],
+  "server_load_levels": {
+   "0": "Perawatan",
+   "1": "Sepi",
+   "2": "Sepi",
+   "3": "Normal",
+   "4": "Ramai",
+   "5": "Penuh"
+  },
+  "hair_styles": {
+   "m": [
+    {
+     "id": "jabrik",
+     "label": "Jabrik"
+    },
+    {
+     "id": "mangkok",
+     "label": "Mangkok"
+    },
+    {
+     "id": "belah",
+     "label": "Belah Samping"
+    },
+    {
+     "id": "ikat",
+     "label": "Ikat Panjang"
+    }
+   ],
+   "f": [
+    {
+     "id": "lurus",
+     "label": "Panjang Lurus"
+    },
+    {
+     "id": "bob",
+     "label": "Bob"
+    },
+    {
+     "id": "kuncirdua",
+     "label": "Kuncir Dua"
+    },
+    {
+     "id": "kuda",
+     "label": "Kuncir Kuda"
+    }
+   ]
+  },
+  "hair_colors": [
+   {
+    "id": "kayu",
+    "label": "Cokelat Kayu",
+    "base": "#7a4a2e"
+   },
+   {
+    "id": "arang",
+    "label": "Hitam Arang",
+    "base": "#3a2e34"
+   },
+   {
+    "id": "madu",
+    "label": "Pirang Madu",
+    "base": "#e0b45a"
+   },
+   {
+    "id": "bata",
+    "label": "Merah Bata",
+    "base": "#b4482e"
+   },
+   {
+    "id": "perak",
+    "label": "Perak Kabut",
+    "base": "#c9c6d2"
+   },
+   {
+    "id": "senja",
+    "label": "Biru Senja",
+    "base": "#4a6aa8"
+   },
+   {
+    "id": "lumut",
+    "label": "Hijau Lumut",
+    "base": "#5e8a4a"
+   },
+   {
+    "id": "sakura",
+    "label": "Merah Muda",
+    "base": "#e48aa0"
+   },
+   {
+    "id": "anggur",
+    "label": "Ungu Anggur",
+    "base": "#7a4a8e"
+   }
+  ],
+  "default_appearance": {
+   "f": {
+    "style": "lurus",
+    "color": "kayu"
+   },
+   "m": {
+    "style": "jabrik",
+    "color": "kayu"
+   },
+   "direction": "S"
+  },
+  "starting_job": "Fledgling, same base stats for everyone (no stat roll)",
+  "timings_ms": {
+   "login_timeout": 10000,
+   "name_check_debounce": 400,
+   "spinner_step": 80,
+   "rotate_auto_idle_after": 4000,
+   "rotate_auto_step": 1200,
+   "loading_min_visible": 600,
+   "reconnect_tries": 3
+  }
+ },
+ "fonts": {
+  "title": "res://ui/fonts/FredokaOne-Regular.ttf",
+  "body": "res://ui/fonts/Inter-SemiBold.otf",
+  "body_regular": "res://ui/fonts/Inter-Regular.otf",
+  "body_bold": "res://ui/fonts/Inter-Bold.otf",
+  "sizes": {
+   "screen_title": 46,
+   "window_title": 24,
+   "button": 24,
+   "button_big": 26,
+   "button_play": 30,
+   "segment": 22,
+   "label": 16,
+   "field_text": 18,
+   "hint": 14.5,
+   "banner": 15.5,
+   "slot_name": 27,
+   "slot_line": 16,
+   "slot_map": 14.5,
+   "info_name": 32,
+   "info_key": 15,
+   "info_value": 17,
+   "dialog_title": 27,
+   "dialog_body": 16,
+   "loading_title": 30,
+   "tip": 17,
+   "version": 15,
+   "keycap": 14,
+   "name_tag": 20,
+   "dir_label": 15,
+   "server_name": 22,
+   "server_line": 14
+  }
+ },
+ "colors": {
+  "INK": "#2e1a24",
+  "LINE": "#5a3a2c",
+  "LINE2": "#a07c5a",
+  "PLUM": "#5e3a48",
+  "PLUM2": "#7a4e5e",
+  "GOLD": "#f2c14e",
+  "GOLD_DK": "#c8902a",
+  "CREAM": "#fff4dc",
+  "PANEL": "#f6ecd6",
+  "PANEL_HI": "#fffaf0",
+  "TEXT": "#3e2a22",
+  "MUTED": "#8a6e58",
+  "DIS_TEXT": "#a8977f",
+  "ERR": "#b8432e",
+  "ERR_BG": "#fbe3da",
+  "OK": "#4f8a3a",
+  "OK_BG": "#e4f1d6",
+  "INFO_BG": "#fff2cf",
+  "INSET": "#e6d6b6",
+  "FIELD": "#fffaf0",
+  "DIS_BG": "#ebe3d3",
+  "DIS_LINE": "#b9a88f"
+ },
+ "icon_tints": {
+  "field_icon": {
+   "normal": "#8a6e58",
+   "focus": "#5e3a48",
+   "error": "#b8432e",
+   "disabled": "#b8aa94"
+  },
+  "eye": "#7a4e5e",
+  "hint_err": "#b8432e",
+  "hint_ok": "#4f8a3a",
+  "banner_err": "#b8432e",
+  "banner_info": "#9a6a1a",
+  "banner_ok": "#4f8a3a",
+  "on_primary_button": "#2e1a24",
+  "on_normal_button": "#5e3a48",
+  "segment_off": "#8a6e58",
+  "segment_off_hover": "#5e3a48",
+  "slot_plus": "#a07c5a",
+  "slot_plus_hover": "#5e3a48"
+ },
+ "veil": {
+  "color": "#2e1a24",
+  "alpha": {
+   "screen": 0.28,
+   "loading": 0.5,
+   "modal": 0.45
+  }
+ },
+ "layout": {
+  "margin": 28,
+  "pad": 32,
+  "gap_label": 8,
+  "gap_group": 18,
+  "btn_h": 68,
+  "btn_h_small": 60,
+  "btn_gap": 8,
+  "header": 52,
+  "field_h": 56,
+  "field_radius": 12,
+  "checkbox": 26,
+  "banner_h": 44,
+  "slots": {
+   "n": 5,
+   "w": 300,
+   "h": 500,
+   "gap": 24
+  },
+  "hair_tile": 188,
+  "hair_gap": 16,
+  "swatch": 76,
+  "swatch_gap": 14,
+  "server_row": {
+   "h": 80,
+   "gap": 10
+  }
+ },
+ "rects": {
+  "login": {
+   "window": [
+    680,
+    325,
+    560,
+    546
+   ],
+   "logo": [
+    680,
+    60,
+    560,
+    241
+   ],
+   "lab_id": [
+    712,
+    403,
+    496,
+    20
+   ],
+   "id": [
+    712,
+    431,
+    496,
+    56
+   ],
+   "lab_pw": [
+    712,
+    505,
+    496,
+    20
+   ],
+   "pw": [
+    712,
+    533,
+    496,
+    56
+   ],
+   "remember": [
+    712,
+    605,
+    496,
+    26
+   ],
+   "status": [
+    712,
+    645,
+    496,
+    44
+   ],
+   "login": [
+    712,
+    705,
+    496,
+    68
+   ],
+   "row2": [
+    712,
+    783,
+    496,
+    60
+   ],
+   "register": [
+    712,
+    783,
+    244.0,
+    60
+   ],
+   "quit": [
+    964.0,
+    783,
+    244.0,
+    60
+   ]
+  },
+  "register": {
+   "window": [
+    660.0,
+    240,
+    600,
+    600
+   ],
+   "lab_id": [
+    692.0,
+    318,
+    536,
+    20
+   ],
+   "id": [
+    692.0,
+    346,
+    536,
+    56
+   ],
+   "hint_id": [
+    692.0,
+    408,
+    536,
+    18
+   ],
+   "lab_pw": [
+    692.0,
+    440,
+    536,
+    20
+   ],
+   "pw": [
+    692.0,
+    468,
+    536,
+    56
+   ],
+   "hint_pw": [
+    692.0,
+    530,
+    536,
+    18
+   ],
+   "lab_pw2": [
+    692.0,
+    562,
+    536,
+    20
+   ],
+   "pw2": [
+    692.0,
+    590,
+    536,
+    56
+   ],
+   "hint_pw2": [
+    692.0,
+    652,
+    536,
+    18
+   ],
+   "status": [
+    692.0,
+    684,
+    536,
+    44
+   ],
+   "buttons": [
+    692.0,
+    744,
+    536,
+    68
+   ],
+   "back": [
+    692.0,
+    744,
+    200,
+    68
+   ],
+   "create": [
+    900.0,
+    744,
+    328,
+    68
+   ]
+  },
+  "server": {
+   "window": [
+    580,
+    325,
+    760,
+    592
+   ],
+   "logo": [
+    680,
+    60,
+    560,
+    241
+   ],
+   "row0": [
+    612,
+    397,
+    696,
+    80
+   ],
+   "row1": [
+    612,
+    487,
+    696,
+    80
+   ],
+   "row2": [
+    612,
+    577,
+    696,
+    80
+   ],
+   "row3": [
+    612,
+    667,
+    696,
+    80
+   ],
+   "status": [
+    612,
+    761,
+    696,
+    44
+   ],
+   "buttons": [
+    612,
+    821,
+    696,
+    68
+   ],
+   "logout": [
+    612,
+    821,
+    240,
+    68
+   ],
+   "enter": [
+    860,
+    821,
+    448,
+    68
+   ]
+  },
+  "charselect": {
+   "title": [
+    162.0,
+    56,
+    700,
+    56
+   ],
+   "server_chip": [
+    1758.0,
+    64,
+    0,
+    40
+   ],
+   "slot0": [
+    162.0,
+    136,
+    300,
+    500
+   ],
+   "slot1": [
+    486.0,
+    136,
+    300,
+    500
+   ],
+   "slot2": [
+    810.0,
+    136,
+    300,
+    500
+   ],
+   "slot3": [
+    1134.0,
+    136,
+    300,
+    500
+   ],
+   "slot4": [
+    1458.0,
+    136,
+    300,
+    500
+   ],
+   "info": [
+    162.0,
+    660,
+    1060,
+    216
+   ],
+   "play": [
+    1246.0,
+    660,
+    512,
+    80
+   ],
+   "delete": [
+    1246.0,
+    752,
+    252.0,
+    64
+   ],
+   "change_server": [
+    1506.0,
+    752,
+    252.0,
+    64
+   ],
+   "status": [
+    1246.0,
+    832,
+    512,
+    44
+   ],
+   "slot_sprite_foot": [
+    150.0,
+    360
+   ],
+   "slot_sprite_scale": [
+    0.78
+   ]
+  },
+  "delete_dialog": {
+   "window": [
+    660.0,
+    344,
+    600,
+    392
+   ],
+   "title": [
+    692.0,
+    422,
+    536,
+    30
+   ],
+   "body": [
+    692.0,
+    462,
+    536,
+    44
+   ],
+   "lab": [
+    692.0,
+    524,
+    536,
+    20
+   ],
+   "name": [
+    692.0,
+    552,
+    536,
+    56
+   ],
+   "hint": [
+    692.0,
+    614,
+    536,
+    18
+   ],
+   "buttons": [
+    692.0,
+    648,
+    536,
+    60
+   ],
+   "cancel": [
+    692.0,
+    648,
+    264.0,
+    60
+   ],
+   "confirm": [
+    964.0,
+    648,
+    264.0,
+    60
+   ]
+  },
+  "message_dialog": {
+   "window": [
+    660.0,
+    401,
+    600,
+    278
+   ],
+   "title": [
+    692.0,
+    479,
+    536,
+    30
+   ],
+   "body": [
+    692.0,
+    521,
+    536,
+    44
+   ],
+   "buttons": [
+    692.0,
+    591,
+    536,
+    60
+   ],
+   "btn_a": [
+    692.0,
+    591,
+    264.0,
+    60
+   ],
+   "btn_b": [
+    964.0,
+    591,
+    264.0,
+    60
+   ]
+  },
+  "create": {
+   "title": [
+    162,
+    48,
+    700,
+    56
+   ],
+   "stage": [
+    162,
+    124,
+    700,
+    832
+   ],
+   "window": [
+    886,
+    124,
+    872,
+    832
+   ],
+   "lab_gender": [
+    922,
+    200,
+    800,
+    20
+   ],
+   "gender": [
+    922,
+    230,
+    800,
+    64
+   ],
+   "lab_hair": [
+    922,
+    320,
+    800,
+    20
+   ],
+   "hair": [
+    922,
+    350,
+    800,
+    188
+   ],
+   "lab_color": [
+    922,
+    564,
+    800,
+    20
+   ],
+   "color": [
+    922,
+    594,
+    800,
+    76
+   ],
+   "lab_name": [
+    922,
+    696,
+    800,
+    20
+   ],
+   "name": [
+    922,
+    726,
+    800,
+    56
+   ],
+   "hint_name": [
+    922,
+    788,
+    800,
+    18
+   ],
+   "status": [
+    922,
+    816,
+    800,
+    36
+   ],
+   "back": [
+    922,
+    860,
+    240,
+    68
+   ],
+   "create": [
+    1170,
+    860,
+    552,
+    68
+   ],
+   "hair0": [
+    922,
+    350,
+    188,
+    188
+   ],
+   "hair1": [
+    1126,
+    350,
+    188,
+    188
+   ],
+   "hair2": [
+    1330,
+    350,
+    188,
+    188
+   ],
+   "hair3": [
+    1534,
+    350,
+    188,
+    188
+   ],
+   "color0": [
+    924.0,
+    594,
+    76,
+    76
+   ],
+   "color1": [
+    1014.0,
+    594,
+    76,
+    76
+   ],
+   "color2": [
+    1104.0,
+    594,
+    76,
+    76
+   ],
+   "color3": [
+    1194.0,
+    594,
+    76,
+    76
+   ],
+   "color4": [
+    1284.0,
+    594,
+    76,
+    76
+   ],
+   "color5": [
+    1374.0,
+    594,
+    76,
+    76
+   ],
+   "color6": [
+    1464.0,
+    594,
+    76,
+    76
+   ],
+   "color7": [
+    1554.0,
+    594,
+    76,
+    76
+   ],
+   "color8": [
+    1644.0,
+    594,
+    76,
+    76
+   ],
+   "stage_inset": [
+    186,
+    148,
+    652,
+    672
+   ],
+   "platform": [
+    512.0,
+    704,
+    190,
+    50
+   ],
+   "preview_scale": [
+    1.6
+   ],
+   "name_tag": [
+    512.0,
+    798,
+    0,
+    20
+   ],
+   "rot_left": [
+    332.0,
+    840,
+    64,
+    64
+   ],
+   "rot_right": [
+    628.0,
+    840,
+    64,
+    64
+   ],
+   "dir_dots": [
+    512.0,
+    868,
+    8,
+    22
+   ],
+   "dir_label": [
+    512.0,
+    898,
+    0,
+    20
+   ]
+  },
+  "loading": {
+   "logo": [
+    720,
+    230,
+    480,
+    206
+   ],
+   "card": [
+    480,
+    560,
+    960,
+    208
+   ],
+   "title": [
+    520,
+    600,
+    880,
+    34
+   ],
+   "bar": [
+    520,
+    656,
+    880,
+    30
+   ],
+   "status": [
+    520,
+    700,
+    880,
+    22
+   ],
+   "tip": [
+    480,
+    796,
+    960,
+    22
+   ]
+  }
+ },
+ "rect_note": "Each rect is [x, y, w, h] in screen space. Exceptions: create.platform = [cx, cy, rx, ry], create.name_tag / dir_label = [centre x, baseline-20 y], create.dir_dots = [cx, cy, count, step], charselect.slot_sprite_foot = feet point inside a slot, *_scale = [scale]. message_dialog is the 2-line size; it grows 22 px per extra body line.",
+ "frames": [
+  {
+   "file": "frames/field_normal.png",
+   "size": [
+    72,
+    64
+   ],
+   "nine_slice": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "note": "text field, draw the control 4 px larger on every side (texture includes the glow pad)"
+  },
+  {
+   "file": "frames/field_focus.png",
+   "size": [
+    72,
+    64
+   ],
+   "nine_slice": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "note": "text field, draw the control 4 px larger on every side (texture includes the glow pad)"
+  },
+  {
+   "file": "frames/field_error.png",
+   "size": [
+    72,
+    64
+   ],
+   "nine_slice": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "note": "text field, draw the control 4 px larger on every side (texture includes the glow pad)"
+  },
+  {
+   "file": "frames/field_disabled.png",
+   "size": [
+    72,
+    64
+   ],
+   "nine_slice": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "note": "text field, draw the control 4 px larger on every side (texture includes the glow pad)"
+  },
+  {
+   "file": "frames/checkbox_off.png",
+   "size": [
+    32,
+    32
+   ],
+   "nine_slice": null,
+   "note": "checkbox 26x26 + 3 px glow pad"
+  },
+  {
+   "file": "frames/checkbox_off_hover.png",
+   "size": [
+    32,
+    32
+   ],
+   "nine_slice": null,
+   "note": "checkbox 26x26 + 3 px glow pad"
+  },
+  {
+   "file": "frames/checkbox_on.png",
+   "size": [
+    32,
+    32
+   ],
+   "nine_slice": null,
+   "note": "checkbox 26x26 + 3 px glow pad"
+  },
+  {
+   "file": "frames/checkbox_on_hover.png",
+   "size": [
+    32,
+    32
+   ],
+   "nine_slice": null,
+   "note": "checkbox 26x26 + 3 px glow pad"
+  },
+  {
+   "file": "frames/banner_err.png",
+   "size": [
+    64,
+    44
+   ],
+   "nine_slice": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "note": "status banner (icon at x+24, text Inter SemiBold 15.5 at x+44)"
+  },
+  {
+   "file": "frames/banner_info.png",
+   "size": [
+    64,
+    44
+   ],
+   "nine_slice": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "note": "status banner (icon at x+24, text Inter SemiBold 15.5 at x+44)"
+  },
+  {
+   "file": "frames/banner_ok.png",
+   "size": [
+    64,
+    44
+   ],
+   "nine_slice": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "note": "status banner (icon at x+24, text Inter SemiBold 15.5 at x+44)"
+  },
+  {
+   "file": "frames/row_normal.png",
+   "size": [
+    104,
+    88
+   ],
+   "nine_slice": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "note": "server row"
+  },
+  {
+   "file": "frames/row_hover.png",
+   "size": [
+    104,
+    88
+   ],
+   "nine_slice": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "note": "server row"
+  },
+  {
+   "file": "frames/row_selected.png",
+   "size": [
+    104,
+    88
+   ],
+   "nine_slice": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "note": "server row"
+  },
+  {
+   "file": "frames/row_disabled.png",
+   "size": [
+    104,
+    88
+   ],
+   "nine_slice": [
+    22,
+    22,
+    22,
+    22
+   ],
+   "note": "server row"
+  },
+  {
+   "file": "frames/tile_normal.png",
+   "size": [
+    196,
+    196
+   ],
+   "nine_slice": null,
+   "note": "hair style tile 188x188, fixed size"
+  },
+  {
+   "file": "frames/tile_hover.png",
+   "size": [
+    196,
+    196
+   ],
+   "nine_slice": null,
+   "note": "hair style tile 188x188, fixed size"
+  },
+  {
+   "file": "frames/tile_selected.png",
+   "size": [
+    196,
+    196
+   ],
+   "nine_slice": null,
+   "note": "hair style tile 188x188, fixed size"
+  },
+  {
+   "file": "frames/tile_disabled.png",
+   "size": [
+    196,
+    196
+   ],
+   "nine_slice": null,
+   "note": "hair style tile 188x188, fixed size"
+  },
+  {
+   "file": "frames/segmented_bg.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": [
+    18,
+    18,
+    18,
+    18
+   ],
+   "note": "gender switch background; selected half uses res://ui/title/frames/btn_primary_*"
+  },
+  {
+   "file": "frames/segment_hover.png",
+   "size": [
+    64,
+    51
+   ],
+   "nine_slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "note": "unselected half on hover"
+  },
+  {
+   "file": "frames/slot_empty_normal.png",
+   "size": [
+    308,
+    508
+   ],
+   "nine_slice": null,
+   "note": "empty character slot, fixed 300x500"
+  },
+  {
+   "file": "frames/slot_empty_hover.png",
+   "size": [
+    308,
+    508
+   ],
+   "nine_slice": null,
+   "note": "empty character slot, fixed 300x500"
+  },
+  {
+   "file": "frames/slot_card_normal.png",
+   "size": [
+    316,
+    524
+   ],
+   "nine_slice": null,
+   "note": "filled slot 300x500 at offset (8,8) incl. drop shadow"
+  },
+  {
+   "file": "frames/slot_card_selected.png",
+   "size": [
+    316,
+    524
+   ],
+   "nine_slice": null,
+   "note": "filled slot 300x500 at offset (8,8) incl. drop shadow"
+  },
+  {
+   "file": "frames/slot_glow_hover.png",
+   "size": [
+    316,
+    516
+   ],
+   "nine_slice": null,
+   "note": "gold ring behind a filled slot, place at slot (-8,-8)"
+  },
+  {
+   "file": "frames/slot_glow_selected.png",
+   "size": [
+    316,
+    516
+   ],
+   "nine_slice": null,
+   "note": "gold ring behind a filled slot, place at slot (-8,-8)"
+  },
+  {
+   "file": "frames/card_panel.png",
+   "size": [
+    120,
+    128
+   ],
+   "nine_slice": [
+    34,
+    34,
+    34,
+    42
+   ],
+   "note": "panel with studs (info panel, stage, loading card); 9-slice, content at (8,8)"
+  },
+  {
+   "file": "frames/card_panel_plain.png",
+   "size": [
+    120,
+    128
+   ],
+   "nine_slice": [
+    34,
+    34,
+    34,
+    42
+   ],
+   "note": "same without studs"
+  },
+  {
+   "file": "frames/stage_inset.png",
+   "size": [
+    654,
+    674
+   ],
+   "nine_slice": null,
+   "note": "creation stage backdrop, place at stage_inset (-1,-1)"
+  },
+  {
+   "file": "frames/platform_big.png",
+   "size": [
+    412,
+    160
+   ],
+   "nine_slice": null,
+   "note": "creation platform, centre (206,52) = layout platform centre"
+  },
+  {
+   "file": "frames/platform_small.png",
+   "size": [
+    224,
+    94
+   ],
+   "nine_slice": null,
+   "note": "slot platform, centre (112,28) = slot (150,360)"
+  },
+  {
+   "file": "frames/rotate_left_normal.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_right_normal.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_left_hover.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_right_hover.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_left_pressed.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_right_pressed.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_left_disabled.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/rotate_right_disabled.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate button 64x64"
+  },
+  {
+   "file": "frames/progress_track.png",
+   "size": [
+    64,
+    30
+   ],
+   "nine_slice": [
+    15,
+    15,
+    15,
+    15
+   ],
+   "note": "loading bar track"
+  },
+  {
+   "file": "frames/progress_fill.png",
+   "size": [
+    48,
+    24
+   ],
+   "nine_slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "note": "loading bar fill, inset 3 px in the track"
+  },
+  {
+   "file": "frames/progress_stripes.png",
+   "size": [
+    22,
+    24
+   ],
+   "nine_slice": null,
+   "note": "tile horizontally over the fill (TextureRect stretch tile, scroll 40 px/s)"
+  },
+  {
+   "file": "frames/spinner.png",
+   "size": [
+    40,
+    40
+   ],
+   "nine_slice": null,
+   "note": "spinner, rotate 36 deg every 80 ms (10 steps)"
+  },
+  {
+   "file": "frames/spinner_small.png",
+   "size": [
+    30,
+    30
+   ],
+   "nine_slice": null,
+   "note": "spinner inside the busy button"
+  },
+  {
+   "file": "frames/dot_online.png",
+   "size": [
+    18,
+    18
+   ],
+   "nine_slice": null,
+   "note": "status dot"
+  },
+  {
+   "file": "frames/dot_full.png",
+   "size": [
+    18,
+    18
+   ],
+   "nine_slice": null,
+   "note": "status dot"
+  },
+  {
+   "file": "frames/dot_maintenance.png",
+   "size": [
+    18,
+    18
+   ],
+   "nine_slice": null,
+   "note": "status dot"
+  },
+  {
+   "file": "frames/dot_busy.png",
+   "size": [
+    18,
+    18
+   ],
+   "nine_slice": null,
+   "note": "status dot"
+  },
+  {
+   "file": "frames/dot_normal.png",
+   "size": [
+    18,
+    18
+   ],
+   "nine_slice": null,
+   "note": "status dot"
+  },
+  {
+   "file": "frames/pip_on.png",
+   "size": [
+    12,
+    20
+   ],
+   "nine_slice": null,
+   "note": "load pip; modulate per load colour"
+  },
+  {
+   "file": "frames/pip_off.png",
+   "size": [
+    12,
+    20
+   ],
+   "nine_slice": null,
+   "note": "load pip off"
+  },
+  {
+   "file": "frames/dir_dot_on.png",
+   "size": [
+    16,
+    16
+   ],
+   "nine_slice": null,
+   "note": "direction dot (current)"
+  },
+  {
+   "file": "frames/dir_dot_off.png",
+   "size": [
+    12,
+    12
+   ],
+   "nine_slice": null,
+   "note": "direction dot"
+  },
+  {
+   "file": "frames/pill.png",
+   "size": [
+    40,
+    40
+   ],
+   "nine_slice": [
+    19,
+    19,
+    19,
+    19
+   ],
+   "note": "server chip / last-used tag; 9-slice"
+  },
+  {
+   "file": "frames/pill_job.png",
+   "size": [
+    30,
+    30
+   ],
+   "nine_slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "note": "job tag; 9-slice"
+  },
+  {
+   "file": "frames/bar_track.png",
+   "size": [
+    32,
+    16
+   ],
+   "nine_slice": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "note": "HP/SP track"
+  },
+  {
+   "file": "frames/bar_fill_hp.png",
+   "size": [
+    24,
+    12
+   ],
+   "nine_slice": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "HP/SP fill (inset 2 px)"
+  },
+  {
+   "file": "frames/bar_fill_sp.png",
+   "size": [
+    24,
+    12
+   ],
+   "nine_slice": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "note": "HP/SP fill (inset 2 px)"
+  },
+  {
+   "file": "frames/swatch/swatch_kayu_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_kayu_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_kayu_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_arang_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_arang_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_arang_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_madu_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_madu_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_madu_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_bata_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_bata_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_bata_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_perak_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_perak_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_perak_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_senja_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_senja_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_senja_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_lumut_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_lumut_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_lumut_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_sakura_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_sakura_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_sakura_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_anggur_normal.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_anggur_hover.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "frames/swatch/swatch_anggur_selected.png",
+   "size": [
+    76,
+    76
+   ],
+   "nine_slice": null,
+   "note": "hair colour swatch 76x76"
+  },
+  {
+   "file": "icons/user.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/lock.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/check.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/male.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/female.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/trash.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/play.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/globe.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/back.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "white, tint with modulate (colours in spec.icon_tints)"
+  },
+  {
+   "file": "icons/eye.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "show password"
+  },
+  {
+   "file": "icons/eye_off.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "hide password"
+  },
+  {
+   "file": "icons/arrow_left.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate arrow"
+  },
+  {
+   "file": "icons/arrow_right.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "rotate arrow"
+  },
+  {
+   "file": "icons/bang_err.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "error mark, already coloured (hints, error banner)"
+  },
+  {
+   "file": "icons/info_info.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "banner mark, already coloured"
+  },
+  {
+   "file": "icons/info_ok.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "banner mark, already coloured"
+  },
+  {
+   "file": "icons/sparkle.png",
+   "size": [
+    64,
+    64
+   ],
+   "nine_slice": null,
+   "note": "Buat Karakter icon, already coloured (gold fill)"
+  }
+ ],
+ "reused_from_title_pack": [
+  "res://ui/title/frames/btn_{normal,hover,pressed,disabled}.png",
+  "res://ui/title/frames/btn_primary_*.png",
+  "res://ui/title/frames/btn_danger_*.png",
+  "res://ui/title/frames/window.png",
+  "res://ui/title/frames/btn_close_*.png",
+  "res://ui/title/frames/keycap.png",
+  "res://ui/title/bg/*",
+  "res://ui/title/logo/*"
+ ],
+ "character": {
+  "layers_bottom_to_top": [
+   "hair back (shader)",
+   "body (job sheet, hair removed)",
+   "hair front (shader)"
+  ],
+  "preview": {
+   "cell": [
+    300,
+    441
+   ],
+   "feet_in_cell": [
+    150,
+    420
+   ],
+   "rows": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+   ],
+   "frames": 4,
+   "ms_per_frame": 300,
+   "create_scale": 1.6,
+   "slot_scale": 0.78,
+   "files": "sprites/preview/{g}_body_idle.png, sprites/preview/{g}_{style}_{back|front}_idle.png"
+  },
+  "ingame": {
+   "files": "sprites/ingame/{g}_body_{anim}.png, sprites/ingame/{g}_{style}_{back|front}_{anim}.png",
+   "sheets": {
+    "f_bob_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_bob_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_body_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_body_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_body_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_body_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuda_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_kuncirdua_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "f_lurus_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_belah_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_body_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_body_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_body_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_body_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_ikat_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_jabrik_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_back_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_back_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_back_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_back_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_front_atk.png": {
+     "cell": [
+      104,
+      110
+     ],
+     "frames": 6,
+     "ms_per_frame": 120,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_front_die.png": {
+     "cell": [
+      104,
+      96
+     ],
+     "frames": 5,
+     "ms_per_frame": 150,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_front_idle.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 4,
+     "ms_per_frame": 300,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    },
+    "m_mangkok_front_walk.png": {
+     "cell": [
+      65,
+      96
+     ],
+     "frames": 8,
+     "ms_per_frame": 100,
+     "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ]
+    }
+   }
+  },
+  "thumb": {
+   "crop_in_preview_cell_SW": [
+    52,
+    90,
+    252,
+    290
+   ],
+   "size": [
+    200,
+    200
+   ],
+   "shown_at": [
+    150,
+    150
+   ],
+   "files": "thumbs/{g}_{style}_{back|front}.png + thumbs/{g}_body.png"
+  },
+  "shader": "hair/hair_recolor.gdshader",
+  "ramps": "hair/ramps/hair_<id>.png",
+  "grey_stops": {
+   "line": 0.08,
+   "shade": 0.36,
+   "base": 0.62,
+   "light": 0.88
+  },
+  "direction_labels": {
+   "S": "Depan",
+   "SW": "Depan kiri",
+   "W": "Kiri",
+   "NW": "Belakang kiri",
+   "N": "Belakang",
+   "NE": "Belakang kanan",
+   "E": "Kanan",
+   "SE": "Depan kanan"
+  }
+ },
+ "mockups": [
+  "01_login.png",
+  "02_login_error.png",
+  "03_login_connecting.png",
+  "04_register.png",
+  "05_register_error.png",
+  "06_server_select.png",
+  "07_server_full.png",
+  "08_character_select.png",
+  "09_character_select_empty.png",
+  "10_character_delete.png",
+  "11_create_female.png",
+  "12_create_male.png",
+  "13_create_name_taken.png",
+  "14_create_creating.png",
+  "15_loading.png",
+  "16_connection_lost.png"
+ ]
+}

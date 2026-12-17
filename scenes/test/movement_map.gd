@@ -67,6 +67,7 @@ func _ready() -> void:
 	player.map = self
 	player.spawn_cell = start_cell()
 	player.teleport_to(player.spawn_cell)
+	CharacterSession.apply_to(player)
 	var loaded := SaveGame.load_into(player)
 	if not player.visited_maps.has(scene_file_path):
 		player.visited_maps.append(scene_file_path)

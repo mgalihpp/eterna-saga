@@ -269,9 +269,9 @@ func mvp_alert() -> String:
 
 
 static func player_portrait(p: Player) -> Texture2D:
-	var key := "player:%s:%s" % [p.job, p.gender]
+	var key := "player:%s:%s:%s:%s:%d" % [p.job, p.gender, p.hair_style, p.hair_color, p.get_instance_id() if p.has_hair_layer() else 0]
 	if not _tex_cache.has(key):
-		var tex: Texture2D = p.get("_sheets")["idle"] if p.get("_sheets") != null and p.get("_sheets").has("idle") else null
+		var tex: Texture2D = p.portrait_texture()
 		if tex == null:
 			return null
 		var at := AtlasTexture.new()

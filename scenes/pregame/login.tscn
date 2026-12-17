@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/pregame/login.gd" id="1"]
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1")

@@ -14,7 +14,8 @@ const FIRST_MAP := "res://scenes/test/movement_test.tscn"
 const MAX_REFUND := 10
 
 ## Tests point this somewhere else so they never touch the real save.
-static var path := "user://save.json"
+const DEFAULT_PATH := "user://save.json"
+static var path := DEFAULT_PATH
 
 
 static func exists() -> bool:
@@ -30,6 +31,11 @@ static func write(player: Player, map_path := "", cell := Vector2i(-1, -1)) -> b
 		"level": player.level,
 		"exp": player.exp_points,
 		"job": player.job,
+		"gender": player.gender,
+		"hair_style": player.hair_style,
+		"hair_color": player.hair_color,
+		"max_hp": player.max_hp,
+		"max_sp": player.max_sp,
 		"weapon": player.weapon_type,
 		"gear": player.gear.keys(),
 		"job_level": player.job_level,
@@ -87,6 +93,16 @@ static func load_into(player: Player) -> bool:
 	# Saves from before jobs are Fledgling with a dagger and no gear.
 	var saved_job := str(d.get("job", "fledgling"))
 	player.job = saved_job if SkillDB.has_job(saved_job) else "fledgling"
+	# Looks: a save with a valid gender, hair style and colour wins; an older save keeps what the player has.
+	var saved_gender := str(d.get("gender", player.gender))
+	player.gender = saved_gender if saved_gender in CharacterLook.GENDERS else player.gender
+	var saved_style := str(d.get("hair_style", player.hair_style))
+	var saved_color := str(d.get("hair_color", player.hair_color))
+	if CharacterLook.is_valid(player.gender, saved_style, saved_color):
+		player.hair_style = saved_style
+		player.hair_color = saved_color
+	elif saved_style == "":
+		player.hair_style = ""
 	player._load_sheets()
 	var weapon := str(d.get("weapon", "dagger"))
 	player.weapon_type = weapon if weapon in Player.WEAPON_TYPES else "dagger"

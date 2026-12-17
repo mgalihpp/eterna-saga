@@ -8,6 +8,8 @@ const DIR := "res://ui/title/"
 ## Used when project.godot has no application/config/version.
 const VERSION := "0.1.0"
 const GAME_SCENE := "res://scenes/test/grassland_test.tscn"
+## Mulai Baru: login, server, character select and creation (scenes/pregame) before the map.
+const PREGAME_SCENE := "res://scenes/pregame/pregame.tscn"
 const DESIGN := Vector2(1920, 1080)
 const BG := Vector2(2560, 1080)
 ## The background is a little larger than "cover" so the parallax never shows an edge.
@@ -58,8 +60,6 @@ var overlay: Control
 var dim: ColorRect
 var fade: ColorRect
 var exit_dialog: TitleDialog
-var newgame_dialog: TitleDialog
-var newgame_sub: Label
 var credits_dialog: TitleDialog
 var credits_scroll: ScrollContainer
 var settings_window: TitleSettings
@@ -91,6 +91,7 @@ func _ready() -> void:
 	_build_overlay()
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	CharacterSession.restore_last()
 	refresh_save()
 	AudioManager.title_screen()
 	_intro()
@@ -294,7 +295,6 @@ func _build_overlay() -> void:
 	dim.visible = false
 	overlay.add_child(dim)
 	_build_exit()
-	_build_newgame()
 	_build_credits()
 	settings_window = TitleSettings.new()
 	settings_window.closed.connect(_closed_window.bind(settings_window))
@@ -320,19 +320,6 @@ func _build_exit() -> void:
 	row[1].pressed.connect(_quit)
 	exit_dialog.close_requested.connect(close_window)
 	overlay.add_child(exit_dialog)
-
-
-func _build_newgame() -> void:
-	newgame_dialog = TitleDialog.new("Mulai Baru", Vector2(600, 280))
-	newgame_dialog.name = "NewGameDialog"
-	newgame_dialog.line("Mulai petualangan baru?", 98, 26, TitleDialog.PLUM, true)
-	newgame_sub = newgame_dialog.line("", 142, 15, TitleDialog.MUTED, false, 520.0)
-	var row := newgame_dialog.button_row([{"id": "cancel", "label": "Batal", "style": "normal", "focus": true},
-		{"id": "confirm", "label": "Mulai Baru", "style": "danger"}], Vector2(230, 60), 182)
-	row[0].pressed.connect(close_window)
-	row[1].pressed.connect(_confirm_new_game)
-	newgame_dialog.close_requested.connect(close_window)
-	overlay.add_child(newgame_dialog)
 
 
 func _build_credits() -> void:
@@ -448,7 +435,7 @@ func _layout() -> void:
 	for p in motes:
 		p.position = vs * 0.5
 		p.emission_rect_extents = vs * 0.5
-	for d: TitleDialog in [exit_dialog, newgame_dialog, credits_dialog]:
+	for d: TitleDialog in [exit_dialog, credits_dialog]:
 		d.pivot_offset = d.size * 0.5
 		d.position = (vs - d.size) * 0.5
 		if d != open_window:
@@ -582,7 +569,7 @@ static func map_name(path: String) -> String:
 
 
 ## Re-reads the save: Lanjutkan is on and gold with a save, off with "Belum ada simpanan" without one;
-## Mulai Baru is the gold one when there is nothing to continue.
+## Mulai Baru is the gold one when there is nothing to continue. It starts the pre-game flow and never touches a save.
 func refresh_save() -> void:
 	var has := SaveGame.exists()
 	var info := save_info()
@@ -617,11 +604,7 @@ func _pressed(id: String) -> void:
 		return
 	match id:
 		"new_game":
-			if SaveGame.exists():
-				newgame_sub.text = "Simpanan lama (%s) akan diganti. Ini tidak bisa dibatalkan." % str(save_info().get("summary", "tanpa rincian"))
-				open_dialog(newgame_dialog)
-			else:
-				_begin(GAME_SCENE)
+			_begin(PREGAME_SCENE)
 		"continue":
 			if continue_button.disabled:
 				return
@@ -635,12 +618,6 @@ func _pressed(id: String) -> void:
 			open_dialog(credits_dialog)
 		"quit":
 			open_dialog(exit_dialog)
-
-
-func _confirm_new_game() -> void:
-	if SaveGame.exists():
-		DirAccess.remove_absolute(SaveGame.path)
-	_begin(GAME_SCENE)
 
 
 ## Into the game: the screen fades to black, then the map scene loads (which loads the save, if any).

@@ -19,7 +19,7 @@ func run(runner: Object) -> void:
 	await _test_without_save()
 	await _test_with_save()
 	await _test_unreadable_save()
-	await _test_new_game_confirm()
+	await _test_new_game_flow()
 	await _test_esc_and_exit()
 	await _test_settings()
 	await _test_credits()
@@ -106,7 +106,7 @@ func _test_without_save() -> void:
 	check(AudioManager.current_music == "bgm_title", "the title music plays")
 	check(t.version_label.text.begins_with("Eterna Saga v") and t.version_label.text.contains("Build"), "version text in the corner: %s" % t.version_label.text)
 	t.new_button.pressed.emit()
-	check(_log == [TitleScreen.GAME_SCENE] and t.open_window == null, "Mulai Baru with no save goes straight to the game (no confirm)")
+	check(_log == [TitleScreen.PREGAME_SCENE] and t.open_window == null, "Mulai Baru with no save starts the pre-game flow (login first)")
 	t.free()
 
 
@@ -147,24 +147,36 @@ func _test_unreadable_save() -> void:
 	r._delete_save()
 
 
-func _test_new_game_confirm() -> void:
+func _test_new_game_flow() -> void:
 	await _save_a_game()
 	var t := await _title()
 	t.new_button.pressed.emit()
-	check(t.open_window == t.newgame_dialog and t.newgame_dialog.visible and t.dim.visible, "Mulai Baru with a save asks first")
-	check(t.newgame_sub.text.contains(t.continue_button.sub_text) and t.newgame_sub.text.contains("diganti"), "the confirm names the save that gets replaced")
-	check(t.get_viewport().gui_get_focus_owner() == t.newgame_dialog.default_focus and t.newgame_dialog.default_focus.text == "Batal", "Batal has the focus")
-	check(_log.is_empty() and SaveGame.exists(), "nothing happens until confirmed")
-	for b in t.buttons:
-		check(b.focus_mode == Control.FOCUS_NONE, "%s cannot be focused behind the window" % b.text)
-	t.close_window()
-	await r.create_timer(0.3).timeout
-	check(t.open_window == null and not t.newgame_dialog.visible and not t.dim.visible and SaveGame.exists(), "Batal closes it and keeps the save")
-	check(t.get_viewport().gui_get_focus_owner() == t.continue_button, "focus comes back to Lanjutkan")
-	t.new_button.pressed.emit()
-	(t.newgame_dialog.body.get_node("Confirm") as Button).pressed.emit()
-	check(_log == [TitleScreen.GAME_SCENE] and not SaveGame.exists(), "confirming deletes the old save and starts a new game")
+	check(_log == [TitleScreen.PREGAME_SCENE] and t.open_window == null, "Mulai Baru with a save goes to the pre-game flow without asking")
+	check(SaveGame.exists(), "Mulai Baru leaves the old save alone (a new character has a save of its own)")
 	t.free()
+	# Lanjutkan goes back to the character played last, but only while the save path is still the default.
+	var cfg_dir := "user://test_pregame/"
+	var old_saves := CharacterSession.saves_dir
+	var old_last := CharacterSession.last_path
+	CharacterSession.saves_dir = cfg_dir + "saves/"
+	CharacterSession.last_path = cfg_dir + "last.cfg"
+	DirAccess.make_dir_recursive_absolute(CharacterSession.saves_dir)
+	var f := FileAccess.open(CharacterSession.save_path("c1"), FileAccess.WRITE)
+	f.store_string(JSON.stringify({"version": SaveGame.VERSION, "level": 4, "job": "fledgling"}))
+	f.close()
+	var cfg := ConfigFile.new()
+	cfg.set_value("last", "char_id", "c1")
+	cfg.save(CharacterSession.last_path)
+	check(not CharacterSession.restore_last() and SaveGame.path == r.TEST_SAVE, "a test (or any custom save path) is never redirected")
+	var keep := SaveGame.path
+	SaveGame.path = SaveGame.DEFAULT_PATH
+	check(CharacterSession.restore_last() and SaveGame.path == CharacterSession.save_path("c1"), "Lanjutkan follows the character played last")
+	SaveGame.path = keep
+	DirAccess.remove_absolute(CharacterSession.save_path("c1"))
+	DirAccess.remove_absolute(CharacterSession.last_path)
+	CharacterSession.saves_dir = old_saves
+	CharacterSession.last_path = old_last
+	r._delete_save()
 
 
 func _test_esc_and_exit() -> void:
@@ -308,7 +320,7 @@ func _test_layouts() -> void:
 			var br := b.get_global_rect()
 			if not card_rect.encloses(br):
 				failures.append("%s: %s %s is outside the card" % [shape, b.text, br])
-		for d: TitleDialog in [t.exit_dialog, t.newgame_dialog, t.credits_dialog]:
+		for d: TitleDialog in [t.exit_dialog, t.credits_dialog]:
 			var dr := d.get_global_rect()
 			if not screen.encloses(dr):
 				failures.append("%s: %s %s leaves the screen" % [shape, d.name, dr])

@@ -85,11 +85,11 @@ func sync() -> void:
 		s.refine = 0 if item == "" else ItemDB.refine_of(item)
 		s.queue_redraw()
 	name_label.text = "Kamu / %s" % SkillDB.job_info(p.job).name
-	var key := "%s%s" % [p.job, p.gender]
+	var key := "%s%s%s%s%d" % [p.job, p.gender, p.hair_style, p.hair_color, p.get_instance_id()]
 	if key != _preview_job and p._sheets.has("idle"):
 		_preview_job = key
 		var t := AtlasTexture.new()
-		t.atlas = p._sheets["idle"]
+		t.atlas = p.portrait_texture()
 		t.region = Rect2(Vector2.ZERO, Player.ANIMS.idle.cell)
 		preview.texture = t
 
