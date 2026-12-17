@@ -1,0 +1,15 @@
+{
+	"about": "Ranged basic attacks. frames x ms is the attack sheet (6 x 120). release = the attack frame the shot leaves on (0-based). hands = where it leaves from, in sprite pixels from the feet, one [x, y] per facing in Unit.DIR_NAMES order S, SW, W, NW, N, NE, E, SE. Keys are shot kinds (Player.shot_kind).",
+	"frames": 6,
+	"ms": 120,
+	"min_speed": 1.0,
+	"max_speed": 3.0,
+	"release": {"arrow": 4, "orb": 3, "book": 3, "wave": 3, "lash": 3},
+	"hands": {
+		"arrow": [[19, -42], [-8, -37], [-11, -38], [-19, -37], [-20, -39], [19, -40], [12, -42], [8, -41]],
+		"orb": [[-37, -97], [-36, -98], [-28, -98], [-25, -92], [36, -98], [36, -98], [30, -96], [24, -92]],
+		"book": [[-37, -97], [-36, -98], [-28, -98], [-25, -92], [36, -98], [36, -98], [30, -96], [24, -92]],
+		"wave": [[0, -34], [-6, -34], [-12, -34], [-8, -40], [0, -44], [8, -40], [12, -34], [6, -34]],
+		"lash": [[16, -32], [-14, -32], [-16, -32], [-14, -38], [-16, -42], [14, -38], [16, -32], [14, -32]]
+	}
+}

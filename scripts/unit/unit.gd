@@ -513,6 +513,11 @@ func _attack(other: Unit) -> void:
 	_face(other.cell - cell)
 	_attack_cd = attack_delay_now()
 	_lunge = (other.position - position).normalized() * lunge_px
+	_deliver_blow(other)
+
+
+## The blow reaches its target (right away; the player's ranged attacks fly first, see Player).
+func _deliver_blow(other: Unit) -> void:
 	Combat.resolve(self, other)
 
 

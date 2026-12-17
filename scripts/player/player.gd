@@ -366,6 +366,51 @@ const RANGED_JOB_TILES := {
 }
 
 
+## What a ranged basic attack throws: by weapon first, else by job (an Archer without a bow still shoots).
+const SHOT_BY_WEAPON := {"bow": "arrow", "staff": "orb", "book": "book", "instrument": "wave", "whip": "lash"}
+const SHOT_BY_JOB := {
+	"strider": "arrow", "beastmaster": "arrow", "troubadour": "wave",
+	"arcanist": "orb", "elementalist": "orb", "loremaster": "book",
+}
+
+
+## "arrow", "orb", "book", "wave" or "lash" for a ranged attacker, "" for a melee one.
+func shot_kind() -> String:
+	if basic_attack_range() <= 1:
+		return ""
+	if SHOT_BY_WEAPON.has(weapon_type) and (RANGED_WEAPON_TILES.has(weapon_type) or SHOT_BY_JOB.has(job)):
+		return SHOT_BY_WEAPON[weapon_type]
+	return SHOT_BY_JOB.get(job, "")
+
+
+## Playback speed of the attack sheet for the current swing, and the shot waiting for its release frame.
+var _anim_speed := 1.0
+var _pending_shot := {}
+
+
+## Ranged blows fly at the target and land when the shot arrives; melee blows land at once.
+func _deliver_blow(other: Unit) -> void:
+	var kind := shot_kind()
+	if kind == "":
+		super(other)
+		return
+	_lunge = Vector2.ZERO
+	_anim_speed = AttackRelease.speed(attack_delay_now())
+	_pending_shot = {"kind": kind, "target": other}
+
+
+## Lets the waiting shot go from the hand it is held in; it lands on `target` and the blow resolves then.
+func _release_shot() -> void:
+	var kind: String = _pending_shot.kind
+	var other: Variant = _pending_shot.target
+	_pending_shot = {}
+	if not is_instance_valid(other):
+		return
+	BasicShot.fire(kind, self, other, func() -> void:
+		if is_instance_valid(self) and not dead and is_instance_valid(other) and is_alive_target(other):
+			Combat.resolve(self, other), AttackRelease.hand(kind, facing))
+
+
 func basic_attack_range() -> int:
 	return maxi(attack_range, maxi(RANGED_JOB_TILES.get(job, 0), RANGED_WEAPON_TILES.get(weapon_type, 0)))
 
@@ -408,8 +453,48 @@ func change_job(new_job: String) -> bool:
 	job_exp = 0
 	_load_sheets()
 	recalc()
+	equip_job_weapon()
 	message.emit("Sekarang kamu %s" % SkillDB.job_info(job).name)
 	return true
+
+
+## The weapon each job starts with (items from items.json) and the weapon types that already suit it.
+const JOB_WEAPON := {
+	"vanguard": ["pedang_pejuang", ["sword_1h", "sword_2h"]],
+	"arcanist": ["tongkat_embun", ["staff", "book"]],
+	"strider": ["busur_pemburu", ["bow"]],
+	"votary": ["gada_besi", ["mace", "staff"]],
+	"peddler": ["kapak_tukang", ["axe", "mace"]],
+	"prowler": ["belati_kuningan", ["dagger"]],
+	"warden": ["tombak_daun", ["spear", "sword_2h"]],
+	"templar": ["lance_ksatria", ["spear"]],
+	"elementalist": ["tongkat_embun", ["staff", "book"]],
+	"loremaster": ["kitab_tua", ["book", "staff"]],
+	"beastmaster": ["busur_pemburu", ["bow"]],
+	"troubadour": ["kecapi_kelana", ["instrument", "whip"]],
+	"oracle": ["gada_besi", ["mace", "staff"]],
+	"ascetic": ["sarung_tinju", ["knuckle"]],
+	"forgewright": ["palu_tempa", ["mace", "axe"]],
+	"apothecary": ["kapak_tukang", ["axe"]],
+	"shade": ["katar_taring", ["katar", "dagger"]],
+	"outlaw": ["belati_kuningan", ["dagger", "sword_1h", "bow"]],
+}
+
+
+## Puts the job's own weapon in hand: the old one goes to the bag. Nothing happens when the weapon in hand
+## already suits the job. Returns true when a weapon was equipped.
+func equip_job_weapon() -> bool:
+	if not JOB_WEAPON.has(job):
+		return false
+	var id: String = JOB_WEAPON[job][0]
+	if weapon_type in JOB_WEAPON[job][1] or not ItemDB.has_item(id):
+		return false
+	if inventory.count(id) < 1 and not inventory.add(id):
+		message.emit("Tas penuh, senjata %s tidak bisa diambil" % ItemDB.get_item(id).name)
+		return false
+	if ItemDB.get_item(id).slot == "dua_tangan" and equipment.has("tangan_kiri"):
+		unequip_slot("tangan_kiri")
+	return equip_item(id)
 
 
 ## Flat ATK from learned passive masteries whose weapon rule fits the wielded weapon.
@@ -1109,7 +1194,12 @@ func _anim_done() -> bool:
 
 ## Attack and death play through once; otherwise walk while stepping, idle when standing.
 func _update_anim(delta: float) -> void:
-	_anim_ms += delta * 1000.0
+	_anim_ms += delta * 1000.0 * (_anim_speed if _anim == "atk" else 1.0)
+	if not _pending_shot.is_empty():
+		if _anim != "atk" or dead:
+			_pending_shot = {}
+		elif _anim_ms >= AttackRelease.release_ms(_pending_shot.kind):
+			_release_shot()
 	var want := _anim
 	if dead or has_buff("fl_lie_still"):
 		want = "die"

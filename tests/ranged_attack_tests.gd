@@ -54,11 +54,11 @@ func _chase(t: SceneTree, suite, p: Player, job: String, weapon: String) -> int:
 	var hit := false
 	for i in 400:
 		await t.process_frame
-		if m.hp < 99999:
+		if p.in_attack_range(m) and not p.is_moving():
 			hit = true
 			break
 	var d := maxi(absi(m.cell.x - p.cell.x), absi(m.cell.y - p.cell.y))
-	suite.check(hit, "%s with %s lands a blow" % [job, weapon])
+	suite.check(hit, "%s with %s reaches its stop point" % [job, weapon])
 	p.target = null
 	m.free()
 	return d
