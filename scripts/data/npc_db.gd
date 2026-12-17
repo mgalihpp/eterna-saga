@@ -11,6 +11,10 @@ class_name NpcDB
 
 const PATH := "res://data/npcs.json"
 const SPRITE_PATH := "res://assets/sprites/npc/%s.svg"
+## Dialog portrait of a townsfolk NPC (bust, 168x220 = 2x the 84x110 picture in the dialog slot), by NPC id.
+const PORTRAIT_PATH := "res://assets/sprites/npc/portraits/%s.png"
+## Square face of that portrait for the minimap marker (pixels of the 168x220 picture).
+const PORTRAIT_HEAD := Rect2(12, 8, 144, 144)
 ## Townsfolk without art of their own stand in the idle sheet of a job ("arcanist_f": job, gender) from the player sprites.
 const JOB_SHEET := "res://assets/sprites/player/%s/%s_idle.png"
 ## Lines every NPC with a quest must have, one per quest state.
@@ -51,17 +55,40 @@ static func is_present(id: String) -> bool:
 	return get_npc(id).role != "tester" or Lontar.available()
 
 
-## Cut-in, portrait and minimap head of a sheet NPC, or null for the SVG ones.
+## Cut-in of a sheet NPC, or null for the others.
 static func cut_in(id: String) -> Texture2D:
 	return _sheet_art(id, "cut_in", 0)
 
 
+## Dialog portrait: the sheet NPCs' own, else the townsfolk portrait of PORTRAIT_PATH, or null (Liora: the dialog
+## crops her SVG).
 static func portrait(id: String) -> Texture2D:
-	return _sheet_art(id, "portrait", 1)
+	var sheet := _sheet_art(id, "portrait", 1)
+	if sheet != null:
+		return sheet
+	return _portrait_art(id)
 
 
+## Minimap face: the sheet NPCs' bare head, else the face of the townsfolk portrait, or null.
 static func minimap_head(id: String) -> Texture2D:
-	return _sheet_art(id, "minimap_head", 2)
+	var sheet := _sheet_art(id, "minimap_head", 2)
+	if sheet != null:
+		return sheet
+	var key := "head:" + id
+	if not _art.has(key):
+		var tex := _portrait_art(id)
+		var at: AtlasTexture = null
+		if tex != null:
+			at = AtlasTexture.new()
+			at.atlas = tex
+			at.region = PORTRAIT_HEAD
+		_art[key] = at
+	return _art[key]
+
+
+## True when the NPC has a townsfolk portrait file.
+static func has_portrait_file(id: String) -> bool:
+	return ResourceLoader.exists(PORTRAIT_PATH % id)
 
 
 ## Loaded sheet art by path: the minimap asks for the heads every frame.
@@ -74,6 +101,15 @@ static func _sheet_art(id: String, key: String, index: int) -> Texture2D:
 	var path := NpcSpec.asset(get_npc(id).sheet, key, index)
 	if not _art.has(path):
 		_art[path] = load(path)
+	return _art[path]
+
+
+static func _portrait_art(id: String) -> Texture2D:
+	if not has_npc(id):
+		return null
+	var path := PORTRAIT_PATH % id
+	if not _art.has(path):
+		_art[path] = load(path) if ResourceLoader.exists(path) else null
 	return _art[path]
 
 
@@ -105,6 +141,8 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 	if job_sprite != "":
 		if not ResourceLoader.exists(JOB_SHEET % [job_sprite.rsplit("_", true, 1)[0], job_sprite]):
 			push_error("NpcDB: %s has a missing job sprite '%s'" % [id, job_sprite])
+		if not ResourceLoader.exists(PORTRAIT_PATH % id):
+			push_error("NpcDB: %s has no portrait (%s)" % [id, PORTRAIT_PATH % id])
 	elif sheet != "":
 		for key in ["idle_s", "cut_in", "portrait", "minimap_head", "marker"]:
 			if not ResourceLoader.exists(NpcSpec.asset(sheet, key)):

@@ -194,13 +194,16 @@ func _render() -> void:
 	_fit.call_deferred()
 
 
-## The head of the NPC's own art, cut out of its sprite.
+## The NPC's portrait (sheet NPCs and townsfolk), else the head cut out of its SVG sprite. Only the sheet NPCs
+## have a cut-in.
 func _set_portrait() -> void:
+	var sheet: String = NpcDB.get_npc(npc.id).sheet
+	_cut_in.visible = sheet != ""
+	if sheet != "":
+		_cut_in.texture = load(NpcSpec.asset(sheet, "cut_in_2x"))
 	var art := NpcDB.portrait(npc.id)
-	_cut_in.visible = art != null
 	if art != null:
 		_portrait.texture = art
-		_cut_in.texture = load(NpcSpec.asset(NpcDB.get_npc(npc.id).sheet, "cut_in_2x"))
 		return
 	var path: String = NpcDB.SPRITE_PATH % npc.id
 	if not ResourceLoader.exists(path):

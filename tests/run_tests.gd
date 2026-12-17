@@ -32,6 +32,13 @@ func _run() -> void:
 		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 		quit(_fails)
 		return
+	if "portraits" in OS.get_cmdline_user_args():
+		# godot --headless --path . -s res://tests/run_tests.gd -- portraits : only the NPC portrait checks.
+		await load("res://tests/npc_portrait_tests.gd").new().run(self)
+		_delete_save()
+		print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
+		quit(_fails)
+		return
 	if "audio" in OS.get_cmdline_user_args():
 		# godot --headless --path . -s res://tests/run_tests.gd -- audio : only the audio checks.
 		await load("res://tests/audio_tests.gd").new().run(self)
@@ -90,6 +97,7 @@ func _run() -> void:
 	await load("res://tests/auto_attack_tests.gd").new().run(self, self)
 	await load("res://tests/pregame_tests.gd").new().run(self)
 	await load("res://tests/world_tests.gd").new().run(self)
+	await load("res://tests/npc_portrait_tests.gd").new().run(self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)
