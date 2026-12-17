@@ -1,0 +1,212 @@
+// Eterna Saga wire protocol. ONE file, used by both sides:
+//   - Go server: generated into server/internal/pb (see server/Makefile / scripts/gen_proto.ps1)
+//   - Godot client: parsed at runtime by scripts/net/proto_codec.gd (res://proto/eterna.proto)
+// Keep to what both sides support: proto3, scalar types (int32 uint32 int64 bool string float), enums,
+// nested message fields, repeated, and one `oneof` in Packet. No maps, no groups, no extensions.
+//
+// Every message on the socket is a Packet. A request carries a non-zero `id`; the matching response echoes it.
+// Pushes from the server (entity updates, map change, kick) use id 0. An empty `error` means success.
+syntax = "proto3";
+package eterna;
+option go_package = "eterna/server/internal/pb";
+
+message Packet {
+  uint32 id = 1;
+  oneof body {
+    // login module
+    CheckAccountReq check_account_req = 10;
+    CheckAccountRes check_account_res = 11;
+    RegisterReq register_req = 12;
+    RegisterRes register_res = 13;
+    LoginReq login_req = 14;
+    LoginRes login_res = 15;
+    // char module
+    EnterServerReq enter_server_req = 20;
+    EnterServerRes enter_server_res = 21;
+    CheckNameReq check_name_req = 22;
+    CheckNameRes check_name_res = 23;
+    CreateCharReq create_char_req = 24;
+    CreateCharRes create_char_res = 25;
+    DeleteCharReq delete_char_req = 26;
+    DeleteCharRes delete_char_res = 27;
+    EnterWorldReq enter_world_req = 28;
+    EnterWorldRes enter_world_res = 29;
+    SaveReq save_req = 30;
+    SaveRes save_res = 31;
+    LeaveWorldReq leave_world_req = 32;
+    LeaveWorldRes leave_world_res = 33;
+    LogoutReq logout_req = 34;
+    LogoutRes logout_res = 35;
+    // map module
+    MoveRequest move_request = 40;
+    MoveReject move_reject = 41;
+    EntityAppear entity_appear = 42;
+    EntityVanish entity_vanish = 43;
+    EntityMove entity_move = 44;
+    EntityStop entity_stop = 45;
+    WarpRequest warp_request = 46;
+    MapChange map_change = 47;
+    // misc
+    Ping ping = 50;
+    Pong pong = 51;
+    Kick kick = 52;
+  }
+}
+
+message Cell {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message ServerInfo {
+  string id = 1;
+  string name = 2;
+  string region = 3;
+  int32 load = 4;
+  string status = 5; // online | full | maintenance
+  string maintenance_until = 6;
+  int32 char_count = 7;
+}
+
+// What the select screen and the world need to draw and name a character.
+message Character {
+  int64 char_id = 1;
+  int32 slot = 2;
+  string name = 3;
+  string gender = 4;
+  string hair_style = 5;
+  string hair_color = 6;
+  string job_id = 7;
+  int32 base_level = 8;
+  int32 job_level = 9;
+  int32 hp = 10;
+  int32 hp_max = 11;
+  int32 sp = 12;
+  int32 sp_max = 13;
+  string map = 14;
+  int32 x = 15;
+  int32 y = 16;
+  int64 last_played = 17;
+}
+
+message Count {
+  string id = 1;
+  int32 amount = 2;
+}
+
+// An item row: bag stacks have equipped_slot "", worn gear has the slot name.
+message ItemStack {
+  string item_id = 1;
+  int32 amount = 2;
+  string equipped_slot = 3;
+  int32 refine = 4;
+}
+
+// The progress the client keeps (single-player combat still runs on the client; the server stores it).
+// Position is NOT here: the server owns where a character stands.
+message Progress {
+  int32 base_level = 1;
+  int32 job_level = 2;
+  int64 base_exp = 3;
+  int64 job_exp = 4;
+  int32 str = 5;
+  int32 agi = 6;
+  int32 vit = 7;
+  int32 int = 8;
+  int32 dex = 9;
+  int32 luk = 10;
+  int32 stat_points = 11;
+  int32 skill_points = 12;
+  int64 zel = 13;
+  int32 hp = 14;
+  int32 sp = 15;
+  int32 hp_max = 16;
+  int32 sp_max = 17;
+  string job_id = 18;
+  string save_map = 19;
+  int32 save_x = 20;
+  int32 save_y = 21;
+  repeated Count skills = 22;
+  repeated ItemStack items = 23;
+  // Everything the tables do not model yet (quests, hotbar, visited maps, weapon, gear ...), as JSON text.
+  string extra_json = 24;
+}
+
+// ---- login module ----
+message CheckAccountReq { string username = 1; }
+message CheckAccountRes { string error = 1; bool available = 2; }
+message RegisterReq { string username = 1; string password = 2; }
+message RegisterRes { string error = 1; }
+message LoginReq { string username = 1; string password = 2; }
+message LoginRes {
+  string error = 1;
+  string token = 2;
+  string account_id = 3;
+  repeated ServerInfo servers = 4;
+  string last_server_id = 5;
+}
+
+// ---- char module ----
+message EnterServerReq { string token = 1; string server_id = 2; }
+message EnterServerRes { string error = 1; string server_name = 2; repeated Character characters = 3; }
+message CheckNameReq { string server_id = 1; string name = 2; }
+message CheckNameRes { string error = 1; bool available = 2; }
+message CreateCharReq {
+  string server_id = 1;
+  int32 slot = 2;
+  string name = 3;
+  string gender = 4;
+  string hair_style = 5;
+  string hair_color = 6;
+}
+message CreateCharRes { string error = 1; Character character = 2; }
+message DeleteCharReq { string server_id = 1; int64 char_id = 2; string typed_name = 3; }
+message DeleteCharRes { string error = 1; }
+message EnterWorldReq { string server_id = 1; int64 char_id = 2; }
+message EnterWorldRes {
+  string error = 1;
+  Character character = 2;
+  Progress progress = 3;
+  uint32 entity_id = 4;
+  int32 tick_hz = 5;
+  repeated Entity nearby = 6;
+}
+message SaveReq { Progress progress = 1; }
+message SaveRes { string error = 1; }
+message LeaveWorldReq {}
+message LeaveWorldRes { string error = 1; repeated Character characters = 2; }
+message LogoutReq {}
+message LogoutRes { string error = 1; }
+
+// ---- map module ----
+// The client sends where it wants to go; the server finds the path (A* on the tile grid), checks it, and broadcasts.
+message MoveRequest { int32 x = 1; int32 y = 2; uint32 seq = 3; }
+// The request was refused; (x, y) is where the server has the entity, so the client puts it back.
+message MoveReject { uint32 seq = 1; string reason = 2; int32 x = 3; int32 y = 4; }
+
+message Entity {
+  uint32 id = 1;
+  string name = 2;
+  string job_id = 3;
+  string gender = 4;
+  string hair_style = 5;
+  string hair_color = 6;
+  int32 base_level = 7;
+  int32 x = 8;
+  int32 y = 9;
+  // Cells still to walk, when the entity is mid-walk.
+  repeated Cell path = 10;
+}
+message EntityAppear { Entity entity = 1; }
+message EntityVanish { uint32 id = 1; }
+// The entity starts walking from (x, y) along path; server_ms is the server clock at the first step.
+message EntityMove { uint32 id = 1; int32 x = 2; int32 y = 3; repeated Cell path = 4; uint32 server_ms = 5; }
+message EntityStop { uint32 id = 1; int32 x = 2; int32 y = 3; }
+message WarpRequest { string warp_id = 1; }
+// The character is now on `map` at (x, y); the client loads that scene and `nearby` fills it.
+message MapChange { string map = 1; int32 x = 2; int32 y = 3; repeated Entity nearby = 4; }
+
+// ---- misc ----
+message Ping { uint32 client_ms = 1; }
+message Pong { uint32 client_ms = 1; uint32 server_ms = 2; }
+message Kick { string reason = 1; }

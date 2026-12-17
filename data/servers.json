@@ -1,0 +1,9 @@
+{
+  "note": "Realm list the login server hands out. status: online | full | maintenance. capacity is the player count at which a realm reads as full.",
+  "servers": [
+    {"id": "embun", "name": "Embun", "region": "Asia Tenggara", "status": "online", "capacity": 500, "maintenance_until": ""},
+    {"id": "fajar", "name": "Fajar", "region": "Asia Tenggara", "status": "online", "capacity": 500, "maintenance_until": ""},
+    {"id": "senja", "name": "Senja", "region": "Asia Tenggara", "status": "full", "capacity": 500, "maintenance_until": ""},
+    {"id": "rembulan", "name": "Rembulan", "region": "Asia Timur", "status": "maintenance", "capacity": 500, "maintenance_until": "15.00 WIB"}
+  ]
+}

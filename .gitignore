@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# server secrets and build output
+server/.env
+server/bin/
