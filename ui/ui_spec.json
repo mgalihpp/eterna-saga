@@ -1837,6 +1837,454 @@
     64,
     64
    ]
+  },
+  "jelloo_gel": {
+   "name": "Lendir Jelloo",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/jelloo_gel.png",
+   "icon_32": "res://ui/icons/items/32/jelloo_gel.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    448,
+    320,
+    64,
+    64
+   ]
+  },
+  "grubby_silk": {
+   "name": "Benang Grubby",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/grubby_silk.png",
+   "icon_32": "res://ui/icons/items/32/grubby_silk.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    512,
+    320,
+    64,
+    64
+   ]
+  },
+  "hopkin_horn": {
+   "name": "Tanduk Hopkin",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/hopkin_horn.png",
+   "icon_32": "res://ui/icons/items/32/hopkin_horn.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    576,
+    320,
+    64,
+    64
+   ]
+  },
+  "snarlhog_tusk": {
+   "name": "Taring Snarlhog",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/snarlhog_tusk.png",
+   "icon_32": "res://ui/icons/items/32/snarlhog_tusk.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    0,
+    384,
+    64,
+    64
+   ]
+  },
+  "ember_shard": {
+   "name": "Ember Shard",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/ember_shard.png",
+   "icon_32": "res://ui/icons/items/32/ember_shard.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    64,
+    384,
+    64,
+    64
+   ]
+  },
+  "azure_prism": {
+   "name": "Azure Prism",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/azure_prism.png",
+   "icon_32": "res://ui/icons/items/32/azure_prism.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    128,
+    384,
+    64,
+    64
+   ]
+  },
+  "amber_prism": {
+   "name": "Amber Prism",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/amber_prism.png",
+   "icon_32": "res://ui/icons/items/32/amber_prism.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    192,
+    384,
+    64,
+    64
+   ]
+  },
+  "kindling_ink": {
+   "name": "Kindling Ink",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/kindling_ink.png",
+   "icon_32": "res://ui/icons/items/32/kindling_ink.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    256,
+    384,
+    64,
+    64
+   ]
+  },
+  "tidewater_ink": {
+   "name": "Tidewater Ink",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/tidewater_ink.png",
+   "icon_32": "res://ui/icons/items/32/tidewater_ink.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    320,
+    384,
+    64,
+    64
+   ]
+  },
+  "galeleaf_ink": {
+   "name": "Galeleaf Ink",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/galeleaf_ink.png",
+   "icon_32": "res://ui/icons/items/32/galeleaf_ink.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    384,
+    384,
+    64,
+    64
+   ]
+  },
+  "loam_ink": {
+   "name": "Loam Ink",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/loam_ink.png",
+   "icon_32": "res://ui/icons/items/32/loam_ink.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    448,
+    384,
+    64,
+    64
+   ]
+  },
+  "font_water_vial": {
+   "name": "Vial of Font Water",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/font_water_vial.png",
+   "icon_32": "res://ui/icons/items/32/font_water_vial.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    512,
+    384,
+    64,
+    64
+   ]
+  },
+  "azure_votive_shard": {
+   "name": "Azure Votive Shard",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/azure_votive_shard.png",
+   "icon_32": "res://ui/icons/items/32/azure_votive_shard.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    576,
+    384,
+    64,
+    64
+   ]
+  },
+  "gleam_lacquer_tin": {
+   "name": "Gleam Lacquer Tin",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/gleam_lacquer_tin.png",
+   "icon_32": "res://ui/icons/items/32/gleam_lacquer_tin.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    0,
+    448,
+    64,
+    64
+   ]
+  },
+  "bloat_bottle": {
+   "name": "Botol Gelembung",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/bloat_bottle.png",
+   "icon_32": "res://ui/icons/items/32/bloat_bottle.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    64,
+    448,
+    64,
+    64
+   ]
+  },
+  "sprout_jar": {
+   "name": "Toples Tunas",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/sprout_jar.png",
+   "icon_32": "res://ui/icons/items/32/sprout_jar.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    128,
+    448,
+    64,
+    64
+   ]
+  },
+  "slime_seed": {
+   "name": "Benih Lendir",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/slime_seed.png",
+   "icon_32": "res://ui/icons/items/32/slime_seed.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    192,
+    448,
+    64,
+    64
+   ]
+  },
+  "cinderpot": {
+   "name": "Pot Bara",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/cinderpot.png",
+   "icon_32": "res://ui/icons/items/32/cinderpot.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    256,
+    448,
+    64,
+    64
+   ]
+  },
+  "snare_kit": {
+   "name": "Snare Kit",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/snare_kit.png",
+   "icon_32": "res://ui/icons/items/32/snare_kit.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    320,
+    448,
+    64,
+    64
+   ]
+  },
+  "crimson_shardstone": {
+   "name": "Crimson Shardstone",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/crimson_shardstone.png",
+   "icon_32": "res://ui/icons/items/32/crimson_shardstone.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    384,
+    448,
+    64,
+    64
+   ]
+  },
+  "mixing_bowl": {
+   "name": "Mangkuk Racik",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/mixing_bowl.png",
+   "icon_32": "res://ui/icons/items/32/mixing_bowl.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    448,
+    448,
+    64,
+    64
+   ]
+  },
+  "recipe_book": {
+   "name": "Buku Resep",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/recipe_book.png",
+   "icon_32": "res://ui/icons/items/32/recipe_book.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    512,
+    448,
+    64,
+    64
+   ]
+  },
+  "pocket_furnace": {
+   "name": "Tungku Saku",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/pocket_furnace.png",
+   "icon_32": "res://ui/icons/items/32/pocket_furnace.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    576,
+    448,
+    64,
+    64
+   ]
+  },
+  "iron_ore": {
+   "name": "Bijih Besi",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/iron_ore.png",
+   "icon_32": "res://ui/icons/items/32/iron_ore.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    0,
+    512,
+    64,
+    64
+   ]
+  },
+  "iron_bar": {
+   "name": "Batang Besi",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/iron_bar.png",
+   "icon_32": "res://ui/icons/items/32/iron_bar.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    64,
+    512,
+    64,
+    64
+   ]
+  },
+  "wood_branch": {
+   "name": "Ranting Kayu",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/wood_branch.png",
+   "icon_32": "res://ui/icons/items/32/wood_branch.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    128,
+    512,
+    64,
+    64
+   ]
+  },
+  "hardwood": {
+   "name": "Kayu Keras",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/hardwood.png",
+   "icon_32": "res://ui/icons/items/32/hardwood.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    192,
+    512,
+    64,
+    64
+   ]
+  },
+  "ironwood": {
+   "name": "Kayu Besi",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/ironwood.png",
+   "icon_32": "res://ui/icons/items/32/ironwood.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    256,
+    512,
+    64,
+    64
+   ]
+  },
+  "mystery_stone": {
+   "name": "Batu Misterius",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/mystery_stone.png",
+   "icon_32": "res://ui/icons/items/32/mystery_stone.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    320,
+    512,
+    64,
+    64
+   ]
+  },
+  "polished_ruby": {
+   "name": "Rubi Poles",
+   "tab": "etc",
+   "rarity": 1,
+   "icon_64": "res://ui/icons/items/64/polished_ruby.png",
+   "icon_32": "res://ui/icons/items/32/polished_ruby.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    384,
+    512,
+    64,
+    64
+   ]
+  },
+  "polished_sapphire": {
+   "name": "Safir Poles",
+   "tab": "etc",
+   "rarity": 1,
+   "icon_64": "res://ui/icons/items/64/polished_sapphire.png",
+   "icon_32": "res://ui/icons/items/32/polished_sapphire.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    448,
+    512,
+    64,
+    64
+   ]
+  },
+  "plain_pebble": {
+   "name": "Kerikil Biasa",
+   "tab": "etc",
+   "rarity": 0,
+   "icon_64": "res://ui/icons/items/64/plain_pebble.png",
+   "icon_32": "res://ui/icons/items/32/plain_pebble.png",
+   "note": "Batch 2: same id as data/items.json, use it as ui_icon",
+   "atlas_64": [
+    512,
+    512,
+    64,
+    64
+   ]
   }
  },
  "status_icons": {

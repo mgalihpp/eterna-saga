@@ -283,6 +283,48 @@ func _test_new_monster_data() -> void:
 	check(all_icons, "items.json: the 7 new items load their icons")
 	check(ItemDB.get_item("red_potion").icon is Texture2D, "items.json: the old potions use the design page icons")
 	check(ItemDB.is_usable("red_tonic") and ItemDB.get_item("red_tonic").heal_hp == 25, "items.json: Tonik Merah heals 25")
+	_test_item_icons()
+
+
+## Every item shows an atlas icon (bag, shop, ground, hotbar), never the plain color box.
+func _test_item_icons() -> void:
+	var atlas: Image = (load("res://ui/icons/items/items_atlas_64.png") as Texture2D).get_image()
+	check(atlas.get_size() == Vector2i(640, 576), "item icons: the atlas is 640x576 (89 icons)")
+	var ids := ItemDB.all_ids()
+	var missing: Array[String] = []
+	var blank: Array[String] = []
+	var rects := {}
+	var dupes: Array[String] = []
+	for id: String in ids:
+		var tex := ItemDB.get_item(id).icon as AtlasTexture
+		if tex == null:
+			missing.append(id)
+			continue
+		var key := str(tex.region)
+		if rects.has(key):
+			dupes.append("%s=%s" % [id, rects[key]])
+		rects[key] = id
+		var img := atlas.get_region(Rect2i(tex.region))
+		var seen := false
+		for y in img.get_height():
+			for x in img.get_width():
+				if img.get_pixel(x, y).a > 0.1:
+					seen = true
+					break
+			if seen:
+				break
+		if not seen:
+			blank.append(id)
+	check(ids.size() == 89, "item icons: 89 items (%d)" % ids.size())
+	check(missing.is_empty(), "item icons: every item has an atlas icon, no color box (%s)" % [missing])
+	check(blank.is_empty(), "item icons: no icon is an empty atlas cell (%s)" % [blank])
+	check(dupes.is_empty(), "item icons: no two items share an icon (%s)" % [dupes])
+	var spec_ok := true
+	var raw: Dictionary = DataFile.read(ItemDB.PATH)
+	for id: String in ids:
+		var ui: Variant = raw[id].get("ui_icon", "")
+		spec_ok = spec_ok and UiDB.spec().items.has(ui) and UiDB.spec().items[ui].atlas_64[2] == 64
+	check(spec_ok, "item icons: every ui_icon is an entry in ui_spec items")
 
 
 func _test_sprite_monsters() -> void:

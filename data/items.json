@@ -20,28 +20,32 @@
 		"type": "etc",
 		"color": "#99d9ff",
 		"sell": 4,
-		"desc": "Bahan quest, bisa dijual"
+		"desc": "Bahan quest, bisa dijual",
+		"ui_icon": "jelloo_gel"
 	},
 	"grubby_silk": {
 		"name": "Benang Grubby",
 		"type": "etc",
 		"color": "#bff299",
 		"sell": 6,
-		"desc": "Bahan quest, bisa dijual"
+		"desc": "Bahan quest, bisa dijual",
+		"ui_icon": "grubby_silk"
 	},
 	"hopkin_horn": {
 		"name": "Tanduk Hopkin",
 		"type": "etc",
 		"color": "#f2e6b2",
 		"sell": 9,
-		"desc": "Bahan quest, bisa dijual"
+		"desc": "Bahan quest, bisa dijual",
+		"ui_icon": "hopkin_horn"
 	},
 	"snarlhog_tusk": {
 		"name": "Taring Snarlhog",
 		"type": "etc",
 		"color": "#f2f2e6",
 		"sell": 12,
-		"desc": "Bahan quest, bisa dijual"
+		"desc": "Bahan quest, bisa dijual",
+		"ui_icon": "snarlhog_tusk"
 	},
 	"bulbit_leaf": {
 		"name": "Daun Bulbit",
@@ -103,168 +107,192 @@
 		"type": "etc",
 		"color": "#e5483a",
 		"sell": 12,
-		"desc": "Katalis merah. Dipakai Granite Hex."
+		"desc": "Katalis merah. Dipakai Granite Hex.",
+		"ui_icon": "ember_shard"
 	},
 	"azure_prism": {
 		"name": "Azure Prism",
 		"type": "etc",
 		"color": "#4a8fe8",
 		"sell": 15,
-		"desc": "Katalis biru. Dipakai Glass Sanctum dan Blank Page."
+		"desc": "Katalis biru. Dipakai Glass Sanctum dan Blank Page.",
+		"ui_icon": "azure_prism"
 	},
 	"amber_prism": {
 		"name": "Amber Prism",
 		"type": "etc",
 		"color": "#f2c14e",
 		"sell": 15,
-		"desc": "Katalis kuning. Dipakai Codex Field, Erasure Script, Wild Footnote."
+		"desc": "Katalis kuning. Dipakai Codex Field, Erasure Script, Wild Footnote.",
+		"ui_icon": "amber_prism"
 	},
 	"kindling_ink": {
 		"name": "Kindling Ink",
 		"type": "etc",
 		"color": "#ff7a3a",
 		"sell": 20,
-		"desc": "Tinta api. Dipakai Kindle Inscription dan Essence Rewrite."
+		"desc": "Tinta api. Dipakai Kindle Inscription dan Essence Rewrite.",
+		"ui_icon": "kindling_ink"
 	},
 	"tidewater_ink": {
 		"name": "Tidewater Ink",
 		"type": "etc",
 		"color": "#3a8cff",
 		"sell": 20,
-		"desc": "Tinta air. Dipakai Tide Inscription dan Essence Rewrite."
+		"desc": "Tinta air. Dipakai Tide Inscription dan Essence Rewrite.",
+		"ui_icon": "tidewater_ink"
 	},
 	"galeleaf_ink": {
 		"name": "Galeleaf Ink",
 		"type": "etc",
 		"color": "#9fe0ff",
 		"sell": 20,
-		"desc": "Tinta angin. Dipakai Gale Inscription dan Essence Rewrite."
+		"desc": "Tinta angin. Dipakai Gale Inscription dan Essence Rewrite.",
+		"ui_icon": "galeleaf_ink"
 	},
 	"loam_ink": {
 		"name": "Loam Ink",
 		"type": "etc",
 		"color": "#b5a58a",
 		"sell": 20,
-		"desc": "Tinta tanah. Dipakai Loam Inscription dan Essence Rewrite."
+		"desc": "Tinta tanah. Dipakai Loam Inscription dan Essence Rewrite.",
+		"ui_icon": "loam_ink"
 	},
 	"font_water_vial": {
 		"name": "Vial of Font Water",
 		"type": "etc",
 		"color": "#e8f4ff",
 		"sell": 25,
-		"desc": "Air suci. Dipakai Fontkissed Arms."
+		"desc": "Air suci. Dipakai Fontkissed Arms.",
+		"ui_icon": "font_water_vial"
 	},
 	"azure_votive_shard": {
 		"name": "Azure Votive Shard",
 		"type": "etc",
 		"color": "#6aa8ff",
 		"sell": 25,
-		"desc": "Katalis kuil. Dipakai Sanctum Gate dan sihir Oracle."
+		"desc": "Katalis kuil. Dipakai Sanctum Gate dan sihir Oracle.",
+		"ui_icon": "azure_votive_shard"
 	},
 	"gleam_lacquer_tin": {
 		"name": "Gleam Lacquer Tin",
 		"type": "etc",
 		"color": "#c0c8d0",
 		"sell": 30,
-		"desc": "Kaleng pernis. Dipakai Gleamcoat Mail dan Blade."
+		"desc": "Kaleng pernis. Dipakai Gleamcoat Mail dan Blade.",
+		"ui_icon": "gleam_lacquer_tin"
 	},
 	"bloat_bottle": {
 		"name": "Botol Gelembung",
 		"type": "etc",
 		"color": "#f06a50",
 		"sell": 30,
-		"desc": "Dipakai Blisterbloat Orb."
+		"desc": "Dipakai Blisterbloat Orb.",
+		"ui_icon": "bloat_bottle"
 	},
 	"sprout_jar": {
 		"name": "Toples Tunas",
 		"type": "etc",
 		"color": "#5aa04a",
 		"sell": 30,
-		"desc": "Dipakai Sprout Sentries."
+		"desc": "Dipakai Sprout Sentries.",
+		"ui_icon": "sprout_jar"
 	},
 	"slime_seed": {
 		"name": "Benih Lendir",
 		"type": "etc",
 		"color": "#7ad9a0",
 		"sell": 40,
-		"desc": "Dipakai Vial Familiar saat membuat familiar pertama."
+		"desc": "Dipakai Vial Familiar saat membuat familiar pertama.",
+		"ui_icon": "slime_seed"
 	},
 	"cinderpot": {
 		"name": "Pot Bara",
 		"type": "etc",
 		"color": "#d8381e",
 		"sell": 20,
-		"desc": "Dipakai Cinderpot Toss."
+		"desc": "Dipakai Cinderpot Toss.",
+		"ui_icon": "cinderpot"
 	},
 	"snare_kit": {
 		"name": "Snare Kit",
 		"type": "etc",
 		"color": "#a07850",
 		"sell": 18,
-		"desc": "Item jebakan Beastmaster."
+		"desc": "Item jebakan Beastmaster.",
+		"ui_icon": "snare_kit"
 	},
 	"crimson_shardstone": {
 		"name": "Crimson Shardstone",
 		"type": "etc",
 		"color": "#c3243b",
 		"sell": 20,
-		"desc": "Katalis batu merah. Dipakai Miasma Patch dan Plague Brand."
+		"desc": "Katalis batu merah. Dipakai Miasma Patch dan Plague Brand.",
+		"ui_icon": "crimson_shardstone"
 	},
 	"mixing_bowl": {
 		"name": "Mangkuk Racik",
 		"type": "etc",
 		"color": "#d9c9a0",
 		"sell": 60,
-		"desc": "Alat Alembic Brewing, tidak habis dipakai."
+		"desc": "Alat Alembic Brewing, tidak habis dipakai.",
+		"ui_icon": "mixing_bowl"
 	},
 	"recipe_book": {
 		"name": "Buku Resep",
 		"type": "etc",
 		"color": "#8a5a2a",
 		"sell": 80,
-		"desc": "Resep Alembic Brewing, tidak habis dipakai."
+		"desc": "Resep Alembic Brewing, tidak habis dipakai.",
+		"ui_icon": "recipe_book"
 	},
 	"pocket_furnace": {
 		"name": "Tungku Saku",
 		"type": "etc",
 		"color": "#3a3430",
 		"sell": 90,
-		"desc": "Alat Ore Smelting, tidak habis dipakai."
+		"desc": "Alat Ore Smelting, tidak habis dipakai.",
+		"ui_icon": "pocket_furnace"
 	},
 	"iron_ore": {
 		"name": "Bijih Besi",
 		"type": "etc",
 		"color": "#8a8a8a",
 		"sell": 10,
-		"desc": "Dilebur Ore Smelting jadi Batang Besi."
+		"desc": "Dilebur Ore Smelting jadi Batang Besi.",
+		"ui_icon": "iron_ore"
 	},
 	"iron_bar": {
 		"name": "Batang Besi",
 		"type": "etc",
 		"color": "#b8c0c8",
 		"sell": 25,
-		"desc": "Bahan Field Mending."
+		"desc": "Bahan Field Mending.",
+		"ui_icon": "iron_bar"
 	},
 	"wood_branch": {
 		"name": "Ranting Kayu",
 		"type": "etc",
 		"color": "#c89a60",
 		"sell": 3,
-		"desc": "Bahan Fletcher's Whittle, jadi 10 anak panah."
+		"desc": "Bahan Fletcher's Whittle, jadi 10 anak panah.",
+		"ui_icon": "wood_branch"
 	},
 	"hardwood": {
 		"name": "Kayu Keras",
 		"type": "etc",
 		"color": "#9a6a3a",
 		"sell": 8,
-		"desc": "Bahan Fletcher's Whittle, jadi 30 anak panah."
+		"desc": "Bahan Fletcher's Whittle, jadi 30 anak panah.",
+		"ui_icon": "hardwood"
 	},
 	"ironwood": {
 		"name": "Kayu Besi",
 		"type": "etc",
 		"color": "#6a4a2a",
 		"sell": 15,
-		"desc": "Bahan Fletcher's Whittle, jadi 50 anak panah."
+		"desc": "Bahan Fletcher's Whittle, jadi 50 anak panah.",
+		"ui_icon": "ironwood"
 	},
 	"arrow": {
 		"name": "Anak Panah",
@@ -294,28 +322,32 @@
 				"item": "plain_pebble",
 				"chance": 70
 			}
-		]
+		],
+		"ui_icon": "mystery_stone"
 	},
 	"polished_ruby": {
 		"name": "Rubi Poles",
 		"type": "etc",
 		"color": "#e03a4a",
 		"sell": 120,
-		"desc": "Batu berharga hasil appraise."
+		"desc": "Batu berharga hasil appraise.",
+		"ui_icon": "polished_ruby"
 	},
 	"polished_sapphire": {
 		"name": "Safir Poles",
 		"type": "etc",
 		"color": "#3a5ae0",
 		"sell": 120,
-		"desc": "Batu berharga hasil appraise."
+		"desc": "Batu berharga hasil appraise.",
+		"ui_icon": "polished_sapphire"
 	},
 	"plain_pebble": {
 		"name": "Kerikil Biasa",
 		"type": "etc",
 		"color": "#a8a090",
 		"sell": 1,
-		"desc": "Ternyata cuma kerikil."
+		"desc": "Ternyata cuma kerikil.",
+		"ui_icon": "plain_pebble"
 	},
 	"ramuan_hp_kecil": {
 		"name": "Ramuan HP Kecil",
