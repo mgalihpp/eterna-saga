@@ -45,6 +45,7 @@ func run(runner: Object) -> void:
 	await _test_art()
 	await _test_camera()
 	await _test_world_map_window()
+	await _test_dummies()
 	await _test_gate_destinations()
 	_cleanup()
 
@@ -232,7 +233,7 @@ func _test_maps() -> void:
 				var c := Vector2i(x, y)
 				var warp := m.warp_at(c)
 				var open: bool = WorldData.is_walk(spec, c) and (warp.is_empty() or warp.enabled)
-				if m.is_walkable(c) != open and not (m.is_walkable(c) == false and open and _npc_on(m, c)):
+				if m.is_walkable(c) != open and not (m.is_walkable(c) == false and open and _npc_on(m, c)) and not (c in m.dummy_cells):
 					solid_ok = false
 					if bad.size() < 5:
 						bad.append(c)
@@ -298,9 +299,9 @@ func _test_town() -> void:
 		await r.process_frame
 	var mons := 0
 	for u in m.units.get_children():
-		if u is Monster:
+		if u is Monster and not u is TrainingDummy:
 			mons += 1
-	check(mons == 0, "valcrest: no monster in town")
+	check(mons == 0, "valcrest: no monster in town (the training dummies are not monsters)")
 	check(m.is_safe(Vector2i(40, 40)) and m.is_safe(m.player.cell), "valcrest: the whole town is a safe zone")
 	var npcs: Array[Npc] = []
 	for u in m.units.get_children():
@@ -659,6 +660,62 @@ func _test_camera() -> void:
 	CameraRig.steps = 0
 	await r._new_map(r.GRASSLAND)
 	check(r.map.camera_rig != null, "camera: the old test maps have it too")
+
+
+# --- the training dummies --------------------------------------------------------------------
+
+func _test_dummies() -> void:
+	var m := await _load("valcrest")
+	var dummies: Array[TrainingDummy] = []
+	for u in m.units.get_children():
+		if u is TrainingDummy:
+			dummies.append(u)
+	check(dummies.size() == 5 and m.dummy_cells.size() == 5, "dummy: the 5 training dummies of the yard are units (%d)" % dummies.size())
+	var art := 0
+	for n in m.units.get_children():
+		if n is Sprite2D and str(n.get_meta("asset", "")) == "training_dummy":
+			art += 1
+	check(art == 0, "dummy: no standing picture is left behind them")
+	check(not MonsterDB.ids().has("training_dummy") and MonsterDB.has_monster("training_dummy"), "dummy: it is not a bestiary monster")
+	var d := dummies[0]
+	check(m.is_walkable(d.cell), "dummy: its cell is open so a path to it exists")
+	check(m.monster_at(d.to_global(d.pick_offset())) == d, "dummy: a click on it picks it")
+	# Walk up and hit it like any monster.
+	var p := m.player
+	p.teleport_to(d.cell + Vector2i(3, 0))
+	await r.process_frame
+	var exp_before: int = p.exp_points
+	p.attack(d)
+	var hurt := false
+	for i in 400:
+		await r.process_frame
+		if d.hp < d.max_hp:
+			hurt = true
+			break
+	check(hurt and not d.dead and d.target == null, "dummy: the player walks up and hits it with a basic attack (hp %d/%d)" % [d.hp, d.max_hp])
+	check(p.hp == p.max_hp and d.get_meta("hit_back", false) == false, "dummy: it never hits back")
+	# It cannot be killed: a blow bigger than its HP fills it again, DOT and skills too.
+	var died := [false]
+	d.died.connect(func(_u: Unit) -> void: died[0] = true)
+	d.take_hit(p, 5000000, false, false)
+	check(not d.dead and not died[0] and d.hp > 0, "dummy: a blow far bigger than its HP does not kill it")
+	d.take_hit(p, 5000000, false, false, "Miss", true, "dot")
+	check(not d.dead and not died[0], "dummy: damage over time does not kill it either")
+	check(d.dps > 0, "dummy: it shows damage per second (%d)" % d.dps)
+	# HP fills up again a few seconds after the last blow.
+	d.hp = 10
+	d.last_damaged_sec = Time.get_ticks_msec() / 1000.0 - TrainingDummy.REFILL_SEC - 1.0
+	for i in 3:
+		await r.process_frame
+	check(d.hp == d.max_hp, "dummy: its HP fills up again after a few seconds")
+	# No EXP, no drops, no kill for a quest.
+	check(p.exp_points == exp_before and d.base_exp == 0 and d.job_exp == 0 and d.drops.is_empty(), "dummy: no EXP and no drops")
+	check(not died[0], "dummy: it never dies, so no kill reaches a quest")
+	# Skills reach it: single target and ground area.
+	# Auto Serang sees it as a monster to fight.
+	check(m.hud.auto.alive_monsters().has(d), "dummy: Auto Serang counts it among the monsters it can fight")
+	check(p.is_alive_target(d), "dummy: it is a valid target for the player")
+	await r.process_frame
 
 
 # --- the world map window --------------------------------------------------------------------

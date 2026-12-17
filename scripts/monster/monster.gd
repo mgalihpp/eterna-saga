@@ -102,6 +102,11 @@ func setup(data: Dictionary) -> void:
 	_bob = randf() * TAU
 
 
+## False for a monster that never hits back (the training dummy).
+func retaliates() -> bool:
+	return true
+
+
 ## Bosses shrug off every status.
 func status_immune(status: String) -> bool:
 	return super(status) or boss
@@ -149,7 +154,7 @@ func take_hit(attacker: Unit, amount: int, is_crit: bool, is_miss: bool, miss_te
 	if knockback_on_hit > 0 and attacker != null:
 		knockback((cell - attacker.cell).sign(), knockback_on_hit)
 	# Passive AI: ignore the player until hit, then retaliate.
-	if target == null and attacker != null and not _returning and _calm <= 0.0:
+	if retaliates() and target == null and attacker != null and not _returning and _calm <= 0.0:
 		target = attacker
 		_chase_cell = Vector2i(-999, -999)
 		AudioManager.boss_aggro(self)

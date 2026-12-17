@@ -42,6 +42,8 @@ var sky: WorldSky
 var ground: Dictionary[Vector2i, String] = {}
 
 var _arrivals: Array[Vector2i] = []
+## Where the training dummies stand (they are units, made once the player is in).
+var dummy_cells: Array[Vector2i] = []
 var _warp_at: Dictionary = {}
 var _puddles: Dictionary = {}
 var _veil: ColorRect
@@ -63,6 +65,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(CLEAR_COLOR)
 	super()
 	player.step_finished.connect(_on_step_warp)
+	_place_dummies()
 	_limit_camera()
 	loops = WorldLoops.new()
 	loops.name = "Loops"
@@ -183,6 +186,9 @@ func _build_objects() -> void:
 		if o.asset == "warp_portal":
 			portal_cells[WorldData.cell_of(o.cell)] = true
 			continue
+		if o.asset == "training_dummy":
+			dummy_cells.append(WorldData.cell_of(o.cell))
+			continue
 		props.add(str(o.group), str(o.asset), WorldData.cell_of(o.cell))
 	# One portal in the middle of each gate, not one per cell.
 	for w in warps:
@@ -196,6 +202,16 @@ func _build_objects() -> void:
 			continue
 		var s := props.add("props", "warp_portal", w.cells[0])
 		s.position = mid / float(n) + Vector2(0, -1)
+
+
+## The practice dummies of the training yard: units the player can attack. Their cell is open (units stand on open
+## cells, and the path to a target ends on its cell).
+func _place_dummies() -> void:
+	for c in dummy_cells:
+		var d := TrainingDummy.make()
+		d.home = c
+		add_unit(d, c)
+		astar.set_point_solid(c, false)
 
 
 func _limit_camera() -> void:

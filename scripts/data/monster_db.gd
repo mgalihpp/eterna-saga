@@ -22,8 +22,9 @@ static func get_monster(id: String) -> Dictionary:
 	return _all()[id]
 
 
+## Every monster that lives in the world: the training dummy is not one (no bestiary row, no spawn).
 static func ids() -> Array:
-	return _all().keys()
+	return _all().keys().filter(func(k: Variant) -> bool: return not bool(_all()[k].get("dummy", false)))
 
 
 static func has_monster(id: String) -> bool:
@@ -95,6 +96,7 @@ static func _parse(id: String, r: Dictionary) -> Dictionary:
 		"wander": int(r.get("wander", Monster.WANDER_RADIUS)),
 		"respawn_sec": float(r.get("respawn_sec", 0.0)),
 		"boss": bool(r.get("boss", false)),
+		"dummy": bool(r.get("dummy", false)),
 		"race": str(r.get("race", "")),
 		"size": str(r.get("size", "small")),
 		"drops": drops,
