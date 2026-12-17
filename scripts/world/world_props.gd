@@ -205,7 +205,7 @@ func _register_cover(s: Sprite2D, tex: Texture2D, k: float, animated: bool, bloc
 	if size.y < FADE_MIN_HEIGHT:
 		return
 	var rect := Rect2(s.position + s.offset * s.scale, size)
-	var f := {"sprite": s, "rect": rect, "alpha": 1.0, "mask": _mask_of(tex), "k": k, "wants": false}
+	var f := {"sprite": s, "rect": rect, "alpha": 1.0, "mask": _mask_of(tex), "k": k, "wants": false, "tex_size": tex.get_size()}
 	fades.append(f)
 	var key := _bucket_of(s.position)
 	if not _fade_buckets.has(key):
@@ -228,16 +228,16 @@ func _mask_of(tex: Texture2D) -> Image:
 
 ## Is the point drawn over by an opaque pixel of this piece?
 func _covers(f: Dictionary, p: Vector2) -> bool:
-	var rect: Rect2 = f.rect
-	if not rect.has_point(p):
+	var s: Sprite2D = f.sprite
+	# The picture's own pixel under the point (the piece may be turned back upright by the camera).
+	var px := s.to_local(p) - s.offset
+	var size: Vector2 = f.tex_size
+	if px.x < 0.0 or px.y < 0.0 or px.x >= size.x or px.y >= size.y:
 		return false
 	var mask: Image = f.mask
 	if mask == null:
 		return true
-	var local := (p - rect.position) / float(f.k)
-	var x := clampi(int(local.x), 0, mask.get_width() - 1)
-	var y := clampi(int(local.y), 0, mask.get_height() - 1)
-	return mask.get_pixel(x, y).a > 0.16
+	return mask.get_pixel(int(px.x), int(px.y)).a > 0.16
 
 
 ## The pieces that cover a unit's body from the camera (they stand in front of it and draw over it).
@@ -256,7 +256,7 @@ func covering(unit: Node2D) -> Array:
 				if s.position.y <= unit.position.y:
 					continue
 				for h in COVER_POINTS:
-					if _covers(f, unit.position + Vector2(0, h)):
+					if _covers(f, unit.to_global(Vector2(0, h))):
 						out.append(f)
 						break
 	return out

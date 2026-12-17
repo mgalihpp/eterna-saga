@@ -43,6 +43,7 @@ func run(runner: Object) -> void:
 	await _test_closed_gate()
 	await _test_music_and_ambience()
 	await _test_art()
+	await _test_camera()
 	await _test_gate_destinations()
 	_cleanup()
 
@@ -504,6 +505,154 @@ func _test_art() -> void:
 
 
 # --- the Pigeon Gate on a world map ------------------------------------------------------------------
+
+# --- the camera ------------------------------------------------------------------------------
+
+func _wheel(rig: CameraRig, up: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN
+	e.pressed = true
+	e.position = Vector2(960, 300)
+	rig._unhandled_input(e)
+
+
+func _right(rig: CameraRig, pressed: bool, at: Vector2) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_RIGHT
+	e.pressed = pressed
+	e.position = at
+	rig._unhandled_input(e)
+
+
+func _right_move(rig: CameraRig, from: Vector2, rel: Vector2, shift := false) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = from + rel
+	e.relative = rel
+	e.button_mask = MOUSE_BUTTON_MASK_RIGHT
+	e.shift_pressed = shift
+	rig._unhandled_input(e)
+
+
+func _test_camera() -> void:
+	var old_path := GameSettings.path
+	GameSettings.path = "user://cam_test_settings.cfg"
+	GameSettings.reset()
+	var m := await _load("valcrest")
+	var rig: CameraRig = m.camera_rig
+	check(rig != null and rig.camera != null and rig.yaw == 0.0 and rig.pitch == 1.0 and rig.zoom == 1.0, "camera: every map has a rig, starting at the first view")
+	var base: Vector2 = rig.camera.zoom
+	# Drag turns, within limits, either way, and slower or reversed by Pengaturan.
+	var at := Vector2(960, 400)
+	_right(rig, true, at)
+	_right_move(rig, at, Vector2(2.0, 0))
+	check(rig.want_yaw == 0.0, "camera: a press that barely moves is still a click")
+	_right_move(rig, at, Vector2(60, 0))
+	check(rig.want_yaw > 5.0 and rig.want_yaw < CameraRig.YAW_MAX, "camera: dragging right turns the view (%.1f)" % rig.want_yaw)
+	_right_move(rig, at, Vector2(5000, 0))
+	check(is_equal_approx(rig.want_yaw, CameraRig.YAW_MAX), "camera: the turn stops at the limit (%.1f)" % rig.want_yaw)
+	_right_move(rig, at, Vector2(-9000, 0))
+	check(is_equal_approx(rig.want_yaw, -CameraRig.YAW_MAX), "camera: and the other way")
+	_right(rig, false, at)
+	var before := rig.want_yaw
+	_right_move(rig, at, Vector2(30, 0))
+	check(rig.want_yaw == before, "camera: moving the pointer without the right button does not turn")
+	rig.set_view(0.0, 1.0, 1.0)
+	GameSettings.cam_invert = true
+	rig.drag(Vector2(50, 0), false)
+	var inv := rig.want_yaw
+	GameSettings.cam_invert = false
+	rig.set_view(0.0, 1.0, 1.0)
+	GameSettings.cam_sens = 50
+	rig.drag(Vector2(50, 0), false)
+	var slow := rig.want_yaw
+	GameSettings.cam_sens = 100
+	rig.set_view(0.0, 1.0, 1.0)
+	rig.drag(Vector2(50, 0), false)
+	check(inv < 0.0 and rig.want_yaw > 0.0 and absf(slow) < rig.want_yaw, "camera: Pengaturan can reverse the turn and slow it (%.1f, %.1f, %.1f)" % [inv, slow, rig.want_yaw])
+	# Shift drag tilts, the wheel zooms, both within limits.
+	rig.set_view(0.0, 1.0, 1.0)
+	rig.drag(Vector2(0, 9000), true)
+	var tilt_a := rig.want_pitch
+	rig.drag(Vector2(0, -90000), true)
+	check(is_equal_approx(tilt_a, CameraRig.PITCH_MAX) and is_equal_approx(rig.want_pitch, CameraRig.PITCH_MIN) and rig.want_yaw == 0.0, "camera: Shift + drag tilts between the limits and does not turn")
+	for i in 30:
+		_wheel(rig, true)
+	var zin := rig.want_zoom
+	for i in 40:
+		_wheel(rig, false)
+	check(is_equal_approx(zin, CameraRig.ZOOM_MAX) and is_equal_approx(rig.want_zoom, CameraRig.ZOOM_MIN), "camera: the wheel zooms between the limits")
+	# Double right click brings the first view back; one click, or a click after a drag, does not.
+	rig.set_view(20.0, 1.2, 1.3)
+	_right(rig, true, at)
+	_right(rig, false, at)
+	check(rig.want_yaw == 20.0, "camera: one right click changes nothing")
+	_right(rig, true, at)
+	_right(rig, false, at)
+	check(rig.want_yaw == 0.0 and rig.want_pitch == 1.0 and rig.want_zoom == 1.0, "camera: two right clicks go back to the first view")
+	# The pictures stand upright and un-squashed whatever the view, and the 8 frames follow the camera.
+	rig.set_view(25.0, 1.2, 1.3)
+	rig.snap()
+	await r.process_frame
+	var z := base.x * 1.3
+	var tr: Transform2D = m.player.get_global_transform_with_canvas()
+	check(tr.x.is_equal_approx(Vector2(z, 0)) and tr.y.is_equal_approx(Vector2(0, z)), "camera: the player is drawn upright and undistorted at any view (%s %s)" % [tr.x, tr.y])
+	var prop: Sprite2D = null
+	for n in m.units.get_children():
+		if n is Sprite2D and n.has_meta("asset"):
+			prop = n
+			break
+	var pt: Transform2D = prop.get_global_transform_with_canvas()
+	var k: float = (prop.get_meta("bb_base") as Vector2).x
+	check(pt.x.is_equal_approx(Vector2(z * k, 0)) and pt.y.is_equal_approx(Vector2(0, z * k)), "camera: art pieces stand upright too")
+	var foe := m.spawn_monster("bulbit", m.player.cell + Vector2i(2, 2))
+	await r.process_frame
+	var ft := m.spawn_text(m.player.position, "5")
+	ft.rotation = 1.0
+	rig.billboard(ft)
+	check(is_equal_approx(ft.rotation, rig.camera.rotation), "camera: new monsters and popups are stood upright as they appear")
+	check(foe.rotation == rig.camera.rotation and is_equal_approx(foe.scale.y, 1.0 / rig.pitch), "camera: and a monster spawned during a turned view is already upright")
+	m.player.facing = 0
+	rig.set_view(0.0, 1.0, 1.0)
+	rig.snap()
+	check(m.player.view_facing() == 0 and CameraRig.steps == 0, "camera: near the first view the frame is the plain facing")
+	rig.set_view(25.0, 1.0, 1.0)
+	rig.snap()
+	check(CameraRig.steps == 1 and m.player.view_facing() == 7, "camera: turned a step the frame follows the camera (%d)" % m.player.view_facing())
+	rig.set_view(-25.0, 1.0, 1.0)
+	rig.snap()
+	check(CameraRig.steps == -1 and m.player.view_facing() == 1, "camera: and the other way")
+	# Clicks land where they should: the pick test works in the unit's own upright frame.
+	rig.set_view(25.0, 1.2, 1.0)
+	rig.snap()
+	await r.process_frame
+	var head := foe.to_global(foe.pick_offset())
+	var screen := m.get_canvas_transform() * head
+	var world_back := m.get_canvas_transform().affine_inverse() * screen
+	check(m.monster_at(world_back) == foe, "camera: a click on the monster's body picks it after turning and tilting")
+	var far := m.cell_to_world(foe.cell + Vector2i(8, -8))
+	check(m.monster_at(far) != foe, "camera: and a click far away does not")
+	var cell := foe.cell + Vector2i(1, 0)
+	var on_cell := m.get_canvas_transform().affine_inverse() * (m.get_canvas_transform() * m.cell_to_world(cell))
+	check(m.world_to_cell(on_cell) == cell, "camera: the tile under a click is the tile drawn there (walking and ground skills use it)")
+	# Where the player left the camera is kept and comes back.
+	rig.set_view(-17.0, 0.9, 1.2)
+	rig.save_view()
+	GameSettings.cam_yaw = 0.0
+	GameSettings.cam_pitch = 1.0
+	GameSettings.cam_zoom = 1.0
+	GameSettings.load_file()
+	check(is_equal_approx(GameSettings.cam_yaw, -17.0) and is_equal_approx(GameSettings.cam_pitch, 0.9) and is_equal_approx(GameSettings.cam_zoom, 1.2), "camera: the last view is saved with the settings")
+	var m2 := await _load("padang_embun")
+	check(is_equal_approx(m2.camera_rig.want_yaw, -17.0) and is_equal_approx(m2.camera_rig.want_zoom, 1.2), "camera: the next map opens with the same view")
+	m2.camera_rig.reset()
+	check(GameSettings.cam_yaw == 0.0 and GameSettings.cam_zoom == 1.0, "camera: reset (Pengaturan or double click) is kept too")
+	DirAccess.remove_absolute(GameSettings.path)
+	GameSettings.path = old_path
+	GameSettings.reset()
+	CameraRig.steps = 0
+	await r._new_map(r.GRASSLAND)
+	check(r.map.camera_rig != null, "camera: the old test maps have it too")
+
 
 func _test_gate_destinations() -> void:
 	r._delete_save()

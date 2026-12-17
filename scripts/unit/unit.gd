@@ -100,6 +100,8 @@ func _ready() -> void:
 func teleport_to(target_cell: Vector2i) -> void:
 	var cam := get_node_or_null("Camera2D") as Camera2D
 	if cam != null:
+		if cam.top_level:
+			cam.global_position = map.cell_to_world(target_cell)
 		cam.call_deferred("reset_smoothing")
 	cell = target_cell
 	path.clear()
@@ -596,6 +598,11 @@ func _face(step: Vector2i) -> void:
 		return
 	var screen_dir := map.cell_to_world(step) - map.cell_to_world(Vector2i.ZERO)
 	facing = wrapi(roundi((screen_dir.angle() - PI / 2.0) / (PI / 4.0)), 0, 8)
+
+
+## The facing row to draw: the 8 pictures are cut for the first view, so a turned camera shifts the row.
+func view_facing() -> int:
+	return wrapi(facing - CameraRig.steps, 0, 8)
 
 
 func facing_vector() -> Vector2:

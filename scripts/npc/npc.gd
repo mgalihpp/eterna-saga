@@ -51,6 +51,7 @@ func setup(npc_id: String, data: Dictionary, m: MovementMap) -> void:
 	lines = data.lines
 	role = data.role
 	name = "Npc_" + npc_id
+	add_to_group("view_dir")
 	position = m.cell_to_world(cell)
 	if data.job_sprite != "":
 		_build_frames(load(NpcDB.JOB_SHEET % [str(data.job_sprite).rsplit("_", true, 1)[0], data.job_sprite]))
@@ -104,8 +105,17 @@ func face(dir: int) -> void:
 	facing = wrapi(dir, 0, 8)
 	if sprite != null:
 		var frame := sprite.frame
-		sprite.play("idle_" + Unit.DIR_NAMES[facing])
+		sprite.play("idle_" + Unit.DIR_NAMES[view_facing()])
 		sprite.frame = frame
+
+
+## The facing as the camera sees it (the 8 pictures are cut for the first view).
+func view_facing() -> int:
+	return wrapi(facing - CameraRig.steps, 0, 8)
+
+
+func refresh_view() -> void:
+	face(facing)
 
 
 ## The facing that looks from this NPC at a tile (the nearest of the 8, as the player's own sheets do).
@@ -131,7 +141,7 @@ func pick_offset() -> Vector2:
 
 ## A click counts on the whole drawn body (head to boots) or on the tile she stands on.
 func hit(world_pos: Vector2, m: MovementMap) -> bool:
-	return BODY_RECT.has_point(world_pos - position) or m.world_to_cell(world_pos) == cell
+	return BODY_RECT.has_point(to_local(world_pos)) or m.world_to_cell(world_pos) == cell
 
 
 ## Green name tag under the feet, like a monster's name but marking a friendly NPC.

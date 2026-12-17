@@ -39,6 +39,7 @@ var decals := Node2D.new()
 ## Ground tiles, drawn once (see GroundLayer).
 var ground_layer := GroundLayer.new()
 var feel: GameFeel
+var camera_rig: CameraRig
 ## World rectangle on screen this frame (units off it skip their per-frame redraw).
 var view_rect := Rect2(-1e6, -1e6, 2e6, 2e6)
 var hover_cell := NO_CELL
@@ -81,6 +82,10 @@ func _ready() -> void:
 	feel = GameFeel.new()
 	add_child(feel)
 	feel.setup(self)
+	camera_rig = CameraRig.new()
+	camera_rig.name = "CameraRig"
+	add_child(camera_rig)
+	camera_rig.setup(self)
 	AudioManager.enter_map(self, player)
 	if not loaded:
 		hud.tour.trigger("move")
@@ -196,7 +201,7 @@ func npc_at(world_pos: Vector2) -> Npc:
 		var n := u as Npc
 		if n == null or not n.hit(world_pos, self):
 			continue
-		var d := world_pos.distance_to(n.position + n.pick_offset())
+		var d := n.to_local(world_pos).distance_to(n.pick_offset())
 		if d < best_d:
 			best_d = d
 			best = n
@@ -267,6 +272,8 @@ func spawn_text(at: Vector2, text: String, color := Color.WHITE, size_scale := 1
 	t.kind = kind
 	t.position = at
 	add_child(t)
+	if camera_rig != null:
+		camera_rig.billboard(t)
 	return t
 
 
@@ -341,7 +348,7 @@ func monster_at(world_pos: Vector2) -> Monster:
 		var m := u as Monster
 		if m == null or m.dead:
 			continue
-		var d := world_pos.distance_to(m.position + m.pick_offset()) / m.pick_radius()
+		var d := m.to_local(world_pos).distance_to(m.pick_offset()) / m.pick_radius()
 		if m.cell == clicked:
 			d = minf(d, 0.999)
 		if d < best_d:

@@ -49,6 +49,9 @@ func _init(h: Hud) -> void:
 	_add_row(1, "skill_fx", "Efek skill", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "shadows", "Bayangan", [true, false], ["Nyala", "Mati"])
 	_add_row(0, "occlusion", "Tembus pandang", [true, false], ["Nyala", "Mati"])
+	_add_row(0, "cam_sens", "Kecepatan putar kamera", GameSettings.CAM_SENS, GameSettings.CAM_SENS.map(func(s: int) -> String: return "%d%%" % s))
+	_add_row(0, "cam_invert", "Arah putar kamera", [false, true], ["Biasa", "Dibalik"])
+	_add_row(0, "cam_reset", "Posisi kamera", [false, true], ["Biarkan", "Atur ulang"])
 	_add_row(1, "bloom", "Cahaya efek skill", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "hitstop", "Jeda saat kena", [true, false], ["Nyala", "Mati"])
 	_add_row(1, "shake", "Getar layar (crit)", [true, false], ["Nyala", "Mati"])
@@ -214,7 +217,10 @@ func _refresh() -> void:
 
 
 func apply_pending() -> void:
+	var reset_cam: bool = bool(_pending.get("cam_reset", false))
 	GameSettings.set_values(_pending)
+	if reset_cam and hud.map.camera_rig != null:
+		hud.map.camera_rig.reset()
 	GameSettings.apply(get_window())
 	_apply_feel()
 	var saved := GameSettings.save_file()

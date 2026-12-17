@@ -40,7 +40,7 @@ func pick_radius() -> float:
 
 
 func picked(world_pos: Vector2) -> bool:
-	return (world_pos - (position + pick_offset())).length() <= pick_radius()
+	return (to_local(world_pos) - pick_offset()).length() <= pick_radius()
 
 
 func _draw() -> void:

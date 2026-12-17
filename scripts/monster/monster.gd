@@ -303,7 +303,7 @@ func _draw_sprite() -> void:
 	var frame := int(_anim_ms / a.ms)
 	frame = frame % a.frames if a.loop else mini(frame, a.frames - 1)
 	var cell_size: Vector2 = a.cell
-	var src := Rect2(Vector2(frame, facing) * cell_size, cell_size)
+	var src := Rect2(Vector2(frame, view_facing()) * cell_size, cell_size)
 	var dst := Rect2(-a.ground + _lunge, cell_size)
 	var glow := 1.0 + 2.0 * _flash / 0.15
 	var tint := Color(glow, glow, glow)

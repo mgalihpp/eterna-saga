@@ -40,6 +40,15 @@ static var wind := true
 static var bloom := true
 ## Pieces standing between the camera and the player (or the monster being fought) turn see-through.
 static var occlusion := true
+## Camera (CameraRig): turning speed in percent, reversed turning, and a one-shot "reset now" from Pengaturan.
+const CAM_SENS: Array[int] = [50, 75, 100, 150, 200]
+static var cam_sens := 100
+static var cam_invert := false
+static var cam_reset := false
+## Where the player left the camera: turn (degrees), tilt (factor) and zoom (factor), kept with the settings.
+static var cam_yaw := 0.0
+static var cam_pitch := 1.0
+static var cam_zoom := 1.0
 static var sound := true
 static var vol_master := 100
 static var vol_bgm := 100
@@ -54,11 +63,11 @@ static var tours_seen: Array = []
 
 
 static func defaults() -> Dictionary:
-	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "occlusion": true, "sound": true, "vol_master": 100, "vol_bgm": 100, "vol_sfx": 100, "vol_ui": 100, "vol_voice": 100, "vol_ambience": 100}
+	return {"resolution": Vector2i(1920, 1080), "mode": 0, "vsync": true, "fps_cap": 0, "ui_scale": 1.0, "smooth": true, "skill_fx": true, "shadows": true, "show_fps": false, "hitstop": true, "shake": true, "smooth_cam": true, "squash": true, "grading": true, "particles": true, "wind": true, "bloom": true, "occlusion": true, "cam_sens": 100, "cam_invert": false, "cam_reset": false, "sound": true, "vol_master": 100, "vol_bgm": 100, "vol_sfx": 100, "vol_ui": 100, "vol_voice": 100, "vol_ambience": 100}
 
 
 static func values() -> Dictionary:
-	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "occlusion": occlusion, "sound": sound, "vol_master": vol_master, "vol_bgm": vol_bgm, "vol_sfx": vol_sfx, "vol_ui": vol_ui, "vol_voice": vol_voice, "vol_ambience": vol_ambience}
+	return {"resolution": resolution, "mode": mode, "vsync": vsync, "fps_cap": fps_cap, "ui_scale": ui_scale, "smooth": smooth, "skill_fx": skill_fx, "shadows": shadows, "show_fps": show_fps, "hitstop": hitstop, "shake": shake, "smooth_cam": smooth_cam, "squash": squash, "grading": grading, "particles": particles, "wind": wind, "bloom": bloom, "occlusion": occlusion, "cam_sens": cam_sens, "cam_invert": cam_invert, "cam_reset": cam_reset, "sound": sound, "vol_master": vol_master, "vol_bgm": vol_bgm, "vol_sfx": vol_sfx, "vol_ui": vol_ui, "vol_voice": vol_voice, "vol_ambience": vol_ambience}
 
 
 ## Takes a dictionary of values, keeps each one only if it is a valid choice (the rest fall back to the default).
@@ -90,6 +99,10 @@ static func set_values(d: Dictionary) -> void:
 	wind = bool(d.get("wind", true))
 	bloom = bool(d.get("bloom", true))
 	occlusion = bool(d.get("occlusion", true))
+	var cs: Variant = d.get("cam_sens", 100)
+	cam_sens = int(cs) if (cs is int or cs is float) and int(cs) in CAM_SENS else 100
+	cam_invert = bool(d.get("cam_invert", false))
+	cam_reset = false
 	sound = bool(d.get("sound", true))
 	vol_master = _percent(d.get("vol_master", 100))
 	vol_bgm = _percent(d.get("vol_bgm", 100))
@@ -147,6 +160,11 @@ static func save_file() -> bool:
 	for k: String in panel_positions:
 		var v: Vector2 = panel_positions[k]
 		cf.set_value("panels", k, [v.x, v.y])
+	cf.set_value("camera", "sens", cam_sens)
+	cf.set_value("camera", "invert", cam_invert)
+	cf.set_value("camera", "yaw", cam_yaw)
+	cf.set_value("camera", "pitch", cam_pitch)
+	cf.set_value("camera", "zoom", cam_zoom)
 	cf.set_value("tours", "seen", tours_seen)
 	return cf.save(path) == OK
 
@@ -176,6 +194,8 @@ static func load_file() -> bool:
 		"wind": cf.get_value("feel", "wind", true),
 		"bloom": cf.get_value("feel", "bloom", true),
 		"occlusion": cf.get_value("feel", "occlusion", true),
+		"cam_sens": cf.get_value("camera", "sens", 100),
+		"cam_invert": cf.get_value("camera", "invert", false),
 		"sound": cf.get_value("feel", "sound", true),
 		"vol_master": cf.get_value("audio", "vol_master", 100),
 		"vol_bgm": cf.get_value("audio", "vol_bgm", 100),
@@ -190,6 +210,9 @@ static func load_file() -> bool:
 			var a: Variant = cf.get_value("panels", k)
 			if a is Array and a.size() == 2:
 				panel_positions[k] = Vector2(float(a[0]), float(a[1]))
+	cam_yaw = clampf(float(cf.get_value("camera", "yaw", 0.0)), -CameraRig.YAW_MAX, CameraRig.YAW_MAX)
+	cam_pitch = clampf(float(cf.get_value("camera", "pitch", 1.0)), CameraRig.PITCH_MIN, CameraRig.PITCH_MAX)
+	cam_zoom = clampf(float(cf.get_value("camera", "zoom", 1.0)), CameraRig.ZOOM_MIN, CameraRig.ZOOM_MAX)
 	var seen: Variant = cf.get_value("tours", "seen", [])
 	tours_seen = seen if seen is Array else []
 	return true
