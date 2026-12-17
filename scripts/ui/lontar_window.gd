@@ -296,14 +296,16 @@ func _fill_items() -> void:
 
 
 func _build_world() -> void:
-	var col := (W - 88.0 - UiKit.GAP) / 2.0
-	var right := 88.0 + col + UiKit.GAP
+	# Row names on the left (LBL wide, "Perlengkapan" fits), then two equal columns.
+	const LBL := 108.0
+	var col := (W - LBL - UiKit.GAP) / 2.0
+	var right := LBL + col + UiKit.GAP
 	_row_label(5, "weapon_title", "Senjata", 0, 12, "muted")
-	weapon_pick = _options(5, Player.WEAPON_TYPES, Vector2(88, 0), col)
+	weapon_pick = _options(5, Player.WEAPON_TYPES, Vector2(LBL, 0), col)
 	_btn(5, "weapon:set", "Pasang", Vector2(right, 0), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.set_weapon(player, weapon_pick.get_item_text(weapon_pick.selected)))
 	_row_label(5, "gear_title", "Perlengkapan", UiKit.ROW, 12, "muted")
-	var gear_w := (W - 88.0) / Player.GEAR_TYPES.size()
-	var x := 88.0
+	var gear_w := (W - LBL) / Player.GEAR_TYPES.size()
+	var x := LBL
 	for g: String in Player.GEAR_TYPES:
 		var c := UiKit.check_box(pages[5], g)
 		c.position = Vector2(x, UiKit.ROW)
@@ -312,16 +314,16 @@ func _build_world() -> void:
 		gear_checks[g] = c
 		x += gear_w
 	_row_label(5, "spawn_title", "Spawn", UiKit.ROW * 2, 12, "muted")
-	monster_pick = _options(5, MonsterDB.ids(), Vector2(88, UiKit.ROW * 2), col)
+	monster_pick = _options(5, MonsterDB.ids(), Vector2(LBL, UiKit.ROW * 2), col)
 	_btn(5, "spawn:monster", "Spawn monster", Vector2(right, UiKit.ROW * 2), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_monster(hud.map, monster_pick.get_item_text(monster_pick.selected), player.cell))
-	_btn(5, "spawn:ally", "Spawn kawan", Vector2(88, UiKit.ROW * 3), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, player.job, player.weapon_type))
-	_btn(5, "spawn:troubadour_instrument", "Troubadour (alat musik)", Vector2(right, UiKit.ROW * 3), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, "troubadour", "instrument"))
-	_btn(5, "spawn:troubadour_whip", "Troubadour (cambuk)", Vector2(right, UiKit.ROW * 4), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, "troubadour", "whip"))
+	_btn(5, "spawn:ally", "Spawn kawan", Vector2(LBL, UiKit.ROW * 3), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, player.job, player.weapon_type))
+	_btn(5, "spawn:troubadour_instrument", "Troubadour musik", Vector2(right, UiKit.ROW * 3), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, "troubadour", "instrument"))
+	_btn(5, "spawn:troubadour_whip", "Troubadour cambuk", Vector2(right, UiKit.ROW * 4), Vector2(col, UiKit.BTN_H), func() -> void: Lontar.spawn_ally(hud.map, "troubadour", "whip"))
 	var tp_y_at := UiKit.ROW * 5 + UiKit.GAP
 	_row_label(5, "tp_title", "Teleport", tp_y_at, 12, "muted")
-	var half := (col - UiKit.GAP) / 2.0
-	tp_x = _spin(5, 0, MovementMap.MAP_SIZE.x - 1, 15, Vector2(88, tp_y_at), half)
-	tp_y = _spin(5, 0, MovementMap.MAP_SIZE.y - 1, 15, Vector2(88 + half + UiKit.GAP, tp_y_at), half)
+	var half := (col - UiKit.GAP * 2.0) / 2.0
+	tp_x = _spin(5, 0, MovementMap.MAP_SIZE.x - 1, 15, Vector2(LBL, tp_y_at), half)
+	tp_y = _spin(5, 0, MovementMap.MAP_SIZE.y - 1, 15, Vector2(LBL + half + UiKit.GAP * 2.0, tp_y_at), half)
 	_btn(5, "teleport", "Teleport", Vector2(right, tp_y_at), Vector2(col, UiKit.BTN_H), teleport)
 
 

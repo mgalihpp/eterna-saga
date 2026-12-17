@@ -31,7 +31,8 @@ func _init(h: Hud) -> void:
 		parts.append("+%d %d%%" % [lv + 1, Refine.chance(k4, lv)])
 	# The odds line wraps over the full width; Tutup sits under it and the window ends one padding below.
 	var note := text(odds + "  ".join(parts), Vector2(UiWindow.PAD, y + 4.0), INNER, 11, "muted")
-	y += 4.0 + note.get_minimum_size().y + UiKit.GAP
+	var font := note.get_theme_font("font")
+	y += 4.0 + font.get_multiline_string_size(note.text, HORIZONTAL_ALIGNMENT_LEFT, INNER, note.get_theme_font_size("font_size")).y + UiKit.GAP
 	button("Tutup", Vector2(SIZE.x - UiWindow.PAD - 98, y), Vector2(98, UiKit.BTN_H), close)
 	resize_window(Vector2(SIZE.x, y + UiKit.BTN_H + UiWindow.PAD))
 

@@ -8,6 +8,8 @@ signal closed
 
 const HEADER := 27.0
 const PAD := 12.0
+## How much frame must show past the furthest control before the window grows to fit (grow_to_fit).
+const FIT_MARGIN := 8.0
 
 var title := ""
 var content := Control.new()
@@ -79,7 +81,40 @@ func open() -> void:
 		AudioManager.ui("ui_window_open")
 	visible = true
 	move_to_front()
+	grow_to_fit()
+	_grow_to_fit_later.call_deferred()
 	_keep_on_screen()
+
+
+## Makes the window bigger when something in it reaches past the padding (a long name, a big number, a page
+## that needs more room), so nothing ever sticks out of the frame. Never shrinks, so nothing jumps back.
+func grow_to_fit() -> void:
+	var end := _content_end(self)
+	# At least FIT_MARGIN of frame stays clear past the furthest control.
+	var need := Vector2(maxf(size.x, ceilf(end.x + FIT_MARGIN)), maxf(size.y, ceilf(end.y + FIT_MARGIN)))
+	if need != size:
+		resize_window(need)
+
+
+func _grow_to_fit_later() -> void:
+	if visible:
+		grow_to_fit()
+
+
+## The furthest right and lowest point any shown control reaches, in window coordinates. Lists inside a scroll
+## box and the parts of a button count as the box or button itself.
+func _content_end(n: Node) -> Vector2:
+	var out := Vector2.ZERO
+	for c in n.get_children():
+		var ctl := c as Control
+		if ctl == null or not ctl.visible or ctl == _body or ctl == _bar or ctl == _close_btn:
+			continue
+		var r := Rect2(ctl.global_position - global_position, ctl.size)
+		if ctl is Label or ctl is BaseButton or ctl is Range or ctl is LineEdit or ctl is ScrollContainer or ctl is NinePatchRect or ctl is UiSlot:
+			out = out.max(r.end)
+		if not (ctl is BaseButton or ctl is ScrollContainer or ctl is SpinBox or ctl is UiSlot):
+			out = out.max(_content_end(ctl))
+	return out
 
 
 func close() -> void:

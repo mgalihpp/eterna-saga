@@ -3,7 +3,7 @@ extends ServiceWindow
 ## "Gerbang Merpati": the places the Pigeon Gate flies to (Gate.destinations): pick one and press Berangkat.
 ## Only maps the character has been to can be picked; the others are listed as placeholders with their price.
 
-const SIZE := Vector2(340, 372)
+const SIZE := Vector2(340, 334)
 const ROW_H := 44.0
 
 var rows: Array[Control] = []
@@ -20,10 +20,10 @@ func _init(h: Hud) -> void:
 	text("Pilih tujuan. Hanya tempat yang pernah kamu datangi.", Vector2(14, 34), 312, 11, "muted")
 	_rows_box.position = Vector2(12, 80)
 	add_child(_rows_box)
-	status_label = UiKit.label(self, "", 12, "text", Vector2(14, 296))
+	status_label = UiKit.label(self, "", 12, "text", Vector2(14, 262))
 	status_label.size = Vector2(312, 18)
-	button("Batal", Vector2(130, 326), Vector2(90, 30), close)
-	fly_button = button("Berangkat", Vector2(228, 326), Vector2(100, 30), depart, "primary")
+	button("Batal", Vector2(130, 292), Vector2(90, 30), close)
+	fly_button = button("Berangkat", Vector2(228, 292), Vector2(100, 30), depart, "primary")
 	fly_button.name = "FlyButton"
 	player.stats_changed.connect(refresh)
 
