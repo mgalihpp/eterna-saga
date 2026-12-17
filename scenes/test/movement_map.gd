@@ -386,6 +386,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_S: hud.toggle_skills()
 				KEY_U: hud.toggle_quest()
 				KEY_Z: hud.show_party()
+				KEY_M: hud.toggle_world_map()
 			return
 		if key.ctrl_pressed and key.keycode == KEY_QUOTELEFT:
 			hud.toggle_minimap()

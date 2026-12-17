@@ -44,6 +44,7 @@ func run(runner: Object) -> void:
 	await _test_music_and_ambience()
 	await _test_art()
 	await _test_camera()
+	await _test_world_map_window()
 	await _test_gate_destinations()
 	_cleanup()
 
@@ -652,6 +653,44 @@ func _test_camera() -> void:
 	CameraRig.steps = 0
 	await r._new_map(r.GRASSLAND)
 	check(r.map.camera_rig != null, "camera: the old test maps have it too")
+
+
+# --- the world map window --------------------------------------------------------------------
+
+func _test_world_map_window() -> void:
+	var m := await _load("hutan_getah")
+	var w: WorldMapWindow = m.hud.world_win
+	check(w != null and w.nodes.size() == 57 and w.markers.size() == 57, "world map: all 57 places of Midvaria are on the picture (%d)" % w.nodes.size())
+	var named := 0
+	for n in w.nodes:
+		if str(n.status) == "scope1":
+			named += 1
+	check(named == 6, "world map: the 6 places of this part are named (%d)" % named)
+	check(WorldMapWindow.level_text({"level": [7, 14]}) == "Lv 7-14" and WorldMapWindow.level_text({}) == "", "world map: levels read Lv 7-14")
+	check(not w.visible, "world map: closed at first")
+	m.hud.toggle_world_map()
+	check(w.visible and w.here_ring.visible and w.here_id() == "hutan_getah", "world map: Alt+M / the Dunia button opens it with the player's place ringed")
+	check(w.info.text.contains("Hutan Getah") and w.info.text.contains("Lv 7-14"), "world map: it says where you are with the level (%s)" % w.info.text)
+	var ring_c := w.here_ring.position + w.here_ring.size / 2.0
+	var mk: Control = w.markers["hutan_getah"]
+	check(ring_c.distance_to(mk.position + mk.size / 2.0) < 1.0, "world map: the ring sits on the place")
+	m.hud.toggle_world_map()
+	check(not w.visible, "world map: toggles closed")
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_M
+	ev.alt_pressed = true
+	ev.pressed = true
+	m._unhandled_input(ev)
+	check(w.visible, "world map: the Alt+M key opens it")
+	m.hud.toggle_world_map()
+	var f := await _load("saluran_2")
+	f.hud.toggle_world_map()
+	check(f.hud.world_win.here_id() == "saluran_2" and f.hud.world_win.here_ring.visible, "world map: a dungeon floor is ringed at its entrance")
+	f.hud.toggle_world_map()
+	await r._new_map(r.GRASSLAND)
+	r.map.hud.toggle_world_map()
+	check(r.map.hud.world_win.here_id() == "" and not r.map.hud.world_win.here_ring.visible, "world map: a test map outside the world has no ring")
+	r.map.hud.toggle_world_map()
 
 
 func _test_gate_destinations() -> void:

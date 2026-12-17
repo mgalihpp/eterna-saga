@@ -39,6 +39,7 @@ var auto_dock: AutoDock
 var auto_win: AutoWindow
 var _auto_tag: Control
 var quest_win: QuestWindow
+var world_win: WorldMapWindow
 var _fps_label: Label
 var _fps_timer := 0.0
 var _party_box: VBoxContainer
@@ -186,6 +187,10 @@ func toggle_quest() -> void:
 	quest_win.toggle()
 
 
+func toggle_world_map() -> void:
+	world_win.toggle()
+
+
 func toggle_minimap() -> void:
 	_minimap_panel.visible = not _minimap_panel.visible
 
@@ -263,7 +268,7 @@ func escape() -> void:
 		close_npc()
 		return
 	var top: UiWindow = null
-	var candidates: Array[UiWindow] = [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win, auto_win]
+	var candidates: Array[UiWindow] = [options_win, quest_win, world_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win, auto_win]
 	candidates.append_array(_services.all_open())
 	for w: UiWindow in candidates:
 		if w.visible and (top == null or w.get_index() > top.get_index()):
@@ -498,6 +503,7 @@ func _process(_delta: float) -> void:
 	_refresh_hotbar_state()
 	_update_quest_tracker()
 	quest_win.sync()
+	world_win.sync()
 	_update_buffs()
 	_update_stall()
 	_hint_label.visible = map.skill_targeting
@@ -777,6 +783,13 @@ func _build() -> void:
 	well.add_child(_minimap)
 	_coord_label = UiKit.label(_minimap_panel, "", 10, "muted", Vector2(10, 196))
 	UiKit.tiny_button(_minimap_panel, "btn_plus", Vector2(137, 195), _minimap.zoom_in).name = "MapZoomIn"
+	var world_btn := UiKit.button(_minimap_panel, "Dunia", "normal", toggle_world_map)
+	world_btn.name = "MapWorld"
+	world_btn.position = Vector2(112, 3)
+	world_btn.size = Vector2(58, 21)
+	world_btn.focus_mode = Control.FOCUS_NONE
+	world_btn.tooltip_text = "Peta dunia (Alt+M)"
+	world_btn.add_theme_font_size_override("font_size", UiKit.fs(10))
 	UiKit.tiny_button(_minimap_panel, "btn_minus", Vector2(155, 195), _minimap.zoom_out).name = "MapZoomOut"
 
 	_buff_row = BuffBar.new()
@@ -949,6 +962,8 @@ func _build() -> void:
 	_root.add_child(options_win)
 	quest_win = QuestWindow.new(self)
 	_root.add_child(quest_win)
+	world_win = WorldMapWindow.new(self)
+	_root.add_child(world_win)
 
 	_choice_win = UiWindow.new("Pilih", Vector2(280, 120))
 	_choice_win.position = Vector2(500, 200)
