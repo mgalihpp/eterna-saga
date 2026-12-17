@@ -52,8 +52,10 @@ func _process(delta: float) -> void:
 			queue_free()
 		queue_redraw()
 		return
-	if dst != null and is_instance_valid(dst) and not dst.dead:
-		_aim = chest(dst)
+	if dst == null or not is_instance_valid(dst) or dst.dead:
+		queue_free()  # The target fell to another shot: this one has nothing left to hit.
+		return
+	_aim = chest(dst)
 	_t += delta
 	if kind == "lash":
 		if src != null and is_instance_valid(src):

@@ -12,6 +12,7 @@ func run(t: SceneTree, suite) -> void:
 	_test_release_data(suite)
 	await _test_release_timing(t, suite, p)
 	await _test_release_hands(t, suite, p)
+	await _test_dead_target(t, suite, p)
 	p.job = saved.job
 	p.weapon_type = saved.weapon
 	p.equipment = saved.eq
@@ -200,3 +201,53 @@ func _test_release_hands(t: SceneTree, suite, p: Player) -> void:
 		suite.check(shot != null and shot.origin_off == AttackRelease.hand("arrow", p.facing) and shot.origin_off != Vector2(0, p.head_y * 0.5), "hands: the arrow leaves from the bow hand of facing %d, not the body centre" % p.facing)
 		_clean(suite, out, p)
 		await t.create_timer(1.0).timeout
+
+
+## A target that dies to an earlier arrow takes no more: no new arrow leaves, the one in flight vanishes,
+## and the archer goes straight on to the next monster.
+func _test_dead_target(t: SceneTree, suite, p: Player) -> void:
+	# An arrow already flying disappears when its target dies, and deals nothing.
+	_reset(p, "strider")
+	var m := _target(suite, p, Vector2i(5, 0))
+	var landed := [false]
+	var shot := BasicShot.fire("arrow", p, m, func() -> void: landed[0] = true)
+	await t.process_frame
+	m.dead = true
+	await t.process_frame
+	await t.process_frame
+	suite.check(not landed[0] and not is_instance_valid(shot), "dead target: an arrow in flight vanishes when its target dies")
+	m.dead = false
+	m.free()
+
+	# A swing already drawn does not let go at a corpse, and the next monster is shot at once.
+	_reset(p, "strider")
+	p.weapon_type = "bow"
+	p.attack_delay_ms = 380.0
+	var first := _target(suite, p, Vector2i(4, 0))
+	var second := _target(suite, p, Vector2i(4, 1))
+	p.attack(first)
+	for i in 600:
+		await t.process_frame
+		if p._anim == "atk" and not p._pending_shot.is_empty():
+			break
+	suite.check(not p._pending_shot.is_empty(), "dead target: the swing is drawn and waiting for its release frame")
+	first.dead = true
+	await t.process_frame
+	await t.process_frame
+	suite.check(p._pending_shot.is_empty() and _shots(suite).is_empty(), "dead target: no arrow leaves for a monster that already died")
+	suite.check(p._anim != "atk" and p._attack_cd <= 0.0, "dead target: the swing stops and the bow is ready for the next monster")
+	p.attack(second)
+	var next_shot := false
+	for i in 120:
+		await t.process_frame
+		if not _shots(suite).is_empty():
+			next_shot = true
+			break
+	suite.check(next_shot, "dead target: the archer shoots the next monster")
+	first.dead = false
+	for s in _shots(suite):
+		s.queue_free()
+	p.target = null
+	first.free()
+	second.free()
+	await t.process_frame

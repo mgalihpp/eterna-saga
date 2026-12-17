@@ -421,12 +421,26 @@ func _deliver_blow(other: Unit) -> void:
 	_pending_shot = {"kind": kind, "target": other}
 
 
+func _shot_target_alive(other: Variant) -> bool:
+	return is_instance_valid(other) and is_alive_target(other)
+
+
+## The target died before the shot left (an earlier arrow landed first): nothing is loosed, the swing
+## stops and the next target can be shot at once.
+func _drop_swing() -> void:
+	_pending_shot = {}
+	_attack_cd = 0.0
+	if _anim == "atk" and not dead:
+		_play("walk" if _moving else "idle")
+
+
 ## Lets the waiting shot go from the hand it is held in; it lands on `target` and the blow resolves then.
 func _release_shot() -> void:
 	var kind: String = _pending_shot.kind
 	var other: Variant = _pending_shot.target
 	_pending_shot = {}
-	if not is_instance_valid(other):
+	if not _shot_target_alive(other):
+		_drop_swing()
 		return
 	BasicShot.fire(kind, self, other, func() -> void:
 		if is_instance_valid(self) and not dead and is_instance_valid(other) and is_alive_target(other):
@@ -1228,6 +1242,8 @@ func _update_anim(delta: float) -> void:
 	if not _pending_shot.is_empty():
 		if _anim != "atk" or dead:
 			_pending_shot = {}
+		elif not _shot_target_alive(_pending_shot.target):
+			_drop_swing()
 		elif _anim_ms >= AttackRelease.release_ms(_pending_shot.kind):
 			_release_shot()
 	var want := _anim
