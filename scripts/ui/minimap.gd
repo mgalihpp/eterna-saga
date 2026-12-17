@@ -4,6 +4,8 @@ extends Control
 ## (with ! or ? for Liora's quest), each monster type's and an MVP's (a little larger, with an MVP tag). Still pictures: no ring, disc or animation. Zoom 1 shows the whole map; higher zoom follows the player.
 
 var map: MovementMap
+## Auto Serang, when the HUD has one: its range and targets are drawn over the markers.
+var auto: AutoAttack
 var zoom := 1
 var _t := 0.0
 var _terrain: Control
@@ -155,6 +157,34 @@ func _draw() -> void:
 	for d in drawn:
 		_marker(d)
 		_markers.append(d)
+	if auto != null and auto.is_running():
+		_draw_auto(origin, px)
+
+
+## Auto Serang on the minimap: a dashed gold frame and a gold ring round every monster it will hunt for
+## the whole map; the range ring at the range centre for a range in tiles.
+func _draw_auto(origin: Vector2, px: float) -> void:
+	var t: Variant = auto.range_tiles()
+	if t is int:
+		var c := (Vector2(auto.range_center()) - origin + Vector2(0.5, 0.5)) * px
+		# The ring is drawn 60 px across in its 64 px picture.
+		var d := float(t) * 2.0 * px * 64.0 / 60.0
+		draw_texture_rect(AutoKit.tex("world/minimap_range_ring"), Rect2(c - Vector2(d, d) / 2.0, Vector2(d, d)), false)
+	elif str(t) == "map":
+		var r := Rect2(Vector2.ZERO, size).grow(-3.0)
+		var gold := Color("#f2c14e")
+		var pts := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position])
+		for i in 4:
+			var a: Vector2 = pts[i]
+			var b: Vector2 = pts[i + 1]
+			var n := ceili(a.distance_to(b) / 8.0)
+			for k in n:
+				draw_line(a.lerp(b, k / float(n)), a.lerp(b, minf((k + 0.55) / float(n), 1.0)), gold, 2.0)
+		for m in auto.alive_monsters():
+			if auto.skip_reason(m) == "":
+				var p := (Vector2(m.cell) - origin + Vector2(0.5, 0.5)) * px
+				if Rect2(Vector2.ZERO, size).has_point(p):
+					draw_texture_rect(AutoKit.tex("world/minimap_target_ring"), Rect2(p - Vector2(12, 12), Vector2(24, 24)), false)
 
 
 const RANK := {"passive": 0, "aggressive": 1, "npc": 2, "mvp": 3, "player": 4}

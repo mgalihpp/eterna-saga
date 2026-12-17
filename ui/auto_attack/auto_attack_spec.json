@@ -1,0 +1,640 @@
+{
+ "name": "Eterna Saga Auto Serang (auto attack) UI",
+ "version": 1,
+ "made": "2026-12-17",
+ "install_to": "res://ui/auto_attack/",
+ "base_resolution": [
+  1280,
+  720
+ ],
+ "scale_note": "Same as ui_spec.json: coordinates are at 1280x720, the game runs 1920x1080 windowed (x1.5, stretch canvas_items). Every PNG has an @2x copy.",
+ "proposal_note": "Every number marked proposal: true is a suggestion to tune in play, not a fixed rule.",
+ "fonts": "res://ui/fonts/ (Fredoka One titles/labels, Inter body), same files as ui_spec.json",
+ "colors": {
+  "panel": "#f6ecd6",
+  "panel_hi": "#fffaf0",
+  "inset": "#e6d6b6",
+  "inset_dk": "#d6c29c",
+  "line": "#5a3a2c",
+  "line2": "#a07c5a",
+  "header": "#5e3a48",
+  "header2": "#7a4e5e",
+  "title": "#fff4dc",
+  "gold": "#f2c14e",
+  "gold_dk": "#c8902a",
+  "text": "#3e2a22",
+  "muted": "#8a6e58",
+  "good": "#3f8a2e",
+  "bad": "#b8402a",
+  "link": "#2e5a9a",
+  "hp": "#5cb84a",
+  "hp_mid": "#e8b83a",
+  "hp_low": "#d8452e",
+  "sp": "#3a7ad8",
+  "base_exp": "#e8b84a",
+  "job_exp": "#3aa89a",
+  "cast": "#f2c14e",
+  "bar_bg": "#2e2024",
+  "tip_bg": "#2e2030",
+  "tip_text": "#f4e8d4",
+  "tip_muted": "#b8a490",
+  "amber": "#e8b83a",
+  "red": "#d8452e",
+  "on_pill": "#3f8a2e",
+  "chip_bg": "#1e1418",
+  "chip_bg_alpha": 0.62,
+  "chip_dot_on": "#7ae06a",
+  "chip_dot_paused": "#e8b83a",
+  "chip_dot_stopped": "#ff6a4a"
+ },
+ "dock_button": {
+  "what": "The AUTO button that sits right of the hotbar. Left click toggles auto on/off. Right click or the small gear opens the Auto Serang window.",
+  "anchor": "bottom_center",
+  "x_from_hotbar_right": 6,
+  "y": 8,
+  "size": [
+   62,
+   62
+  ],
+  "position_1280": [
+   872.0,
+   650
+  ],
+  "texture_padding": 4,
+  "texture_size": [
+   70,
+   70
+  ],
+  "textures": {
+   "off": "res://ui/auto_attack/frames/dock/auto_dock_off.png",
+   "hover": "res://ui/auto_attack/frames/dock/auto_dock_hover.png",
+   "pressed": "res://ui/auto_attack/frames/dock/auto_dock_pressed.png",
+   "on": "res://ui/auto_attack/frames/dock/auto_dock_on.png",
+   "paused": "res://ui/auto_attack/frames/dock/auto_dock_paused.png",
+   "stopped": "res://ui/auto_attack/frames/dock/auto_dock_stopped.png",
+   "disabled": "res://ui/auto_attack/frames/dock/auto_dock_disabled.png"
+  },
+  "states": {
+   "off": "auto is off, normal",
+   "hover": "mouse over (gold glow)",
+   "pressed": "mouse down (medallion 1.5px lower)",
+   "on": "auto running: plum medallion, gold swords, green AUTO pill + spinner ring",
+   "paused": "player took manual control: amber ring, JEDA pill",
+   "stopped": "a safety rule stopped auto: red ring, STOP pill; tooltip and chip show the reason",
+   "disabled": "map does not allow auto (town, safe zone): greyed with lock, tooltip \"Auto gak bisa dipakai di sini\""
+  },
+  "spinner": {
+   "texture": "res://ui/auto_attack/frames/dock/auto_spinner.png",
+   "size": [
+    50,
+    50
+   ],
+   "center_in_dock": [
+    31,
+    26
+   ],
+   "rotate_deg_per_s": 90,
+   "only_when": "on",
+   "proposal": true
+  },
+  "gear": {
+   "normal": "res://ui/auto_attack/frames/dock/gear_btn.png",
+   "hover": "res://ui/auto_attack/frames/dock/gear_btn_hover.png",
+   "size": [
+    20,
+    20
+   ],
+   "center_in_dock": [
+    57,
+    5
+   ]
+  },
+  "hotkey": {
+   "toggle": "Ctrl+A",
+   "open_settings": "Ctrl+Shift+A",
+   "note": "Alt+A is Status. Ignore while the chat input has focus.",
+   "proposal": true
+  },
+  "tooltip": {
+   "title": "Auto Serang",
+   "lines": [
+    "Klik: nyalain atau matiin (Ctrl+A)",
+    "Klik kanan atau roda gigi: setting"
+   ],
+   "kv": [
+    "Target",
+    "Jangkauan",
+    "Skill"
+   ],
+   "style": "ui_spec tooltip"
+  },
+  "sounds": {
+   "on": "ui_skill_up",
+   "off": "ui_window_close",
+   "stopped": "ui_error",
+   "note": "reuse existing sfx/ui files"
+  }
+ },
+ "status_chip": {
+  "what": "Small dark pill above the dock while auto is on, paused or stopped.",
+  "anchor": "right edge = dock right edge",
+  "y_above_dock": 30,
+  "height": 23,
+  "radius": 11.5,
+  "padding_left": 23,
+  "padding_right": 11,
+  "font": "Inter SemiBold 10.5, #fff4dc, outline 2.2 #1e1216",
+  "separator": "  ·  ",
+  "textures": {
+   "bg": "res://ui/auto_attack/frames/widgets/chip_bg.png",
+   "border_on": "res://ui/auto_attack/frames/widgets/chip_border_on.png",
+   "border_paused": "res://ui/auto_attack/frames/widgets/chip_border_paused.png",
+   "border_stopped": "res://ui/auto_attack/frames/widgets/chip_border_stopped.png",
+   "dot_on": "res://ui/auto_attack/frames/widgets/chip_dot_on.png",
+   "dot_paused": "res://ui/auto_attack/frames/widgets/chip_dot_paused.png",
+   "dot_stopped": "res://ui/auto_attack/frames/widgets/chip_dot_stopped.png"
+  },
+  "nine_slice_margins": [
+   11,
+   11,
+   11,
+   11
+  ],
+  "text": {
+   "on": [
+    "Auto",
+    "{target_mode}",
+    "{range}",
+    "{kills} kill",
+    "{mm:ss}"
+   ],
+   "paused": [
+    "Jeda",
+    "lo gerak sendiri",
+    "lanjut lagi {n} detik"
+   ],
+   "stopped": [
+    "Auto berhenti",
+    "{reason}",
+    "klik AUTO buat lanjut"
+   ]
+  }
+ },
+ "world_markers": {
+  "target_chevron": {
+   "texture": "res://ui/auto_attack/frames/world/target_chevron.png",
+   "size": [
+    18,
+    18
+   ],
+   "where": "above the current auto target head, bob 3px up/down every 0.8s",
+   "proposal": true
+  },
+  "target_ring": "existing ground_ring (gold) under the current auto target",
+  "range_ring": {
+   "texture": "res://ui/auto_attack/frames/world/range_ring.png",
+   "size": [
+    512,
+    512
+   ],
+   "draw": "ground decal at the range centre, scale x = radius_px*2/480, scale y = x * 0.42 (same squash as the field mock rings)",
+   "shown_when": "auto on and range is not Seluruh peta; fade out after 3 s, show again while the window is open or the player holds Alt",
+   "proposal": true
+  },
+  "start_flag": {
+   "texture": "res://ui/auto_attack/frames/world/start_flag.png",
+   "size": [
+    24,
+    34
+   ],
+   "where": "range centre when centre = Titik mulai auto",
+   "label": "Titik mulai"
+  },
+  "skipped_label": {
+   "text": "dilewati auto",
+   "color": "#ffe08a",
+   "size": 10,
+   "where": "under the name of a monster auto skips (unchecked or boss rule)"
+  },
+  "outside_label": {
+   "text": "di luar jangkauan",
+   "note": "only while the window is open",
+   "proposal": true
+  }
+ },
+ "minimap": {
+  "whole_map": "dashed gold frame inside the minimap + gold ring (minimap_target_ring) around every monster auto will hunt",
+  "range": "minimap_range_ring at the range centre, scaled to the range radius",
+  "textures": {
+   "range_ring": "res://ui/auto_attack/frames/world/minimap_range_ring.png",
+   "target_ring": "res://ui/auto_attack/frames/world/minimap_target_ring.png"
+  }
+ },
+ "target_frame": {
+  "tag_text": "Auto",
+  "tag_color": "#7a2e44",
+  "note": "existing target_frame; the tag shows that auto picked this target"
+ },
+ "window": {
+  "title": "Auto Serang",
+  "size": [
+   360,
+   420
+  ],
+  "anchor": "bottom_right",
+  "x": 8,
+  "y_above_hotbar": 8,
+  "position_1280": [
+   912,
+   222
+  ],
+  "draggable": true,
+  "remember_position": true,
+  "close": true,
+  "mini": true,
+  "style": "ui_spec window + window_header",
+  "tabs": {
+   "names": [
+    "Target",
+    "Jangkauan",
+    "Skill",
+    "Aman",
+    "Loot"
+   ],
+   "x": 12,
+   "y": 32,
+   "widths": [
+    60,
+    84,
+    54,
+    58,
+    52
+   ],
+   "gap": 2,
+   "height": 22,
+   "active": "tab_active frame, Inter Bold 11.5 #3e2a22 + gold underline (tab_underline.png) 2.2px under the label (style of commit b2b0a78)",
+   "inactive": "tab_inactive frame, Inter SemiBold 11 #8a6e58; hover = warm hover from ui_kit"
+  },
+  "content_top": 60,
+  "footer": {
+   "line_y_from_bottom": 50,
+   "status_dot": "green #5cc84a when running, #b8ac98 off",
+   "status_text": [
+    "Lagi jalan",
+    "Lagi mati"
+   ],
+   "buttons": [
+    {
+     "label": "Atur ulang",
+     "style": "normal",
+     "size": [
+      84,
+      28
+     ],
+     "action": "reset every setting to defaults"
+    },
+    {
+     "label": "Mulai Auto / Stop Auto",
+     "style": "primary",
+     "size": [
+      110,
+      28
+     ],
+     "action": "same as the dock button"
+    }
+   ]
+  },
+  "widgets": {
+   "section_title": "Fredoka One 12.5 #5e3a48",
+   "segmented": {
+    "bg": "res://ui/auto_attack/frames/widgets/seg_bg.png",
+    "bg_margins": [
+     7,
+     7,
+     7,
+     9
+    ],
+    "selected": "res://ui/auto_attack/frames/widgets/seg_selected.png",
+    "selected_margins": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "height": 26,
+    "label": "Inter 11, selected Bold #fff4dc, other SemiBold #3e2a22",
+    "divider": "1px #a07c5a 60% between unselected neighbours",
+    "disabled": [
+     "res://ui/auto_attack/frames/widgets/seg_bg_disabled.png",
+     "res://ui/auto_attack/frames/widgets/seg_selected_disabled.png"
+    ]
+   },
+   "checkbox": {
+    "on": "res://ui/auto_attack/frames/widgets/checkbox_on.png",
+    "off": "res://ui/auto_attack/frames/widgets/checkbox_off.png",
+    "on_disabled": "res://ui/auto_attack/frames/widgets/checkbox_on_disabled.png",
+    "off_disabled": "res://ui/auto_attack/frames/widgets/checkbox_off_disabled.png",
+    "size": [
+     15,
+     15
+    ],
+    "label_x": 22,
+    "label": "Inter SemiBold 11.5",
+    "sub": "Inter Medium 10 #8a6e58, 14px below"
+   },
+   "toggle": {
+    "on": "res://ui/auto_attack/frames/widgets/toggle_on.png",
+    "off": "res://ui/auto_attack/frames/widgets/toggle_off.png",
+    "size": [
+     34,
+     18
+    ]
+   },
+   "slider": {
+    "track": "res://ui/auto_attack/frames/widgets/slider_track.png",
+    "track_margins": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "fill": "res://ui/auto_attack/frames/widgets/slider_fill.png",
+    "thumb": "res://ui/auto_attack/frames/widgets/slider_thumb.png",
+    "track_height": 7,
+    "tick": "1.2x4 #a07c5a",
+    "tick_label": "Inter 10, selected Bold #5e3a48"
+   },
+   "value_box": {
+    "texture": "res://ui/auto_attack/frames/widgets/value_box.png",
+    "margins": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "size": [
+     46,
+     20
+    ],
+    "font": "Fredoka One 11"
+   },
+   "small_button": {
+    "texture": "res://ui/auto_attack/frames/widgets/small_btn.png",
+    "margins": [
+     6,
+     6,
+     6,
+     8
+    ],
+    "height": 20,
+    "font": "Inter SemiBold 10.5"
+   },
+   "monster_row": {
+    "height": 29,
+    "icon_ring": "res://ui/auto_attack/frames/widgets/mob_row_ring.png",
+    "icon": 24,
+    "name": "Inter Bold 12",
+    "level": "Inter SemiBold 10.5 #8a6e58",
+    "tag": {
+     "Agresif": "#b8402a",
+     "Bos kecil": "#7a2e44",
+     "MVP": "#a8302a"
+    },
+    "skipped_note": "dilewati",
+    "list_height_rows": 5,
+    "scroll": "ui_spec scroll_track/thumb when more than 5"
+   }
+  }
+ },
+ "settings": {
+  "Target": {
+   "target_mode": {
+    "label": "Siapa yang diserang",
+    "options": [
+     "Terdekat",
+     "HP terkecil",
+     "Level tertinggi"
+    ],
+    "default": "Terdekat"
+   },
+   "retaliate_first": {
+    "label": "Dahulukan monster yang nyerang lo",
+    "default": true
+   },
+   "assist_party": {
+    "label": "Bantu serang target party",
+    "default": true,
+    "note": "only matters in a party"
+   },
+   "monster_list": {
+    "label": "Monster di {map_name}",
+    "source": "monsters that spawn on the current map",
+    "default": "all checked except mini boss and MVP",
+    "buttons": [
+     "Semua",
+     "Kosongin"
+    ],
+    "remember": "per map"
+   }
+  },
+  "Jangkauan": {
+   "range": {
+    "label": "Seberapa jauh nyari monster",
+    "stops": [
+     "5 petak",
+     "10 petak",
+     "15 petak",
+     "20 petak",
+     "Satu layar",
+     "Seluruh peta"
+    ],
+    "stop_tiles": [
+     5,
+     10,
+     15,
+     20,
+     "screen",
+     "map"
+    ],
+    "default": "Seluruh peta",
+    "proposal": true,
+    "subtitles": {
+     "tiles": "Lingkaran {n} petak dari titik tengah",
+     "screen": "Cuma yang keliatan di layar",
+     "map": "Jalan ke mana aja di map ini buat nyari target"
+    }
+   },
+   "center": {
+    "label": "Titik tengah jangkauan",
+    "options": [
+     "Titik mulai auto",
+     "Ikut karakter"
+    ],
+    "default": "Titik mulai auto",
+    "disabled_when": "range = Seluruh peta",
+    "disabled_note": "Kepake kalau jangkauannya bukan seluruh peta."
+   },
+   "hold_position": {
+    "label": "Jaga posisi",
+    "sub": "Gak jalan, cuma nyerang yang masuk jarak serang lo",
+    "default": false
+   },
+   "preview": "small map strip: dashed gold ellipse for the range, dashed gold frame for Seluruh peta"
+  },
+  "Skill": {
+   "basic_attack": {
+    "label": "Serangan biasa",
+    "widget": "toggle",
+    "default": true,
+    "sub": "Matiin kalau lo cuma mau pakai skill (cocok buat caster)"
+   },
+   "skill_set": {
+    "label": "Skill dari set hotbar",
+    "options": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "default": 2,
+    "rule": "use the skills of that set left to right when off cooldown and SP allows",
+    "proposal": true
+   },
+   "min_sp": {
+    "label": "Skill cuma dipakai kalau SP di atas",
+    "default_on": true,
+    "value_percent": 20,
+    "proposal": true
+   },
+   "rebuff": {
+    "label": "Pasang buff lagi pas buff-nya habis",
+    "default": true,
+    "sub": "Buff diambil dari set hotbar yang sama"
+   },
+   "switch_target": {
+    "label": "Ganti target kalau gak kena 5 detik",
+    "default": true,
+    "seconds": 5,
+    "proposal": true
+   }
+  },
+  "Aman": {
+   "hp_potion": {
+    "label": "Minum kalau HP di bawah",
+    "item_slot": "drag a potion from Tas; default = first HP potion in hotbar",
+    "percent": 50,
+    "proposal": true
+   },
+   "sp_potion": {
+    "label": "Minum kalau SP di bawah",
+    "percent": 30,
+    "proposal": true
+   },
+   "stop_hp": {
+    "label": "HP di bawah",
+    "percent": 20,
+    "proposal": true
+   },
+   "skip_boss": {
+    "label": "Lewati bos kecil dan MVP",
+    "default": true
+   },
+   "stop_on_mvp": {
+    "label": "Berhenti kalau MVP muncul di dekat lo",
+    "default": true,
+    "near_tiles": 14,
+    "proposal": true
+   },
+   "stop_on_weight": {
+    "label": "Berhenti kalau berat 90% atau lebih",
+    "default": true,
+    "percent": 90
+   },
+   "stop_on_ammo": {
+    "label": "Berhenti kalau panah atau peluru habis",
+    "default": true
+   },
+   "on_stop": {
+    "label": "Pas auto berhenti",
+    "options": [
+     "Diem di tempat",
+     "Pulang ke titik simpan"
+    ],
+    "default": "Diem di tempat",
+    "note": "Pulang ke titik simpan needs a way to return (Ratri or an item); greyed when there is none",
+    "proposal": true
+   }
+  },
+  "Loot": {
+   "mode": {
+    "label": "Ambil barang jatuhan",
+    "options": [
+     "Semua",
+     "Pilihan",
+     "Gak ambil"
+    ],
+    "default": "Semua"
+   },
+   "pick_rarity": {
+    "label": "Kalau Pilihan, ambil yang",
+    "options": {
+     "Biasa": false,
+     "Bagus": true,
+     "Langka": true,
+     "Kartu": true
+    },
+    "enabled_when": "mode = Pilihan",
+    "dot_colors": {
+     "Biasa": "#c8b498",
+     "Bagus": "#6aaa4a",
+     "Langka": "#4a8ad8",
+     "Kartu": "#a86ad8"
+    }
+   },
+   "pick_consumables": {
+    "label": "Ramuan dan barang quest",
+    "default": true,
+    "enabled_when": "mode = Pilihan"
+   },
+   "stop_loot_weight": {
+    "label": "Stop ngambil kalau berat 80% atau lebih",
+    "default": true,
+    "percent": 80,
+    "proposal": true
+   },
+   "rare_first": {
+    "label": "Kartu dan barang langka diambil duluan",
+    "default": true
+   }
+  },
+  "save": "user://auto_attack.cfg, per character; monster list per map"
+ },
+ "behaviour": {
+  "start": "Dock click, Ctrl+A or Mulai Auto. Range centre = player position at start when centre = Titik mulai auto.",
+  "pick_target": "Among monsters inside the range that are checked in the list (plus monsters attacking you when retaliate_first is on, except skipped bosses), pick by target_mode. Path with the normal click-to-move; ranged jobs attack from their job range (c3e56d5).",
+  "manual_input": "A manual click on ground, monster or skill pauses auto (state paused, chip shows the countdown). Auto resumes after 3 s with no manual input.",
+  "resume_seconds": 3,
+  "no_target": "No valid target: walk to a random spot inside the range every 4 s; with Seluruh peta, walk toward the nearest valid monster on the map.",
+  "wander_seconds": 4,
+  "stop_reasons": {
+   "hp": "HP di bawah {n}%",
+   "mvp": "MVP muncul di dekat lo",
+   "weight": "Berat udah {n}%",
+   "ammo": "Panah atau peluru habis",
+   "death": "Lo pingsan",
+   "map_change": "Pindah map",
+   "town": "Masuk kota",
+   "no_potion": "Ramuan habis dan HP di bawah {n}%"
+  },
+  "chat_messages": {
+   "on": "Auto Serang nyala: {target_mode}, {range}.",
+   "off": "Auto Serang mati.",
+   "stopped": "Auto Serang berhenti: {reason}.",
+   "skipped": "{monster} dilewati auto ({why}).",
+   "channel": "Sistem (stopped uses Bahaya)"
+  },
+  "disabled_maps": "towns and safe zones (zone flag no_auto)",
+  "proposal": true
+ },
+ "mockups": "res://ui/auto_attack/mockups/ (1920x1080 and 1280x720)"
+}

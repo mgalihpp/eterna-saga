@@ -21,6 +21,8 @@ func _initialize() -> void:
 func _run() -> void:
 	SaveGame.path = TEST_SAVE
 	GameSettings.path = "user://test_settings.cfg"
+	# Tests never touch the player's own Auto Serang settings.
+	AutoAttack.cfg_path = "user://test_auto_attack.cfg"
 	_delete_save()
 	await _new_map()
 	if "audio" in OS.get_cmdline_user_args():
@@ -78,6 +80,7 @@ func _run() -> void:
 	await load("res://tests/ui_tests.gd").new().run(self)
 	await load("res://tests/skill_flow_tests.gd").new().run(self)
 	await load("res://tests/audio_tests.gd").new().run(self)
+	await load("res://tests/auto_attack_tests.gd").new().run(self, self)
 	_delete_save()
 	print("%s: %d failed" % ["FAIL" if _fails > 0 else "OK", _fails])
 	quit(_fails)

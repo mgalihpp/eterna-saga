@@ -31,6 +31,11 @@ var skill_win: SkillWindow
 var party_win: UiWindow
 var options_win: UiWindow
 var tour: Tour
+## Auto Serang: the logic, the AUTO button right of the hotbar (with its chip and tooltip) and its window.
+var auto: AutoAttack
+var auto_dock: AutoDock
+var auto_win: AutoWindow
+var _auto_tag: Control
 var quest_win: QuestWindow
 var _fps_label: Label
 var _fps_timer := 0.0
@@ -115,6 +120,7 @@ func setup(m: MovementMap) -> void:
 	_services = NpcServices.new(self)
 	add_child(_services)
 	add_child(tip)
+	_build_auto()
 	tour = Tour.new(self)
 	add_child(tour)
 	get_viewport().size_changed.connect(func() -> void: get_tree().call_group("ui_windows", "_keep_on_screen"))
@@ -134,7 +140,8 @@ func add_message(text: String) -> void:
 		_log.pop_front()
 	_chat_log.clear()
 	for line in _log:
-		var col := Color.html("#ff8a6a") if line.contains("pingsan") or line.contains("tidak bisa") else Color.html("#ffe08a")
+		var red := line.contains("pingsan") or line.contains("tidak bisa") or line.begins_with("Auto Serang berhenti")
+		var col := Color.html("#ff8a6a") if red else Color.html("#ffe08a")
 		_chat_log.push_color(Color.WHITE if line.begins_with("Kamu: ") else col)
 		_chat_log.add_text(line + "\n")
 		_chat_log.pop()
@@ -254,7 +261,7 @@ func escape() -> void:
 		close_npc()
 		return
 	var top: UiWindow = null
-	var candidates: Array[UiWindow] = [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win]
+	var candidates: Array[UiWindow] = [options_win, quest_win, party_win, skill_win, inventory_win, equipment_win, status_win, _choice_win, _stall_win, auto_win]
 	candidates.append_array(_services.all_open())
 	for w: UiWindow in candidates:
 		if w.visible and (top == null or w.get_index() > top.get_index()):
@@ -559,6 +566,8 @@ func _update_target() -> void:
 		else:
 			_target_icon.texture = null
 	_target_name.text = m.display_name + ("  [Bos]" if m.boss else "")
+	_auto_tag.visible = auto.is_running() and auto.target == m
+	_auto_tag.position.x = _target_name.position.x + _target_name.get_minimum_size().x + 6.0
 	_target_info.text = "Lv %d / %s" % [m.level, ElementDB.name_of(m.def_element)]
 	_target_bar.set_values(m.hp, m.max_hp, "%d%%" % roundi(100.0 * m.hp / maxi(m.max_hp, 1)))
 
@@ -1056,7 +1065,7 @@ func over_ui(pos: Vector2) -> bool:
 	for w in get_tree().get_nodes_in_group("ui_windows"):
 		if (w as Control).is_visible_in_tree() and (w as Control).get_global_rect().has_point(pos):
 			return true
-	for c: Control in [_minimap_panel, _chat_panel, _hotbar_panel, _quest_win, _choice_win, _portrait]:
+	for c: Control in [_minimap_panel, _chat_panel, _hotbar_panel, _quest_win, _choice_win, _portrait, auto_dock, auto_dock.chip]:
 		if c != null and c.is_visible_in_tree() and c.get_global_rect().has_point(pos):
 			return true
 	return false
@@ -1099,14 +1108,60 @@ func _layout() -> void:
 	_cast_bar.position = Vector2((vp.x - 200) / 2.0, vp.y - 62 - 30)
 	_hint_label.position = Vector2((vp.x - 440) / 2.0, 72)
 	_target_panel.position = Vector2((vp.x - 280) / 2.0, 8)
+	auto_dock.position = _hotbar_panel.position + Vector2(452 + 6, 0)
+	auto_dock.place()
+	auto_win.place_default(vp, _hotbar_panel.position.y)
 	var box := _death_layer.find_child("DeathBox", false, false) as Control
 	box.position = (vp - box.size) / 2.0
+
+
+# --- Auto Serang --------------------------------------------------------------------------------
+
+func _build_auto() -> void:
+	auto = AutoAttack.new()
+	auto.name = "AutoAttack"
+	add_child(auto)
+	auto.setup(map)
+	auto_dock = AutoDock.new(auto)
+	_root.add_child(auto_dock)
+	_root.add_child(auto_dock.chip)
+	auto_win = AutoWindow.new(auto, self)
+	_root.add_child(auto_win)
+	_root.add_child(auto_dock.tip)
+	auto_dock.open_settings.connect(toggle_auto_window)
+	_minimap.auto = auto
+	var ground := AutoMarkers.new(auto, false)
+	ground.name = "AutoGround"
+	map.add_child(ground)
+	map.move_child(ground, map.units.get_index())
+	var over := AutoMarkers.new(auto, true)
+	over.name = "AutoOver"
+	map.add_child(over)
+	ground.window = auto_win
+	over.window = auto_win
+	var tag: Dictionary = AutoAttack.spec().target_frame
+	var tw := AutoKit.text_width(str(tag.tag_text), 9.5, 700)
+	_auto_tag = Control.new()
+	_auto_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_auto_tag.position = Vector2(0, 7)
+	_auto_tag.visible = false
+	_target_panel.add_child(_auto_tag)
+	AutoKit.pill(_auto_tag, Color(str(tag.tag_color)), Vector2.ZERO, Vector2(tw + 12.0, 14), 7)
+	AutoKit.text(_auto_tag, str(tag.tag_text), 9.5, 700, "title", Vector2.ZERO, Vector2(tw + 12.0, 14), HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func toggle_auto_window() -> void:
+	if auto_win.visible:
+		auto_win.close()
+	else:
+		auto_win.open()
 
 
 # --- hotbar slot input ----------------------------------------------------------------------------
 
 func _hotbar_pressed(button: int, _double: bool, i: int) -> void:
 	if button == MOUSE_BUTTON_LEFT:
+		auto.manual_input()
 		hotbar_use(i)
 	elif button == MOUSE_BUTTON_RIGHT:
 		hotbar_clear(i)

@@ -433,6 +433,14 @@ func _release_shot() -> void:
 			Combat.resolve(self, other), AttackRelease.hand(kind, facing))
 
 
+## Auto Serang turns basic swings off when the player wants skills only.
+var swing_enabled := true
+
+
+func can_swing() -> bool:
+	return swing_enabled
+
+
 func basic_attack_range() -> int:
 	return maxi(attack_range, maxi(RANGED_JOB_TILES.get(job, 0), RANGED_WEAPON_TILES.get(weapon_type, 0)))
 

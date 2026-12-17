@@ -92,6 +92,7 @@ func depart() -> Dictionary:
 	close()
 	hud.close_npc()
 	if out.scene != "":
+		hud.auto.leaving_map()
 		SaveGame.write(player, out.scene, out.cell)
 		player.get_tree().change_scene_to_file.call_deferred(out.scene)
 	return out

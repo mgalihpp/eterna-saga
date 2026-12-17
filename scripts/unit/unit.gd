@@ -148,7 +148,7 @@ func update_attack(other: Unit) -> void:
 		return
 	if in_attack_range(other):
 		path.clear()  # Finish the current step, then stand still and fight.
-		if not _moving and _attack_cd <= 0.0:
+		if not _moving and _attack_cd <= 0.0 and can_swing():
 			_attack(other)
 	elif other.cell != _chase_cell or (path.is_empty() and not _moving):
 		_chase_cell = other.cell
@@ -156,6 +156,12 @@ func update_attack(other: Unit) -> void:
 		if new_path.size() > 1:
 			new_path.pop_back()  # Stop on the tile next to the target, not on it.
 			walk(new_path)
+
+
+## False while basic attacks are switched off (Auto Serang with Serangan biasa off): the unit still walks
+## into range for its skills but does not swing.
+func can_swing() -> bool:
+	return true
 
 
 ## Magic ATK range for magic skills. Monsters have no INT, so they use their plain ATK.

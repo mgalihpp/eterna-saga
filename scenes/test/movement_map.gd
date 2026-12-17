@@ -24,6 +24,7 @@ const HOVER := Color(1, 1, 1, 0.25)
 const PATH_DOT := Color(1, 1, 0.6, 0.8)
 const TARGET := Color(1, 0.9, 0.2)
 const ENEMY_RING := Color(1, 0.3, 0.3)
+const AUTO_RING := Color("#f2c14e")
 
 @onready var units: Node2D = $Units
 @onready var player: Player = $Units/Player
@@ -358,6 +359,11 @@ func _place_obstacles() -> void:
 		astar.set_point_solid(c)
 
 
+func _auto_manual() -> void:
+	if hud != null and hud.auto != null:
+		hud.auto.manual_input()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
@@ -373,6 +379,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.ctrl_pressed and key.keycode == KEY_QUOTELEFT:
 			hud.toggle_minimap()
 			return
+		# Ctrl+A turns Auto Serang on or off; Ctrl+Shift+A opens its window.
+		if key.ctrl_pressed and key.keycode == KEY_A and hud != null and hud.auto != null:
+			if key.shift_pressed:
+				hud.toggle_auto_window()
+			else:
+				hud.auto.toggle()
+			return
+		if key.keycode in [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9] or (key.keycode >= KEY_1 and key.keycode <= KEY_9 and not key.ctrl_pressed):
+			_auto_manual()
 		if hud.npc_dialog().is_open() and key.keycode >= KEY_1 and key.keycode <= KEY_9 and hud.npc_dialog().pick(key.keycode - KEY_0):
 			return
 		match key.keycode:
@@ -425,6 +440,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_dragging_ground = false
 		if not mb.pressed:
 			return
+		# A click of the player's own pauses Auto Serang for a moment.
+		_auto_manual()
 		var m := monster_at(mouse)
 		var it := item_at(mouse)
 		var npc := npc_at(mouse)
@@ -524,7 +541,9 @@ func _draw() -> void:
 	if target_cell != NO_CELL:
 		_outline(target_cell, 3.0, TARGET, 2.0)
 	if player.is_alive_target(player.target):
-		_outline(player.target.cell, 2.0, ENEMY_RING, 2.5)
+		# The target Auto Serang picked gets the gold ring.
+		var by_auto := hud != null and hud.auto != null and hud.auto.is_running() and hud.auto.target == player.target
+		_outline(player.target.cell, 2.0, AUTO_RING if by_auto else ENEMY_RING, 2.5)
 
 
 ## Flat colored tiles with a grid; dark tiles are blocked. Maps with real ground art override this.
